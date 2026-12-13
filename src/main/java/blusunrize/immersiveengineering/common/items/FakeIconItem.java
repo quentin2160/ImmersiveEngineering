@@ -8,13 +8,14 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.world.item.CreativeModeTab.Output;
 
 public class FakeIconItem extends IEBaseItem
 {
 	public FakeIconItem()
 	{
-		super(new Properties().stacksTo(1));
+		super(RegistryIds.itemProperties().stacksTo(1));
 	}
 
 	@Override

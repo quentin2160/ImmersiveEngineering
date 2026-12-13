@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 
@@ -16,7 +17,7 @@ public class IESeedItem extends BlockItem
 {
 	public IESeedItem(Block cropBlock)
 	{
-		super(cropBlock, new Properties());
+		super(cropBlock, RegistryIds.itemProperties().useBlockDescriptionPrefix());
 	}
 
 	@Override

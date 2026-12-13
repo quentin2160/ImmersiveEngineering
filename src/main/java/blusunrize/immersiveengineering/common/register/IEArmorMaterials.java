@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -67,6 +68,6 @@ public class IEArmorMaterials
 
 	public static Item.Properties getProperties(ArmorMaterial material, ArmorType type)
 	{
-		return new Item.Properties().humanoidArmor(material, type);
+		return RegistryIds.itemProperties().humanoidArmor(material, type);
 	}
 }

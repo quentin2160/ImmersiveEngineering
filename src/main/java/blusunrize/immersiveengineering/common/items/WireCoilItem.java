@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -50,7 +51,7 @@ public class WireCoilItem extends IEBaseItem implements IWireCoil
 
 	public WireCoilItem(@Nonnull WireType type)
 	{
-		super(new Properties());
+		super(RegistryIds.itemProperties());
 		this.type = type;
 	}
 

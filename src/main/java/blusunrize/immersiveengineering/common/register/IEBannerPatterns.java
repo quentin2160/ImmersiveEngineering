@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.common.blocks.metal.WarningSignBlock.WarningSignIcon;
 import blusunrize.immersiveengineering.common.register.IEItems.ItemRegObject;
 import net.minecraft.core.registries.Registries;
@@ -47,7 +48,7 @@ public class IEBannerPatterns
 		ResourceKey<BannerPattern> pattern = ResourceKey.create(Registries.BANNER_PATTERN, ieLoc(name));
 		TagKey<BannerPattern> tag = TagKey.create(Registries.BANNER_PATTERN, pattern.identifier());
 		ItemRegObject<Item> item = IEItems.register("bannerpattern_"+name, () -> new Item(
-				new Properties().stacksTo(1).delayedComponent(DataComponents.PROVIDES_BANNER_PATTERNS, context -> context.getOrThrow(tag))
+				RegistryIds.itemProperties().stacksTo(1).delayedComponent(DataComponents.PROVIDES_BANNER_PATTERNS, context -> context.getOrThrow(tag))
 		));
 		BannerEntry result = new BannerEntry(name, pattern, tag, item, hashName);
 		for(String design : subdesigns)

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.world.entity.EntitySpawnReason;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -112,7 +113,7 @@ public class PowerpackItem extends UpgradeableToolItem
 
 	public PowerpackItem()
 	{
-		super(new Properties().stacksTo(1), TYPE, 4);
+		super(RegistryIds.itemProperties().stacksTo(1), TYPE, 4);
 	}
 
 	@Override

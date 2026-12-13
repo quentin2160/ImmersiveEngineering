@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
@@ -33,7 +34,7 @@ public class GliderItem extends IEBaseItem implements Equipable
 {
 	public GliderItem()
 	{
-		super(new Properties().stacksTo(1).durability(216));
+		super(RegistryIds.itemProperties().stacksTo(1).durability(216));
 		DispenserBlock.registerBehavior(this, ArmorItem.DISPENSE_ITEM_BEHAVIOR);
 	}
 

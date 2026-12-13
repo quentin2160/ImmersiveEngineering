@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 
@@ -64,7 +65,7 @@ public class IEShieldItem extends UpgradeableToolItem
 
 	public IEShieldItem()
 	{
-		super(new Properties().durability(1024), TYPE, 2);
+		super(RegistryIds.itemProperties().durability(1024), TYPE, 2);
 	}
 
 	public static void registerCapabilities(ItemCapabilityRegistration.ItemCapabilityRegistrar registrar)

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -35,7 +36,7 @@ public class BulletItem<T> extends IEBaseItem implements IColouredItem
 
 	public BulletItem(IBullet<T> type)
 	{
-		super(new Properties().component(IEDataComponents.getBulletData(type), type.getCodec().defaultValue()));
+		super(RegistryIds.itemProperties().component(IEDataComponents.getBulletData(type), type.getCodec().defaultValue()));
 		this.type = type;
 		this.component = IEDataComponents.getBulletData(type);
 	}

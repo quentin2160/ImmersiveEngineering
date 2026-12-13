@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.client.render.tooltip.RevolverServerTooltip;
 import blusunrize.immersiveengineering.common.items.IEItemInterfaces.IBulletContainer;
@@ -31,7 +32,7 @@ public class SpeedloaderItem extends InternalStorageItem implements IBulletConta
 {
 	public SpeedloaderItem()
 	{
-		super(new Properties().stacksTo(1), 8);
+		super(RegistryIds.itemProperties().stacksTo(1), 8);
 	}
 
 	@Nonnull

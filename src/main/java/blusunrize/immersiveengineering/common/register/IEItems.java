@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import blusunrize.immersiveengineering.api.IEApi;
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.world.item.Item;
 import java.util.List;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -372,7 +374,7 @@ public final class IEItems
 		{
 			// 26.1: spawn eggs are no longer tinted, colors are part of the item model now (TODO models)
 			Identifier id = type.unwrapKey().get().identifier();
-			return register(id.getPath()+"_spawn_egg", () -> new SpawnEggItem(new Item.Properties().spawnEgg(type.value())));
+			return register(id.getPath()+"_spawn_egg", () -> new SpawnEggItem(RegistryIds.itemProperties().spawnEgg(type.value())));
 		}
 	}
 
@@ -414,13 +416,13 @@ public final class IEItems
 	)
 	{
 		return register(
-				name, () -> Util.make(new IEBaseItem(Util.make(new Properties(), makeProps)), processItem)
+				name, () -> Util.make(new IEBaseItem(Util.make(RegistryIds.itemProperties(), makeProps)), processItem)
 		);
 	}
 
 	static <T extends Item> ItemRegObject<T> register(String name, Supplier<? extends T> make)
 	{
-		return new ItemRegObject<>(REGISTER.register(name, make));
+		return new ItemRegObject<>(REGISTER.register(name, RegistryIds.withId(IEApi.ieLoc(name), make)));
 	}
 
 	private static <T extends Item> ItemRegObject<T> of(T existing)

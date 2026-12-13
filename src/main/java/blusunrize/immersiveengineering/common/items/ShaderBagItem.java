@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.common.items.IEItemInterfaces.IColouredItem;
 import blusunrize.immersiveengineering.common.util.Utils;
@@ -29,7 +30,7 @@ public class ShaderBagItem extends IEBaseItem implements IColouredItem
 
 	public ShaderBagItem(Rarity rarity)
 	{
-		super(new Properties().component(DataComponents.RARITY, rarity));
+		super(RegistryIds.itemProperties().component(DataComponents.RARITY, rarity));
 		this.rarity = rarity;
 	}
 

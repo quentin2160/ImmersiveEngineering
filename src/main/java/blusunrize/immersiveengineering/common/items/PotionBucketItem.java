@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -47,7 +48,7 @@ public class PotionBucketItem extends IEBaseItem
 {
 	public PotionBucketItem()
 	{
-		super(new Properties().stacksTo(1).component(POTION_CONTENTS, PotionContents.EMPTY));
+		super(RegistryIds.itemProperties().stacksTo(1).component(POTION_CONTENTS, PotionContents.EMPTY));
 	}
 
 	public static ItemStack forPotion(Holder<Potion> type)

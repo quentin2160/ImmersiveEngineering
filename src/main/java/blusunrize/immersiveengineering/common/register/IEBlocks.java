@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import blusunrize.immersiveengineering.api.IEApi;
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.Lib.BlockSetTypes;
@@ -682,7 +684,7 @@ public final class IEBlocks
 						ConveyorHandler.getRegistryNameFor(rl).getPath(), ConveyorBlock.PROPERTIES, p -> new ConveyorBlock(type, p)
 				);
 				CONVEYORS.put(type, blockEntry);
-				IEItems.REGISTER.register(blockEntry.getId().getPath(), () -> new BlockItemIE(blockEntry.get()));
+				IEItems.REGISTER.register(blockEntry.getId().getPath(), RegistryIds.withId(IEApi.ieLoc(blockEntry.getId().getPath()), () -> new BlockItemIE(blockEntry.get())));
 			}
 		}
 	}
@@ -863,13 +865,13 @@ public final class IEBlocks
 			else if(entry==Connectors.TRANSFORMER)
 				toItem = TransformerBlockItem::new;
 			else if(entry==WoodenDevices.CRATE||entry==WoodenDevices.REINFORCED_CRATE)
-				toItem = b -> new CrateItem(b, new Item.Properties().stacksTo(1));
+				toItem = b -> new CrateItem(b, RegistryIds.itemProperties().stacksTo(1));
 			else
 				toItem = BlockItemIE::new;
 			if(entry==StoneDecoration.COKE)
 				toItem = toItem.andThen(b -> b.setBurnTime(10*IEItems.COKE_BURN_TIME));
 			Function<Block, BlockItemIE> finalToItem = toItem;
-			IEItems.REGISTER.register(entry.getId().getPath(), () -> finalToItem.apply(entry.get()));
+			IEItems.REGISTER.register(entry.getId().getPath(), RegistryIds.withId(IEApi.ieLoc(entry.getId().getPath()), () -> finalToItem.apply(entry.get())));
 		}
 		// Signs
 		WoodenDecoration.SIGN.registerItems(IEItems.REGISTER);
@@ -919,11 +921,11 @@ public final class IEBlocks
 		{
 			register.register(
 					baseName+"_sign",
-					() -> new SignItem(this.sign().get(), this.wall().get(), new Item.Properties().stacksTo(16))
+					() -> new SignItem(this.sign().get(), this.wall().get(), RegistryIds.itemProperties().stacksTo(16))
 			);
 			register.register(
 					baseName+"_hanging_sign",
-					() -> new HangingSignItem(this.hanging().get(), this.wallHanging.get(), new Item.Properties().stacksTo(16))
+					() -> new HangingSignItem(this.hanging().get(), this.wallHanging.get(), RegistryIds.itemProperties().stacksTo(16))
 			);
 		}
 
@@ -1002,7 +1004,7 @@ public final class IEBlocks
 		public BlockEntry(String name, Supplier<Properties> properties, Function<Properties, T> make)
 		{
 			this.properties = properties;
-			this.regObject = REGISTER.register(name, () -> make.apply(properties.get()));
+			this.regObject = REGISTER.register(name, RegistryIds.withId(IEApi.ieLoc(name), () -> make.apply(RegistryIds.applyBlockId(properties.get()))));
 			ALL_ENTRIES.add(this);
 		}
 

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -26,7 +27,7 @@ public class GraphiteElectrodeItem extends IEBaseItem
 {
 	public GraphiteElectrodeItem()
 	{
-		super(new Properties().stacksTo(16).component(DataComponents.MAX_DAMAGE, 10));
+		super(RegistryIds.itemProperties().stacksTo(16).component(DataComponents.MAX_DAMAGE, 10));
 	}
 
 	@Override

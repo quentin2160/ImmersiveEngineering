@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import blusunrize.immersiveengineering.api.IEApi;
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
@@ -189,7 +191,7 @@ public class IEFluids
 					() -> Properties.ofFullCopy(Blocks.WATER),
 					p -> new IEFluidBlock(thisMutable.getValue(), p)
 			);
-			DeferredHolder<Item, BucketItem> bucket = IEItems.REGISTER.register(name+"_bucket", () -> makeBucket(still, burnTime));
+			DeferredHolder<Item, BucketItem> bucket = IEItems.REGISTER.register(name+"_bucket", RegistryIds.withId(IEApi.ieLoc(name+"_bucket"), () -> makeBucket(still, burnTime)));
 			FluidEntry entry = new FluidEntry(flowing, flowingTex, still, stillTex, block, bucket, type, properties);
 			thisMutable.setValue(entry);
 			ALL_FLUID_BLOCKS.add(block);
@@ -220,7 +222,7 @@ public class IEFluids
 		private static BucketItem makeBucket(Supplier<IEFluid> still, int burnTime)
 		{
 			return new BucketItem(
-					still.get(), new Item.Properties()
+					still.get(), RegistryIds.itemProperties()
 					.stacksTo(1)
 					.craftRemainder(Items.BUCKET))
 			{

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.List;
@@ -82,7 +83,7 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 
 	public BuzzsawItem()
 	{
-		super(new Properties().stacksTo(1), TYPE, 5);
+		super(RegistryIds.itemProperties().stacksTo(1), TYPE, 5);
 	}
 
 	/* ------------- WORKBENCH & INVENTORY ------------- */

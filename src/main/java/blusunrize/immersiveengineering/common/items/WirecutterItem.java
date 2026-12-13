@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
@@ -43,7 +44,7 @@ public class WirecutterItem extends IEBaseItem
 {
 	public WirecutterItem()
 	{
-		super(new Properties().durability(100));
+		super(RegistryIds.itemProperties().durability(100));
 	}
 
 	@Override

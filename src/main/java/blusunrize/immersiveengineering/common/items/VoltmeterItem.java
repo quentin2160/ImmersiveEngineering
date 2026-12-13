@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -57,7 +58,7 @@ public class VoltmeterItem extends IEBaseItem
 
 	public VoltmeterItem()
 	{
-		super(new Properties().stacksTo(1));
+		super(RegistryIds.itemProperties().stacksTo(1));
 	}
 
 	@Override

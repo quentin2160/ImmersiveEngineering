@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -17,7 +18,7 @@ public class ScrewdriverItem extends IEBaseItem
 {
 	public ScrewdriverItem()
 	{
-		super(new Properties().stacksTo(1));
+		super(RegistryIds.itemProperties().stacksTo(1));
 	}
 
 	@Override

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.server.level.ServerLevel;
 
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
@@ -64,7 +65,7 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 
 	public SkyhookItem()
 	{
-		super(new Properties().stacksTo(1).component(IEDataComponents.SKYHOOK_SPEED_LIMIT, false), TYPE, 2);
+		super(RegistryIds.itemProperties().stacksTo(1).component(IEDataComponents.SKYHOOK_SPEED_LIMIT, false), TYPE, 2);
 	}
 
 	@Override

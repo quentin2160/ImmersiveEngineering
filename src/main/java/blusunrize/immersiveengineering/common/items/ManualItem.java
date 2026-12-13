@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -25,7 +26,7 @@ public class ManualItem extends IEBaseItem
 {
 	public ManualItem()
 	{
-		super(new Properties().stacksTo(1));
+		super(RegistryIds.itemProperties().stacksTo(1));
 	}
 
 

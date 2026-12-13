@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes.ItemContainerType;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes.ItemContainerTypeNew;
@@ -32,7 +33,7 @@ public class IEBaseItem extends Item
 
 	public IEBaseItem()
 	{
-		this(new Properties());
+		this(RegistryIds.itemProperties());
 	}
 
 	public IEBaseItem(Properties props)

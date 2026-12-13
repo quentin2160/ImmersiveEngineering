@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.api.multiblocks.blocks;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.multiblocks.TemplateMultiblock;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.MultiblockRegistration.Disassembler;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.MultiblockRegistration.ExtraComponent;
@@ -297,7 +298,7 @@ public abstract class MultiblockRegistrationBuilder<
 				@Override
 				public <T extends B> Supplier<T> register(String path, Supplier<T> makeInstance)
 				{
-					return register.register(path, makeInstance);
+					return register.register(path, RegistryIds.withId(Identifier.fromNamespaceAndPath(register.getNamespace(), path), makeInstance));
 				}
 			};
 		}

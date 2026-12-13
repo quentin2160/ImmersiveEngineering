@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -72,7 +73,7 @@ public class DrillItem extends DieselToolItem
 
 	public DrillItem()
 	{
-		super(new Properties().stacksTo(1).component(DRILL_SINGLEBLOCK, false), TYPE, 5);
+		super(RegistryIds.itemProperties().stacksTo(1).component(DRILL_SINGLEBLOCK, false), TYPE, 5);
 	}
 
 	/* ------------- WORKBENCH & INVENTORY ------------- */

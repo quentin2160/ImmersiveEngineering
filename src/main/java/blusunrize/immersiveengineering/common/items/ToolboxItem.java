@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.tool.ToolboxHandler.ToolboxCategory;
 import blusunrize.immersiveengineering.common.register.IEBlocks.MetalDevices;
@@ -52,7 +53,7 @@ public class ToolboxItem extends InternalStorageItem
 
 	public ToolboxItem()
 	{
-		super(new Properties().stacksTo(1), SLOT_COUNT);
+		super(RegistryIds.itemProperties().stacksTo(1), SLOT_COUNT);
 	}
 
 	@Nonnull

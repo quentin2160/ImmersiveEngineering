@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -57,7 +58,7 @@ public class ShaderItem extends IEBaseItem implements IShaderItem, IColouredItem
 
 	public ShaderItem(Identifier shaderName, Rarity rarity)
 	{
-		super(new Properties().stacksTo(1).rarity(rarity));
+		super(RegistryIds.itemProperties().stacksTo(1).rarity(rarity));
 		this.shaderName = shaderName;
 	}
 

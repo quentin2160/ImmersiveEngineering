@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes.ItemContainerType;
 import net.minecraft.world.InteractionHand;
@@ -23,7 +24,7 @@ public class MaintenanceKitItem extends IEBaseItem
 {
 	public MaintenanceKitItem()
 	{
-		super(new Properties().durability(50));
+		super(RegistryIds.itemProperties().durability(50));
 	}
 
 	@Nonnull

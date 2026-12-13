@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -46,7 +47,7 @@ public class IEMinecartItem extends IEBaseItem
 
 	public IEMinecartItem(MinecartConstructor constructor, boolean fitsIntoContainers)
 	{
-		super(new Properties().stacksTo(1));
+		super(RegistryIds.itemProperties().stacksTo(1));
 		this.constructor = constructor;
 		this.fitsIntoContainers = fitsIntoContainers;
 	}

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -56,7 +57,7 @@ public class CoresampleItem extends IEBaseItem
 {
 	public CoresampleItem()
 	{
-		super(new Properties().component(IEDataComponents.CORESAMPLE, ItemData.EMPTY));
+		super(RegistryIds.itemProperties().component(IEDataComponents.CORESAMPLE, ItemData.EMPTY));
 	}
 
 	@Override

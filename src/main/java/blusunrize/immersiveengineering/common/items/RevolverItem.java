@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 
@@ -97,7 +98,7 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 	public RevolverItem()
 	{
 		super(
-				new Properties().stacksTo(1)
+				RegistryIds.itemProperties().stacksTo(1)
 						.component(IEDataComponents.REVOLVER_PERKS, Perks.EMPTY)
 						.component(IEDataComponents.REVOLVER_ELITE, "")
 						.component(REVOLVER_COOLDOWN, RevolverCooldowns.DEFAULT),

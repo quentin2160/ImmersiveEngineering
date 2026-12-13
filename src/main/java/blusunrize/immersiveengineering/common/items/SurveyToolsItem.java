@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
@@ -54,7 +55,7 @@ public class SurveyToolsItem extends IEBaseItem
 
 	public SurveyToolsItem()
 	{
-		super(new Properties().stacksTo(1).durability(300));
+		super(RegistryIds.itemProperties().stacksTo(1).durability(300));
 		CAN_USE_ON.add((world, pos) -> world.getBlockState(pos).is(IETags.surveyToolTargets));
 	}
 

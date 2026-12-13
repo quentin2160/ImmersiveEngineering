@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.api.multiblocks.blocks.registry;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.core.Direction;
 
 import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -61,7 +62,7 @@ public class MultiblockPartBlock<State extends IMultiblockState> extends Block i
 
 	public MultiblockPartBlock(Properties properties, MultiblockRegistration<State> multiblock)
 	{
-		super(properties.dynamicShape());
+		super(RegistryIds.applyBlockId(properties.dynamicShape()));
 		this.multiblock = multiblock;
 		final boolean hasMirrorProperty = getStateDefinition().getProperties().contains(IEProperties.MIRRORED);
 		Preconditions.checkState(this.multiblock.mirrorable()==hasMirrorProperty);

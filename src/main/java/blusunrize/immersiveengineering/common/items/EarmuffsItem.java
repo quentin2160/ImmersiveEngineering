@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -66,7 +67,7 @@ public class EarmuffsItem extends IEBaseItem implements IConfigurableTool, IColo
 
 	public EarmuffsItem()
 	{
-		super(new Properties()
+		super(RegistryIds.itemProperties()
 				.stacksTo(1)
 				.component(IEDataComponents.EARMUFF_DATA, EarmuffData.DEFAULT)
 				.component(IEDataComponents.COLOR, Color4.fromRGB(0x486c94))

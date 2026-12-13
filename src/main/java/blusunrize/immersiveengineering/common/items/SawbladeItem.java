@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.resources.ResourceKey;
@@ -34,7 +35,7 @@ public class SawbladeItem extends IEBaseItem
 
 	public SawbladeItem(int maxDamage, float sawbladeSpeed, float sawbladeDamage, Identifier texture)
 	{
-		super(new Properties().durability(maxDamage).setNoRepair());
+		super(RegistryIds.itemProperties().durability(maxDamage).setNoRepair());
 		this.sawbladeSpeed = sawbladeSpeed;
 		this.sawbladeDamage = sawbladeDamage;
 		this.texture = texture;

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BoneMealItem;
@@ -19,7 +20,7 @@ public class FertilizerItem extends IEBaseItem
 {
 	public FertilizerItem()
 	{
-		super(new Properties());
+		super(RegistryIds.itemProperties());
 	}
 
 	@Override

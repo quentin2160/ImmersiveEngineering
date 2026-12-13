@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items.upgrades;
 
+import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -32,7 +33,7 @@ public class ToolUpgradeItem extends IEBaseItem implements IUpgrade
 
 	public ToolUpgradeItem(ToolUpgrade type)
 	{
-		super(new Properties().stacksTo(1));
+		super(RegistryIds.itemProperties().stacksTo(1));
 		this.type = type;
 	}
 
