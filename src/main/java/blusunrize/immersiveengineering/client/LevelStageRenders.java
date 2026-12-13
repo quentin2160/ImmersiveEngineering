@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.neoforged.fml.loading.FMLEnvironment;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
 import blusunrize.immersiveengineering.api.excavator.MineralMix;
@@ -99,7 +100,7 @@ public class LevelStageRenders
 	private static void renderMineralVeinDebug(RenderLevelStageEvent event)
 	{
 		// !isProduction: Safety feature to make sure this doesn't run even if the enable flag is left on by accident
-		boolean show = ENABLE_VEIN_DEBUG&&!FMLLoader.isProduction();
+		boolean show = ENABLE_VEIN_DEBUG&&!FMLEnvironment.isProduction();
 		if(!show)
 			return;
 		// Default <=> shift is sneak, use ctrl instead

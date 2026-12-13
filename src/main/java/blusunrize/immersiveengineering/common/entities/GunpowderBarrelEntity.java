@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.sounds.SoundEvents;
+import java.util.Optional;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
@@ -181,30 +184,26 @@ public class GunpowderBarrelEntity extends PrimedTnt
 		this.setFuse(newFuse);
 		if(newFuse < 0)
 		{
-			Explosion explosion = new DirectionalMiningExplosion(level(), this, getX(), getY(), getZ(), isFlaming);
-			if(!EventHooks.onExplosionStart(level(), explosion))
+			if(level() instanceof ServerLevel serverLevel)
 			{
-				if(!this.level().isClientSide()) explosion.explode();
-				explosion.finalizeExplosion(true);
-
-				if(level() instanceof ServerLevel serverLevel)
+				DirectionalMiningExplosion explosion = new DirectionalMiningExplosion(serverLevel, this, getX(), getY(), getZ(), isFlaming);
+				if(!EventHooks.onExplosionStart(serverLevel, explosion))
+				{
+					int blockCount = explosion.explode();
 					for(ServerPlayer serverplayer : serverLevel.players())
 						if(serverplayer.distanceToSqr(getX(), getY(), getZ()) < 4096.0)
 							serverplayer.connection.send(new ClientboundExplodePacket(
-									getX(), getY(), getZ(), 5,
-									explosion.getToBlow(),
-									explosion.getHitPlayers().get(serverplayer),
-									explosion.getBlockInteraction(),
-									explosion.getSmallExplosionParticles(),
-									explosion.getLargeExplosionParticles(),
-									explosion.getExplosionSound()
+									explosion.center(), 5, blockCount,
+									Optional.ofNullable(explosion.getHitPlayers().get(serverplayer)),
+									ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE, WeightedList.of()
 							));
+				}
 			}
 			this.discard();
 		}
 		else
 		{
-			this.updateInWaterStateAndDoFluidPushing();
+			this.updateFluidInteraction();
 			this.level().addParticle(ParticleTypes.SMOKE, this.getX(), this.getY()+0.5D, this.getZ(), 0.0D, 0.0D, 0.0D);
 		}
 	}

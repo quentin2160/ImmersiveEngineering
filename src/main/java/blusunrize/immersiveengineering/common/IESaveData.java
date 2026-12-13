@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.core.UUIDUtil;
 import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
 import blusunrize.immersiveengineering.api.excavator.MineralVein;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
@@ -30,6 +33,15 @@ public class IESaveData extends SavedData
 {
 	private static IESaveData INSTANCE;
 	public static final String dataName = "ImmersiveEngineering-SaveData";
+	// 26.1: saved data is codec based. Note that the file name changed, so data from 1.21.1 worlds is not migrated
+	public static final SavedDataType<IESaveData> TYPE = new SavedDataType<>(
+			Identifier.fromNamespaceAndPath("immersiveengineering", "save_data"),
+			IESaveData::new,
+			CompoundTag.CODEC.xmap(
+					tag -> new IESaveData(tag, ValueIOCompat.registries(null)),
+					data -> data.save(new CompoundTag(), ValueIOCompat.registries(null))
+			)
+	);
 
 	public IESaveData()
 	{
@@ -62,7 +74,7 @@ public class IESaveData extends SavedData
 		for(int i = 0; i < receivedShaderList.size(); i++)
 		{
 			CompoundTag tag = receivedShaderList.getCompoundOrEmpty(i);
-			UUID player = tag.getUUID("player");
+			UUID player = tag.read("player", UUIDUtil.CODEC).orElseThrow();
 			ShaderRegistry.receivedShaders.get(player).clear();
 
 			ListTag playerReceived = tag.getListOrEmpty("received");
@@ -76,7 +88,6 @@ public class IESaveData extends SavedData
 	}
 
 	@Nonnull
-	@Override
 	public CompoundTag save(@Nonnull CompoundTag nbt, Provider provider)
 	{
 		ListTag dimensionList = new ListTag();
@@ -100,7 +111,7 @@ public class IESaveData extends SavedData
 		for(UUID player : ShaderRegistry.receivedShaders.keySet())
 		{
 			CompoundTag tag = new CompoundTag();
-			tag.putUUID("player", player);
+			tag.store("player", UUIDUtil.CODEC, player);
 			ListTag playerReceived = new ListTag();
 			for(Identifier shader : ShaderRegistry.receivedShaders.get(player))
 				if(shader!=null)

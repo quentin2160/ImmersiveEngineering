@@ -8,6 +8,13 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import java.util.List;
+import java.util.ArrayList;
+import javax.annotation.Nullable;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.util.Util;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ServerExplosion;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.damagesource.DamageSource;
@@ -24,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
 
-public class DirectionalMiningExplosion extends Explosion
+public class DirectionalMiningExplosion extends ServerExplosion
 {
 	private static final int SIZE = 8;
 	private static final int SCAN = SIZE-1;
@@ -38,19 +45,40 @@ public class DirectionalMiningExplosion extends Explosion
 	private static final float BLASTING_SHAPING_RESISTANCE = 10000;
 	private static final int BASE_DAMAGE = (int)(0.375f*SIZE*SIZE*SIZE);
 
-	private final Level world;
+	private final ServerLevel world;
 	private final DamageSource damageSource;
+	@Nullable
+	private final Entity igniter;
+	// ServerExplosion keeps its block list private, so IE tracks the blocks to destroy itself
+	private final List<BlockPos> toBlow = new ArrayList<>();
 
 	/**
 	 * This explosion type is a bit special because it has a constant, tuned size to behave like a mining explosive.
 	 * It is NOT INTENDED for any other use than with the gunpowder barrel.
 	 * It WILL behave unpredictably with larger sizes, so user beware if they decide to customize it!
 	 */
-	public DirectionalMiningExplosion(Level world, Entity igniter, double x, double y, double z, boolean isFlaming)
+	public DirectionalMiningExplosion(ServerLevel world, Entity igniter, double x, double y, double z, boolean isFlaming)
 	{
-		super(world, igniter, x, y, z, SIZE, isFlaming, BlockInteraction.DESTROY);
+		super(world, igniter, null, null, new Vec3(x, y, z), SIZE, isFlaming, BlockInteraction.DESTROY);
 		this.world = world;
-		this.damageSource = world.damageSources().explosion(this);
+		this.igniter = igniter;
+		this.damageSource = getDamageSource();
+	}
+
+	private void clearToBlow()
+	{
+		toBlow.clear();
+	}
+
+	public List<BlockPos> getToBlow()
+	{
+		return toBlow;
+	}
+
+	@Nullable
+	private Entity getDirectSourceEntity()
+	{
+		return igniter;
 	}
 
 	/**
@@ -64,7 +92,18 @@ public class DirectionalMiningExplosion extends Explosion
 	 * Finally, a subtype (surface, subsurface, blasting) of explosion is selected based on these parameters, and DirectionalMiningExplosion#stagedExplosionDetonation() is called
 	 */
 	@Override
-	public void explode()
+	public int explode()
+	{
+		computeExplosion();
+		// Replaces Explosion#finalizeExplosion: destroy the scheduled blocks like ServerExplosion#interactWithBlocks
+		List<BlockPos> blocks = new ArrayList<>(toBlow);
+		Util.shuffle(blocks, world.getRandom());
+		for(BlockPos pos : blocks)
+			world.getBlockState(pos).onExplosionHit(world, pos, this, (stack, dropPos) -> Block.popResource(world, dropPos, stack));
+		return blocks.size();
+	}
+
+	private void computeExplosion()
 	{
 		// variables used for the rest of the explosion
 		Vec3 center = center();
