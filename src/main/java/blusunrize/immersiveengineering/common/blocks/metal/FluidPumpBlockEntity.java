@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
@@ -56,8 +57,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -104,7 +103,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 	}
 
 	private final Map<Direction, IEBlockCapabilityCache<IFluidHandler>> blockFluidHandlers = IEBlockCapabilityCaches.allNeighbors(
-			FluidHandler.BLOCK, this
+			LegacyCapabilities.FLUID, this
 	);
 
 	@Override
@@ -431,7 +430,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 
 	public static void registerCapabilities(BECapabilityRegistrar<FluidPumpBlockEntity> registrar)
 	{
-		registrar.register(FluidHandler.BLOCK, (be, facing) -> {
+		registrar.register(LegacyCapabilities.FLUID, (be, facing) -> {
 			if(facing!=null&&!be.isDummy())
 			{
 				if(!be.sidedFluidHandler.containsKey(facing))
@@ -442,7 +441,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 				return null;
 		});
 		registrar.register(
-				EnergyStorage.BLOCK,
+				LegacyCapabilities.ENERGY,
 				(be, facing) -> facing==null||(facing==Direction.UP&&be.isDummy())?be.energyCap.get(): null
 		);
 	}

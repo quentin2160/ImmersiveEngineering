@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.common.blocks.BlockCapabilityRegistration.BECapabilityRegistrar;
 import blusunrize.immersiveengineering.common.blocks.IEBaseBlockEntity;
@@ -30,7 +31,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -116,7 +116,7 @@ public class CraftingTableBlockEntity extends IEBaseBlockEntity
 
 	public static void registerCapabilities(BECapabilityRegistrar<CraftingTableBlockEntity> registrar)
 	{
-		registrar.registerAllContexts(ItemHandler.BLOCK, be -> be.inventoryCap);
+		registrar.registerAllContexts(LegacyCapabilities.ITEM, be -> be.inventoryCap);
 	}
 
 	@Override

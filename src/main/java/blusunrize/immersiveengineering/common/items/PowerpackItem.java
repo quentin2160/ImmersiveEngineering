@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.Lib;
@@ -56,7 +57,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -376,7 +376,7 @@ public class PowerpackItem extends UpgradeableToolItem
 	public static void registerCapabilities(ItemCapabilityRegistrar registrar)
 	{
 		registerCapabilitiesISI(registrar);
-		registrar.register(EnergyStorage.ITEM, stack -> {
+		registrar.register(LegacyCapabilities.ENERGY_ITEM, stack -> {
 			final ItemStack capacitor = getCapacitorStatic(stack);
 			final IEnergyStorage capacitorStorage = CapabilityUtils.getEnergyStorage(capacitor);
 			if(capacitorStorage==null)

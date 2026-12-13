@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
@@ -60,7 +61,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -485,7 +485,7 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 
 	public static void registerCapabilities(BECapabilityRegistrar<TeslaCoilBlockEntity> registrar)
 	{
-		registrar.register(EnergyStorage.BLOCK, (be, side) -> side==null||!be.isDummy()?be.energyCap.get(): null);
+		registrar.register(LegacyCapabilities.ENERGY, (be, side) -> side==null||!be.isDummy()?be.energyCap.get(): null);
 	}
 
 	public boolean canRun(int energyDrain)

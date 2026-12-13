@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IServerTickableComponent;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.RedstoneControl.RSState;
@@ -35,7 +36,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -89,7 +89,7 @@ public class SheetmetalTankLogic implements IServerTickableComponent<State>, MBO
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.register(FluidHandler.BLOCK, (state, position) -> {
+		register.register(LegacyCapabilities.FLUID, (state, position) -> {
 			if(IO_POS.equals(position.posInMultiblock()))
 				return state.ioHandler;
 			else if(INPUT_POS.equals(position.posInMultiblock()))
@@ -160,7 +160,7 @@ public class SheetmetalTankLogic implements IServerTickableComponent<State>, MBO
 				if(face!=RelativeBlockFace.DOWN)
 				{
 					final BlockPos neighbor = face.offsetRelative(IO_POS, -1);
-					outputBuilder.add(capabilitySource.getCapabilityAt(FluidHandler.BLOCK, neighbor, face));
+					outputBuilder.add(capabilitySource.getCapabilityAt(LegacyCapabilities.FLUID, neighbor, face));
 				}
 			this.outputs = outputBuilder.build();
 			Runnable changedAndSync = () -> {

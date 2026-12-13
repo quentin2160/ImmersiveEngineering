@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.config.IEServerConfig;
 import blusunrize.immersiveengineering.common.config.IEServerConfig.Machines.CapacitorConfig;
@@ -60,10 +61,9 @@ public class ItemCapabilityRegistration
 			RegisterCapabilitiesEvent ev, Supplier<? extends ItemLike> capItem, CapacitorConfig config
 	)
 	{
-		ev.registerItem(
-				EnergyStorage.ITEM,
-				(stack, $) -> new ComponentEnergyStorage(stack, IEDataComponents.GENERIC_ENERGY.get(), config.storage.getAsInt()),
-				capItem.get()
+		forType(ev, capItem).register(
+				LegacyCapabilities.ENERGY_ITEM,
+				stack -> new ComponentEnergyStorage(stack, IEDataComponents.GENERIC_ENERGY.get(), config.storage.getAsInt())
 		);
 	}
 
@@ -83,9 +83,9 @@ public class ItemCapabilityRegistration
 	{
 		<C, T> void register(ItemCapability<T, C> capability, ICapabilityProvider<ItemStack, C, T> provider);
 
-		default <T> void register(ItemCapability<T, Void> capability, Function<ItemStack, T> provider)
+		default <L, N> void register(LegacyCapabilities.Item<L, N> capability, Function<ItemStack, L> provider)
 		{
-			register(capability, (stack, $) -> provider.apply(stack));
+			register(capability.capability(), (stack, access) -> capability.adapt().apply(access, provider));
 		}
 	}
 }

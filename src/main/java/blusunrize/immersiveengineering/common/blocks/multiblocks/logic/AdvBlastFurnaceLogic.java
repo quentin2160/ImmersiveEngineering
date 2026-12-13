@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IClientTickableComponent;
@@ -37,7 +38,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import org.jetbrains.annotations.Nullable;
@@ -115,7 +115,7 @@ public class AdvBlastFurnaceLogic
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.register(ItemHandler.BLOCK, (state, position) -> {
+		register.register(LegacyCapabilities.ITEM, (state, position) -> {
 			if(OUTPUT_CAP.equals(position))
 				return state.outputHandler;
 			else if(SLAG_OUTPUT_CAP.equals(position))
@@ -151,8 +151,8 @@ public class AdvBlastFurnaceLogic
 		public State(IInitialMultiblockContext<State> ctx)
 		{
 			this.innerState = new BlastFurnaceLogic.State(ctx);
-			this.outputRef = ctx.getCapabilityAt(ItemHandler.BLOCK, OUTPUT_OFFSET);
-			this.slagRef = ctx.getCapabilityAt(ItemHandler.BLOCK, SLAG_OUTPUT_OFFSET);
+			this.outputRef = ctx.getCapabilityAt(LegacyCapabilities.ITEM, OUTPUT_OFFSET);
+			this.slagRef = ctx.getCapabilityAt(LegacyCapabilities.ITEM, SLAG_OUTPUT_OFFSET);
 			this.inputHandler = new WrappingItemHandler(
 					getInventory(), true, false, new IntRange(0, 2)
 			);

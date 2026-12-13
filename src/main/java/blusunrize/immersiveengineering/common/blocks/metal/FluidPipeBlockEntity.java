@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.IETags;
@@ -64,7 +65,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -266,7 +266,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 
 	private final Map<Direction, IFluidHandler> sidedHandlers = new EnumMap<>(Direction.class);
 	private final Map<Direction, IEBlockCapabilityCache<IFluidHandler>> neighbors = IEBlockCapabilityCaches.allNeighbors(
-			FluidHandler.BLOCK, this
+			LegacyCapabilities.FLUID, this
 	);
 
 	{
@@ -296,7 +296,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 
 	public static void registerCapabilities(BECapabilityRegistrar<FluidPipeBlockEntity> registrar)
 	{
-		registrar.register(FluidHandler.BLOCK, (be, side) -> {
+		registrar.register(LegacyCapabilities.FLUID, (be, side) -> {
 			if(side!=null&&be.sideConfig.getBoolean(side))
 				return be.sidedHandlers.get(side);
 			else

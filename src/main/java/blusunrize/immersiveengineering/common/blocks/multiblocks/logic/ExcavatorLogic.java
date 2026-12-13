@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
 import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
@@ -64,7 +65,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
@@ -346,7 +346,7 @@ public class ExcavatorLogic implements IMultiblockLogic<State>, IServerTickableC
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.register(EnergyStorage.BLOCK, (state, position) -> {
+		register.register(LegacyCapabilities.ENERGY, (state, position) -> {
 			if(position.side()==null||ENERGY_INPUTS.contains(position))
 				return state.energy;
 			else

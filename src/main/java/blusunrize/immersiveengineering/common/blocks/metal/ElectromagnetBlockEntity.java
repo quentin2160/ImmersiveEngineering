@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
@@ -39,7 +40,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -156,7 +156,7 @@ public class ElectromagnetBlockEntity extends IEBaseBlockEntity implements IESer
 
 	public static void registerCapabilities(BECapabilityRegistrar<ElectromagnetBlockEntity> registrar)
 	{
-		registrar.register(EnergyStorage.BLOCK, (be, side) -> side!=be.getFacing()?be.energyStorage: null);
+		registrar.register(LegacyCapabilities.ENERGY, (be, side) -> side!=be.getFacing()?be.energyStorage: null);
 	}
 
 	@Override

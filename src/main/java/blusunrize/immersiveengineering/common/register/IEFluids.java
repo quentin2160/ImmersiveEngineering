@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.fluids.ConcreteFluid;
@@ -30,7 +31,6 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -110,8 +110,8 @@ public class IEFluids
 	{
 		for(FluidEntry entry : ALL_ENTRIES)
 			event.registerItem(
-					FluidHandler.ITEM,
-					(stack, $) -> new FluidBucketWrapper(stack),
+					LegacyCapabilities.FLUID_ITEM,
+					stack -> new FluidBucketWrapper(stack),
 					entry.bucket.get()
 			);
 	}

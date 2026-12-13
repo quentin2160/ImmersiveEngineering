@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
 import blusunrize.immersiveengineering.common.blocks.BlockCapabilityRegistration.BECapabilityRegistrar;
@@ -25,7 +26,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -154,7 +154,7 @@ public class TurretChemBlockEntity extends TurretBlockEntity<TurretChemBlockEnti
 	public static void registerCapabilities(BECapabilityRegistrar<TurretChemBlockEntity> registrar)
 	{
 		TurretBlockEntity.registerCapabilitiesBase(registrar);
-		registrar.register(FluidHandler.BLOCK, (be, facing) -> {
+		registrar.register(LegacyCapabilities.FLUID, (be, facing) -> {
 			if(!be.isDummy()&&(facing==null||facing==Direction.DOWN||facing==be.getFacing().getOpposite()))
 				return be.tankCap;
 			else

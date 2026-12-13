@@ -8,11 +8,11 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IInitialMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockLevel;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.MultiblockFace;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,7 +28,7 @@ public class DroppingMultiblockOutput
 	)
 	{
 		this.relativeDropPos = relativeDropPos;
-		this.output = ctx.getCapabilityAt(ItemHandler.BLOCK, relativeDropPos);
+		this.output = ctx.getCapabilityAt(LegacyCapabilities.ITEM, relativeDropPos);
 	}
 
 	public void insertOrDrop(ItemStack toDrop, IMultiblockLevel level)

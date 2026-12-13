@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.energy.NullEnergyStorage;
 import blusunrize.immersiveengineering.api.energy.ThermoelectricSource;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
@@ -27,7 +28,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import java.util.EnumMap;
@@ -38,7 +38,7 @@ public class ThermoelectricGenBlockEntity extends IEBaseBlockEntity implements I
 {
 	private int energyOutput = -1;
 	private final Map<Direction, IEBlockCapabilityCache<IEnergyStorage>> energyWrappers = IEBlockCapabilityCaches.allNeighbors(
-			EnergyStorage.BLOCK, this
+			LegacyCapabilities.ENERGY, this
 	);
 
 	public ThermoelectricGenBlockEntity(BlockPos pos, BlockState state)
@@ -126,6 +126,6 @@ public class ThermoelectricGenBlockEntity extends IEBaseBlockEntity implements I
 
 	public static void registerCapabilities(BECapabilityRegistrar<ThermoelectricGenBlockEntity> registrar)
 	{
-		registrar.registerAllContexts(EnergyStorage.BLOCK, $ -> NullEnergyStorage.INSTANCE);
+		registrar.registerAllContexts(LegacyCapabilities.ENERGY, $ -> NullEnergyStorage.INSTANCE);
 	}
 }

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.arcfurnace;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
@@ -54,8 +55,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -290,10 +289,10 @@ public class ArcFurnaceLogic
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
 		register.register(
-				EnergyStorage.BLOCK,
+				LegacyCapabilities.ENERGY,
 				(state, pos) -> pos.side()==null||ENERGY_INPUTS.contains(pos)?state.energy: null
 		);
-		register.register(ItemHandler.BLOCK, (state, pos) -> {
+		register.register(LegacyCapabilities.ITEM, (state, pos) -> {
 			if(MAIN_CAP_POS.equals(pos))
 				return state.outputHandler;
 			else if(SLAG_CAP_POS.equals(pos))
@@ -378,8 +377,8 @@ public class ArcFurnaceLogic
 			this.processor = new InMachineProcessor<>(
 					12, $ -> 0, 12, ctx.getMarkDirtyRunnable(), ctx.getSyncRunnable(), ArcFurnaceRecipe.RECIPES::getById
 			);
-			this.output = ctx.getCapabilityAt(Capabilities.ItemHandler.BLOCK, MAIN_OUT_POS);
-			this.slagOutput = ctx.getCapabilityAt(Capabilities.ItemHandler.BLOCK, SLAG_OUT_POS);
+			this.output = ctx.getCapabilityAt(LegacyCapabilities.ITEM, MAIN_OUT_POS);
+			this.slagOutput = ctx.getCapabilityAt(LegacyCapabilities.ITEM, SLAG_OUT_POS);
 			this.insertionHandler = new ArcFurnaceInputHandler(
 					this.inventory, ctx.getMarkDirtyRunnable()
 			);

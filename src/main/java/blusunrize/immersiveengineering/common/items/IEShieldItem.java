@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.*;
@@ -39,7 +40,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.energy.ComponentEnergyStorage;
@@ -64,7 +64,7 @@ public class IEShieldItem extends UpgradeableToolItem
 	{
 		registerCapabilitiesISI(registrar);
 		registrar.register(
-				EnergyStorage.ITEM,
+				LegacyCapabilities.ENERGY_ITEM,
 				stack -> new ComponentEnergyStorage(stack, IEDataComponents.GENERIC_ENERGY.get(), getMaxEnergyStored(stack))
 		);
 		registrar.register(

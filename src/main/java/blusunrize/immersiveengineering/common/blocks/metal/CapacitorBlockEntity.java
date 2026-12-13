@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
@@ -63,7 +64,7 @@ public class CapacitorBlockEntity extends IEBaseBlockEntity implements IEServerT
 	private final IEnergyStorage energyStorage;
 	protected final Map<Direction, IEnergyStorage> energyCaps = new EnumMap<>(Direction.class);
 	private final Map<Direction, IEBlockCapabilityCache<IEnergyStorage>> connectedCaps = IEBlockCapabilityCaches.allNeighbors(
-			Capabilities.EnergyStorage.BLOCK, this
+			LegacyCapabilities.ENERGY, this
 	);
 	protected final IEnergyStorage nullEnergyCap;
 
@@ -186,7 +187,7 @@ public class CapacitorBlockEntity extends IEBaseBlockEntity implements IEServerT
 	public static void registerCapabilities(BECapabilityRegistrar<? extends CapacitorBlockEntity> registrar)
 	{
 		registrar.register(
-				Capabilities.EnergyStorage.BLOCK,
+				LegacyCapabilities.ENERGY,
 				(be, side) -> side==null?be.nullEnergyCap: be.energyCaps.get(side)
 		);
 	}

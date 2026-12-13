@@ -8,12 +8,12 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.common.items.ItemCapabilityRegistration.ItemCapabilityRegistrar;
 import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.items.ComponentItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
@@ -29,7 +29,7 @@ public abstract class InternalStorageItem extends IEBaseItem
 
 	public static void registerCapabilitiesISI(ItemCapabilityRegistrar registrar)
 	{
-		registrar.register(ItemHandler.ITEM, InternalStorageItem::makeInternalItemHandler);
+		registrar.register(LegacyCapabilities.ITEM_ITEM, InternalStorageItem::makeInternalItemHandler);
 	}
 
 	public static IItemHandlerModifiable makeInternalItemHandler(ItemStack stack)

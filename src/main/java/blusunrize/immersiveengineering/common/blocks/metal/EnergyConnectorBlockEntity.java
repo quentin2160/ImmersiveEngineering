@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
 import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
@@ -47,7 +48,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -97,7 +97,7 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 	private final IEnergyStorage energyCap;
 
 	private final IEBlockCapabilityCache<IEnergyStorage> output = IEBlockCapabilityCaches.forNeighbor(
-			EnergyStorage.BLOCK, this, this::getFacing
+			LegacyCapabilities.ENERGY, this, this::getFacing
 	);
 
 	public EnergyConnectorBlockEntity(BlockEntityType<? extends EnergyConnectorBlockEntity> type, BlockPos pos, BlockState state)
@@ -206,7 +206,7 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 		SPEC_TO_TYPE.forEach((spec, type) -> {
 			if(!spec.getSecond())
 				event.registerBlockEntity(
-						EnergyStorage.BLOCK,
+						LegacyCapabilities.ENERGY,
 						type.get(),
 						(be, side) -> side==null||side==be.getFacing()?be.energyCap: null
 				);

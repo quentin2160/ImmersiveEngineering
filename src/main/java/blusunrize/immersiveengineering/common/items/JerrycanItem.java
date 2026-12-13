@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.common.fluids.IEItemFluidHandler;
 import blusunrize.immersiveengineering.common.items.ItemCapabilityRegistration.ItemCapabilityRegistrar;
@@ -19,7 +20,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.FluidUtil;
@@ -100,7 +100,7 @@ public class JerrycanItem extends IEBaseItem
 	public static void registerCapabilities(ItemCapabilityRegistrar registrar)
 	{
 		registrar.register(
-				FluidHandler.ITEM, (stack, $) -> new FluidHandlerItemStack(GENERIC_FLUID, stack, jerrycanMaxMB)
+				LegacyCapabilities.FLUID_ITEM, stack -> new FluidHandlerItemStack(GENERIC_FLUID, stack, jerrycanMaxMB)
 		);
 	}
 }

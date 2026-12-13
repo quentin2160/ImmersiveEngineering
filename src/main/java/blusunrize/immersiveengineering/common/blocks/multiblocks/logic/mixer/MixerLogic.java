@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.mixer;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
@@ -53,9 +54,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -225,8 +223,8 @@ public class MixerLogic
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.registerAtOrNull(EnergyStorage.BLOCK, ENERGY_INPUT, state -> state.energy);
-		register.register(FluidHandler.BLOCK, (state, position) -> {
+		register.registerAtOrNull(LegacyCapabilities.ENERGY, ENERGY_INPUT, state -> state.energy);
+		register.register(LegacyCapabilities.FLUID, (state, position) -> {
 			if(FLUID_INPUT.equalsOrNullFace(position))
 				return state.fluidInput;
 			else if(FLUID_OUTPUT.equals(position))
@@ -235,7 +233,7 @@ public class MixerLogic
 				return null;
 		});
 		register.register(
-				ItemHandler.BLOCK,
+				LegacyCapabilities.ITEM,
 				(state, position) -> ITEM_INPUT.equals(position.posInMultiblock())?state.inventory: null
 		);
 		register.registerAtBlockPos(IMachineInterfaceConnection.CAPABILITY, REDSTONE_POS, state -> state.mifHandler);
@@ -288,7 +286,7 @@ public class MixerLogic
 			this.processor = new InMachineProcessor<>(
 					8, 0, 8, ctx.getMarkDirtyRunnable(), MixerRecipe.RECIPES::getById
 			);
-			this.outputRef = ctx.getCapabilityAt(FluidHandler.BLOCK, OUTPUT_POS);
+			this.outputRef = ctx.getCapabilityAt(LegacyCapabilities.FLUID, OUTPUT_POS);
 			this.fluidInput = ArrayFluidHandler.fillOnly(tank, ctx.getMarkDirtyRunnable());
 			this.fluidOutput = ArrayFluidHandler.drainOnly(tank, ctx.getMarkDirtyRunnable());
 			this.mifHandler = () -> new MachineCheckImplementation[]{

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.energy.GeneratorFuel;
 import blusunrize.immersiveengineering.api.energy.NullEnergyStorage;
@@ -40,8 +41,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
@@ -171,13 +170,13 @@ public class DieselGeneratorLogic
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.register(FluidHandler.BLOCK, (state, position) -> {
+		register.register(LegacyCapabilities.FLUID, (state, position) -> {
 			if(FLUID_INPUT_A.equalsOrNullFace(position)||FLUID_INPUT_B.equalsOrNullFace(position))
 				return state.tank;
 			else
 				return null;
 		});
-		register.register(EnergyStorage.BLOCK, (state, position) -> {
+		register.register(LegacyCapabilities.ENERGY, (state, position) -> {
 			if(position.side()==null||(
 					position.side()==RelativeBlockFace.UP&&ENERGY_OUTPUTS.contains(position.posInMultiblock())
 			))
@@ -221,7 +220,7 @@ public class DieselGeneratorLogic
 		{
 			ImmutableList.Builder<Supplier<@Nullable IEnergyStorage>> outputs = ImmutableList.builder();
 			for(BlockPos pos : ENERGY_OUTPUTS)
-				outputs.add(ctx.getCapabilityAt(EnergyStorage.BLOCK, pos, RelativeBlockFace.DOWN));
+				outputs.add(ctx.getCapabilityAt(LegacyCapabilities.ENERGY, pos, RelativeBlockFace.DOWN));
 			this.energyOutputs = outputs.build();
 			this.mifHandler = () -> new MachineCheckImplementation[]{
 					new MachineCheckImplementation<>((BooleanSupplier)() -> this.active, MachineInterfaceHandler.BASIC_ACTIVE),

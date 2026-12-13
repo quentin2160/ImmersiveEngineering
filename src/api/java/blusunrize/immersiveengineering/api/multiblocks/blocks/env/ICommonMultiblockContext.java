@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.api.multiblocks.blocks.env;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
+
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.MultiblockFace;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.RelativeBlockFace;
 import net.minecraft.core.BlockPos;
@@ -18,6 +20,7 @@ import org.jetbrains.annotations.ApiStatus.NonExtendable;
 import java.util.function.Supplier;
 
 @NonExtendable
+
 public interface ICommonMultiblockContext
 {
 	default <T> Supplier<T> getCapabilityAt(BlockCapability<T, Direction> capability, MultiblockFace face)
@@ -39,4 +42,20 @@ public interface ICommonMultiblockContext
 	<T, C> Supplier<T> getCapabilityAt(
 			BlockCapability<T, C> capability, BlockPos posRelativeToMB, C context
 	);
+
+	// Legacy (IItemHandler etc.) views of the 1.21.9+ transfer capabilities
+
+	default <L, N> Supplier<L> getCapabilityAt(LegacyCapabilities.Block<L, N> capability, MultiblockFace face)
+	{
+		Supplier<N> inner = getCapabilityAt(capability.capability(), face);
+		return () -> capability.toLegacy().apply(inner.get());
+	}
+
+	default <L, N> Supplier<L> getCapabilityAt(
+			LegacyCapabilities.Block<L, N> capability, BlockPos posRelativeToMB, RelativeBlockFace face
+	)
+	{
+		Supplier<N> inner = getCapabilityAt(capability.capability(), posRelativeToMB, face);
+		return () -> capability.toLegacy().apply(inner.get());
+	}
 }

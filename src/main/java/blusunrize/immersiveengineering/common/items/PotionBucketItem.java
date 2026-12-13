@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.common.fluids.PotionFluid;
 import blusunrize.immersiveengineering.common.items.ItemCapabilityRegistration.ItemCapabilityRegistrar;
@@ -67,7 +68,7 @@ public class PotionBucketItem extends IEBaseItem
 
 	public static void registerCapabilities(ItemCapabilityRegistrar registrar)
 	{
-		registrar.register(Capabilities.FluidHandler.ITEM, (stack, $) -> new FluidHandler(stack));
+		registrar.register(LegacyCapabilities.FLUID_ITEM, stack -> new FluidHandler(stack));
 	}
 
 	@Nonnull

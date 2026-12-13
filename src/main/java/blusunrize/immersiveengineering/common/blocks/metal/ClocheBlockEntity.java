@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.client.IModelOffsetProvider;
@@ -53,9 +54,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -107,7 +105,7 @@ public class ClocheBlockEntity extends IEBaseBlockEntity implements IEServerTick
 	public float renderGrowth = 0;
 	public boolean renderActive = false;
 	private final IEBlockCapabilityCache<IItemHandler> output = IEBlockCapabilityCaches.create(
-			ItemHandler.BLOCK,
+			LegacyCapabilities.ITEM,
 			() -> worldPosition.above().relative(getFacing().getOpposite()),
 			this::getFacing,
 			this::getLevel
@@ -456,7 +454,7 @@ public class ClocheBlockEntity extends IEBaseBlockEntity implements IEServerTick
 
 	public static void registerCapabilities(BECapabilityRegistrar<ClocheBlockEntity> registrar)
 	{
-		registrar.register(EnergyStorage.BLOCK, (be, facing) -> {
+		registrar.register(LegacyCapabilities.ENERGY, (be, facing) -> {
 			if(facing==null||
 					(be.dummy==0&&facing.getAxis()==be.getFacing().getClockWise().getAxis())||
 					(be.dummy==2&&facing==Direction.UP))
@@ -464,7 +462,7 @@ public class ClocheBlockEntity extends IEBaseBlockEntity implements IEServerTick
 			else
 				return null;
 		});
-		registrar.register(ItemHandler.BLOCK, (be, facing) -> {
+		registrar.register(LegacyCapabilities.ITEM, (be, facing) -> {
 			final var clocheFacing = be.getFacing();
 			if(facing==null||(be.dummy==0&&facing.getAxis()!=clocheFacing.getClockWise().getAxis()))
 				return be.inputHandler.get();
@@ -473,7 +471,7 @@ public class ClocheBlockEntity extends IEBaseBlockEntity implements IEServerTick
 			else
 				return null;
 		});
-		registrar.register(FluidHandler.BLOCK, (be, facing) -> {
+		registrar.register(LegacyCapabilities.FLUID, (be, facing) -> {
 			if(facing==null||(be.dummy==0&&facing.getAxis()!=be.getFacing().getClockWise().getAxis()))
 				return be.tankCap.get();
 			else

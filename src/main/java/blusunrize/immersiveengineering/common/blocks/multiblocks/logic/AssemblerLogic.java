@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.ComparatorManager;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.ComparatorManager.SimpleComparatorValue;
@@ -52,9 +53,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -324,9 +322,9 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.registerAt(ItemHandler.BLOCK, ITEM_INPUT, state -> state.itemInput);
-		register.registerAt(FluidHandler.BLOCK, FLUID_INPUT, state -> state.fluidInput);
-		register.registerAt(EnergyStorage.BLOCK, ENERGY_INPUT, state -> state.energy);
+		register.registerAt(LegacyCapabilities.ITEM, ITEM_INPUT, state -> state.itemInput);
+		register.registerAt(LegacyCapabilities.FLUID, FLUID_INPUT, state -> state.fluidInput);
+		register.registerAt(LegacyCapabilities.ENERGY, ENERGY_INPUT, state -> state.energy);
 		for(BlockPos bp : REDSTONE_PORTS)
 			register.registerAtBlockPos(IMachineInterfaceConnection.CAPABILITY, bp, state -> state.mifHandler);
 	}
@@ -372,7 +370,7 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 
 		public State(IInitialMultiblockContext<State> ctx)
 		{
-			output = ctx.getCapabilityAt(ItemHandler.BLOCK, new BlockPos(1, 1, -1), RelativeBlockFace.FRONT);
+			output = ctx.getCapabilityAt(LegacyCapabilities.ITEM, new BlockPos(1, 1, -1), RelativeBlockFace.FRONT);
 			inventory = SlotwiseItemHandler.makeWithGroups(
 					List.of(new IOConstraintGroup(IOConstraint.NO_CONSTRAINT, INVENTORY_SIZE)),
 					ctx.getMarkDirtyRunnable()

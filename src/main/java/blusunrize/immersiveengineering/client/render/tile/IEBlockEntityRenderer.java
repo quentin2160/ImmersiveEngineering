@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import blusunrize.immersiveengineering.api.client.compat.LegacyBlockEntityRenderer;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
 import blusunrize.immersiveengineering.common.config.IEClientConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -21,7 +22,7 @@ import org.joml.Quaternionf;
 import java.util.EnumMap;
 import java.util.Map;
 
-public abstract class IEBlockEntityRenderer<T extends BlockEntity> implements BlockEntityRenderer<T>
+public abstract class IEBlockEntityRenderer<T extends BlockEntity> implements LegacyBlockEntityRenderer<T>
 {
 	private static final Map<Direction, Quaternionf> ROTATE_FOR_FACING = Util.make(
 			new EnumMap<>(Direction.class), m -> {

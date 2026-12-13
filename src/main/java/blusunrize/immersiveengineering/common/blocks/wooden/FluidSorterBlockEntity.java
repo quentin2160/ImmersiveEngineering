@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
@@ -35,7 +36,6 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -61,7 +61,7 @@ public class FluidSorterBlockEntity extends IEBaseBlockEntity implements IIntera
 	 */
 	private static Set<BlockPos> usedRouters = null;
 	private final Map<Direction, IEBlockCapabilityCache<IFluidHandler>> neighborCaps = IEBlockCapabilityCaches.allNeighbors(
-			FluidHandler.BLOCK, this
+			LegacyCapabilities.FLUID, this
 	);
 
 	public FluidSorterBlockEntity(BlockPos pos, BlockState state)
@@ -243,7 +243,7 @@ public class FluidSorterBlockEntity extends IEBaseBlockEntity implements IIntera
 
 	public static void registerCapabilities(BECapabilityRegistrar<FluidSorterBlockEntity> registrar)
 	{
-		registrar.register(FluidHandler.BLOCK, (be, facing) -> facing!=null?be.insertionHandlers.get(facing): null);
+		registrar.register(LegacyCapabilities.FLUID, (be, facing) -> facing!=null?be.insertionHandlers.get(facing): null);
 	}
 
 	public static FluidStack[][] makeFilterArray()

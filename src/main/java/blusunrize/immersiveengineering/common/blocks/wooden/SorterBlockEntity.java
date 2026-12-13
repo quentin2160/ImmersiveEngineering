@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.Lib;
@@ -50,7 +51,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -87,7 +87,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 	private static Set<BlockPos> routed = null;
 
 	private final Map<Direction, IEBlockCapabilityCache<IItemHandler>> neighborCaps = IEBlockCapabilityCaches.allNeighbors(
-			ItemHandler.BLOCK, this
+			LegacyCapabilities.ITEM, this
 	);
 
 	public SorterBlockEntity(BlockPos pos, BlockState state)
@@ -345,7 +345,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 
 	public static void registerCapabilities(BECapabilityRegistrar<SorterBlockEntity> registrar)
 	{
-		registrar.register(ItemHandler.BLOCK, (be, facing) -> facing!=null?be.insertionHandlers.get(facing): null);
+		registrar.register(LegacyCapabilities.ITEM, (be, facing) -> facing!=null?be.insertionHandlers.get(facing): null);
 	}
 
 	@Override

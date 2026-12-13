@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.crafting.FermenterRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
@@ -46,9 +47,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.IFluidTank;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -182,9 +180,9 @@ public class FermenterLogic
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.registerAtOrNull(EnergyStorage.BLOCK, ENERGY_POS, state -> state.energy);
-		register.registerAtOrNull(FluidHandler.BLOCK, FLUID_OUTPUT_CAP, state -> state.fluidHandler);
-		register.register(ItemHandler.BLOCK, (state, position) -> {
+		register.registerAtOrNull(LegacyCapabilities.ENERGY, ENERGY_POS, state -> state.energy);
+		register.registerAtOrNull(LegacyCapabilities.FLUID, FLUID_OUTPUT_CAP, state -> state.fluidHandler);
+		register.register(LegacyCapabilities.ITEM, (state, position) -> {
 			if(new BlockPos(0, 1, 0).equals(position.posInMultiblock()))
 				return state.insertionHandler;
 			else if(new BlockPos(1, 1, 1).equals(position.posInMultiblock()))
@@ -244,9 +242,9 @@ public class FermenterLogic
 					new IOConstraintGroup(IOConstraint.FLUID_INPUT, 1),
 					new IOConstraintGroup(IOConstraint.OUTPUT, 1)
 			), ctx.getMarkDirtyRunnable());
-			this.fluidOutput = ctx.getCapabilityAt(FluidHandler.BLOCK, FLUID_OUTPUT);
+			this.fluidOutput = ctx.getCapabilityAt(LegacyCapabilities.FLUID, FLUID_OUTPUT);
 			this.itemOutput = ctx.getCapabilityAt(
-					ItemHandler.BLOCK, new BlockPos(2, 1, 1), RelativeBlockFace.LEFT
+					LegacyCapabilities.ITEM, new BlockPos(2, 1, 1), RelativeBlockFace.LEFT
 			);
 			this.insertionHandler = new WrappingItemHandler(
 					this.inventory, true, false, new IntRange(0, NUM_INPUT_SLOTS)

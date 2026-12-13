@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -51,6 +52,35 @@ public class IEBlockCapabilityCaches
 	)
 	{
 		Map<Direction, IEBlockCapabilityCache<T>> result = new EnumMap<>(Direction.class);
+		for(Direction offset : Direction.values())
+			result.put(offset, forNeighbor(capability, be, () -> offset));
+		return result;
+	}
+
+	public static <L, N> IEBlockCapabilityCache<L> forNeighbor(
+			LegacyCapabilities.Block<L, N> capability, BlockEntity be, Supplier<Direction> neighborDirection
+	)
+	{
+		IEBlockCapabilityCache<N> inner = forNeighbor(capability.capability(), be, neighborDirection);
+		return () -> capability.toLegacy().apply(inner.getCapability());
+	}
+
+	public static <L, N> IEBlockCapabilityCache<L> create(
+			LegacyCapabilities.Block<L, N> capability,
+			Supplier<BlockPos> getPosition,
+			Supplier<Direction> getContext,
+			Supplier<@Nullable Level> getLevel
+	)
+	{
+		IEBlockCapabilityCache<N> inner = create(capability.capability(), getPosition, getContext, getLevel);
+		return () -> capability.toLegacy().apply(inner.getCapability());
+	}
+
+	public static <L, N> Map<Direction, IEBlockCapabilityCache<L>> allNeighbors(
+			LegacyCapabilities.Block<L, N> capability, BlockEntity be
+	)
+	{
+		Map<Direction, IEBlockCapabilityCache<L>> result = new EnumMap<>(Direction.class);
 		for(Direction offset : Direction.values())
 			result.put(offset, forNeighbor(capability, be, () -> offset));
 		return result;

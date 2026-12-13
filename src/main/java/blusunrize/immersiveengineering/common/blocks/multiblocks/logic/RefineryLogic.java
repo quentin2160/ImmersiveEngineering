@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.crafting.RefineryRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
@@ -48,8 +49,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.IFluidTank;
@@ -155,8 +154,8 @@ public class RefineryLogic
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.registerAtOrNull(EnergyStorage.BLOCK, ENERGY_POS, state -> state.energy);
-		register.register(FluidHandler.BLOCK, (state, position) -> {
+		register.registerAtOrNull(LegacyCapabilities.ENERGY, ENERGY_POS, state -> state.energy);
+		register.register(LegacyCapabilities.FLUID, (state, position) -> {
 			if(FLUID_OUTPUT_CAP.equals(position))
 				return state.outputCap;
 			else if(FLUID_INPUT_CAPS.contains(position))
@@ -229,7 +228,7 @@ public class RefineryLogic
 			this.inventory = SlotwiseItemHandler.makeWithGroups(
 					List.of(new IOConstraintGroup(IOConstraint.NO_CONSTRAINT, NUM_SLOTS)), ctx.getMarkDirtyRunnable()
 			);
-			this.fluidOutput = ctx.getCapabilityAt(FluidHandler.BLOCK, FLUID_OUTPUT);
+			this.fluidOutput = ctx.getCapabilityAt(LegacyCapabilities.FLUID, FLUID_OUTPUT);
 			this.inputCap = new ArrayFluidHandler(
 					false, true, markDirty, tanks.leftInput, tanks.rightInput
 			);

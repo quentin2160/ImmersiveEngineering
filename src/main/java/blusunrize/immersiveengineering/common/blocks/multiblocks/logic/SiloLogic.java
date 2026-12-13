@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IServerTickableComponent;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.RedstoneControl.RSState;
@@ -30,7 +31,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -84,7 +84,7 @@ public class SiloLogic implements IMultiblockLogic<State>, IServerTickableCompon
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.register(ItemHandler.BLOCK, (state, position) -> {
+		register.register(LegacyCapabilities.ITEM, (state, position) -> {
 			if(IO_OFFSETS.contains(position.posInMultiblock()))
 				return state.inputHandler;
 			else
@@ -144,7 +144,7 @@ public class SiloLogic implements IMultiblockLogic<State>, IServerTickableCompon
 				if(face!=RelativeBlockFace.DOWN)
 				{
 					final BlockPos neighbor = face.offsetRelative(OUTPUT_POS, -1);
-					outputBuilder.add(capabilitySource.getCapabilityAt(ItemHandler.BLOCK, neighbor, face));
+					outputBuilder.add(capabilitySource.getCapabilityAt(LegacyCapabilities.ITEM, neighbor, face));
 				}
 			this.outputs = outputBuilder.build();
 			this.inputHandler = new InventoryHandler(this, () -> {

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
@@ -43,8 +44,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.apache.commons.lang3.mutable.Mutable;
@@ -70,7 +69,7 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 	@Override
 	public void tickClient()
 	{
-		IEnergyStorage itemEnergy = inventory.get(0).getCapability(EnergyStorage.ITEM);
+		IEnergyStorage itemEnergy = inventory.get(0).getCapability(LegacyCapabilities.ENERGY_ITEM);
 		if(itemEnergy!=null&&charging)
 		{
 			float charge = 0;
@@ -97,7 +96,7 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 	public void tickServer()
 	{
 		this.energyStorage.updateAverage();
-		IEnergyStorage itemEnergy = inventory.get(0).getCapability(EnergyStorage.ITEM);
+		IEnergyStorage itemEnergy = inventory.get(0).getCapability(LegacyCapabilities.ENERGY_ITEM);
 		if(itemEnergy!=null)
 		{
 			if(charging)
@@ -239,13 +238,13 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 
 	public static void registerCapabilities(BECapabilityRegistrar<ChargingStationBlockEntity> registrar)
 	{
-		registrar.register(EnergyStorage.BLOCK, (be, facing) -> {
+		registrar.register(LegacyCapabilities.ENERGY, (be, facing) -> {
 			if(facing==null||facing==Direction.DOWN||facing==be.getFacing().getOpposite())
 				return be.energyCap;
 			else
 				return null;
 		});
-		registrar.register(ItemHandler.BLOCK, (be, facing) -> be.insertionHandler);
+		registrar.register(LegacyCapabilities.ITEM, (be, facing) -> be.insertionHandler);
 	}
 
 	@Override

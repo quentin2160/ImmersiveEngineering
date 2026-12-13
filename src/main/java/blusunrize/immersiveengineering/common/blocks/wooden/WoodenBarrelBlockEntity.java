@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
@@ -41,7 +42,6 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -84,10 +84,10 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 
 	private final Map<Direction, IEBlockCapabilityCache<IFluidHandler>> neighbors = ImmutableMap.of(
 			Direction.UP, IEBlockCapabilityCaches.forNeighbor(
-					FluidHandler.BLOCK, this, () -> Direction.UP
+					LegacyCapabilities.FLUID, this, () -> Direction.UP
 			),
 			Direction.DOWN, IEBlockCapabilityCaches.forNeighbor(
-					FluidHandler.BLOCK, this, () -> Direction.DOWN
+					LegacyCapabilities.FLUID, this, () -> Direction.DOWN
 			)
 	);
 
@@ -186,7 +186,7 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 	public static void registerCapabilities(BECapabilityRegistrar<? extends WoodenBarrelBlockEntity> registrar)
 	{
 		registrar.register(
-				FluidHandler.BLOCK,
+				LegacyCapabilities.FLUID,
 				(be, side) -> ((WoodenBarrelBlockEntity)be).sidedFluidHandler.getOrDefault(side, null)
 		);
 	}

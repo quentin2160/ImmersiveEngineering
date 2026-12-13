@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties;
@@ -48,7 +49,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
@@ -196,7 +196,7 @@ public class SampleDrillBlockEntity extends IEBaseBlockEntity implements IEServe
 	public static void registerCapabilities(BECapabilityRegistrar<SampleDrillBlockEntity> registrar)
 	{
 		registrar.register(
-				EnergyStorage.BLOCK,
+				LegacyCapabilities.ENERGY,
 				(be, side) -> side==null||be.dummy==0&&side.getAxis().isHorizontal()?be.energyCap.get(): null
 		);
 	}

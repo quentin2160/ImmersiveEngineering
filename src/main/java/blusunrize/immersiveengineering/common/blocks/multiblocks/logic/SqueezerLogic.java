@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.crafting.SqueezerRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
@@ -43,9 +44,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.IFluidTank;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -164,9 +162,9 @@ public class SqueezerLogic
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.registerAtOrNull(EnergyStorage.BLOCK, ENERGY_POS, state -> state.energy);
-		register.registerAtOrNull(FluidHandler.BLOCK, FLUID_OUTPUT_CAP, state -> state.fluidOutputCap);
-		register.register(ItemHandler.BLOCK, (state, position) -> {
+		register.registerAtOrNull(LegacyCapabilities.ENERGY, ENERGY_POS, state -> state.energy);
+		register.registerAtOrNull(LegacyCapabilities.FLUID, FLUID_OUTPUT_CAP, state -> state.fluidOutputCap);
+		register.register(LegacyCapabilities.ITEM, (state, position) -> {
 			if(ITEM_INPUT.equals(position.posInMultiblock()))
 				return state.itemInputCap;
 			else if(ITEM_OUTPUT_CAP.equals(position))
@@ -230,8 +228,8 @@ public class SqueezerLogic
 			this.processor = new InMachineProcessor<>(
 					NUM_INPUT_SLOTS, 0, NUM_INPUT_SLOTS, markDirty, SqueezerRecipe.RECIPES::getById
 			);
-			this.itemOutput = ctx.getCapabilityAt(ItemHandler.BLOCK, ITEM_OUTPUT);
-			this.fluidOutput = ctx.getCapabilityAt(FluidHandler.BLOCK, FLUID_OUTPUT);
+			this.itemOutput = ctx.getCapabilityAt(LegacyCapabilities.ITEM, ITEM_OUTPUT);
+			this.fluidOutput = ctx.getCapabilityAt(LegacyCapabilities.FLUID, FLUID_OUTPUT);
 			this.fluidOutputCap = ArrayFluidHandler.drainOnly(tank, markDirty);
 			this.itemInputCap = new WrappingItemHandler(
 					inventory, true, false, new IntRange(0, NUM_INPUT_SLOTS)

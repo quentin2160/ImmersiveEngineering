@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.bottling_machine;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
@@ -57,9 +58,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -194,14 +192,14 @@ public class BottlingMachineLogic
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.registerAt(ItemHandler.BLOCK, ITEM_INPUT_POS, (state) -> state.itemInput);
-		register.register(FluidHandler.BLOCK, (state, pos) -> {
+		register.registerAt(LegacyCapabilities.ITEM, ITEM_INPUT_POS, (state) -> state.itemInput);
+		register.register(LegacyCapabilities.FLUID, (state, pos) -> {
 			if(FLUID_INPUT_POS_BACK.equalsOrNullFace(pos)||FLUID_INPUT_POS_SIDE.equals(pos))
 				return state.fluidInput;
 			else
 				return null;
 		});
-		register.registerAtOrNull(EnergyStorage.BLOCK, ENERGY_INPUT_POS, state -> state.energy);
+		register.registerAtOrNull(LegacyCapabilities.ENERGY, ENERGY_INPUT_POS, state -> state.energy);
 		register.registerAtBlockPos(IMachineInterfaceConnection.CAPABILITY, REDSTONE_POS, state -> state.mifHandler);
 	}
 

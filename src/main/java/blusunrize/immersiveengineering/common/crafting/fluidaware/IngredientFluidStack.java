@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
 import blusunrize.immersiveengineering.common.register.IEIngredients;
 import com.mojang.datafixers.util.Either;
@@ -20,7 +21,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
@@ -95,7 +95,7 @@ public record IngredientFluidStack(SizedFluidIngredient fluidIngredient) impleme
 
 	public ItemStack getExtractedStack(ItemStack input)
 	{
-		IFluidHandlerItem handler = input.copyWithCount(1).getCapability(FluidHandler.ITEM);
+		IFluidHandlerItem handler = input.copyWithCount(1).getCapability(LegacyCapabilities.FLUID_ITEM);
 		if(handler!=null)
 		{
 			handler.drain(fluidIngredient.amount(), FluidAction.EXECUTE);

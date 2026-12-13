@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.CokeOvenRecipe;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
@@ -38,8 +39,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.IFluidTank;
@@ -194,8 +193,8 @@ public class CokeOvenLogic implements IMultiblockLogic<State>, IServerTickableCo
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.registerEverywhere(ItemHandler.BLOCK, state -> state.inventory);
-		register.registerEverywhere(FluidHandler.BLOCK, state -> state.fluidCap);
+		register.registerEverywhere(LegacyCapabilities.ITEM, state -> state.inventory);
+		register.registerEverywhere(LegacyCapabilities.FLUID, state -> state.fluidCap);
 	}
 
 	@Override

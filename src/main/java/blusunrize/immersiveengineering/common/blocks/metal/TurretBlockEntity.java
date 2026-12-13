@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.IModelOffsetProvider;
@@ -59,7 +60,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nullable;
@@ -521,7 +521,7 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 	protected static <T extends TurretBlockEntity<T>>
 	void registerCapabilitiesBase(BECapabilityRegistrar<T> registrar)
 	{
-		registrar.register(EnergyStorage.BLOCK, (be, side) -> {
+		registrar.register(LegacyCapabilities.ENERGY, (be, side) -> {
 			if(side!=null||!be.isDummy())
 				return ((TurretBlockEntity<?>)be).energyCap.get();
 			else

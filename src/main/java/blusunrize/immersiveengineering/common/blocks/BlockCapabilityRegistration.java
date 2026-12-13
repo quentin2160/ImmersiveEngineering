@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import net.minecraft.core.Direction;
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IGeneralMultiblock;
@@ -125,6 +127,23 @@ public class BlockCapabilityRegistration
 		}
 
 		default <T> void registerAllContexts(BlockCapability<T, ?> capability, Function<? super BE, T> getValue)
+		{
+			register(capability, (be, ctx) -> getValue.apply(be));
+		}
+
+		// Registration of IE's legacy handlers, exposed through the 1.21.9+ transfer capabilities
+
+		default <L, N> void register(LegacyCapabilities.Block<L, N> capability, ICapabilityProvider<? super BE, Direction, L> provider)
+		{
+			register(capability.capability(), (be, ctx) -> capability.toNew().apply(provider.getCapability(be, ctx)));
+		}
+
+		default <L, N> void registerOnContext(LegacyCapabilities.Block<L, N> capability, Function<? super BE, L> getValue, Direction onContext)
+		{
+			register(capability, (be, ctx) -> Objects.equals(onContext, ctx)?getValue.apply(be): null);
+		}
+
+		default <L, N> void registerAllContexts(LegacyCapabilities.Block<L, N> capability, Function<? super BE, L> getValue)
 		{
 			register(capability, (be, ctx) -> getValue.apply(be));
 		}

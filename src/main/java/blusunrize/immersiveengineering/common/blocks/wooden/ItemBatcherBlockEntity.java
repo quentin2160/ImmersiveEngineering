@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.utils.ItemUtils;
 import blusunrize.immersiveengineering.api.wires.redstone.CapabilityRedstoneNetwork;
@@ -37,7 +38,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
@@ -79,7 +79,7 @@ public class ItemBatcherBlockEntity extends IEBaseBlockEntity implements IEServe
 	}
 
 	private final IEBlockCapabilityCache<IItemHandler> output = IEBlockCapabilityCaches.forNeighbor(
-			ItemHandler.BLOCK, this, this::getFacing
+			LegacyCapabilities.ITEM, this, this::getFacing
 	);
 
 	@Override
@@ -257,7 +257,7 @@ public class ItemBatcherBlockEntity extends IEBaseBlockEntity implements IEServe
 	{
 		registrar.registerAllContexts(CapabilityRedstoneNetwork.REDSTONE_BUNDLE_CONNECTION, be -> be.redstoneCap);
 		registrar.register(
-				ItemHandler.BLOCK,
+				LegacyCapabilities.ITEM,
 				(be, facing) -> facing==be.getFacing().getOpposite()?be.insertionCap: null
 		);
 	}

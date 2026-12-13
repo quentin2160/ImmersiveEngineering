@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IServerTickableComponent;
@@ -34,7 +35,6 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.Nullable;
 
@@ -138,7 +138,7 @@ public class LightningRodLogic implements IMultiblockLogic<State>, IServerTickab
 	@Override
 	public void registerCapabilities(CapabilityRegistrar<State> register)
 	{
-		register.register(EnergyStorage.BLOCK, (state, position) -> {
+		register.register(LegacyCapabilities.ENERGY, (state, position) -> {
 			final BlockPos posInMultiblock = position.posInMultiblock();
 			if(position.side()==null||(posInMultiblock.getY()==1&&(posInMultiblock.getX()+posInMultiblock.getZ())%2==1))
 				return state.energy;
@@ -172,7 +172,7 @@ public class LightningRodLogic implements IMultiblockLogic<State>, IServerTickab
 			ImmutableList.Builder<Supplier<@Nullable IEnergyStorage>> builder = ImmutableList.builder();
 			for(RelativeBlockFace face : RelativeBlockFace.HORIZONTAL)
 				builder.add(capabilitySource.getCapabilityAt(
-						EnergyStorage.BLOCK,
+						LegacyCapabilities.ENERGY,
 						face.offsetRelative(MASTER_OFFSET, 2),
 						face.getOpposite()
 				));

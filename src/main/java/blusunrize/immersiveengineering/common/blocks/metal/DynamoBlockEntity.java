@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.energy.IRotationAcceptor;
 import blusunrize.immersiveengineering.api.energy.NullEnergyStorage;
@@ -26,7 +27,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import java.util.Map;
@@ -68,12 +68,12 @@ public class DynamoBlockEntity extends IEBaseBlockEntity implements IStateBasedD
 
 	private final IRotationAcceptor rotationCap = new RotationAcceptor();
 	private final Map<Direction, IEBlockCapabilityCache<IEnergyStorage>> neighbors = IEBlockCapabilityCaches.allNeighbors(
-			EnergyStorage.BLOCK, this
+			LegacyCapabilities.ENERGY, this
 	);
 
 	public static void registerCapabilities(BECapabilityRegistrar<DynamoBlockEntity> registrar)
 	{
-		registrar.registerAllContexts(EnergyStorage.BLOCK, $ -> NullEnergyStorage.INSTANCE);
+		registrar.registerAllContexts(LegacyCapabilities.ENERGY, $ -> NullEnergyStorage.INSTANCE);
 		registrar.register(IRotationAcceptor.CAPABILITY, (be, side) -> side==be.getFacing()?be.rotationCap: null);
 	}
 
