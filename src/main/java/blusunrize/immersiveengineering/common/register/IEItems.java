@@ -32,7 +32,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -370,8 +370,9 @@ public final class IEItems
 				DeferredHolder<EntityType<?>, ? extends EntityType<? extends Mob>> type, int col1, int col2
 		)
 		{
-			Identifier id = type.unwrapKey().get().location();
-			return register(id.getPath()+"_spawn_egg", () -> new DeferredSpawnEggItem(type::value, col1, col2, new Item.Properties()));
+			// 26.1: spawn eggs are no longer tinted, colors are part of the item model now (TODO models)
+			Identifier id = type.unwrapKey().get().identifier();
+			return register(id.getPath()+"_spawn_egg", () -> new SpawnEggItem(new Item.Properties().spawnEgg(type.value())));
 		}
 	}
 

@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import blusunrize.immersiveengineering.api.IEApi;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.entities.*;
@@ -120,6 +123,6 @@ public class IEEntityTypes
 	private static <T extends Entity>
 	DeferredHolder<EntityType<?>, EntityType<T>> register(String name, Supplier<Builder<T>> prepare)
 	{
-		return REGISTER.register(name, () -> prepare.get().build(ImmersiveEngineering.MODID+":"+name));
+		return REGISTER.register(name, () -> prepare.get().build(ResourceKey.create(Registries.ENTITY_TYPE, IEApi.ieLoc(name))));
 	}
 }

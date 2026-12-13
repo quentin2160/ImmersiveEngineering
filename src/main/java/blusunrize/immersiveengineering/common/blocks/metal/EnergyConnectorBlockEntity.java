@@ -81,7 +81,7 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 				Supplier<BlockEntityType<EnergyConnectorBlockEntity>> teType = event.register(
 						name, () -> new BlockEntityType<>(
 								(pos, state) -> new EnergyConnectorBlockEntity(type, relay, pos, state),
-								ImmutableSet.of(Connectors.ENERGY_CONNECTORS.get(key).get()), null)
+								ImmutableSet.of(Connectors.ENERGY_CONNECTORS.get(key).get()))
 				);
 				SPEC_TO_TYPE.put(key, teType);
 				NAME_TO_SPEC.put(ImmersiveEngineering.rl(name), key);

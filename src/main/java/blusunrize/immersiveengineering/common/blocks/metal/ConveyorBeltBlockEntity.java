@@ -222,8 +222,7 @@ public class ConveyorBeltBlockEntity<T extends IConveyorBelt> extends IEBaseBloc
 			Supplier<BlockEntityType<?>> beType = IEBlockEntities.REGISTER.register(
 					type.getId().getPath(), () -> new BlockEntityType<>(
 							(pos, state) -> new ConveyorBeltBlockEntity<>(type, pos, state),
-							ImmutableSet.of(ConveyorHandler.getBlock(type)), null
-					));
+							ImmutableSet.of(ConveyorHandler.getBlock(type))));
 			BE_TYPES.put(type, beType);
 		}
 		MetalDevices.initConveyors();

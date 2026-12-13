@@ -910,7 +910,7 @@ public final class IEBlocks
 				if(ignite)
 					props.ignitedByLava();
 				if(dropsLike!=null)
-					props.dropsLike(dropsLike.get());
+					props.overrideLootTable(dropsLike.get().getLootTable());
 				return props;
 			};
 		}
@@ -919,7 +919,7 @@ public final class IEBlocks
 		{
 			register.register(
 					baseName+"_sign",
-					() -> new SignItem(new Item.Properties().stacksTo(16), this.sign().get(), this.wall().get())
+					() -> new SignItem(this.sign().get(), this.wall().get(), new Item.Properties().stacksTo(16))
 			);
 			register.register(
 					baseName+"_hanging_sign",
