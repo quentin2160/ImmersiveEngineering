@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import java.util.function.Supplier;
 
-public record SimpleRecipeSerializer<R extends Recipe<?>>(Supplier<R> create) implements RecipeSerializer<R>
+public record SimpleRecipeSerializer<R extends Recipe<?>>(Supplier<R> create) implements CodecRecipeSerializer<R>
 {
 	@Override
 	public MapCodec<R> codec()

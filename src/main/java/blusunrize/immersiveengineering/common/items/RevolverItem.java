@@ -8,6 +8,14 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EquipmentSlot;
+
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import java.util.List;
+
 import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApi;
@@ -148,8 +156,9 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		String tag = getRevolverDisplayTag(stack);
 		if(!tag.isEmpty())
 			list.add(Component.translatable(Lib.DESC_FLAVOUR+"revolver."+tag).withStyle(ChatFormatting.GRAY));
@@ -205,9 +214,12 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 	}
 
 	@Override
-	public void inventoryTick(@Nonnull ItemStack stack, @Nonnull Level world, @Nonnull Entity ent, int slot, boolean inHand)
+	public void inventoryTick(ItemStack stack, ServerLevel world, Entity ent, @Nullable EquipmentSlot equipmentSlot)
 	{
-		super.inventoryTick(stack, world, ent, slot, inHand);
+		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
+		int slot = -1;
+		boolean inHand = equipmentSlot==EquipmentSlot.MAINHAND;
+		super.inventoryTick(stack, world, ent, equipmentSlot);
 		final var cooldowns = getCooldowns(stack);
 		if(cooldowns.reloadTimer > 0||cooldowns.fireCooldown > 0)
 			stack.set(

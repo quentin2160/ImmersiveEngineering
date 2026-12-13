@@ -62,7 +62,7 @@ public abstract class DieselToolItem extends UpgradeableToolItem implements IAdv
 		super(props, upgradeType, slotCount);
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public int getEnchantmentValue()
 	{
 		return 0;
@@ -109,10 +109,10 @@ public abstract class DieselToolItem extends UpgradeableToolItem implements IAdv
 	}
 
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity player)
+	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity player)
 	{
 		consumeDurability(stack, target.getCommandSenderWorld(), null, null, player);
-		return true;
+		return;
 	}
 
 	@Override

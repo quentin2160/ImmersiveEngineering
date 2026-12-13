@@ -18,7 +18,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import java.util.function.Function;
 
 public class WrappingRecipeSerializer<WrappingType extends Recipe<?>, WrappedType extends Recipe<?>>
-		implements RecipeSerializer<WrappingType>
+		implements CodecRecipeSerializer<WrappingType>
 {
 	private final MapCodec<WrappingType> codec;
 	private final StreamCodec<RegistryFriendlyByteBuf, WrappingType> streamCodec;

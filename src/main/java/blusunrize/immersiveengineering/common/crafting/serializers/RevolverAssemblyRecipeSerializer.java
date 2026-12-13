@@ -20,11 +20,11 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import java.util.List;
 
-public class RevolverAssemblyRecipeSerializer implements RecipeSerializer<RevolverAssemblyRecipe>
+public class RevolverAssemblyRecipeSerializer implements CodecRecipeSerializer<RevolverAssemblyRecipe>
 {
 	public static final DualMapCodec<RegistryFriendlyByteBuf, RevolverAssemblyRecipe> CODECS = DualCompositeMapCodecs.composite(
 			new DualMapCodec<>(
-					RecipeSerializer.SHAPED_RECIPE.codec(), RecipeSerializer.SHAPED_RECIPE.streamCodec()
+					net.minecraft.world.item.crafting.ShapedRecipe.SERIALIZER.codec(), net.minecraft.world.item.crafting.ShapedRecipe.SERIALIZER.streamCodec()
 			), RevolverAssemblyRecipe::toVanilla,
 			DualCodecs.INT.listOf().optionalFieldOf("copyNBT", List.of()), RevolverAssemblyRecipe::getCopyTargets,
 			RevolverAssemblyRecipe::new

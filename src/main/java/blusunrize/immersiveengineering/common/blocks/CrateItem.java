@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import net.minecraft.server.level.ServerLevel;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.items.PowerpackItem;
 import blusunrize.immersiveengineering.common.network.MessageIncognitoSync;
@@ -55,8 +57,11 @@ public class CrateItem extends BlockItemIE
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, Level world, Entity entity, int itemSlot, boolean isSelected)
+	public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, @Nullable EquipmentSlot equipmentSlot)
 	{
+		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
+		int itemSlot = -1;
+		boolean isSelected = equipmentSlot==EquipmentSlot.MAINHAND;
 		if(!world.isClientSide()&&entity instanceof Player player&&player.isCrouching()&&itemSlot==PowerpackItem.CHEST_SLOT)
 		{
 			MobEffectInstance effect = player.getEffect(IEPotions.INCOGNITO);

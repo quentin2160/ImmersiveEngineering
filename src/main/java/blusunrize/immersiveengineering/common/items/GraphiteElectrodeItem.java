@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.config.IEServerConfig;
 import net.minecraft.ChatFormatting;
@@ -26,13 +30,14 @@ public class GraphiteElectrodeItem extends IEBaseItem
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		float integrity = 1-getDamage(stack)/(float)getMaxDamage(stack);
 		list.add(Component.translatable(Lib.DESC_INFO+"electrodeIntegrity", String.format("%.2f", 100*integrity)).withStyle(ChatFormatting.GRAY));
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isEnchantable(ItemStack stack)
 	{
 		return false;

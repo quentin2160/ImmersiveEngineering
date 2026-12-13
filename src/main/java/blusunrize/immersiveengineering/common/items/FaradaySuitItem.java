@@ -67,7 +67,7 @@ public class FaradaySuitItem extends ArmorItem implements IElectricEquipment
 			return null;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isBookEnchantable(ItemStack stack, ItemStack book)
 	{
 		return false;

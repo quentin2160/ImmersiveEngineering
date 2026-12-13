@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
@@ -52,8 +56,9 @@ public class DrillheadItem extends IEBaseItem implements IDrillHead
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		list.add(Component.translatable(Lib.DESC_FLAVOUR+"drillhead.size", perms.drillSize, perms.drillDepth).withStyle(ChatFormatting.GRAY));
 		list.add(Component.translatable(Lib.DESC_FLAVOUR+"drillhead.level", Utils.getHarvestLevelName(getMiningLevel(stack))).withStyle(ChatFormatting.GRAY));
 		list.add(Component.translatable(Lib.DESC_FLAVOUR+"drillhead.speed", Utils.formatDouble(getMiningSpeed(stack), "0.###")).withStyle(ChatFormatting.GRAY));
@@ -68,7 +73,7 @@ public class DrillheadItem extends IEBaseItem implements IDrillHead
 		);
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isValidRepairItem(ItemStack stack, ItemStack material)
 	{
 		return material.is(perms.repairMaterial);

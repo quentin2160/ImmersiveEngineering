@@ -20,7 +20,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 
-public class DamageToolRecipeSerializer implements RecipeSerializer<DamageToolRecipe>
+public class DamageToolRecipeSerializer implements CodecRecipeSerializer<DamageToolRecipe>
 {
 	public static final DualMapCodec<RegistryFriendlyByteBuf, DamageToolRecipe> CODECS = DualCompositeMapCodecs.composite(
 			DualCodecs.STRING.fieldOf("group"), ShapelessRecipe::getGroup,

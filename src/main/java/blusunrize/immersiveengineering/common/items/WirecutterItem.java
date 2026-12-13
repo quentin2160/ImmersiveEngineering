@@ -64,26 +64,26 @@ public class WirecutterItem extends IEBaseItem
 		return true;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isEnchantable(@Nonnull ItemStack stack)
 	{
 		return true;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public int getEnchantmentValue()
 	{
 		return 14;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isBookEnchantable(ItemStack stack, ItemStack book)
 	{
 		var enchantments = book.get(DataComponents.ENCHANTMENTS);
 		return enchantments.keySet().stream().allMatch(HammerItem::canApplyAtEnchantingTable);
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate)
 	{
 		return repairCandidate.is(Tags.Items.INGOTS_IRON);

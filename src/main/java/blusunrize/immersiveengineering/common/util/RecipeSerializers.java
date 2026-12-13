@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.common.crafting.serializers.CodecRecipeSerializer;
 import com.google.common.base.Suppliers;
 import blusunrize.immersiveengineering.api.crafting.IERecipeSerializer;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -38,61 +39,40 @@ public class RecipeSerializers
 			BuiltInRegistries.RECIPE_SERIALIZER, ImmersiveEngineering.MODID
 	);
 
-	public static final Supplier<SimpleRecipeSerializer<SpeedloaderLoadRecipe>> SPEEDLOADER_LOAD = RECIPE_SERIALIZERS.register(
-			"crafting_special_speedloader_load", special(SpeedloaderLoadRecipe::new)
+	public static final Supplier<RecipeSerializer<SpeedloaderLoadRecipe>> SPEEDLOADER_LOAD = registerCodec("crafting_special_speedloader_load", special(SpeedloaderLoadRecipe::new)
 	);
-	public static final Supplier<SimpleRecipeSerializer<FlareBulletColorRecipe>> FLARE_BULLET_COLOR = RECIPE_SERIALIZERS.register(
-			"crafting_special_flare_bullet_color", special(FlareBulletColorRecipe::new)
+	public static final Supplier<RecipeSerializer<FlareBulletColorRecipe>> FLARE_BULLET_COLOR = registerCodec("crafting_special_flare_bullet_color", special(FlareBulletColorRecipe::new)
 	);
-	public static final Supplier<SimpleRecipeSerializer<PotionBulletFillRecipe>> POTION_BULLET_FILL = RECIPE_SERIALIZERS.register(
-			"crafting_special_potion_bullet_fill", special(PotionBulletFillRecipe::new)
+	public static final Supplier<RecipeSerializer<PotionBulletFillRecipe>> POTION_BULLET_FILL = registerCodec("crafting_special_potion_bullet_fill", special(PotionBulletFillRecipe::new)
 	);
-	public static final Supplier<SimpleRecipeSerializer<JerrycanRefillRecipe>> JERRYCAN_REFILL = RECIPE_SERIALIZERS.register(
-			"crafting_special_jerrycan_refill", special(JerrycanRefillRecipe::new)
+	public static final Supplier<RecipeSerializer<JerrycanRefillRecipe>> JERRYCAN_REFILL = registerCodec("crafting_special_jerrycan_refill", special(JerrycanRefillRecipe::new)
 	);
-	public static final Supplier<SimpleRecipeSerializer<PowerpackRecipe>> POWERPACK_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"powerpack", special(PowerpackRecipe::new)
+	public static final Supplier<RecipeSerializer<PowerpackRecipe>> POWERPACK_SERIALIZER = registerCodec("powerpack", special(PowerpackRecipe::new)
 	);
-	public static final Supplier<HammerCrushingRecipeSerializer> HAMMER_CRUSHING_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"hammer_crushing", HammerCrushingRecipeSerializer::new
+	public static final Supplier<RecipeSerializer<LazyShapelessRecipe>> HAMMER_CRUSHING_SERIALIZER = RECIPE_SERIALIZERS.register(
+			"hammer_crushing", () -> new HammerCrushingRecipeSerializer().vanilla()
 	);
-	public static final Supplier<SimpleRecipeSerializer<EarmuffsRecipe>> EARMUFF_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"earmuffs", special(EarmuffsRecipe::new)
+	public static final Supplier<RecipeSerializer<EarmuffsRecipe>> EARMUFF_SERIALIZER = registerCodec("earmuffs", special(EarmuffsRecipe::new)
 	);
-	public static final Supplier<RGBRecipeSerializer> RGB_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"rgb", RGBRecipeSerializer::new
+	public static final Supplier<RecipeSerializer<RGBColourationRecipe>> RGB_SERIALIZER = registerCodec("rgb", RGBRecipeSerializer::new);
+	public static final Supplier<RecipeSerializer<TurnAndCopyRecipe>> TURN_AND_COPY_SERIALIZER = registerCodec("turn_and_copy", TurnAndCopyRecipeSerializer::new);
+	public static final Supplier<RecipeSerializer<RevolverAssemblyRecipe>> REVOLVER_ASSEMBLY_SERIALIZER = registerCodec("revolver_assembly", RevolverAssemblyRecipeSerializer::new);
+	public static final Supplier<RecipeSerializer<RevolverCycleRecipe>> REVOLVER_CYCLE_SERIALIZER = registerCodec("revolver_cycle", special(RevolverCycleRecipe::new)
 	);
-	public static final Supplier<TurnAndCopyRecipeSerializer> TURN_AND_COPY_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"turn_and_copy", TurnAndCopyRecipeSerializer::new
+	public static final Supplier<RecipeSerializer<IERepairItemRecipe>> IE_REPAIR_SERIALIZER = registerCodec("ie_item_repair", special(IERepairItemRecipe::new)
 	);
-	public static final Supplier<RevolverAssemblyRecipeSerializer> REVOLVER_ASSEMBLY_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"revolver_assembly", RevolverAssemblyRecipeSerializer::new
+	public static final Supplier<RecipeSerializer<ShaderBagRecipe>> SHADER_BAG_SERIALIZER = registerCodec("shader_bag", special(ShaderBagRecipe::new)
 	);
-	public static final Supplier<SimpleRecipeSerializer<RevolverCycleRecipe>> REVOLVER_CYCLE_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"revolver_cycle", special(RevolverCycleRecipe::new)
-	);
-	public static final Supplier<SimpleRecipeSerializer<IERepairItemRecipe>> IE_REPAIR_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"ie_item_repair", special(IERepairItemRecipe::new)
-	);
-	public static final Supplier<SimpleRecipeSerializer<ShaderBagRecipe>> SHADER_BAG_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"shader_bag", special(ShaderBagRecipe::new)
-	);
-	public static final Supplier<DamageToolRecipeSerializer> DAMAGE_TOOL_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"damage_tool", DamageToolRecipeSerializer::new
-	);
-	public static final Supplier<WrappingRecipeSerializer<BasicShapedRecipe, ?>> IE_SHAPED_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"shaped_fluid", () -> new WrappingRecipeSerializer<>(
-					RecipeSerializer.SHAPED_RECIPE, BasicShapedRecipe::toVanilla, BasicShapedRecipe::new
+	public static final Supplier<RecipeSerializer<DamageToolRecipe>> DAMAGE_TOOL_SERIALIZER = registerCodec("damage_tool", DamageToolRecipeSerializer::new);
+	public static final Supplier<RecipeSerializer<BasicShapedRecipe>> IE_SHAPED_SERIALIZER = registerCodec("shaped_fluid", () -> new WrappingRecipeSerializer<>(
+					net.minecraft.world.item.crafting.ShapedRecipe.SERIALIZER, BasicShapedRecipe::toVanilla, BasicShapedRecipe::new
 			)
 	);
-	public static final Supplier<WrappingRecipeSerializer<ShapelessFluidAwareRecipe, ?>> IE_SHAPELESS_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"shapeless_fluid", () -> new WrappingRecipeSerializer<>(
-					RecipeSerializer.SHAPELESS_RECIPE, ShapelessFluidAwareRecipe::toVanilla, ShapelessFluidAwareRecipe::new
+	public static final Supplier<RecipeSerializer<ShapelessFluidAwareRecipe>> IE_SHAPELESS_SERIALIZER = registerCodec("shapeless_fluid", () -> new WrappingRecipeSerializer<>(
+					net.minecraft.world.item.crafting.ShapelessRecipe.SERIALIZER, ShapelessFluidAwareRecipe::toVanilla, ShapelessFluidAwareRecipe::new
 			)
 	);
-	public static final Supplier<NoContainerSerializer> NO_CONTAINER_SERIALIZER = RECIPE_SERIALIZERS.register(
-			"no_container_item", NoContainerSerializer::new
-	);
+	public static final Supplier<RecipeSerializer<INoContainersRecipe>> NO_CONTAINER_SERIALIZER = registerCodec("no_container_item", NoContainerSerializer::new);
 
 	static
 	{
@@ -169,6 +149,11 @@ public class RecipeSerializers
 	private static <T extends Recipe<?>> Supplier<SimpleRecipeSerializer<T>> special(Function<CraftingBookCategory, T> create)
 	{
 		return special(() -> create.apply(CraftingBookCategory.MISC));
+	}
+
+	private static <R extends Recipe<?>> Supplier<RecipeSerializer<R>> registerCodec(String name, Supplier<? extends CodecRecipeSerializer<R>> make)
+	{
+		return RECIPE_SERIALIZERS.register(name, () -> make.get().vanilla());
 	}
 
 	private static <R extends Recipe<?>> IERecipeSerializer.Holder<R> registerIE(String name, Supplier<? extends IERecipeSerializer<R>> make)

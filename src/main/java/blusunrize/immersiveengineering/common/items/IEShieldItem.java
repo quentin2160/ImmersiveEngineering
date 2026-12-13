@@ -8,6 +8,13 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EquipmentSlot;
+
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
@@ -83,8 +90,9 @@ public class IEShieldItem extends UpgradeableToolItem
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		if(getMaxEnergyStored(stack) > 0)
 		{
 			IEnergyStorage energyStorage = CapabilityUtils.getEnergyStorage(stack);
@@ -94,9 +102,12 @@ public class IEShieldItem extends UpgradeableToolItem
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, Level world, Entity ent, int slot, boolean inHand)
+	public void inventoryTick(ItemStack stack, ServerLevel world, Entity ent, @Nullable EquipmentSlot equipmentSlot)
 	{
-		super.inventoryTick(stack, world, ent, slot, inHand);
+		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
+		int slot = -1;
+		boolean inHand = equipmentSlot==EquipmentSlot.MAINHAND;
+		super.inventoryTick(stack, world, ent, equipmentSlot);
 		if(world.isClientSide())
 			return;
 
@@ -170,7 +181,7 @@ public class IEShieldItem extends UpgradeableToolItem
 		stack.set(IEDataComponents.UPGRADE_DATA, upgrades);
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isValidRepairItem(ItemStack stack, ItemStack material)
 	{
 		return material.is(IETags.getTagsFor(EnumMetals.STEEL).ingot);

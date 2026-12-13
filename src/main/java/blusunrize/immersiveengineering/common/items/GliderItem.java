@@ -37,7 +37,7 @@ public class GliderItem extends IEBaseItem implements Equipable
 		DispenserBlock.registerBehavior(this, ArmorItem.DISPENSE_ITEM_BEHAVIOR);
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isValidRepairItem(ItemStack stack, ItemStack material)
 	{
 		return material.is(IETags.fabricHemp);

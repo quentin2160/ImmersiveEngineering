@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.blocks.cloth;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.utils.FontUtils;
@@ -56,8 +60,9 @@ public class StripCurtainBlock extends IEEntityBlock<StripCurtainBlockEntity>
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag advanced)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced)
 	{
+		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);
 		var color = stack.get(IEDataComponents.COLOR);
 		if(color!=null)
 			tooltip.add(FontUtils.withAppendColoredColour(Component.translatable(Lib.DESC_INFO+"colour"), color.toInt()));

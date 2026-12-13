@@ -21,7 +21,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
-public class NoContainerSerializer implements RecipeSerializer<INoContainersRecipe>
+public class NoContainerSerializer implements CodecRecipeSerializer<INoContainersRecipe>
 {
 	public static final String BASE_RECIPE = "baseRecipe";
 

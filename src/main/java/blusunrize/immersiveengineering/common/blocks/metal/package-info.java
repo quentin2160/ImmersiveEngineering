@@ -10,6 +10,5 @@
 @ParametersAreNonnullByDefault
 package blusunrize.immersiveengineering.common.blocks.metal;
 
-import com.mojang.blaze3d.MethodsReturnNonnullByDefault;
 
 import javax.annotation.ParametersAreNonnullByDefault;

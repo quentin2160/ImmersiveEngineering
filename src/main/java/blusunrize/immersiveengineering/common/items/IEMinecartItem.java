@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.common.entities.IEMinecartEntity;
@@ -83,9 +87,10 @@ public class IEMinecartItem extends IEBaseItem
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag advanced)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced)
 	{
-		super.appendHoverText(stack, ctx, tooltip, advanced);
+		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);
+		super.appendHoverText(stack, ctx, tooltipDisplay, tooltipAdder, advanced);
 		var content = stack.get(IEDataComponents.GENERIC_FLUID);
 		if(content!=null)
 		{

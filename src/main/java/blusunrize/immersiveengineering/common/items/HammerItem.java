@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
@@ -74,9 +78,10 @@ public class HammerItem extends IEBaseItem
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flagIn)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flagIn)
 	{
-		super.appendHoverText(stack, ctx, tooltip, flagIn);
+		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);
+		super.appendHoverText(stack, ctx, tooltipDisplay, tooltipAdder, flagIn);
 		var permissions = stack.getOrDefault(IEDataComponents.MULTIBLOCK_RESTRICTION, MultiblockRestriction.DEFAULT);
 		addInfo(tooltip, Lib.DESC_INFO+"multiblocksAllowed", permissions.allowed);
 		addInfo(tooltip, Lib.DESC_INFO+"multiblockForbidden", permissions.forbidden);
@@ -211,19 +216,19 @@ public class HammerItem extends IEBaseItem
 		return true;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isEnchantable(@Nonnull ItemStack stack)
 	{
 		return true;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public int getEnchantmentValue()
 	{
 		return 14;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isBookEnchantable(ItemStack stack, ItemStack book)
 	{
 		var enchantments = book.get(DataComponents.ENCHANTMENTS);
@@ -236,7 +241,7 @@ public class HammerItem extends IEBaseItem
 		return enchantment.is(Enchantments.EFFICIENCY)||enchantment.is(Enchantments.UNBREAKING)||enchantment.is(Enchantments.MENDING);
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate)
 	{
 		return repairCandidate.is(Tags.Items.INGOTS_IRON);

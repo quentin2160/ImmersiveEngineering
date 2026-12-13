@@ -8,6 +8,12 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.server.level.ServerLevel;
+
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.tool.IConfigurableTool;
 import blusunrize.immersiveengineering.api.tool.IConfigurableTool.ToolConfig.ToolConfigBoolean;
@@ -134,8 +140,9 @@ public class FluorescentTubeItem extends IEBaseItem implements IConfigurableTool
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		int color = getRGBInt(stack, 1);
 		list.add(FontUtils.withAppendColoredColour(
 				Component.translatable(Lib.DESC_INFO+"colour").withStyle(ChatFormatting.GRAY),
@@ -182,9 +189,12 @@ public class FluorescentTubeItem extends IEBaseItem implements IConfigurableTool
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, Level worldIn, Entity entityIn, int itemSlot, boolean isSelected)
+	public void inventoryTick(ItemStack stack, ServerLevel worldIn, Entity entityIn, @Nullable EquipmentSlot equipmentSlot)
 	{
-		super.inventoryTick(stack, worldIn, entityIn, itemSlot, isSelected);
+		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
+		int itemSlot = -1;
+		boolean isSelected = equipmentSlot==EquipmentSlot.MAINHAND;
+		super.inventoryTick(stack, worldIn, entityIn, equipmentSlot);
 		var state = stack.get(IEDataComponents.FLUORESCENT_TUBE_LIT);
 		if(!worldIn.isClientSide()&&state!=null)
 		{

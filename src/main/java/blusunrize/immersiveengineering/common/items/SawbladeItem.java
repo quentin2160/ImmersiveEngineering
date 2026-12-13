@@ -46,13 +46,13 @@ public class SawbladeItem extends IEBaseItem
 		this(maxDamage, sawbladeSpeed, sawbladeDamage, ImmersiveEngineering.rl("item/sawblade_blade"));
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isEnchantable(ItemStack stack)
 	{
 		return false;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isBookEnchantable(ItemStack stack, ItemStack book)
 	{
 		return false;

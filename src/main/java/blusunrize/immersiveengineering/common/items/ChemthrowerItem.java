@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader;
@@ -69,8 +73,9 @@ public class ChemthrowerItem extends UpgradeableToolItem implements IAdvancedFlu
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		int cap = getCapacity(stack, CAPACITY);
 
 		int numberOfTanks = getUpgrades(stack).has(UpgradeEffect.MULTITANK)?3: 1;
@@ -171,14 +176,15 @@ public class ChemthrowerItem extends UpgradeableToolItem implements IAdvancedFlu
 	}
 
 	@Override
-	public void releaseUsing(ItemStack stack, Level world, LivingEntity player, int timeLeft)
+	public boolean releaseUsing(ItemStack stack, Level world, LivingEntity player, int timeLeft)
 	{
 		FluidStack fs = getFluid(stack);
 		if(fs.isEmpty())
-			return;
+			return false;
 		int duration = getUseDuration(stack, player)-timeLeft;
 		fs.shrink(IEServerConfig.TOOLS.chemthrower_consumption.get()*duration);
 		stack.set(IEDataComponents.GENERIC_FLUID, SimpleFluidContent.copyOf(fs));
+		return true;
 	}
 
 	@Override

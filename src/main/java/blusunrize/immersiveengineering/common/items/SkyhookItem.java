@@ -8,6 +8,12 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.server.level.ServerLevel;
+
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.Lib.DamageTypes;
 import blusunrize.immersiveengineering.api.tool.IElectricEquipment;
@@ -62,8 +68,9 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		list.add(Component.translatable(Lib.DESC_FLAVOUR+"skyhook").withStyle(ChatFormatting.GRAY));
 		if(shouldLimitSpeed(stack))
 			list.add(Component.translatable(Lib.DESC_FLAVOUR+"skyhook.speedLimit").withStyle(ChatFormatting.GRAY));
@@ -89,9 +96,12 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, Level world, Entity ent, int slot, boolean inHand)
+	public void inventoryTick(ItemStack stack, ServerLevel world, Entity ent, @Nullable EquipmentSlot equipmentSlot)
 	{
-		super.inventoryTick(stack, world, ent, slot, inHand);
+		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
+		int slot = -1;
+		boolean inHand = equipmentSlot==EquipmentSlot.MAINHAND;
+		super.inventoryTick(stack, world, ent, equipmentSlot);
 	}
 
 	@Override
@@ -137,10 +147,10 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 	}
 
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker)
+	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker)
 	{
 		// need this so that postHurtEnemy triggers
-		return true;
+		return;
 	}
 
 	@Override
@@ -197,11 +207,12 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 	}
 
 	@Override
-	public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity player, int timeLeft)
+	public boolean releaseUsing(ItemStack stack, Level worldIn, LivingEntity player, int timeLeft)
 	{
 		super.releaseUsing(stack, worldIn, player, timeLeft);
 		if(!worldIn.isClientSide())
 			player.getData(IEDataAttachments.SKYHOOK_USER.get()).release();
+		return true;
 	}
 
 	public float getSlopeModifier(ItemStack stack)

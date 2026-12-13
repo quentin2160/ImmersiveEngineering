@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
@@ -57,14 +61,15 @@ public class BlockItemIE extends BlockItem
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag advanced)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced)
 	{
+		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);
 		if(getBlock() instanceof IIEBlock ieBlock&&ieBlock.hasFlavour())
 		{
 			String flavourKey = Lib.DESC_FLAVOUR+ieBlock.getNameForFlavour();
 			tooltip.add(TextUtils.applyFormat(Component.translatable(flavourKey), ChatFormatting.GRAY));
 		}
-		super.appendHoverText(stack, ctx, tooltip, advanced);
+		super.appendHoverText(stack, ctx, tooltipDisplay, tooltipAdder, advanced);
 		if(stack.has(IEDataComponents.GENERIC_ENERGY))
 			tooltip.add(TextUtils.applyFormat(
 					Component.translatable(Lib.DESC_INFO+"energyStored", stack.get(IEDataComponents.GENERIC_ENERGY)),

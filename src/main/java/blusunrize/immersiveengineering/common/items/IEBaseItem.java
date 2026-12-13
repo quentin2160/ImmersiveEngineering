@@ -89,7 +89,7 @@ public class IEBaseItem extends Item
 		}
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isRepairable(@Nonnull ItemStack stack)
 	{
 		return false;
@@ -100,7 +100,7 @@ public class IEBaseItem extends Item
 		return super.isRepairable(stack);
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isBookEnchantable(ItemStack stack, ItemStack book)
 	{
 		return false;

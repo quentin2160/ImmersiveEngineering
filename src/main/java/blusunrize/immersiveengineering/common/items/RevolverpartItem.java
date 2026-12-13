@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+
 import blusunrize.immersiveengineering.common.items.RevolverItem.Perks;
 import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import net.minecraft.network.chat.Component;
@@ -36,8 +40,9 @@ public class RevolverpartItem extends IEBaseItem
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		var perks = stack.getOrDefault(IEDataComponents.REVOLVER_PERKS, Perks.EMPTY);
 		for(var entry : perks.perks().entrySet())
 			list.add(Component.literal("  ").append(entry.getKey().getDisplayString(entry.getValue())));

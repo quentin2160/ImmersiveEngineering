@@ -199,7 +199,7 @@ public class SurveyToolsItem extends IEBaseItem
 		return true;
 	}
 
-	@Override
+	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isEnchantable(@Nonnull ItemStack stack)
 	{
 		return false;

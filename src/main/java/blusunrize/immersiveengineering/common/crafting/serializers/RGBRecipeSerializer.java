@@ -17,7 +17,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-public class RGBRecipeSerializer implements RecipeSerializer<RGBColourationRecipe>
+public class RGBRecipeSerializer implements CodecRecipeSerializer<RGBColourationRecipe>
 {
 	public static final DualMapCodec<RegistryFriendlyByteBuf, RGBColourationRecipe> CODEC = DualCodecs.INGREDIENT.fieldOf("target")
 			.map(RGBColourationRecipe::new, RGBColourationRecipe::target);

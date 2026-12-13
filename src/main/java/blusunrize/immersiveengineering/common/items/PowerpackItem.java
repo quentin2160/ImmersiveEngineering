@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.TooltipCompat;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import java.util.List;
+
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
@@ -110,8 +115,9 @@ public class PowerpackItem extends UpgradeableToolItem
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
+	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag)
 	{
+		List<Component> list = TooltipCompat.forward(tooltipAdder);
 		IEnergyStorage energy = CapabilityUtils.getEnergyStorage(stack);
 		if(energy!=null)
 		{
@@ -142,8 +148,11 @@ public class PowerpackItem extends UpgradeableToolItem
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, Level world, Entity entity, int itemSlot, boolean isSelected)
+	public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, @Nullable EquipmentSlot equipmentSlot)
 	{
+		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
+		int itemSlot = -1;
+		boolean isSelected = equipmentSlot==EquipmentSlot.MAINHAND;
 		// We'll just have to assume that's Curios which sets the slot of -1
 		if(entity instanceof Player player&&(itemSlot==CHEST_SLOT||itemSlot==-1))
 			tickWornPack(stack, world, player);
