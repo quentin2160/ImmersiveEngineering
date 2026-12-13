@@ -17,7 +17,7 @@ import blusunrize.immersiveengineering.common.items.ToolboxItem;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -61,7 +61,7 @@ public class ToolboxMenu extends IEContainerMenu implements ICallbackContainer
 
 	public ToolboxMenu setBlockedSlot(Inventory invPlayer)
 	{
-		this.blockedSlot = (invPlayer.selected+27+ToolboxItem.SLOT_COUNT);
+		this.blockedSlot = (invPlayer.getSelectedSlot()+27+ToolboxItem.SLOT_COUNT);
 		return this;
 	}
 
@@ -117,9 +117,9 @@ public class ToolboxMenu extends IEContainerMenu implements ICallbackContainer
 	}
 
 	@Override
-	public void clicked(int par1, int par2, ClickType par3, Player par4EntityPlayer)
+	public void clicked(int par1, int par2, ContainerInput par3, Player par4EntityPlayer)
 	{
-		if(blockedSlot >= 0&&(par1==this.blockedSlot||(par3==ClickType.SWAP&&par2==par4EntityPlayer.getInventory().selected)))
+		if(blockedSlot >= 0&&(par1==this.blockedSlot||(par3==ContainerInput.SWAP&&par2==par4EntityPlayer.getInventory().getSelectedSlot())))
 			return;
 		super.clicked(par1, par2, par3, par4EntityPlayer);
 	}

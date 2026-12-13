@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import net.minecraft.world.entity.TypedEntityData;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
@@ -325,7 +326,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 		CompoundTag data = new CompoundTag();
 		writeCustomNBT(data, false, context.getLevel().registryAccess());
 		ItemStack stack = new ItemStack(getBlockState().getBlock(), 1);
-		BlockItem.setBlockEntityData(stack, this.getType(), data);
+		stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(this.getType(), data));
 		drop.accept(stack);
 	}
 
@@ -334,7 +335,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 	{
 		final var data = ctx.getItemInHand().get(DataComponents.BLOCK_ENTITY_DATA);
 		if(data!=null)
-			readCustomNBT(data.copyTag(), false, ctx.getLevel().registryAccess());
+			readCustomNBT(data.copyTagWithoutId(), false, ctx.getLevel().registryAccess());
 	}
 
 	private final EnumMap<Direction, IItemHandler> insertionHandlers = new EnumMap<>(Direction.class);
@@ -600,7 +601,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 				return null;
 			if(location.getNamespace().equals("modid"))
 				return new FilterTag(Either.right(location.getPath()));
-			return stack.getTags().filter(t -> t.location().equals(location))
+			return stack.typeHolder().tags().filter(t -> t.location().equals(location))
 					.findFirst().map(FilterTag::new).orElse(null);
 		}
 
@@ -630,7 +631,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 
 		public static List<Identifier> getAvailableForItem(ItemStack stack)
 		{
-			List<Identifier> list = new ArrayList<>(stack.getTags().sorted(TAG_SORTER).map(TagKey::location).toList());
+			List<Identifier> list = new ArrayList<>(stack.typeHolder().tags().sorted(TAG_SORTER).map(TagKey::location).toList());
 			list.add(Identifier.fromNamespaceAndPath("modid", Utils.getModIdForItemStack(stack)));
 			return list;
 		}

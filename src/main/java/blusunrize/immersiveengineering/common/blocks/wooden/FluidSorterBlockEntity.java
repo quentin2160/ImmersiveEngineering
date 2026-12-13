@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import net.minecraft.world.entity.TypedEntityData;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
@@ -221,7 +222,7 @@ public class FluidSorterBlockEntity extends IEBaseBlockEntity implements IIntera
 		ItemStack stack = new ItemStack(getBlockState().getBlock(), 1);
 		CompoundTag data = new CompoundTag();
 		writeCustomNBT(data, false, context.getLevel().registryAccess());
-		BlockItem.setBlockEntityData(stack, this.getType(), data);
+		stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(this.getType(), data));
 		drop.accept(stack);
 	}
 
@@ -230,7 +231,7 @@ public class FluidSorterBlockEntity extends IEBaseBlockEntity implements IIntera
 	{
 		var data = ctx.getItemInHand().get(DataComponents.BLOCK_ENTITY_DATA);
 		if(data!=null)
-			readCustomNBT(data.copyTag(), false, ctx.getLevel().registryAccess());
+			readCustomNBT(data.copyTagWithoutId(), false, ctx.getLevel().registryAccess());
 	}
 
 

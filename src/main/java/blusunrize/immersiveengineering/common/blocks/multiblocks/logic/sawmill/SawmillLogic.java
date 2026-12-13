@@ -179,12 +179,12 @@ public class SawmillLogic
 		{
 			Direction particleDir = level.toAbsolute(RelativeBlockFace.RIGHT);
 			AABB aabb = level.toAbsolute(SAWBLADE_AABB);
-			double posX = aabb.minX+rawLevel.random.nextDouble()*(aabb.maxX-aabb.minX);
-			double posY = aabb.minY+rawLevel.random.nextDouble()*(aabb.maxY-aabb.minY);
-			double posZ = aabb.minZ+rawLevel.random.nextDouble()*(aabb.maxZ-aabb.minZ);
-			double vX = rawLevel.random.nextDouble()*particleDir.getStepX()*0.3;
-			double vY = rawLevel.random.nextDouble()*0.3;
-			double vZ = rawLevel.random.nextDouble()*particleDir.getStepZ()*0.3;
+			double posX = aabb.minX+rawLevel.getRandom().nextDouble()*(aabb.maxX-aabb.minX);
+			double posY = aabb.minY+rawLevel.getRandom().nextDouble()*(aabb.maxY-aabb.minY);
+			double posZ = aabb.minZ+rawLevel.getRandom().nextDouble()*(aabb.maxZ-aabb.minZ);
+			double vX = rawLevel.getRandom().nextDouble()*particleDir.getStepX()*0.3;
+			double vY = rawLevel.getRandom().nextDouble()*0.3;
+			double vZ = rawLevel.getRandom().nextDouble()*particleDir.getStepZ()*0.3;
 			rawLevel.addAlwaysVisibleParticle(
 					new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(process.get().getCurrentStack(rawLevel, true))),
 					posX, posY, posZ, vX, vY, vZ

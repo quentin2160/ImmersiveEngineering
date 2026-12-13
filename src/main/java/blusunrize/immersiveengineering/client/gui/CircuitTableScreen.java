@@ -39,7 +39,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -163,11 +163,11 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 	}
 
 	@Override
-	protected void slotClicked(Slot pSlot, int pSlotId, int pMouseButton, ClickType pType)
+	protected void slotClicked(Slot pSlot, int pSlotId, int pMouseButton, ContainerInput pType)
 	{
 		// withdrawing from edit slot, or quick-moving a circuit into it
 		boolean editCircuit = pSlotId==CircuitTableBlockEntity.getEditSlot()||(
-				pType==ClickType.QUICK_MOVE&&pSlotId >= this.menu.ownSlotCount
+				pType==ContainerInput.QUICK_MOVE&&pSlotId >= this.menu.ownSlotCount
 						&&pSlot!=null&&pSlot.getItem().is(IEItems.Misc.LOGIC_CIRCUIT_BOARD.get())
 		);
 

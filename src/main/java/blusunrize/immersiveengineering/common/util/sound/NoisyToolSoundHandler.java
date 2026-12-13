@@ -74,7 +74,7 @@ public class NoisyToolSoundHandler
 
 		NoisyToolSoundGroup soundGroup = ntsgs.get(slot);
 		ItemStack handItem = entity.getItemBySlot(slot);
-		int hotbarSlot = slot.equals(EquipmentSlot.MAINHAND)&&entity instanceof Player player?player.getInventory().selected: -1;
+		int hotbarSlot = slot.equals(EquipmentSlot.MAINHAND)&&entity instanceof Player player?player.getInventory().getSelectedSlot(): -1;
 
 		if(soundGroup!=null)
 		{

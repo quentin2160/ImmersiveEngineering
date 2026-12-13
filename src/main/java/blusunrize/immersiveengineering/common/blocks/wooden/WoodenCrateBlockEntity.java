@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.TagValueInput;
+import blusunrize.immersiveengineering.api.utils.ComponentCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -93,7 +97,7 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 			this.enchantments = IECodecs.fromNbtOrThrow(ItemEnchantments.CODEC, nbt.get("enchantments"));
 		else
 			this.enchantments = ItemEnchantments.EMPTY;
-		if(!tryLoadLootTable(nbt))
+		if(!tryLoadLootTable(TagValueInput.create(ProblemReporter.DISCARDING, provider, nbt)))
 			ValueIOCompat.loadAllItems(nbt, inventory, provider);
 		this.sealingProgress = nbt.getIntOr("sealingProgress", 0);
 	}
@@ -107,7 +111,10 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 		{
 		super.saveAdditional(valueOutput);
 		nbt.put("enchantments", IECodecs.toNbtOrThrow(ItemEnchantments.CODEC, enchantments));
-		if(!trySaveLootTable(nbt))
+		TagValueOutput lootOutput = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
+		if(trySaveLootTable(lootOutput))
+			nbt.merge(lootOutput.buildResult());
+		else
 			ValueIOCompat.saveAllItems(nbt, inventory, provider);
 		nbt.putInt("sealingProgress", this.sealingProgress);
 		} finally
@@ -120,9 +127,7 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 	public ClientboundBlockEntityDataPacket getUpdatePacket()
 	{
 		return ClientboundBlockEntityDataPacket.create(this, (be, access) -> {
-			CompoundTag nbttagcompound = new CompoundTag();
-			this.saveAdditional(nbttagcompound, access);
-			return nbttagcompound;
+			return this.saveCustomOnly(access);
 		});
 	}
 
@@ -134,7 +139,7 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 		CompoundTag nonNullTag = pktTag!=null?pktTag: new CompoundTag();
 		if(nonNullTag.contains("CustomName"))
 		{
-			Component customName = Component.Serializer.fromJson(nonNullTag.getStringOr("CustomName", ""), access);
+			Component customName = ComponentCompat.fromJson(nonNullTag.getStringOr("CustomName", ""), access);
 			if(customName!=null)
 				this.setCustomName(customName);
 		}
@@ -145,7 +150,7 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 	{
 		CompoundTag nbt = super.getUpdateTag(provider);
 		if(getCustomName()!=null)
-			nbt.putString("CustomName", Component.Serializer.toJson(getCustomName(), provider));
+			nbt.putString("CustomName", ComponentCompat.toJson(getCustomName(), provider));
 		return nbt;
 	}
 
@@ -278,13 +283,13 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 	{
 		if(heldItem.is(IETags.hammers)&&player.isCrouching())
 		{
-			if(!player.getCooldowns().isOnCooldown(heldItem.getItem())&&!isSealed())
+			if(!player.getCooldowns().isOnCooldown(heldItem)&&!isSealed())
 			{
 				if(++sealingProgress >= HITS_TO_SEAL)
 					player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"crate_sealed"));
 				player.playSound(SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR);
-				player.getCooldowns().addCooldown(heldItem.getItem(), 10);
-				return InteractionResult.sidedSuccess(Objects.requireNonNull(getLevel()).isClientSide());
+				player.getCooldowns().addCooldown(heldItem, 10);
+				return InteractionResult.SUCCESS;
 			}
 			return InteractionResult.FAIL;
 		}

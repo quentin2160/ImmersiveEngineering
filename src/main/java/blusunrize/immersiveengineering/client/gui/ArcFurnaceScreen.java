@@ -22,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;
@@ -138,8 +138,8 @@ public class ArcFurnaceScreen extends IEContainerScreen<ArcFurnaceMenu>
 					emptySlot = i;
 			if(emptySlot >= 0&&largestSlot >= 0)
 			{
-				this.slotClicked(menu.getSlot(largestSlot), largestSlot, 1, ClickType.PICKUP);
-				this.slotClicked(menu.getSlot(emptySlot), emptySlot, 0, ClickType.PICKUP);
+				this.slotClicked(menu.getSlot(largestSlot), largestSlot, 1, ContainerInput.PICKUP);
+				this.slotClicked(menu.getSlot(emptySlot), emptySlot, 0, ContainerInput.PICKUP);
 			}
 			else
 				break;

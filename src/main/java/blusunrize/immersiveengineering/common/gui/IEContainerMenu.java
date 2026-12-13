@@ -22,7 +22,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -82,7 +82,7 @@ public abstract class IEContainerMenu extends AbstractContainerMenu implements I
 	}
 
 	@Override
-	public void clicked(int id, int dragType, ClickType clickType, Player player)
+	public void clicked(int id, int dragType, ContainerInput clickType, Player player)
 	{
 		Slot slot = id < 0?null: this.slots.get(id);
 		if(!(slot instanceof IESlot.ItemHandlerGhost))

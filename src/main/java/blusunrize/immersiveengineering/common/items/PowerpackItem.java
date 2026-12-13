@@ -176,7 +176,7 @@ public class PowerpackItem extends UpgradeableToolItem
 			if(upgrades.has(UpgradeEffect.INDUCTION)&&player.tickCount%4==0)
 			{
 				NonNullList<ItemStack> allItems = player.getInventory().items;
-				final int selected = player.getInventory().selected;
+				final int selected = player.getInventory().getSelectedSlot();
 				for(int i = 0; i < allItems.size(); i++)
 				{
 					if(i==selected) // ignore equipped item

@@ -21,7 +21,7 @@ import blusunrize.immersiveengineering.common.items.EngineersBlueprintItem;
 import blusunrize.immersiveengineering.mixin.accessors.ContainerAccess;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -218,7 +218,7 @@ public class ModWorkbenchContainer extends IEBaseContainerOld<ModWorkbenchBlockE
 	}
 
 	@Override
-	public void clicked(int id, int dragType, ClickType clickType, Player player)
+	public void clicked(int id, int dragType, ContainerInput clickType, Player player)
 	{
 		super.clicked(id, dragType, clickType, player);
 		tile.markContainingBlockForUpdate(null);
