@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.api.wires;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
+
 import blusunrize.immersiveengineering.api.wires.utils.WireUtils;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.core.BlockPos;
@@ -33,11 +35,11 @@ public class ConnectorBlockEntityHelper
 	public static void remove(Level world, IImmersiveConnectable iic)
 	{
 		GlobalWireNetwork globalNet = GlobalWireNetwork.getNetwork(world);
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 		{
 			BlockPos pos = iic.getPosition();
 			Consumer<Connection> dropHandler;
-			if(world.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS))
+			if(ApiUtils.doBlockDrops(world))
 				dropHandler = (c) -> {
 					if(!c.isInternal())
 					{
@@ -54,7 +56,7 @@ public class ConnectorBlockEntityHelper
 			for(ConnectionPoint cp : iic.getConnectionPoints())
 				globalNet.removeAllConnectionsAt(cp, dropHandler);
 		}
-		if(world.isClientSide&&WireUtils.hasAnyConnections(globalNet, iic))
+		if(world.isClientSide()&&WireUtils.hasAnyConnections(globalNet, iic))
 			globalNet.onConnectorUnload(iic);
 		else
 			globalNet.removeConnector(iic);

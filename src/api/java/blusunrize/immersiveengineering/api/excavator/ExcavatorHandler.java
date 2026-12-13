@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.api.excavator;
 
+import blusunrize.immersiveengineering.api.crafting.RecipeIds;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.utils.SetRestrictedField;
 import com.google.common.collect.ArrayListMultimap;
@@ -51,7 +52,7 @@ public class ExcavatorHandler
 	@Nullable
 	public static MineralVein getRandomMineral(Level world, BlockPos pos)
 	{
-		if(world.isClientSide)
+		if(world.isClientSide())
 			return null;
 		MineralWorldInfo info = getMineralWorldInfo(world, pos);
 		return info.getMineralVein(ApiUtils.RANDOM);
@@ -70,7 +71,7 @@ public class ExcavatorHandler
 
 	public static MineralWorldInfo getMineralWorldInfo(Level world, ColumnPos columnPos)
 	{
-		if(world.isClientSide)
+		if(world.isClientSide())
 			return null;
 		ResourceKey<Level> dimension = world.dimension();
 		Pair<ResourceKey<Level>, ColumnPos> cacheKey = Pair.of(dimension, columnPos);
@@ -114,7 +115,7 @@ public class ExcavatorHandler
 			Level world, BlockPos villagerPos, long radius, List<Long> excludedPositions
 	)
 	{
-		if(world.isClientSide)
+		if(world.isClientSide())
 			return Collections.emptyList();
 		long radiusSq = radius*radius;
 		ResourceKey<Level> dimension = world.dimension();
@@ -194,7 +195,7 @@ public class ExcavatorHandler
 					}
 					if(mineralMix!=null)
 					{
-						MineralVein vein = new MineralVein(pos, mineralMix.id(), radius);
+						MineralVein vein = new MineralVein(pos, RecipeIds.id(mineralMix), radius);
 						// generate initial depletion
 						if(initialVeinDepletion > 0)
 							vein.setDepletion((int)(mineralVeinYield*(rand.nextDouble()*initialVeinDepletion)));

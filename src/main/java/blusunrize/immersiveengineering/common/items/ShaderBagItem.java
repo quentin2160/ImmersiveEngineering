@@ -44,7 +44,7 @@ public class ShaderBagItem extends IEBaseItem implements IColouredItem
 	public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand)
 	{
 		ItemStack stack = player.getItemInHand(hand);
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 			if(ShaderRegistry.totalWeight.containsKey(rarity))
 			{
 				Identifier shader = ShaderRegistry.getRandomShader(player.getUUID(), player.getRandom(), rarity, true);

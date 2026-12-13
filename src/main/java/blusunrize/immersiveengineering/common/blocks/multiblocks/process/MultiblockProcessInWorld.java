@@ -57,9 +57,9 @@ public class MultiblockProcessInWorld<R extends MultiblockRecipe>
 	)
 	{
 		super(getRecipe, data);
-		this.inputItems = NonNullList.withSize(data.getInt("numInputs"), ItemStack.EMPTY);
+		this.inputItems = NonNullList.withSize(data.getIntOr("numInputs", 0), ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(data, this.inputItems, provider);
-		this.transformationPoint = data.getFloat("process_transformationPoint");
+		this.transformationPoint = data.getFloatOr("process_transformationPoint", 0);
 	}
 
 	public MultiblockProcessInWorld(RecipeHolder<R> recipe, ItemStack input)

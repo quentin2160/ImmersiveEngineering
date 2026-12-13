@@ -109,7 +109,7 @@ public class SirenBlockEntity extends ImmersiveConnectableBlockEntity
 	@Override
 	public void onChange(ConnectionPoint cp, RedstoneNetworkHandler handler)
 	{
-		if(!level.isClientSide&&SafeChunkUtils.isChunkSafe(level, worldPosition))
+		if(!level.isClientSide()&&SafeChunkUtils.isChunkSafe(level, worldPosition))
 		{
 			final boolean oldActive = this.active;
 			this.active = handler.getValue(this.redstoneChannel.getId()) > 0;
@@ -127,7 +127,7 @@ public class SirenBlockEntity extends ImmersiveConnectableBlockEntity
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(level.isClientSide)
+		if(level.isClientSide())
 			ImmersiveEngineering.proxy.openTileScreen(Lib.GUIID_Siren, this);
 		return InteractionResult.SUCCESS;
 	}
@@ -136,9 +136,9 @@ public class SirenBlockEntity extends ImmersiveConnectableBlockEntity
 	public void receiveMessageFromClient(CompoundTag message)
 	{
 		if(message.contains("redstoneChannel"))
-			redstoneChannel = DyeColor.byId(message.getInt("redstoneChannel"));
+			redstoneChannel = DyeColor.byId(message.getIntOr("redstoneChannel", 0));
 		if(message.contains("sound"))
-			sound = SirenSound.BY_ORDINAL.apply(message.getInt("sound"));
+			sound = SirenSound.BY_ORDINAL.apply(message.getIntOr("sound", 0));
 	}
 
 	@Override
@@ -154,9 +154,9 @@ public class SirenBlockEntity extends ImmersiveConnectableBlockEntity
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		redstoneChannel = DyeColor.byId(nbt.getInt("redstoneChannel"));
-		sound = SirenSound.BY_ORDINAL.apply(nbt.getInt("sound"));
-		active = nbt.getBoolean("active");
+		redstoneChannel = DyeColor.byId(nbt.getIntOr("redstoneChannel", 0));
+		sound = SirenSound.BY_ORDINAL.apply(nbt.getIntOr("sound", 0));
+		active = nbt.getBooleanOr("active", false);
 	}
 
 	@Override

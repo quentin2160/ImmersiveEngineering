@@ -88,7 +88,7 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 			this.enchantments = ItemEnchantments.EMPTY;
 		if(!tryLoadLootTable(nbt))
 			ContainerHelper.loadAllItems(nbt, inventory, provider);
-		this.sealingProgress = nbt.getInt("sealingProgress");
+		this.sealingProgress = nbt.getIntOr("sealingProgress", 0);
 	}
 
 	@Override
@@ -115,9 +115,9 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 	public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, Provider access)
 	{
 		CompoundTag nonNullTag = pkt.getTag()!=null?pkt.getTag(): new CompoundTag();
-		if(nonNullTag.contains("CustomName", 8))
+		if(nonNullTag.contains("CustomName"))
 		{
-			Component customName = Component.Serializer.fromJson(nonNullTag.getString("CustomName"), access);
+			Component customName = Component.Serializer.fromJson(nonNullTag.getStringOr("CustomName", ""), access);
 			if(customName!=null)
 				this.setCustomName(customName);
 		}
@@ -267,7 +267,7 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 					player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"crate_sealed"));
 				player.playSound(SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR);
 				player.getCooldowns().addCooldown(heldItem.getItem(), 10);
-				return InteractionResult.sidedSuccess(Objects.requireNonNull(getLevel()).isClientSide);
+				return InteractionResult.sidedSuccess(Objects.requireNonNull(getLevel()).isClientSide());
 			}
 			return InteractionResult.FAIL;
 		}

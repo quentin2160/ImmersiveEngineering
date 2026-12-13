@@ -132,9 +132,9 @@ public class BreakerSwitchBlockEntity extends ImmersiveConnectableBlockEntity im
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		rotation = nbt.getInt("rotation");
-		wires = nbt.getInt("wires");
-		inverted = nbt.getBoolean("inverted");
+		rotation = nbt.getIntOr("rotation", 0);
+		wires = nbt.getIntOr("wires", 0);
+		inverted = nbt.getBooleanOr("inverted", false);
 	}
 
 	@Override
@@ -164,11 +164,9 @@ public class BreakerSwitchBlockEntity extends ImmersiveConnectableBlockEntity im
 	{
 		final boolean oldPassing = allowEnergyToPass();
 		inverted = !inverted;
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"rsSignal."+(inverted?"invertedOn": "invertedOff")), true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"rsSignal."+(inverted?"invertedOn": "invertedOff")));
 			notifyNeighbours();
 			if(oldPassing!=allowEnergyToPass())
 				updateConductivity();
@@ -187,7 +185,7 @@ public class BreakerSwitchBlockEntity extends ImmersiveConnectableBlockEntity im
 			level.blockEvent(getBlockPos(), getBlockState().getBlock(), active?1: 0, 0);
 			notifyNeighbours();
 			updateConductivity();
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		else
 			return InteractionResult.TRY_WITH_EMPTY_HAND;

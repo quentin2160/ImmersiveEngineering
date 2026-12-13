@@ -39,16 +39,16 @@ public class IESaveData extends SavedData
 	public IESaveData(CompoundTag nbt, Provider provider)
 	{
 		this();
-		ListTag dimensionList = nbt.getList("mineralVeins", Tag.TAG_COMPOUND);
+		ListTag dimensionList = nbt.getListOrEmpty("mineralVeins");
 		synchronized(ExcavatorHandler.getMineralVeinList())
 		{
 			ExcavatorHandler.getMineralVeinList().clear();
 			for(int i = 0; i < dimensionList.size(); i++)
 			{
-				CompoundTag dimTag = dimensionList.getCompound(i);
-				Identifier rl = Identifier.parse(dimTag.getString("dimension"));
+				CompoundTag dimTag = dimensionList.getCompoundOrEmpty(i);
+				Identifier rl = Identifier.parse(dimTag.getStringOr("dimension", ""));
 				ResourceKey<Level> dimensionType = ResourceKey.create(Registries.DIMENSION, rl);
-				ListTag mineralList = dimTag.getList("veins", Tag.TAG_COMPOUND);
+				ListTag mineralList = dimTag.getListOrEmpty("veins");
 
 				ExcavatorHandler.getMineralVeinList().
 						putAll(dimensionType, mineralList.stream()
@@ -58,17 +58,17 @@ public class IESaveData extends SavedData
 			ExcavatorHandler.resetCache();
 		}
 
-		ListTag receivedShaderList = nbt.getList("receivedShaderList", Tag.TAG_COMPOUND);
+		ListTag receivedShaderList = nbt.getListOrEmpty("receivedShaderList");
 		for(int i = 0; i < receivedShaderList.size(); i++)
 		{
-			CompoundTag tag = receivedShaderList.getCompound(i);
+			CompoundTag tag = receivedShaderList.getCompoundOrEmpty(i);
 			UUID player = tag.getUUID("player");
 			ShaderRegistry.receivedShaders.get(player).clear();
 
-			ListTag playerReceived = tag.getList("received", Tag.TAG_STRING);
+			ListTag playerReceived = tag.getListOrEmpty("received");
 			for(int j = 0; j < playerReceived.size(); j++)
 			{
-				String s = playerReceived.getString(j);
+				String s = playerReceived.getStringOr(j, "");
 				if(!s.isEmpty())
 					ShaderRegistry.receivedShaders.put(player, Identifier.parse(s));
 			}

@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.api;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.gamerules.GameRules;
+
 import blusunrize.immersiveengineering.api.utils.TagUtils;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
@@ -21,15 +24,12 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.thread.BlockableEventLoop;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.util.JsonUtils;
-import net.neoforged.neoforge.common.util.LogicalSidedProvider;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Random;
@@ -44,7 +44,7 @@ public class ApiUtils
 	 */
 	public static final Random RANDOM = new Random();
 
-	public static final RandomSource RANDOM_SOURCE = RandomSource.createNewThreadLocalInstance();
+	public static final RandomSource RANDOM_SOURCE = RandomSource.createThreadLocalInstance();
 
 	public static Pair<ItemStack, Double> breakStackIntoPreciseIngots(RegistryAccess tags, ItemStack stack)
 	{
@@ -81,20 +81,35 @@ public class ApiUtils
 
 	public static void addFutureServerTask(Level world, Runnable task, boolean forceFuture)
 	{
-		LogicalSide side = world.isClientSide?LogicalSide.CLIENT: LogicalSide.SERVER;
-		//TODO this sometimes causes NPEs?
-		BlockableEventLoop<? super TickTask> tmp = LogicalSidedProvider.WORKQUEUE.get(side);
-		if(forceFuture)
+		if(world.isClientSide())
 		{
-			int tick;
-			if(world.isClientSide)
-				tick = 0;
-			else
-				tick = ((MinecraftServer)tmp).getTickCount();
-			tmp.tell(new TickTask(tick, task));
+			ClientTasks.add(task, forceFuture);
+			return;
 		}
+		MinecraftServer server = world.getServer();
+		if(server==null)
+			return;
+		if(forceFuture)
+			server.schedule(new TickTask(server.getTickCount(), task));
 		else
-			tmp.submitAsync(task);
+			server.submitAsync(task);
+	}
+
+	public static boolean doBlockDrops(Level level)
+	{
+		return level instanceof ServerLevel serverLevel&&serverLevel.getGameRules().get(GameRules.BLOCK_DROPS);
+	}
+
+	private static class ClientTasks
+	{
+		static void add(Runnable task, boolean forceFuture)
+		{
+			net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+			if(forceFuture)
+				mc.schedule(new TickTask(0, task));
+			else
+				mc.submitAsync(task);
+		}
 	}
 
 	public static void addFutureServerTask(Level world, Runnable task)

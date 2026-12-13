@@ -149,7 +149,7 @@ public class SkylineHookEntity extends Entity
 	@Override
 	public void tick()
 	{
-		if(tickCount==1&&level().isClientSide)
+		if(tickCount==1&&level().isClientSide())
 			ImmersiveEngineering.proxy.startSkyhookSound(this);
 		Player player = null;
 		List<Entity> list = this.getPassengers();
@@ -157,12 +157,12 @@ public class SkylineHookEntity extends Entity
 			player = (Player)list.get(0);
 		if(connection==null||player==null||(hand!=null&&player.getItemInHand(hand).getItem()!=Misc.SKYHOOK.asItem()))
 		{
-			if(!level().isClientSide)
+			if(!level().isClientSide())
 				discard();
 			return;
 		}
 		//TODO figure out how to get the speed keeping on dismount working with less sync packets
-		if(this.tickCount%5==0&&!level().isClientSide)
+		if(this.tickCount%5==0&&!level().isClientSide())
 			sendUpdatePacketTo(player);
 		PlayerUtils.resetFloatingState(player);
 		boolean moved = false;
@@ -446,7 +446,7 @@ public class SkylineHookEntity extends Entity
 	@Override
 	protected void readAdditionalSaveData(CompoundTag nbt)
 	{
-		this.slopeModifier = nbt.getFloat("slopeModifier");
+		this.slopeModifier = nbt.getFloatOr("slopeModifier", 0);
 		this.setSlopeModifier(this.slopeModifier);
 	}
 
@@ -498,7 +498,7 @@ public class SkylineHookEntity extends Entity
 	protected void removePassenger(Entity passenger)
 	{
 		super.removePassenger(passenger);
-		if(!level().isClientSide)
+		if(!level().isClientSide())
 			ApiUtils.addFutureServerTask(level(), () -> handleDismount(passenger));
 		else
 			//TODO is this still needed?

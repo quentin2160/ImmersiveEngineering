@@ -30,9 +30,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
-public abstract class IERecipeSerializer<R extends Recipe<?>> implements RecipeSerializer<R>
+public abstract class IERecipeSerializer<R extends Recipe<?>>
 {
+	private RecipeSerializer<R> vanilla;
+
 	public static final Codec<List<StackWithChance>> CHANCE_LIST_CODEC = makeChanceOutputCodec();
 	public static final DualCodec<RegistryFriendlyByteBuf, List<StackWithChance>> CHANCE_LIST_CODECS = new DualCodec<>(
 			CHANCE_LIST_CODEC, StackWithChance.STREAM_LIST
@@ -52,13 +55,21 @@ public abstract class IERecipeSerializer<R extends Recipe<?>> implements RecipeS
 
 	protected abstract DualMapCodec<RegistryFriendlyByteBuf, R> codecs();
 
-	@Override
+	/**
+	 * Since 1.21.11 RecipeSerializer is a final record, so IE serializers wrap one instead of implementing it
+	 */
+	public final RecipeSerializer<R> vanilla()
+	{
+		if(vanilla==null)
+			vanilla = new RecipeSerializer<>(codec(), streamCodec());
+		return vanilla;
+	}
+
 	public final MapCodec<R> codec()
 	{
 		return codecs().mapCodec();
 	}
 
-	@Override
 	public final StreamCodec<RegistryFriendlyByteBuf, R> streamCodec()
 	{
 		return codecs().streamCodec();
@@ -119,5 +130,28 @@ public abstract class IERecipeSerializer<R extends Recipe<?>> implements RecipeS
 			}
 		};
 		return Codec.of(baseCodec, conditionalDecoder);
+	}
+
+	public static final class Holder<R extends Recipe<?>> implements Supplier<IERecipeSerializer<R>>
+	{
+		private final Supplier<IERecipeSerializer<R>> ieSerializer;
+		private final Supplier<RecipeSerializer<R>> registered;
+
+		public Holder(Supplier<IERecipeSerializer<R>> ieSerializer, Supplier<RecipeSerializer<R>> registered)
+		{
+			this.ieSerializer = ieSerializer;
+			this.registered = registered;
+		}
+
+		@Override
+		public IERecipeSerializer<R> get()
+		{
+			return ieSerializer.get();
+		}
+
+		public RecipeSerializer<R> vanilla()
+		{
+			return registered.get();
+		}
 	}
 }

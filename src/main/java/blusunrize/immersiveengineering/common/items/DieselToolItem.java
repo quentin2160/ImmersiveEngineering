@@ -34,7 +34,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemAttributeModifiers.Entry;
@@ -139,7 +139,7 @@ public abstract class DieselToolItem extends UpgradeableToolItem implements IAdv
 	public boolean isCorrectToolForDrops(ItemStack stack, BlockState state)
 	{
 		//TODO fix drill air tank
-		Tier tier = getHarvestLevel(stack, null);
+		ToolMaterial tier = getHarvestLevel(stack, null);
 		if(tier==null)
 			return false;
 		return isEffective(stack, state)&&canToolBeUsed(stack)&&!state.is(tier.getIncorrectBlocksForDrops());
@@ -231,7 +231,7 @@ public abstract class DieselToolItem extends UpgradeableToolItem implements IAdv
 
 	public abstract boolean isEffective(ItemStack stack, BlockState state);
 
-	public abstract Tier getHarvestLevel(ItemStack stack, @Nullable Player player);
+	public abstract ToolMaterial getHarvestLevel(ItemStack stack, @Nullable Player player);
 
 	public abstract boolean canToolBeUsed(ItemStack stack);
 

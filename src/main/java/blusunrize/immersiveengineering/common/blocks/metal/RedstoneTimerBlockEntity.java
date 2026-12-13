@@ -74,7 +74,7 @@ public class RedstoneTimerBlockEntity extends ConnectorRedstoneBlockEntity
 	@Override
 	public void onChange(ConnectionPoint cp, RedstoneNetworkHandler handler)
 	{
-		if(!level.isClientSide&&SafeChunkUtils.isChunkSafe(level, worldPosition))
+		if(!level.isClientSide()&&SafeChunkUtils.isChunkSafe(level, worldPosition))
 		{
 			final boolean hadSignal = hasControlSignal;
 			hasControlSignal = handler.getValue(redstoneChannelControl.getId()) > 0;
@@ -113,7 +113,7 @@ public class RedstoneTimerBlockEntity extends ConnectorRedstoneBlockEntity
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(level.isClientSide)
+		if(level.isClientSide())
 			ImmersiveEngineering.proxy.openTileScreen(Lib.GUIID_RedstoneTimer, this);
 		return InteractionResult.SUCCESS;
 	}
@@ -122,13 +122,13 @@ public class RedstoneTimerBlockEntity extends ConnectorRedstoneBlockEntity
 	public void receiveMessageFromClient(CompoundTag message)
 	{
 		if(message.contains("timerSetting"))
-			timerSetting = message.getInt("timerSetting");
+			timerSetting = message.getIntOr("timerSetting", 0);
 		if(message.contains("redstoneChannel"))
-			redstoneChannel = DyeColor.byId(message.getInt("redstoneChannel"));
+			redstoneChannel = DyeColor.byId(message.getIntOr("redstoneChannel", 0));
 		if(message.contains("redstoneChannelControl"))
-			redstoneChannelControl = DyeColor.byId(message.getInt("redstoneChannelControl"));
+			redstoneChannelControl = DyeColor.byId(message.getIntOr("redstoneChannelControl", 0));
 		if(message.contains("requireControlSignal"))
-			requireControlSignal = message.getBoolean("requireControlSignal");
+			requireControlSignal = message.getBooleanOr("requireControlSignal", false);
 		updateAfterConfigure();
 	}
 
@@ -154,11 +154,11 @@ public class RedstoneTimerBlockEntity extends ConnectorRedstoneBlockEntity
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		timerSetting = nbt.getInt("timerSetting");
-		currentTimer = nbt.getInt("currentTimer");
-		requireControlSignal = nbt.getBoolean("requireControlSignal");
-		hasControlSignal = nbt.getBoolean("hasControlSignal");
-		redstoneChannelControl = DyeColor.byId(nbt.getInt("redstoneChannelControl"));
+		timerSetting = nbt.getIntOr("timerSetting", 0);
+		currentTimer = nbt.getIntOr("currentTimer", 0);
+		requireControlSignal = nbt.getBooleanOr("requireControlSignal", false);
+		hasControlSignal = nbt.getBooleanOr("hasControlSignal", false);
+		redstoneChannelControl = DyeColor.byId(nbt.getIntOr("redstoneChannelControl", 0));
 	}
 
 	@Override

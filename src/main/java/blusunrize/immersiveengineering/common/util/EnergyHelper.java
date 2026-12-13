@@ -37,9 +37,9 @@ public class EnergyHelper
 	public static void deserializeFrom(EnergyStorage storage, CompoundTag mainTag, Provider provider)
 	{
 		Tag subtag;
-		if(mainTag.contains(LEGACY_ENERGY_KEY, Tag.TAG_INT))
+		if(mainTag.contains(LEGACY_ENERGY_KEY))
 			subtag = mainTag.get(LEGACY_ENERGY_KEY);
-		else if(mainTag.contains(ENERGY_KEY, Tag.TAG_INT))
+		else if(mainTag.contains(ENERGY_KEY))
 			subtag = mainTag.get(ENERGY_KEY);
 		else
 			subtag = IntTag.valueOf(0);

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.sawmill;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
@@ -213,7 +214,7 @@ public class SawmillLogic
 		final State state = ctx.getState();
 		final IMultiblockLevel level = ctx.getLevel();
 		final Level rawLevel = level.getRawLevel();
-		if(rawLevel.isClientSide||collided==null||!collided.isAlive()||!state.rsState.isEnabled(ctx))
+		if(rawLevel.isClientSide()||collided==null||!collided.isAlive()||!state.rsState.isEnabled(ctx))
 			return;
 		if(new BlockPos(0, 1, 1).equals(posInMultiblock)&&collided instanceof ItemEntity itemEntity)
 		{
@@ -425,7 +426,7 @@ public class SawmillLogic
 		{
 			energy.deserializeNBT(provider, nbt.get("energy"));
 			readCommonNBT(nbt, provider);
-			combinedLogs = nbt.getInt("combinedLogs");
+			combinedLogs = nbt.getIntOr("combinedLogs", 0);
 		}
 
 		@Override
@@ -439,12 +440,12 @@ public class SawmillLogic
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
 			readCommonNBT(nbt, provider);
-			active = ActiveState.values()[nbt.getInt("active")];
+			active = ActiveState.values()[nbt.getIntOr("active", 0)];
 		}
 
 		private void writeCommonNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("sawblade", sawblade.saveOptional(provider));
+			nbt.put("sawblade", NbtCompat.saveOptional(sawblade, provider));
 			ListTag processes = new ListTag();
 			for(final SawmillProcess process : sawmillProcessQueue)
 				processes.add(process.writeToNBT(provider));
@@ -453,11 +454,11 @@ public class SawmillLogic
 
 		private void readCommonNBT(CompoundTag nbt, Provider provider)
 		{
-			sawblade = ItemStack.parseOptional(provider, nbt.getCompound("sawblade"));
-			ListTag processes = nbt.getList("processes", Tag.TAG_COMPOUND);
+			sawblade = NbtCompat.parseOptionalStack(provider, nbt.getCompoundOrEmpty("sawblade"));
+			ListTag processes = nbt.getListOrEmpty("processes");
 			sawmillProcessQueue.clear();
 			for(int i = 0; i < processes.size(); ++i)
-				sawmillProcessQueue.add(SawmillProcess.readFromNBT(processes.getCompound(i), provider));
+				sawmillProcessQueue.add(SawmillProcess.readFromNBT(processes.getCompoundOrEmpty(i), provider));
 		}
 
 		public IEnergyStorage getEnergy()

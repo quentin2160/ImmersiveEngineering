@@ -33,7 +33,7 @@ public class ArcFurnaceProcess extends MultiblockProcessInMachine<ArcFurnaceReci
 	public ArcFurnaceProcess(BiFunction<Level, Identifier, ArcFurnaceRecipe> getRecipe, CompoundTag data)
 	{
 		super(getRecipe, data);
-		this.seed = data.getLong("seed");
+		this.seed = data.getLongOr("seed", 0);
 	}
 
 	public ArcFurnaceProcess(RecipeHolder<ArcFurnaceRecipe> recipe, long seed, int... inputSlots)

@@ -136,18 +136,18 @@ public class GunpowderBarrelEntity extends PrimedTnt
 	protected void readAdditionalSaveData(CompoundTag tagCompound)
 	{
 		super.readAdditionalSaveData(tagCompound);
-		size = tagCompound.getFloat("explosionPower");
-		mode = BlockInteraction.values()[tagCompound.getInt("explosionSmoke")];
-		isFlaming = tagCompound.getBoolean("explosionFire");
-		if(tagCompound.contains("block", Tag.TAG_INT))
-			this.block = Block.stateById(tagCompound.getInt("block"));
+		size = tagCompound.getFloatOr("explosionPower", 0);
+		mode = BlockInteraction.values()[tagCompound.getIntOr("explosionSmoke", 0)];
+		isFlaming = tagCompound.getBooleanOr("explosionFire", false);
+		if(tagCompound.contains("block"))
+			this.block = Block.stateById(tagCompound.getIntOr("block", 0));
 	}
 
 
 	@Override
 	public void tick()
 	{
-		if(level().isClientSide&&this.block==null)
+		if(level().isClientSide()&&this.block==null)
 			this.getBlockSynced();
 
 		this.xo = this.getX();

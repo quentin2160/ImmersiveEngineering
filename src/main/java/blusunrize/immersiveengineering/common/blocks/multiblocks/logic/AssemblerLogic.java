@@ -173,7 +173,7 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 			for(int i = 0; i < remainingItems.size(); i++)
 			{
 				ItemStack rem = remainingItems.get(i);
-				if(!sources.providedByNonItem.getBoolean(i)&&!rem.isEmpty())
+				if(!sources.providedByNonItem.getBooleanOr(i, false)&&!rem.isEmpty())
 					outputList.add(rem);
 			}
 
@@ -408,14 +408,14 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			ListTag tanks = nbt.getList("tanks", Tag.TAG_COMPOUND);
+			ListTag tanks = nbt.getListOrEmpty("tanks");
 			for(int i = 0; i < NUM_TANKS; ++i)
-				this.tanks[i].readFromNBT(provider, tanks.getCompound(i));
-			ListTag patterns = nbt.getList("patterns", Tag.TAG_LIST);
+				this.tanks[i].readFromNBT(provider, tanks.getCompoundOrEmpty(i));
+			ListTag patterns = nbt.getListOrEmpty("patterns");
 			for(int i = 0; i < NUM_PATTERNS; ++i)
 				this.patterns[i].readFromNBT(patterns.getList(i), provider);
-			recursiveIngredients = nbt.getBoolean("recursiveIngredients");
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
+			recursiveIngredients = nbt.getBooleanOr("recursiveIngredients", false);
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
 			energy.deserializeNBT(provider, nbt.get("energy"));
 		}
 
@@ -428,7 +428,7 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			shouldPlaySound = nbt.getBoolean("shouldPlaySound");
+			shouldPlaySound = nbt.getBooleanOr("shouldPlaySound", false);
 		}
 
 		public IItemHandler getInventory()

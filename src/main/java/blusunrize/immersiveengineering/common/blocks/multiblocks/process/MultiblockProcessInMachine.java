@@ -54,9 +54,9 @@ public class MultiblockProcessInMachine<R extends MultiblockRecipe>
 	public MultiblockProcessInMachine(BiFunction<Level, Identifier, R> getRecipe, CompoundTag data)
 	{
 		super(getRecipe, data);
-		this.inputSlots = data.getIntArray("process_inputSlots");
-		setInputAmounts(data.getIntArray("process_inputAmounts"));
-		setInputTanks(data.getIntArray("process_inputTanks"));
+		this.inputSlots = data.getIntArray("process_inputSlots").orElse(new int[0]);
+		setInputAmounts(data.getIntArray("process_inputAmounts").orElse(new int[0]));
+		setInputTanks(data.getIntArray("process_inputTanks").orElse(new int[0]));
 	}
 
 	public MultiblockProcessInMachine<R> setInputTanks(int... inputTanks)

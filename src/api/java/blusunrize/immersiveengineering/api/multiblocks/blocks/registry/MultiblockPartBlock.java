@@ -99,9 +99,9 @@ public class MultiblockPartBlock<State extends IMultiblockState> extends Block i
 	{
 		if(state.getValue(IEProperties.MULTIBLOCKSLAVE))
 			return null;
-		if(level.isClientSide&&needsClientTicker)
+		if(level.isClientSide()&&needsClientTicker)
 			return createTickerHelper(actual, ($1, $2, $3, blockEntity) -> blockEntity.getHelper().tickClient());
-		if(!level.isClientSide&&needsServerTicker)
+		if(!level.isClientSide()&&needsServerTicker)
 			return createTickerHelper(actual, ($1, $2, $3, blockEntity) -> blockEntity.getHelper().tickServer());
 		return null;
 	}

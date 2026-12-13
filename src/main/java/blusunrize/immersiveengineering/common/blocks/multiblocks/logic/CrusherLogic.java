@@ -164,7 +164,7 @@ public class CrusherLogic implements
 	@Override
 	public void onEntityCollision(IMultiblockContext<State> ctx, BlockPos posInMultiblock, Entity collided)
 	{
-		if(collided.level().isClientSide||!isInInput(posInMultiblock, true))
+		if(collided.level().isClientSide()||!isInInput(posInMultiblock, true))
 			return;
 		final State state = ctx.getState();
 		if(!collided.isAlive()||!state.rsState.isEnabled(ctx))
@@ -256,7 +256,7 @@ public class CrusherLogic implements
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			renderAsActive = nbt.getBoolean("renderActive");
+			renderAsActive = nbt.getBooleanOr("renderActive", false);
 		}
 
 		@Override

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
 import blusunrize.immersiveengineering.common.blocks.metal.CrafterPatternInventory;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.AssemblerLogic;
@@ -166,9 +167,9 @@ public class AssemblerMenu extends IEContainerMenu
 	public void receiveMessageFromScreen(CompoundTag nbt)
 	{
 		super.receiveMessageFromScreen(nbt);
-		if(nbt.contains("buttonID", Tag.TAG_INT))
+		if(nbt.contains("buttonID"))
 		{
-			int id = nbt.getInt("buttonID");
+			int id = nbt.getIntOr("buttonID", 0);
 			if(id >= 0&&id < patterns.size())
 			{
 				IItemHandlerModifiable pattern = patterns.get(id);
@@ -178,17 +179,17 @@ public class AssemblerMenu extends IEContainerMenu
 			else if(id==3)
 				recursiveIngredients.set(!recursiveIngredients.get());
 		}
-		else if(nbt.contains("patternSync", Tag.TAG_INT))
+		else if(nbt.contains("patternSync"))
 		{
-			int r = nbt.getInt("recipe");
-			ListTag list = nbt.getList("patternSync", 10);
+			int r = nbt.getIntOr("recipe", 0);
+			ListTag list = nbt.getListOrEmpty("patternSync");
 			IItemHandlerModifiable pattern = patterns.get(r);
 			for(int i = 0; i < list.size(); i++)
 			{
-				CompoundTag itemTag = list.getCompound(i);
+				CompoundTag itemTag = list.getCompoundOrEmpty(i);
 				pattern.setStackInSlot(
-						itemTag.getInt("slot"),
-						ItemStack.parseOptional(Minecraft.getInstance().level.registryAccess(), itemTag)
+						itemTag.getIntOr("slot", 0),
+						NbtCompat.parseOptionalStack(Minecraft.getInstance().level.registryAccess(), itemTag)
 				);
 			}
 		}

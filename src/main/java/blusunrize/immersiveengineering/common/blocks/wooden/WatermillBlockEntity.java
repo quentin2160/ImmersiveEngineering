@@ -382,9 +382,9 @@ public class WatermillBlockEntity extends IEBaseBlockEntity implements IEServerT
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		offset = nbt.getIntArray("offset");
-		rotation = nbt.getDouble("rotation");
-		speed = nbt.getDouble("speed");
+		offset = nbt.getIntArray("offset").orElse(new int[0]);
+		rotation = nbt.getDoubleOr("rotation", 0);
+		speed = nbt.getDoubleOr("speed", 0);
 
 		if(offset==null||offset.length < 2)
 			offset = new int[]{0, 0};

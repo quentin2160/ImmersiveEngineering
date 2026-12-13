@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IClientTickableComponent;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IServerTickableComponent;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IInitialMultiblockContext;
@@ -78,7 +79,7 @@ public class BucketWheelLogic
 			nbt.putFloat("rotation", rotation);
 			ListTag stacksNBT = new ListTag();
 			for(final ItemStack stack : digStacks)
-				stacksNBT.add(stack.saveOptional(provider));
+				stacksNBT.add(NbtCompat.saveOptional(stack, provider));
 			nbt.put("stacks", stacksNBT);
 			nbt.putBoolean("active", active);
 			nbt.putBoolean("renderReverse", reverseRotation);
@@ -88,13 +89,13 @@ public class BucketWheelLogic
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			rotation = nbt.getFloat("rotation");
-			final ListTag stacksNBT = nbt.getList("stacks", Tag.TAG_COMPOUND);
+			rotation = nbt.getFloatOr("rotation", 0);
+			final ListTag stacksNBT = nbt.getListOrEmpty("stacks");
 			for(int i = 0; i < stacksNBT.size(); ++i)
-				digStacks.set(i, ItemStack.parseOptional(provider, stacksNBT.getCompound(i)));
-			active = nbt.getBoolean("active");
-			reverseRotation = nbt.getBoolean("renderReverse");
-			outputLeft = nbt.getBoolean("outputLeft");
+				digStacks.set(i, NbtCompat.parseOptionalStack(provider, stacksNBT.getCompoundOrEmpty(i)));
+			active = nbt.getBooleanOr("active", false);
+			reverseRotation = nbt.getBooleanOr("renderReverse", false);
+			outputLeft = nbt.getBooleanOr("outputLeft", false);
 		}
 
 		@Override

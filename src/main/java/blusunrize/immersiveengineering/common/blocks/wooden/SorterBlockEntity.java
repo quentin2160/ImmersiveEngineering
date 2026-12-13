@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
@@ -97,7 +98,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 
 	public ItemStack routeItem(Direction inputSide, ItemStack stack, boolean simulate)
 	{
-		if(!level.isClientSide&&canRoute())
+		if(!level.isClientSide()&&canRoute())
 		{
 			boolean first = startRouting();
 			TransferPaths paths = getValidOutputs(inputSide, stack);
@@ -177,7 +178,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 
 	public ItemStack pullItem(Direction outputSide, int amount, boolean simulate)
 	{
-		if(!level.isClientSide&&canRoute())
+		if(!level.isClientSide()&&canRoute())
 		{
 			boolean first = startRouting();
 			for(Direction side : Direction.values())
@@ -299,7 +300,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 		sideFilter = FILTER_CODEC.fromNBT(nbt.get("sideFilter"));
 		if(!descPacket)
 		{
-			ListTag filterList = nbt.getList("filter", 10);
+			ListTag filterList = nbt.getListOrEmpty("filter");
 			filter = new SorterInventory();
 			filter.readFromNBT(provider, filterList);
 		}
@@ -482,11 +483,11 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 		{
 			for(int i = 0; i < list.size(); i++)
 			{
-				CompoundTag slotTag = list.getCompound(i);
-				int slot = slotTag.getByte("Slot")&255;
+				CompoundTag slotTag = list.getCompoundOrEmpty(i);
+				int slot = slotTag.getByteOr("Slot", (byte)0)&255;
 				if(slot < getSlots())
 				{
-					ItemStack stack = ItemStack.parseOptional(provider, slotTag);
+					ItemStack stack = NbtCompat.parseOptionalStack(provider, slotTag);
 					setStackInSlot(slot, stack);
 					this.selectedTags[slot] = FilterTag.readFromNbt(slotTag, stack);
 				}
@@ -607,10 +608,10 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 		public static FilterTag readFromNbt(CompoundTag slotTag, ItemStack stack)
 		{
 			if(slotTag.contains("selectedMod"))
-				return new FilterTag(Either.right(slotTag.getString("selectedMod")));
+				return new FilterTag(Either.right(slotTag.getStringOr("selectedMod", "")));
 			if(slotTag.contains("selectedTag"))
 			{
-				Identifier rl = Identifier.parse(slotTag.getString("selectedTag"));
+				Identifier rl = Identifier.parse(slotTag.getStringOr("selectedTag", ""));
 				return stack.getTags()
 						.filter(t -> t.location().equals(rl))
 						.findFirst()

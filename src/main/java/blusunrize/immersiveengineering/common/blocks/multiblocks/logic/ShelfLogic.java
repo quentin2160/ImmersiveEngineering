@@ -277,14 +277,14 @@ public class ShelfLogic implements IMultiblockLogic<State>, MBOverlayText<State>
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			ListTag names = nbt.getList("crates", 10);
+			ListTag names = nbt.getListOrEmpty("crates");
 			for(int i = 0; i < NUM_CRATES; i++)
 			{
-				CompoundTag tag = names.getCompound(i);
-				Item item = BuiltInRegistries.ITEM.get(Identifier.parse(tag.getString("id")));
+				CompoundTag tag = names.getCompoundOrEmpty(i);
+				Item item = BuiltInRegistries.ITEM.get(Identifier.parse(tag.getStringOr("id", "")));
 				CrateVariant variant = CRATE_VARIANTS.get().get(item);
 				this.renderCrates[i] = variant!=null?variant.crateTexture(): null;
-				this.names[i] = Serializer.fromJson(tag.getString("name"), provider);
+				this.names[i] = Serializer.fromJson(tag.getStringOr("name", ""), provider);
 			}
 			this.doUpdate.run();
 		}

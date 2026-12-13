@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
 import blusunrize.immersiveengineering.common.blocks.BlockCapabilityRegistration.BECapabilityRegistrar;
@@ -152,8 +153,8 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
-		inventory.set(0, ItemStack.parseOptional(provider, nbt.getCompound("inventory")));
-		charging = nbt.getBoolean("charging");
+		inventory.set(0, NbtCompat.parseOptionalStack(provider, nbt.getCompoundOrEmpty("inventory")));
+		charging = nbt.getBooleanOr("charging", false);
 	}
 
 	@Override
@@ -257,16 +258,16 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 			player.setItemInHand(hand, stored);
 			setChanged();
 			this.markContainingBlockForUpdate(null);
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		else if(!inventory.get(0).isEmpty())
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 				player.spawnAtLocation(inventory.get(0).copy(), .5f);
 			inventory.set(0, ItemStack.EMPTY);
 			setChanged();
 			this.markContainingBlockForUpdate(null);
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

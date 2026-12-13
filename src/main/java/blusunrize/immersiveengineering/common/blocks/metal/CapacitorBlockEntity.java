@@ -178,7 +178,7 @@ public class CapacitorBlockEntity extends IEBaseBlockEntity implements IEServerT
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		for(Direction f : DirectionUtils.VALUES)
-			sideConfig.put(f, IOSideConfig.values()[nbt.getInt("sideConfig_"+f.ordinal())]);
+			sideConfig.put(f, IOSideConfig.values()[nbt.getIntOr("sideConfig_"+f.ordinal(), 0)]);
 		if(energyStorage instanceof EnergyStorage forgeStorage)
 			EnergyHelper.deserializeFrom(forgeStorage, nbt, provider);
 	}

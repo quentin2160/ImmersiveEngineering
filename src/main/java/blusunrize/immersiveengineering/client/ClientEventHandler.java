@@ -98,7 +98,7 @@ import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -133,7 +133,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 	public void onPlayerTick(PlayerTickEvent.Post event)
 	{
 		final var player = event.getEntity();
-		if(!player.level().isClientSide||player!=ClientUtils.mc().player)
+		if(!player.level().isClientSide()||player!=ClientUtils.mc().player)
 			return;
 		if(this.shieldToggleTimer > 0)
 			this.shieldToggleTimer--;
@@ -705,7 +705,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 	@SubscribeEvent
 	public void onEntityJoiningWorld(EntityJoinLevelEvent event)
 	{
-		if(event.getEntity().level().isClientSide&&event.getEntity() instanceof AbstractMinecart)
+		if(event.getEntity().level().isClientSide()&&event.getEntity() instanceof AbstractMinecart)
 			PacketDistributor.sendToServer(new MessageMinecartShaderSync(event.getEntity().getId(), Optional.empty()));
 	}
 

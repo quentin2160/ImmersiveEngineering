@@ -113,7 +113,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 
 	public static Set<DirectionalFluidOutput> getConnectedFluidHandlers(BlockPos node, Level world)
 	{
-		if(world.isClientSide)
+		if(world.isClientSide())
 			return ImmutableSet.of();
 		Set<DirectionalFluidOutput> cachedResult = indirectConnections.get(world, node);
 		if(cachedResult!=null)
@@ -174,7 +174,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 	public void setRemovedIE()
 	{
 		super.setRemovedIE();
-		if(level!=null&&!level.isClientSide)
+		if(level!=null&&!level.isClientSide())
 			indirectConnections.clearDimension(level);
 	}
 
@@ -182,7 +182,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 	public void onChunkUnloaded()
 	{
 		super.onChunkUnloaded();
-		if(level!=null&&!level.isClientSide)
+		if(level!=null&&!level.isClientSide())
 			indirectConnections.clearDimension(level);
 	}
 
@@ -206,7 +206,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		int[] config = nbt.getIntArray("sideConfig");
+		int[] config = nbt.getIntArray("sideConfig").orElse(new int[0]);
 		for(int i = 0; i < 6; ++i)
 		{
 			Direction curDir = Direction.from3DDataValue(i);
@@ -226,15 +226,15 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 			}
 		}
 		final Block oldCover = cover;
-		cover = BuiltInRegistries.BLOCK.get(Identifier.parse(nbt.getString("cover")));
+		cover = BuiltInRegistries.BLOCK.get(Identifier.parse(nbt.getStringOr("cover", "")));
 		DyeColor oldColor = color;
-		if(nbt.contains("color", Tag.TAG_INT))
-			color = DyeColor.byId(nbt.getInt("color"));
+		if(nbt.contains("color"))
+			color = DyeColor.byId(nbt.getIntOr("color", 0));
 		else
 			color = null;
 		byte oldConns = connections;
-		connections = nbt.getByte("connections");
-		if(level!=null&&level.isClientSide&&(connections!=oldConns||color!=oldColor||cover!=oldCover))
+		connections = nbt.getByteOr("connections", (byte)0);
+		if(level!=null&&level.isClientSide()&&(connections!=oldConns||color!=oldColor||cover!=oldCover))
 		{
 			BlockState state = level.getBlockState(worldPosition);
 			level.sendBlockUpdated(worldPosition, state, state, 3);
@@ -327,7 +327,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 			Level world = getLevelNonnull();
 			world.updateNeighborsAtExceptFromFacing(worldPosition, getBlockState().getBlock(), dir);
 			markContainingBlockForUpdate(null);
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 				indirectConnections.clearDimension(world);
 		}
 	}
@@ -490,7 +490,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 
 	public boolean updateConnectionByte(Direction dir)
 	{
-		if(level==null||level.isClientSide||!SafeChunkUtils.isChunkSafe(level, worldPosition.relative(dir)))
+		if(level==null||level.isClientSide()||!SafeChunkUtils.isChunkSafe(level, worldPosition.relative(dir)))
 			return false;
 		final byte oldConn = connections;
 		int i = dir.get3DDataValue();
@@ -683,7 +683,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 
 	public void dropCover(Player player)
 	{
-		if(!level.isClientSide&&hasCover()&&level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS))
+		if(!level.isClientSide()&&hasCover()&&level.getGameRules().getBooleanOr(GameRules.RULE_DOBLOCKDROPS, false))
 		{
 			ItemEntity entityitem = player.drop(new ItemStack(cover), false);
 			if(entityitem!=null)
@@ -696,7 +696,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 	{
 		if(heldItem.isEmpty()&&player.isShiftKeyDown()&&hasCover())
 		{
-			if(!player.level().isClientSide)
+			if(!player.level().isClientSide())
 			{
 				dropCover(player);
 				this.cover = Blocks.AIR;
@@ -704,7 +704,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 				level.blockEvent(getBlockPos(), getBlockState().getBlock(), 255, 0);
 				markChunkDirty();
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		else if(!heldItem.isEmpty()&&!player.isShiftKeyDown())
 			return setColorOrCoverFrom(heldItem, player);
@@ -716,14 +716,14 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 		DyeColor heldDye = Utils.getDye(heldItem);
 		if(heldDye!=null)
 		{
-			if(!player.level().isClientSide)
+			if(!player.level().isClientSide())
 			{
 				color = heldDye;
 				markChunkDirty();
 				markContainingBlockForUpdate(null);
 				level.blockEvent(getBlockPos(), getBlockState().getBlock(), 255, 0);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		Block heldBlock = Block.byItem(heldItem.getItem());
 		if(heldBlock==Blocks.AIR)
@@ -731,7 +731,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 		for(Predicate<Block> func : validPipeCovers)
 			if(func.test(heldBlock)&&this.cover!=heldBlock)
 			{
-				if(!player.level().isClientSide)
+				if(!player.level().isClientSide())
 				{
 					dropCover(player);
 					this.cover = heldBlock;
@@ -741,7 +741,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 					this.markContainingBlockForUpdate(null);
 					level.blockEvent(getBlockPos(), getBlockState().getBlock(), 255, 0);
 				}
-				return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+				return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 			}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
@@ -749,7 +749,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 	@Override
 	public boolean hammerUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(level.isClientSide)
+		if(level.isClientSide())
 			return true;
 		hitVec = hitVec.subtract(Vec3.atLowerCornerOf(worldPosition));
 		Direction fd = side;
@@ -782,7 +782,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 	public void onBEPlaced(BlockPlaceContext ctx)
 	{
 		final Level level = ctx.getLevel();
-		if(level.isClientSide)
+		if(level.isClientSide())
 			return;
 		if(ctx.getPlayer()!=null)
 		{

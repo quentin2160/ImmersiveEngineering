@@ -123,7 +123,7 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 			double dSq = delta.lengthSqr();
 			if(dSq > range*range)
 				this.target = null;
-			else if(level.isClientSide)
+			else if(level.isClientSide())
 			{
 				double yaw = (Mth.atan2(delta.x, delta.z)*(180/Math.PI))-180;
 				this.rotationPitch = (float)(Math.atan2(Math.sqrt(delta.x*delta.x+delta.z*delta.z), delta.y)*(180/Math.PI))-90;
@@ -134,7 +134,7 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 					this.rotationYaw = (float)yaw-defaultYaw;
 			}
 		}
-		else if(level.isClientSide)
+		else if(level.isClientSide())
 		{
 			this.rotationYaw *= .75;
 			if(Math.abs(rotationYaw) < 10)
@@ -306,14 +306,14 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 		EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
 
 		if(nbt.contains("owner"))
-			owner = nbt.getString("owner");
+			owner = nbt.getStringOr("owner", "");
 		else
 			owner = null;
 		this.config = TurretConfig.CODECS.codec().decode(NbtOps.INSTANCE, nbt.get("config")).getOrThrow().getFirst();
 
 		target = null;
-		if(nbt.contains("target", Tag.TAG_STRING))
-			targetId = UUID.fromString(nbt.getString("target"));
+		if(nbt.contains("target"))
+			targetId = UUID.fromString(nbt.getStringOr("target", ""));
 	}
 
 	@Override
@@ -357,15 +357,12 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 				return ((TurretBlockEntity<?>)te).screwdriverUseSide(side, player, hand, hitVec);
 			return InteractionResult.FAIL;
 		}
-		if(player.isShiftKeyDown()&&!level.isClientSide)
+		if(player.isShiftKeyDown()&&!level.isClientSide())
 		{
 			config = new TurretConfig(
 					config.targetList, config.whitelist, config.attackAnimals, config.attackPlayers, config.attackNeutrals, !config.redstoneControlInverted
 			);
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"rsControl."+(config.redstoneControlInverted?"invertedOn": "invertedOff")),
-					true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"rsControl."+(config.redstoneControlInverted?"invertedOn": "invertedOff")));
 			setChanged();
 			this.markContainingBlockForUpdate(null);
 		}

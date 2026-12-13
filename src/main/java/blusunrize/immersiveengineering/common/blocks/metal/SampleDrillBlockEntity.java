@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.client.IModelOffsetProvider;
@@ -181,11 +182,11 @@ public class SampleDrillBlockEntity extends IEBaseBlockEntity implements IEServe
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
-		dummy = nbt.getInt("dummy");
-		process = nbt.getInt("process");
-		isRunning = nbt.getBoolean("isRunning");
-		if(nbt.contains("sample", Tag.TAG_COMPOUND))
-			sample = ItemStack.parseOptional(provider, nbt.getCompound("sample"));
+		dummy = nbt.getIntOr("dummy", 0);
+		process = nbt.getIntOr("process", 0);
+		isRunning = nbt.getBooleanOr("isRunning", false);
+		if(nbt.contains("sample"))
+			sample = NbtCompat.parseOptionalStack(provider, nbt.getCompoundOrEmpty("sample"));
 		else
 			sample = ItemStack.EMPTY;
 	}
@@ -248,24 +249,24 @@ public class SampleDrillBlockEntity extends IEBaseBlockEntity implements IEServe
 
 		if(!this.sample.isEmpty())
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 			{
 				player.spawnAtLocation(this.sample.copy(), .5f);
 				this.sample = ItemStack.EMPTY;
 				setChanged();
 				this.markContainingBlockForUpdate(null);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		else if(this.process <= 0)
 		{
-			if(!level.isClientSide&&energyStorage.getEnergyStored() >= IEServerConfig.MACHINES.coredrill_consumption.get())
+			if(!level.isClientSide()&&energyStorage.getEnergyStored() >= IEServerConfig.MACHINES.coredrill_consumption.get())
 			{
 				this.process = 1;
 				setChanged();
 				this.markContainingBlockForUpdate(null);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

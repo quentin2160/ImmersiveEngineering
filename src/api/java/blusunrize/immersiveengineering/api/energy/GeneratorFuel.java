@@ -39,7 +39,7 @@ import java.util.function.Function;
 
 public class GeneratorFuel extends IESerializableRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<GeneratorFuel>> SERIALIZER;
+	public static IERecipeSerializer.Holder<GeneratorFuel> SERIALIZER;
 
 	public static final CachedRecipeList<GeneratorFuel> RECIPES = new CachedRecipeList<>(IERecipeTypes.GENERATOR_FUEL);
 

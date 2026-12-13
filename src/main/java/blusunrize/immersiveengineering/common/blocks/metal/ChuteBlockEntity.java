@@ -112,13 +112,13 @@ public class ChuteBlockEntity extends IEBaseBlockEntity implements IStateBasedDi
 
 			long time = world.getGameTime();
 			long nbt_pos = getBlockPos().asLong();
-			long timeSince = time-entity.getPersistentData().getLong(NBT_TIME);
+			long timeSince = time-entity.getPersistentData().getLongOr(NBT_TIME, 0);
 
 			boolean prevent = entity.getPersistentData().contains(NBT_POS)
-					&&nbt_pos==entity.getPersistentData().getLong(NBT_POS)
+					&&nbt_pos==entity.getPersistentData().getLongOr(NBT_POS, 0)
 					&&timeSince < 20;
 			// glitch timer resets after 60 seconds
-			boolean glitched = entity.getPersistentData().contains(NBT_GLITCH)&&time-entity.getPersistentData().getLong(NBT_GLITCH) < 1200;
+			boolean glitched = entity.getPersistentData().contains(NBT_GLITCH)&&time-entity.getPersistentData().getLongOr(NBT_GLITCH, 0) < 1200;
 
 			if(entity.getBbWidth() > 0.75||entity.getBbHeight() > 0.75)
 			{
@@ -153,7 +153,7 @@ public class ChuteBlockEntity extends IEBaseBlockEntity implements IStateBasedDi
 				entityData.putLong(NBT_TIME, time);
 				if(entity instanceof Player player&&!world.isClientSide())
 				{
-					int bonkCount = entityData.getInt(NBT_COUNT)+1;
+					int bonkCount = entityData.getIntOr(NBT_COUNT, 0)+1;
 					if(timeSince > 200)
 						bonkCount = 1;
 					entity.getPersistentData().putInt(NBT_COUNT, bonkCount);
@@ -177,7 +177,7 @@ public class ChuteBlockEntity extends IEBaseBlockEntity implements IStateBasedDi
 				BlockPos invPos = diagonal?getBlockPos().relative(facing): getBlockPos().below();
 				inventoryTile = world.getBlockEntity(invPos);
 				Direction insertFrom = diagonal?facing.getOpposite(): Direction.UP;
-				if(!world.isClientSide&&isValidTargetInventory(inventoryTile))
+				if(!world.isClientSide()&&isValidTargetInventory(inventoryTile))
 					ItemUtils.tryInsertEntity(world, invPos, insertFrom, itemEntity);
 			}
 		}
@@ -203,7 +203,7 @@ public class ChuteBlockEntity extends IEBaseBlockEntity implements IStateBasedDi
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		diagonal = nbt.getBoolean("diagonal");
+		diagonal = nbt.getBooleanOr("diagonal", false);
 	}
 
 	@Override
@@ -344,7 +344,7 @@ public class ChuteBlockEntity extends IEBaseBlockEntity implements IStateBasedDi
 	{
 		if(player.isShiftKeyDown())
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 			{
 				this.diagonal = !this.diagonal;
 				this.setChanged();

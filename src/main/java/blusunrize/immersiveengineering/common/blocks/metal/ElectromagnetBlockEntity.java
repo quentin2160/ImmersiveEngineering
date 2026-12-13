@@ -105,11 +105,11 @@ public class ElectromagnetBlockEntity extends IEBaseBlockEntity implements IESer
 				if(itemEntity.hasPickUpDelay())
 					return false;
 				// only allow grabbing items that have gone 40 ticks without being near a magnet
-				int lastMagnetized = itemEntity.getPersistentData().getInt(Lib.MAGNET_TIME_NBT);
+				int lastMagnetized = itemEntity.getPersistentData().getIntOr(Lib.MAGNET_TIME_NBT, 0);
 				if(lastMagnetized > 0&&itemEntity.tickCount-lastMagnetized < 40)
 					return false;
 				// check if already being pulled by a different magnet
-				String nbtSource = itemEntity.getPersistentData().getString(Lib.MAGNET_SOURCE_NBT);
+				String nbtSource = itemEntity.getPersistentData().getStringOr(Lib.MAGNET_SOURCE_NBT, "");
 				if(!nbtSource.isEmpty()&&!nbtSource.equals(key))
 					return false;
 				// check if NBT blacklisted (e.g.: on a conveyor)
@@ -143,7 +143,7 @@ public class ElectromagnetBlockEntity extends IEBaseBlockEntity implements IESer
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		redstoneControlInverted = nbt.getBoolean("redstoneInverted");
+		redstoneControlInverted = nbt.getBooleanOr("redstoneInverted", false);
 		EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
 	}
 
@@ -174,13 +174,10 @@ public class ElectromagnetBlockEntity extends IEBaseBlockEntity implements IESer
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(player.isShiftKeyDown()&&!getLevelNonnull().isClientSide)
+		if(player.isShiftKeyDown()&&!getLevelNonnull().isClientSide())
 		{
 			redstoneControlInverted = !redstoneControlInverted;
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")),
-					true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")));
 			setChanged();
 			this.markContainingBlockForUpdate(null);
 		}

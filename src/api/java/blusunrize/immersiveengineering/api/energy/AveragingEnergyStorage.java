@@ -82,8 +82,8 @@ public class AveragingEnergyStorage extends MutableEnergyStorage
 	{
 		if(!(nbt instanceof CompoundTag compound))
 			return;
-		this.energy = compound.getInt("energy");
-		this.averageInsertion = compound.getInt("averageInsertion");
-		this.averageExtraction = compound.getInt("averageExtraction");
+		this.energy = compound.getIntOr("energy", 0);
+		this.averageInsertion = compound.getIntOr("averageInsertion", 0);
+		this.averageExtraction = compound.getIntOr("averageExtraction", 0);
 	}
 }

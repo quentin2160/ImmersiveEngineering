@@ -61,7 +61,7 @@ public abstract class UpgradeableToolItem extends InternalStorageItem implements
 	@Override
 	public void recalculateUpgrades(ItemStack stack, Level w, Player player)
 	{
-		if(w.isClientSide)
+		if(w.isClientSide())
 			return;
 		clearUpgrades(stack);
 		IItemHandler inv = stack.getCapability(ItemHandler.ITEM);

@@ -36,7 +36,7 @@ public interface MBMemorizeStructure<State extends IMultiblockState> extends IMu
 			ListTag list = new ListTag();
 			this.forEach((pos, state) -> {
 				CompoundTag compound = new CompoundTag();
-				compound.put("pos", NbtUtils.writeBlockPos(pos));
+				compound.store("pos", BlockPos.CODEC, pos);
 				compound.put("state", NbtUtils.writeBlockState(state));
 				list.add(compound);
 			});
@@ -47,12 +47,12 @@ public interface MBMemorizeStructure<State extends IMultiblockState> extends IMu
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			HolderGetter<Block> lookup = provider.lookupOrThrow(Registries.BLOCK);
-			ListTag list = nbt.getList("memorizedStates", 10);
+			ListTag list = nbt.getListOrEmpty("memorizedStates");
 			list.forEach(tag -> {
 				if(tag instanceof CompoundTag compound)
 					this.put(
-							NbtUtils.readBlockPos(compound, "pos").orElseThrow(),
-							NbtUtils.readBlockState(lookup, compound.getCompound("state"))
+							compound.read("pos", BlockPos.CODEC).orElseThrow(),
+							NbtUtils.readBlockState(lookup, compound.getCompoundOrEmpty("state"))
 					);
 			});
 		}

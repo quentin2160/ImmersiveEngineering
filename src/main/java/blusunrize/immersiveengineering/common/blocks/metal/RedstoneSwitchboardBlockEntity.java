@@ -139,17 +139,17 @@ public class RedstoneSwitchboardBlockEntity extends ImmersiveConnectableBlockEnt
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		ListTag settingsTag = nbt.getList("settings", 10);
+		ListTag settingsTag = nbt.getListOrEmpty("settings");
 		this.settings.clear();
 		for(int i = 0; i < settingsTag.size(); i++)
-			this.settings.add(new SwitchboardSetting(settingsTag.getCompound(i)));
+			this.settings.add(new SwitchboardSetting(settingsTag.getCompoundOrEmpty(i)));
 	}
 
 	@Override
 	public void receiveMessageFromClient(CompoundTag message)
 	{
 		if(message.contains("remove"))
-			removeSetting(DyeColor.byId(message.getInt("remove")));
+			removeSetting(DyeColor.byId(message.getIntOr("remove", 0)));
 		else
 			addSetting(new SwitchboardSetting(message));
 	}
@@ -231,7 +231,7 @@ public class RedstoneSwitchboardBlockEntity extends ImmersiveConnectableBlockEnt
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(level.isClientSide)
+		if(level.isClientSide())
 			ImmersiveEngineering.proxy.openTileScreen(Lib.GUIID_RedstoneSwitchboard, this);
 		return InteractionResult.SUCCESS;
 	}
@@ -283,9 +283,9 @@ public class RedstoneSwitchboardBlockEntity extends ImmersiveConnectableBlockEnt
 		private SwitchboardSetting(CompoundTag nbt)
 		{
 			this(
-					DyeColor.byId(nbt.getInt("input")),
-					nbt.getBoolean("invert"),
-					DyeColor.byId(nbt.getInt("output"))
+					DyeColor.byId(nbt.getIntOr("input", 0)),
+					nbt.getBooleanOr("invert", false),
+					DyeColor.byId(nbt.getIntOr("output", 0))
 			);
 		}
 

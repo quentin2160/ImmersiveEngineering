@@ -189,7 +189,7 @@ public class VerticalConveyor extends ConveyorBase
 			{
 				BlockPos outputPos = getBlockEntity().getBlockPos().offset(0, 1, 0);
 				BlockEntity inventoryTile = getBlockEntity().getLevel().getBlockEntity(outputPos);
-				if(!getBlockEntity().getLevel().isClientSide)
+				if(!getBlockEntity().getLevel().isClientSide())
 				{
 					if(!(inventoryTile instanceof IConveyorBlockEntity))
 						ItemUtils.tryInsertEntity(getBlockEntity().getLevel(), outputPos, Direction.DOWN, item);

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.api.crafting;
 
+import net.minecraft.world.item.ItemStackTemplate;
+
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.crafting.cache.CachedRecipeList;
 import blusunrize.immersiveengineering.api.utils.SetRestrictedField;
@@ -32,7 +34,7 @@ import java.util.stream.Collectors;
  */
 public class BlueprintCraftingRecipe extends MultiblockRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<BlueprintCraftingRecipe>> SERIALIZER;
+	public static IERecipeSerializer.Holder<BlueprintCraftingRecipe> SERIALIZER;
 	public static final SetRestrictedField<RecipeMultiplier> MULTIPLIERS = SetRestrictedField.common();
 
 	public static final CachedRecipeList<BlueprintCraftingRecipe> RECIPES = new CachedRecipeList<>(IERecipeTypes.BLUEPRINT);
@@ -137,8 +139,9 @@ public class BlueprintCraftingRecipe extends MultiblockRecipe
 				{
 					int taken = Math.min(queryStack.getCount(), inputSize);
 					consumed.add(queryStack.copyWithCount(taken));
-					if(taken >= queryStack.getCount()&&queryStack.getItem().hasCraftingRemainingItem(queryStack))
-						query.set(i, queryStack.getItem().getCraftingRemainingItem(queryStack));
+					ItemStackTemplate remainder = queryStack.getItem().getCraftingRemainder(queryStack);
+					if(taken >= queryStack.getCount()&&remainder!=null)
+						query.set(i, remainder.create());
 					else
 						queryStack.shrink(taken);
 					inputSize -= taken;

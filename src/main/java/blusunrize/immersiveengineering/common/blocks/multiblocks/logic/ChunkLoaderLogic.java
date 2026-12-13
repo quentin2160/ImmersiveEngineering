@@ -204,9 +204,9 @@ public class ChunkLoaderLogic
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
-			energy.deserializeNBT(provider, nbt.getCompound("energy"));
-			refreshTimer = nbt.getInt("refreshTimer");
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			energy.deserializeNBT(provider, nbt.getCompoundOrEmpty("energy"));
+			refreshTimer = nbt.getIntOr("refreshTimer", 0);
 		}
 
 		@Override
@@ -218,7 +218,7 @@ public class ChunkLoaderLogic
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			renderAsActive = nbt.getBoolean("renderAsActive");
+			renderAsActive = nbt.getBooleanOr("renderAsActive", false);
 		}
 
 		public Stream<BlockEntity> getNearbyBlockEntities(IMultiblockContext<State> ctx)

@@ -148,7 +148,7 @@ public class StructuralArmCallbacks implements BlockCallback<Key>
 			facing = facing.getOpposite();
 		float[] colour = {1, 1, 1, 1};
 		BakedQuadBuilder builder = new BakedQuadBuilder();
-		Vec3 faceNormal = Vec3.atLowerCornerOf(facing.getNormal());
+		Vec3 faceNormal = Vec3.atLowerCornerOf(facing.getUnitVec3i());
 		int vertexId = invert?3: 0;
 		double v = onCeiling?16-leftV: 0;
 		builder.putVertexData(vertices[vertexId], faceNormal, vertexId > 1?16: 0, v, sprite, colour, 1);

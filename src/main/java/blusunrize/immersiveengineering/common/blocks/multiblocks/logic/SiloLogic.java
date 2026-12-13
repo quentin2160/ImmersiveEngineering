@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IServerTickableComponent;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.RedstoneControl.RSState;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IInitialMultiblockContext;
@@ -155,7 +156,7 @@ public class SiloLogic implements IMultiblockLogic<State>, IServerTickableCompon
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("identStack", identStack.saveOptional(provider));
+			nbt.put("identStack", NbtCompat.saveOptional(identStack, provider));
 			nbt.putInt("count", storageAmount);
 			structureMemo.writeSaveNBT(nbt, provider);
 		}
@@ -163,8 +164,8 @@ public class SiloLogic implements IMultiblockLogic<State>, IServerTickableCompon
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			identStack = ItemStack.parseOptional(provider, nbt.getCompound("identStack"));
-			storageAmount = nbt.getInt("count");
+			identStack = NbtCompat.parseOptionalStack(provider, nbt.getCompoundOrEmpty("identStack"));
+			storageAmount = nbt.getIntOr("count", 0);
 			structureMemo.readSaveNBT(nbt, provider);
 		}
 

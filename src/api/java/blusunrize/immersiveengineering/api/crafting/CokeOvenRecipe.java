@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  */
 public class CokeOvenRecipe extends IESerializableRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<CokeOvenRecipe>> SERIALIZER;
+	public static IERecipeSerializer.Holder<CokeOvenRecipe> SERIALIZER;
 	public static final CachedRecipeList<CokeOvenRecipe> RECIPES = new CachedRecipeList<>(IERecipeTypes.COKE_OVEN);
 
 	public final IngredientWithSize input;

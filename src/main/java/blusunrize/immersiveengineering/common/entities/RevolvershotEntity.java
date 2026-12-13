@@ -119,7 +119,7 @@ public class RevolvershotEntity extends IEProjectileEntity
 
 	public BulletData<?> getBullet()
 	{
-		if(level().isClientSide)
+		if(level().isClientSide())
 			return entityData.get(DATAMARKER_BULLET);
 		else
 			return bullet;
@@ -154,7 +154,7 @@ public class RevolvershotEntity extends IEProjectileEntity
 				}
 			}
 		}
-		if(!this.level().isClientSide)
+		if(!this.level().isClientSide())
 			this.secondaryImpact(mop);
 		if(mop instanceof BlockHitResult)
 			this.onHitBlock((BlockHitResult)mop);

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.api.tool;
 
+import blusunrize.immersiveengineering.api.utils.IngredientUtils;
+
 import com.google.common.base.Preconditions;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.tags.TagKey;
@@ -39,12 +41,12 @@ public class RailgunHandler
 
 	public static StandardRailgunProjectile registerStandardProjectile(TagKey<Item> tag, double damage, double gravity)
 	{
-		return (StandardRailgunProjectile)registerProjectile(() -> Ingredient.of(tag), new StandardRailgunProjectile(damage, gravity));
+		return (StandardRailgunProjectile)registerProjectile(() -> IngredientUtils.of(tag), new StandardRailgunProjectile(damage, gravity));
 	}
 
 	public static StandardRailgunProjectile registerStandardProjectile(ItemStack stack, double damage, double gravity)
 	{
-		return (StandardRailgunProjectile)registerProjectile(() -> Ingredient.of(stack), new StandardRailgunProjectile(damage, gravity));
+		return (StandardRailgunProjectile)registerProjectile(() -> IngredientUtils.of(stack), new StandardRailgunProjectile(damage, gravity));
 	}
 
 	public static IRailgunProjectile getProjectile(ItemStack stack)

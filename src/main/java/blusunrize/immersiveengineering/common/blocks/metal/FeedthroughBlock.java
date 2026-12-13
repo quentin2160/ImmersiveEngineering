@@ -69,7 +69,7 @@ public class FeedthroughBlock extends ConnectorBlock<FeedthroughBlockEntity>
 	public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving)
 	{
 		BlockEntity tile = world.getBlockEntity(pos);
-		if(tile instanceof FeedthroughBlockEntity&&!world.isClientSide&&newState.getBlock()!=state.getBlock())
+		if(tile instanceof FeedthroughBlockEntity&&!world.isClientSide()&&newState.getBlock()!=state.getBlock())
 		{
 			FeedthroughBlockEntity feedthrough = (FeedthroughBlockEntity)tile;
 			if(!feedthrough.currentlyDisassembling)

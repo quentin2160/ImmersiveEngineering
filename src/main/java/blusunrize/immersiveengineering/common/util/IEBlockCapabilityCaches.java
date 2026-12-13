@@ -101,7 +101,7 @@ public class IEBlockCapabilityCaches
 			{
 				// Cap caching is not available on non-server levels
 				// TODO do we ever intentionally query on client levels? If yes, do we want:
-				// Preconditions.checkState(!level.isClientSide);
+				// Preconditions.checkState(!level.isClientSide());
 				this.cache = null;
 				return level.getCapability(this.capability, currentPos, currentCtx);
 			}

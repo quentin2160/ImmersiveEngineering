@@ -100,7 +100,7 @@ public class ConnectorBundledBlockEntity extends ImmersiveConnectableBlockEntity
 	@Override
 	public void onChange(ConnectionPoint cp, RedstoneNetworkHandler handler)
 	{
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			RedstoneBundleConnection connection = attached.getCapability();
 			if(connection!=null)

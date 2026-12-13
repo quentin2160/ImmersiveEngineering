@@ -32,7 +32,7 @@ import java.util.function.BiConsumer;
  */
 public class MetalPressRecipe extends MultiblockRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<MetalPressRecipe>> SERIALIZER;
+	public static IERecipeSerializer.Holder<MetalPressRecipe> SERIALIZER;
 	public static final CachedRecipeList<MetalPressRecipe> STANDARD_RECIPES = new CachedRecipeList<>(IERecipeTypes.METAL_PRESS);
 	private static final Map<Identifier, MetalPressRecipe> SPECIAL_RECIPES = new HashMap<>();
 	public static final SetRestrictedField<RecipeMultiplier> MULTIPLIERS = SetRestrictedField.common();
@@ -78,7 +78,7 @@ public class MetalPressRecipe extends MultiblockRecipe
 			Identifier ownId, ItemStack mold, ItemStack input, Level world
 	)
 	{
-		return new RecipeHolder<>(ownId, this);
+		return RecipeIds.holder(ownId, this);
 	}
 
 	public static RecipeHolder<MetalPressRecipe> findRecipe(ItemStack mold, ItemStack input, Level world)
@@ -88,7 +88,7 @@ public class MetalPressRecipe extends MultiblockRecipe
 		List<RecipeHolder<MetalPressRecipe>> list = getRecipesByMold(world).get(mold.getItem());
 		for(RecipeHolder<MetalPressRecipe> recipe : list)
 			if(recipe.value().matches(mold, input, world))
-				return recipe.value().getActualRecipe(recipe.id(), mold, input, world);
+				return recipe.value().getActualRecipe(RecipeIds.id(recipe), mold, input, world);
 		return null;
 	}
 
@@ -107,8 +107,8 @@ public class MetalPressRecipe extends MultiblockRecipe
 		if(reloadCountForByMold!=CachedRecipeList.getReloadCount())
 		{
 			recipesByMold = ArrayListMultimap.create();
-			BiConsumer<Identifier, MetalPressRecipe> addToMap = (id, recipe) -> recipesByMold.put(recipe.mold, new RecipeHolder<>(id, recipe));
-			STANDARD_RECIPES.getRecipes(level).forEach(r -> addToMap.accept(r.id(), r.value()));
+			BiConsumer<Identifier, MetalPressRecipe> addToMap = (id, recipe) -> recipesByMold.put(recipe.mold, RecipeIds.holder(id, recipe));
+			STANDARD_RECIPES.getRecipes(level).forEach(r -> addToMap.accept(RecipeIds.id(r), r.value()));
 			SPECIAL_RECIPES.forEach(addToMap);
 			reloadCountForByMold = CachedRecipeList.getReloadCount();
 		}

@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.api.crafting;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.utils.codec.IEDualCodecs;
 import com.google.common.base.Functions;
 import com.google.common.base.Preconditions;
@@ -61,7 +62,7 @@ public record StackWithChance(TagOutput stack, float chance, List<ICondition> co
 	public CompoundTag writeToNBT(HolderLookup.Provider provider)
 	{
 		CompoundTag compoundNBT = new CompoundTag();
-		compoundNBT.put("stack", stack.get().save(provider));
+		compoundNBT.put("stack", NbtCompat.save(stack.get(), provider));
 		compoundNBT.putFloat("chance", chance);
 		return compoundNBT;
 	}
@@ -71,8 +72,8 @@ public record StackWithChance(TagOutput stack, float chance, List<ICondition> co
 		Preconditions.checkNotNull(compoundNBT);
 		Preconditions.checkArgument(compoundNBT.contains("chance"));
 		Preconditions.checkArgument(compoundNBT.contains("stack"));
-		final ItemStack stack = ItemStack.parse(provider, compoundNBT.getCompound("stack")).orElseThrow();
-		final float chance = compoundNBT.getFloat("chance");
+		final ItemStack stack = NbtCompat.parseStack(provider, compoundNBT.getCompoundOrEmpty("stack")).orElseThrow();
+		final float chance = compoundNBT.getFloatOr("chance", 0);
 		return new StackWithChance(stack, chance);
 	}
 

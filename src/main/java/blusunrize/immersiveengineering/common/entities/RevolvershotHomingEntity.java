@@ -57,7 +57,7 @@ public class RevolvershotHomingEntity extends RevolvershotEntity
 	{
 		super.tick();
 
-		if(!level().isClientSide&&this.tickCount > trackCountdown)
+		if(!level().isClientSide()&&this.tickCount > trackCountdown)
 		{
 			LivingEntity target = getTarget();
 			if(target!=null)

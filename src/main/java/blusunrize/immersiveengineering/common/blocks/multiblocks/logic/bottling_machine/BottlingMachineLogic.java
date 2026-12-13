@@ -127,7 +127,7 @@ public class BottlingMachineLogic
 	public void onEntityCollision(IMultiblockContext<State> ctx, BlockPos posInMultiblock, Entity collided)
 	{
 		final Level level = collided.level();
-		if(!new BlockPos(0, 1, 1).equals(posInMultiblock)||level.isClientSide)
+		if(!new BlockPos(0, 1, 1).equals(posInMultiblock)||level.isClientSide())
 			return;
 		else if(!(collided instanceof ItemEntity)||!collided.isAlive())
 			return;
@@ -288,8 +288,8 @@ public class BottlingMachineLogic
 		{
 			processor.fromNBT(nbt.get("processor"), BottlingProcess.loader(this), provider);
 			energy.deserializeNBT(provider, nbt.get("energy"));
-			tank.readFromNBT(provider, nbt.getCompound("tank"));
-			allowPartialFill = nbt.getBoolean("allowPartialFill");
+			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			allowPartialFill = nbt.getBooleanOr("allowPartialFill", false);
 		}
 
 		@Override
@@ -304,8 +304,8 @@ public class BottlingMachineLogic
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
 			processor.fromNBT(nbt.get("processor"), BottlingProcess.loader(this), provider);
-			tank.readFromNBT(provider, nbt.getCompound("tank"));
-			active = nbt.getBoolean("active");
+			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			active = nbt.getBooleanOr("active", false);
 		}
 
 		@Override

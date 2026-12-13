@@ -102,7 +102,7 @@ public class RedstoneConveyor extends ConveyorBase
 	public void readConveyorNBT(CompoundTag nbt)
 	{
 		super.readConveyorNBT(nbt);
-		panelRight = nbt.getBoolean("panelRight");
+		panelRight = nbt.getBooleanOr("panelRight", false);
 	}
 
 	/* Selection Box */

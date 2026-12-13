@@ -415,7 +415,7 @@ public class ArcFurnaceLogic
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			energy.deserializeNBT(provider, nbt.get("energy"));
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
 			processor.fromNBT(nbt.get("processor"), (getRecipe, data, p) -> new ArcFurnaceProcess(getRecipe, data), provider);
 		}
 
@@ -431,10 +431,10 @@ public class ArcFurnaceLogic
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			electrodePresence = nbt.getByte("electrodeMask");
-			active = nbt.getBoolean("active");
-			pouringMetal = nbt.getInt("pouringMetal");
-			queueSize = nbt.getInt("queueSize");
+			electrodePresence = nbt.getByteOr("electrodeMask", (byte)0);
+			active = nbt.getBooleanOr("active", false);
+			pouringMetal = nbt.getIntOr("pouringMetal", 0);
+			queueSize = nbt.getIntOr("queueSize", 0);
 		}
 
 		private boolean updateElectrodePresence()

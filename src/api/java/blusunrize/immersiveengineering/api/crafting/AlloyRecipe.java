@@ -27,7 +27,7 @@ import javax.annotation.Nullable;
 public class AlloyRecipe extends IESerializableRecipe
 {
 	// TODO SetRestrictedField?
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<AlloyRecipe>> SERIALIZER;
+	public static IERecipeSerializer.Holder<AlloyRecipe> SERIALIZER;
 	public static final CachedRecipeList<AlloyRecipe> RECIPES = new CachedRecipeList<>(IERecipeTypes.ALLOY);
 
 	public final IngredientWithSize input0;

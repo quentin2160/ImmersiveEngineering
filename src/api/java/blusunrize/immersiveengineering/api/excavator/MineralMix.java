@@ -32,7 +32,7 @@ import java.util.function.Predicate;
 
 public class MineralMix extends IESerializableRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<MineralMix>> SERIALIZER;
+	public static IERecipeSerializer.Holder<MineralMix> SERIALIZER;
 
 	public static final CachedRecipeList<MineralMix> RECIPES = new CachedRecipeList<>(IERecipeTypes.MINERAL_MIX);
 

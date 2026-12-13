@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class ClocheFertilizer extends IESerializableRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<ClocheFertilizer>> SERIALIZER;
+	public static IERecipeSerializer.Holder<ClocheFertilizer> SERIALIZER;
 
 	public static final CachedRecipeList<ClocheFertilizer> RECIPES = new CachedRecipeList<>(IERecipeTypes.FERTILIZER);
 

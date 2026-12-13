@@ -126,8 +126,8 @@ public class MixerMenu extends IEContainerMenu implements IESlot.ICallbackContai
 	@Override
 	public void receiveMessageFromScreen(CompoundTag nbt)
 	{
-		if(nbt.contains("outputAll", Tag.TAG_BYTE))
-			outputAll.set(nbt.getBoolean("outputAll"));
+		if(nbt.contains("outputAll"))
+			outputAll.set(nbt.getBooleanOr("outputAll", false));
 	}
 
 	public record SlotProgress(int slot, float progress)

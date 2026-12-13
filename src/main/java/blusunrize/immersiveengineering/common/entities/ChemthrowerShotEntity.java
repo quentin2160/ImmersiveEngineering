@@ -107,7 +107,7 @@ public class ChemthrowerShotEntity extends IEProjectileEntity
 	@Override
 	public void baseTick()
 	{
-		if(this.level().isClientSide)
+		if(this.level().isClientSide())
 			this.fluid = getFluidSynced();
 		BlockState state = level().getBlockState(blockPosition());
 		// TODO this is a very rough port of the previous material-based check
@@ -127,7 +127,7 @@ public class ChemthrowerShotEntity extends IEProjectileEntity
 	@Override
 	public void onHit(HitResult mop)
 	{
-		if(this.level().isClientSide||getFluid().isEmpty())
+		if(this.level().isClientSide()||getFluid().isEmpty())
 			return;
 		FluidStack fluidStack = getFluid();
 		Fluid fluid = fluidStack.getFluid();

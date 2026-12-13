@@ -157,7 +157,7 @@ public class CircuitTableMenu extends IEContainerMenu
 	public void receiveMessageFromScreen(CompoundTag nbt)
 	{
 		this.instruction = nbt.contains("operator")?LogicCircuitInstruction.deserialize(nbt): null;
-		this.itemName = nbt.contains("itemName")?nbt.getString("itemName"): null;
+		this.itemName = nbt.contains("itemName")?nbt.getStringOr("itemName", ""): null;
 		updateOutput();
 	}
 }

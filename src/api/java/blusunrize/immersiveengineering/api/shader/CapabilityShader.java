@@ -17,7 +17,7 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import net.neoforged.neoforge.attachment.IAttachmentSerializer;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.capabilities.ItemCapability;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.neoforged.neoforge.model.data.ModelProperty;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -154,9 +154,9 @@ public class CapabilityShader
 		@Override
 		public ShaderWrapper_Direct read(IAttachmentHolder holder, CompoundTag tag, Provider provider)
 		{
-			ShaderWrapper_Direct wrapper = new ShaderWrapper_Direct(Identifier.parse(tag.getString("IE:ShaderType")));
+			ShaderWrapper_Direct wrapper = new ShaderWrapper_Direct(Identifier.parse(tag.getStringOr("IE:ShaderType", "")));
 			if(!tag.contains("IE:NoShader"))
-				wrapper.setShader(Identifier.parse(tag.getString("IE:Shader")));
+				wrapper.setShader(Identifier.parse(tag.getStringOr("IE:Shader", "")));
 			return wrapper;
 		}
 	}

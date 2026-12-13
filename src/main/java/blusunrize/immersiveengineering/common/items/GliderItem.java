@@ -70,7 +70,7 @@ public class GliderItem extends IEBaseItem implements Equipable
 	@Override
 	public boolean elytraFlightTick(ItemStack stack, LivingEntity entity, int flightTicks)
 	{
-		if(!entity.level().isClientSide)
+		if(!entity.level().isClientSide())
 		{
 			int nextFlightTick = flightTicks+1;
 			if(nextFlightTick%10==0)

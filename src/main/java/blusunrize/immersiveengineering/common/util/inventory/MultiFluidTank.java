@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util.inventory;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -37,13 +38,13 @@ public class MultiFluidTank implements IFluidTank, IFluidHandler
 
 	public MultiFluidTank readFromNBT(CompoundTag nbt, Provider provider)
 	{
-		if(nbt.contains("fluids", Tag.TAG_LIST))
+		if(nbt.contains("fluids"))
 		{
 			fluids.clear();
-			ListTag tagList = nbt.getList("fluids", Tag.TAG_COMPOUND);
+			ListTag tagList = nbt.getListOrEmpty("fluids");
 			for(int i = 0; i < tagList.size(); i++)
 			{
-				FluidStack fs = FluidStack.parseOptional(provider, tagList.getCompound(i));
+				FluidStack fs = NbtCompat.parseOptionalFluid(provider, tagList.getCompoundOrEmpty(i));
 				if(!fs.isEmpty())
 					this.fluids.add(fs);
 			}
@@ -56,7 +57,7 @@ public class MultiFluidTank implements IFluidTank, IFluidHandler
 		ListTag tagList = new ListTag();
 		for(FluidStack fs : this.fluids)
 			if(!fs.isEmpty())
-				tagList.add(fs.save(provider));
+				tagList.add(NbtCompat.save(fs, provider));
 		nbt.put("fluids", tagList);
 		return nbt;
 	}

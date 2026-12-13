@@ -343,7 +343,7 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 	public boolean mineBlock(ItemStack stack, Level world, BlockState state, BlockPos pos, LivingEntity living)
 	{
 		consumeDurability(stack, world, state, pos, living);
-		if(!world.isClientSide&&!living.isShiftKeyDown()&&living instanceof ServerPlayer)
+		if(!world.isClientSide()&&!living.isShiftKeyDown()&&living instanceof ServerPlayer)
 			if(canFellTree(stack)&&canToolBeUsed(stack)&&isTree(world, pos)&&!state.is(IETags.buzzsawTreeBlacklist))
 				fellTree(world, pos, (ServerPlayer)living, stack);
 		return true;
@@ -372,11 +372,11 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 	}
 
 	@Override
-	public Tier getHarvestLevel(ItemStack stack, @Nullable Player player)
+	public ToolMaterial getHarvestLevel(ItemStack stack, @Nullable Player player)
 	{
 		ItemStack sawblade = getHead(stack);
 		if(!sawblade.isEmpty())
-			return Tiers.DIAMOND;
+			return ToolMaterial.DIAMOND;
 		return null;
 	}
 
@@ -444,7 +444,7 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 				SoundEvent sound = ACTION_SOUNDS.get(action);
 				if(sound!=null)
 					level.playSound(context.getPlayer(), pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
-				if(!level.isClientSide)
+				if(!level.isClientSide())
 				{
 					level.setBlock(pos, transformed, 11);
 					if(context.getPlayer()!=null)

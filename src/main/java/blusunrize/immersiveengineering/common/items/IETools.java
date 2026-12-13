@@ -22,32 +22,32 @@ import static net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID;
 
 public class IETools
 {
-	public static Supplier<ShovelItem> createShovel(Tier tier)
+	public static Supplier<ShovelItem> createShovel(ToolMaterial tier)
 	{
 		return () -> new ShovelItem(tier, toolProperties(tier, 1.5, -3));
 	}
 
-	public static Supplier<AxeItem> createAxe(Tier tier)
+	public static Supplier<AxeItem> createAxe(ToolMaterial tier)
 	{
 		return () -> new AxeItem(tier, toolProperties(tier, 6, -3.1));
 	}
 
-	public static Supplier<PickaxeItem> createPickaxe(Tier tier)
+	public static Supplier<PickaxeItem> createPickaxe(ToolMaterial tier)
 	{
 		return () -> new PickaxeItem(tier, toolProperties(tier, 1, -2.8));
 	}
 
-	public static Supplier<SwordItem> createSword(Tier tier)
+	public static Supplier<SwordItem> createSword(ToolMaterial tier)
 	{
 		return () -> new SwordItem(tier, toolProperties(tier, 3, -2.4));
 	}
 
-	public static Supplier<HoeItem> createHoe(Tier tier)
+	public static Supplier<HoeItem> createHoe(ToolMaterial tier)
 	{
 		return () -> new HoeItem(tier, toolProperties(tier, -2, -1));
 	}
 
-	private static Item.Properties toolProperties(Tier tier, double attackDamage, double attackSpeed)
+	private static Item.Properties toolProperties(ToolMaterial tier, double attackDamage, double attackSpeed)
 	{
 		return new Item.Properties().stacksTo(1).attributes(ItemAttributeModifiers.builder().add(
 				Attributes.ATTACK_DAMAGE,

@@ -131,8 +131,8 @@ public class BlastFurnacePreheaterBlockEntity extends IEBaseBlockEntity implemen
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		dummy = nbt.getInt("dummy");
-		active = nbt.getBoolean("active");
+		dummy = nbt.getIntOr("dummy", 0);
+		active = nbt.getBooleanOr("active", false);
 		if(descPacket)
 			this.markContainingBlockForUpdate(null);
 		else

@@ -188,10 +188,7 @@ public class ExtractConveyor extends ConveyorBase
 			this.extractionSizeIndex++;
 			if(this.extractionSizeIndex >= EXTRACTION_SIZE.length)
 				this.extractionSizeIndex = 0;
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"conveyor.stacksize", EXTRACTION_SIZE[this.extractionSizeIndex]),
-					true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"conveyor.stacksize", EXTRACTION_SIZE[this.extractionSizeIndex]));
 			return true;
 		}
 		return false;
@@ -245,12 +242,12 @@ public class ExtractConveyor extends ConveyorBase
 	public void readConveyorNBT(CompoundTag nbt)
 	{
 		super.readConveyorNBT(nbt);
-		transferCooldown = nbt.getInt("transferCooldown");
+		transferCooldown = nbt.getIntOr("transferCooldown", 0);
 		if(nbt.contains("transferTickrate"))
 			extractionSizeIndex = 0;
 		else
-			extractionSizeIndex = nbt.getInt("extractionSizeIndex");
-		relativeExtractDir = Rotation.values()[nbt.getInt("relativeExtractDir")];
+			extractionSizeIndex = nbt.getIntOr("extractionSizeIndex", 0);
+		relativeExtractDir = Rotation.values()[nbt.getIntOr("relativeExtractDir", 0)];
 		if(relativeExtractDir==Rotation.NONE)
 			relativeExtractDir = Rotation.CLOCKWISE_180;
 	}

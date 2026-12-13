@@ -143,7 +143,7 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		int[] sideCfgArray = nbt.getIntArray("sideConfig");
+		int[] sideCfgArray = nbt.getIntArray("sideConfig").orElse(new int[0]);
 		if(sideCfgArray.length < 2)
 			sideCfgArray = new int[]{-1, 0};
 		sideConfig.clear();
@@ -154,7 +154,7 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 
 	public void readTank(Provider provider, CompoundTag nbt)
 	{
-		tank.readFromNBT(provider, nbt.getCompound("tank"));
+		tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
 	}
 
 	@Override
@@ -331,7 +331,7 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 		{
 			this.setChanged();
 			this.markContainingBlockForUpdate(null);
-			return InteractionResult.sidedSuccess(player.level().isClientSide);
+			return InteractionResult.sidedSuccess(player.level().isClientSide());
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

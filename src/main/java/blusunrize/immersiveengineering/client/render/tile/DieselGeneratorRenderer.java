@@ -39,7 +39,7 @@ public class DieselGeneratorRenderer extends IEMultiblockRenderer<DieselGenerato
 
 		matrixStack.mulPose(new Quaternionf().rotateAxis(
 				(state.animation_fanRotation+(state.animation_fanRotationStep*partialTicks))*Mth.DEG_TO_RAD,
-				Vec3.atLowerCornerOf(facing.getNormal()).toVector3f()
+				Vec3.atLowerCornerOf(facing.getUnitVec3i()).toVector3f()
 		));
 		matrixStack.translate(-0.5, 0, -0.5);
 

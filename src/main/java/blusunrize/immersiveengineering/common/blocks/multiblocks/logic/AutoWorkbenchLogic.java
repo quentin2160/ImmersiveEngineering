@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
@@ -241,8 +242,8 @@ public class AutoWorkbenchLogic
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
-			selectedRecipe = nbt.getInt("selectedRecipe");
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			selectedRecipe = nbt.getIntOr("selectedRecipe", 0);
 			processor.fromNBT(nbt.get("processor"), MultiblockProcessInWorld::new, provider);
 			energy.deserializeNBT(provider, nbt.get("energy"));
 		}
@@ -260,9 +261,9 @@ public class AutoWorkbenchLogic
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
 			processor.fromNBT(nbt.get("processor"), MultiblockProcessInWorld::new, provider);
-			active = nbt.getBoolean("active");
-			inventory.setStackInSlot(BLUEPRINT_SLOT, ItemStack.parseOptional(provider, nbt.getCompound("blueprint")));
-			selectedRecipe = nbt.getInt("selectedRecipe");
+			active = nbt.getBooleanOr("active", false);
+			inventory.setStackInSlot(BLUEPRINT_SLOT, NbtCompat.parseOptionalStack(provider, nbt.getCompoundOrEmpty("blueprint")));
+			selectedRecipe = nbt.getIntOr("selectedRecipe", 0);
 		}
 
 		@Override

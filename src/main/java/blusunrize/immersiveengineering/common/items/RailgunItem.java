@@ -209,7 +209,7 @@ public class RailgunItem extends UpgradeableToolItem implements IZoomTool, IScro
 		Entity shot = new RailgunShotEntity(user.level(), user, speed, 0, ammo);
 		shot = projectileProperties.getProjectile(user instanceof Player player?player: null, ammo, shot);
 		user.level().playSound(null, user.getX(), user.getY(), user.getZ(), IESounds.railgunFire.value(), SoundSource.PLAYERS, 1, .5f+(.5f*user.getRandom().nextFloat()));
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 			user.level().addFreshEntity(shot);
 
 		ShaderAndCase shader = ShaderRegistry.getStoredShaderAndCase(railgun);

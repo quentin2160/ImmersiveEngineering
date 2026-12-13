@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.common.config.IEServerConfig;
 import blusunrize.immersiveengineering.common.register.IEEntityTypes;
 import blusunrize.immersiveengineering.common.register.IEItems.Tools;
@@ -104,7 +105,7 @@ public class SawbladeEntity extends IEProjectileEntity
 	@Override
 	public void baseTick()
 	{
-		if(this.getAmmo().isEmpty()&&this.level().isClientSide)
+		if(this.getAmmo().isEmpty()&&this.level().isClientSide())
 			this.ammo = getAmmoSynced();
 		super.baseTick();
 	}
@@ -166,6 +167,6 @@ public class SawbladeEntity extends IEProjectileEntity
 	public void readAdditionalSaveData(CompoundTag nbt)
 	{
 		super.readAdditionalSaveData(nbt);
-		this.ammo = ItemStack.parseOptional(level().registryAccess(), nbt.getCompound("ammo"));
+		this.ammo = NbtCompat.parseOptionalStack(level().registryAccess(), nbt.getCompoundOrEmpty("ammo"));
 	}
 }

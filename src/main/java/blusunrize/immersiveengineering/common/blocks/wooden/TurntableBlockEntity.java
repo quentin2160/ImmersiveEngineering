@@ -44,8 +44,8 @@ public class TurntableBlockEntity extends IEBaseBlockEntity implements IStateBas
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		byte redstoneByte = nbt.getByte("redstone");
-		byte rotationMapValue = nbt.getByte("rotationMapping");
+		byte redstoneByte = nbt.getByteOr("redstone", (byte)0);
+		byte rotationMapValue = nbt.getByteOr("rotationMapping", (byte)0);
 		for(int i = 0; i < rotationMapping.length; i++)
 		{
 			rotationMapping[i] = intToRotation((rotationMapValue >> 2*i)&3);
@@ -117,7 +117,7 @@ public class TurntableBlockEntity extends IEBaseBlockEntity implements IStateBas
 		Direction facing = getFacing();
 		if(player.isShiftKeyDown()&&side.getAxis()!=facing.getAxis())
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 			{
 				int directionIndex = getRotationDirectionIndexFromFacing(side, facing);
 				rotationMapping[directionIndex] = intToRotation((rotationToInt(rotationMapping[directionIndex])%3)+1); //looks strange, but made to avoid values of <1 and >3

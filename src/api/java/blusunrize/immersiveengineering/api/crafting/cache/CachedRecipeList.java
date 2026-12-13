@@ -14,13 +14,14 @@ import com.google.common.collect.Streams;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
+import blusunrize.lib.manual.utils.ClientRecipeCache;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 
 import javax.annotation.Nonnull;
@@ -44,6 +45,7 @@ public class CachedRecipeList<R extends Recipe<?>>
 	private List<RecipeHolder<R>> recipeHolders;
 	private boolean cachedDataIsClient;
 	private int cachedAtReloadCount = INVALID_RELOAD_COUNT;
+	private int cachedAtClientGeneration = -1;
 
 	public CachedRecipeList(Supplier<RecipeType<R>> type)
 	{
@@ -61,12 +63,6 @@ public class CachedRecipeList<R extends Recipe<?>>
 		++reloadCount;
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onRecipeUpdatedClient(RecipesUpdatedEvent ev)
-	{
-		++reloadCount;
-	}
-
 	public static int getReloadCount()
 	{
 		return reloadCount;
@@ -74,13 +70,13 @@ public class CachedRecipeList<R extends Recipe<?>>
 
 	public List<RecipeHolder<R>> getRecipes(@Nonnull Level level)
 	{
-		updateCache(level.getRecipeManager(), level.isClientSide());
+		updateCache(level);
 		return Objects.requireNonNull(recipeHolders);
 	}
 
 	public Collection<Identifier> getRecipeNames(@Nonnull Level level)
 	{
-		updateCache(level.getRecipeManager(), level.isClientSide());
+		updateCache(level);
 		return Objects.requireNonNull(recipes).keySet();
 	}
 
@@ -92,15 +88,23 @@ public class CachedRecipeList<R extends Recipe<?>>
 
 	public RecipeHolder<R> holderById(@Nonnull Level level, Identifier name)
 	{
-		updateCache(level.getRecipeManager(), level.isClientSide());
+		updateCache(level);
 		return recipes.get(name);
 	}
 
-	private void updateCache(RecipeManager manager, boolean isClient)
+	private void updateCache(Level level)
 	{
-		if(recipes!=null&&cachedAtReloadCount==reloadCount&&(!cachedDataIsClient||isClient))
+		final boolean isClient = level.isClientSide();
+		final int clientGeneration = isClient?ClientRecipeCache.getGeneration(): -1;
+		if(recipes!=null&&cachedAtReloadCount==reloadCount&&(!cachedDataIsClient||(isClient&&clientGeneration==cachedAtClientGeneration)))
 			return;
-		this.recipes = manager.getRecipes().stream()
+		final Collection<RecipeHolder<?>> allRecipes;
+		if(isClient)
+			// Only recipe types requested in OnDatapackSyncEvent are available on the client
+			allRecipes = ClientRecipeCache.get().values();
+		else
+			allRecipes = Objects.requireNonNull(level.getServer()).getRecipeManager().getRecipes();
+		this.recipes = allRecipes.stream()
 				.filter(iRecipe -> iRecipe.value().getType()==type.get())
 				.flatMap(r -> {
 					if(r.value() instanceof IListRecipe listRecipe)
@@ -109,15 +113,16 @@ public class CachedRecipeList<R extends Recipe<?>>
 						String fmt = total >= 10000?"%05d": total >= 1000?"%04d": total >= 100?"%03d": total >= 10?"%02d": "%01d";
 						return Streams.mapWithIndex(
 								listRecipe.getSubRecipes().stream(),
-								(subRecipe, i) -> new RecipeHolder<>(r.id().withSuffix(String.format(fmt, i)), subRecipe)
+								(subRecipe, i) -> new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, r.id().identifier().withSuffix(String.format(fmt, i))), subRecipe)
 						);
 					}
 					else
 						return Stream.of(r);
 				})
-				.collect(Collectors.toMap(RecipeHolder::id, rh -> (RecipeHolder<R>)rh));
+				.collect(Collectors.toMap(rh -> rh.id().identifier(), rh -> (RecipeHolder<R>)rh));
 		this.recipeHolders = List.copyOf(this.recipes.values());
 		this.cachedDataIsClient = isClient;
+		this.cachedAtClientGeneration = clientGeneration;
 		this.cachedAtReloadCount = reloadCount;
 	}
 }

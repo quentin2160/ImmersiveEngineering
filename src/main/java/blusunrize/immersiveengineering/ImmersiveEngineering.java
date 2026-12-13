@@ -292,7 +292,7 @@ public class ImmersiveEngineering
 		{
 			//TODO hardcoding DimensionType.OVERWORLD seems hacky/broken
 			ServerLevel world = event.getServer().getLevel(Level.OVERWORLD);
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 			{
 				IESaveData worldData = world.getDataStorage().computeIfAbsent(
 						new Factory<>(IESaveData::new, IESaveData::new), IESaveData.dataName

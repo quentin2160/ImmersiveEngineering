@@ -89,8 +89,8 @@ public class ConveyorBeltBlockEntity<T extends IConveyorBelt> extends IEBaseBloc
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		if(nbt.contains("conveyorBeltSubtypeNBT", Tag.TAG_COMPOUND))
-			conveyorBeltSubtype.readConveyorNBT(nbt.getCompound("conveyorBeltSubtypeNBT"));
+		if(nbt.contains("conveyorBeltSubtypeNBT"))
+			conveyorBeltSubtype.readConveyorNBT(nbt.getCompoundOrEmpty("conveyorBeltSubtypeNBT"));
 
 		if(descPacket&&level!=null)
 			this.markContainingBlockForUpdate(null);
@@ -146,7 +146,7 @@ public class ConveyorBeltBlockEntity<T extends IConveyorBelt> extends IEBaseBloc
 	{
 		if(player.isShiftKeyDown()&&conveyorBeltSubtype!=null&&conveyorBeltSubtype.changeConveyorDirection())
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 			{
 				this.setChanged();
 				this.markContainingBlockForUpdate(null);
@@ -175,7 +175,7 @@ public class ConveyorBeltBlockEntity<T extends IConveyorBelt> extends IEBaseBloc
 				this.setChanged();
 				this.markContainingBlockForUpdate(null);
 				level.blockEvent(getBlockPos(), this.getBlockState().getBlock(), 0, 0);
-				return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+				return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 			}
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;

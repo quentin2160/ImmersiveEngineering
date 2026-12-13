@@ -139,7 +139,7 @@ public class StripCurtainBlockEntity extends IEBaseBlockEntity implements IEServ
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		colour = Color4.load(nbt.get("colour"));
-		this.strongSignal = nbt.getBoolean("strongSignal");
+		this.strongSignal = nbt.getBooleanOr("strongSignal", false);
 	}
 
 	@Override
@@ -219,12 +219,10 @@ public class StripCurtainBlockEntity extends IEBaseBlockEntity implements IEServ
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			strongSignal = !strongSignal;
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"rsControl.strongSignal."+strongSignal), true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"rsControl.strongSignal."+strongSignal));
 			sendRSUpdates();
 		}
 		return InteractionResult.SUCCESS;

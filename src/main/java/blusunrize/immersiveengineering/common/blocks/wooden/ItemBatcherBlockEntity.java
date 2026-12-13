@@ -162,8 +162,8 @@ public class ItemBatcherBlockEntity extends IEBaseBlockEntity implements IEServe
 				this.filters.set(i, merged.get(i));
 			}
 		}
-		this.batchMode = BatchMode.values()[nbt.getByte("batchMode")];
-		int[] redstoneConfig = nbt.getIntArray("redstoneColors");
+		this.batchMode = BatchMode.values()[nbt.getByteOr("batchMode", (byte)0)];
+		int[] redstoneConfig = nbt.getIntArray("redstoneColors").orElse(new int[0]);
 		if(redstoneConfig.length >= NUM_SLOTS)
 			for(int i = 0; i < NUM_SLOTS; i++)
 				this.redstoneColors.set(i, DyeColor.byId(redstoneConfig[i]));
@@ -192,9 +192,9 @@ public class ItemBatcherBlockEntity extends IEBaseBlockEntity implements IEServe
 	public void receiveMessageFromClient(CompoundTag message)
 	{
 		if(message.contains("batchMode"))
-			this.batchMode = BatchMode.values()[message.getByte("batchMode")];
+			this.batchMode = BatchMode.values()[message.getByteOr("batchMode", (byte)0)];
 		if(message.contains("redstoneColor_slot")&&message.contains("redstoneColor_val"))
-			this.redstoneColors.set(message.getInt("redstoneColor_slot"), DyeColor.byId(message.getInt("redstoneColor_val")));
+			this.redstoneColors.set(message.getIntOr("redstoneColor_slot", 0), DyeColor.byId(message.getIntOr("redstoneColor_val", 0)));
 	}
 
 	@Override

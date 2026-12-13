@@ -47,7 +47,7 @@ public class BlockItemBalloon extends BlockItemIE
 			bPos = bPos.above(offset);
 			if(worldIn.isEmptyBlock(bPos))
 			{
-				if(!worldIn.isClientSide)
+				if(!worldIn.isClientSide())
 				{
 					worldIn.setBlockAndUpdate(bPos, Cloth.BALLOON.defaultBlockState());
 					itemStackIn.shrink(1);

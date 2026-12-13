@@ -32,8 +32,8 @@ public class ShaderBannerBlockEntity extends IEBaseBlockEntity
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		if(nbt.contains("shader", Tag.TAG_COMPOUND))
-			shader = ShaderWrapper_Direct.SERIALIZER.read(this, nbt.getCompound("shader"), provider);
+		if(nbt.contains("shader"))
+			shader = ShaderWrapper_Direct.SERIALIZER.read(this, nbt.getCompoundOrEmpty("shader"), provider);
 	}
 
 	@Override

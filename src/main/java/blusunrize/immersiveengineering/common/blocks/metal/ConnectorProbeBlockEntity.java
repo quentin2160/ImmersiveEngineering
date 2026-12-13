@@ -119,7 +119,7 @@ public class ConnectorProbeBlockEntity extends ConnectorRedstoneBlockEntity
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(level.isClientSide)
+		if(level.isClientSide())
 			ImmersiveEngineering.proxy.openTileScreen(Lib.GUIID_RedstoneProbe, this);
 		return InteractionResult.SUCCESS;
 	}
@@ -128,11 +128,11 @@ public class ConnectorProbeBlockEntity extends ConnectorRedstoneBlockEntity
 	public void receiveMessageFromClient(CompoundTag message)
 	{
 		if(message.contains("redstoneChannel"))
-			redstoneChannel = DyeColor.byId(message.getInt("redstoneChannel"));
+			redstoneChannel = DyeColor.byId(message.getIntOr("redstoneChannel", 0));
 		if(message.contains("redstoneChannelSending"))
-			redstoneChannelSending = DyeColor.byId(message.getInt("redstoneChannelSending"));
+			redstoneChannelSending = DyeColor.byId(message.getIntOr("redstoneChannelSending", 0));
 		if(message.contains("outputThreshold"))
-			outputThreshold = message.getInt("outputThreshold");
+			outputThreshold = message.getIntOr("outputThreshold", 0);
 		updateAfterConfigure();
 	}
 
@@ -148,8 +148,8 @@ public class ConnectorProbeBlockEntity extends ConnectorRedstoneBlockEntity
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		redstoneChannelSending = DyeColor.byId(nbt.getInt("redstoneChannelSending"));
-		outputThreshold = nbt.getInt("outputThreshold");
+		redstoneChannelSending = DyeColor.byId(nbt.getIntOr("redstoneChannelSending", 0));
+		outputThreshold = nbt.getIntOr("outputThreshold", 0);
 	}
 
 	@Override

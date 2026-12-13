@@ -202,11 +202,11 @@ public class FluidPlacerBlockEntity extends IEBaseBlockEntity implements IEServe
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		CompoundTag sideConfigNBT = nbt.getCompound("sideConfig");
+		CompoundTag sideConfigNBT = nbt.getCompoundOrEmpty("sideConfig");
 		for(Direction d : DirectionUtils.VALUES)
-			sideConfig.put(d, IOSideConfig.VALUES[sideConfigNBT.getInt(d.getSerializedName())]);
-		tank.readFromNBT(provider, nbt.getCompound("tank"));
-		redstoneControlInverted = nbt.getBoolean("redstoneInverted");
+			sideConfig.put(d, IOSideConfig.VALUES[sideConfigNBT.getIntOr(d.getSerializedName(), 0)]);
+		tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+		redstoneControlInverted = nbt.getBooleanOr("redstoneInverted", false);
 		if(descPacket)
 			this.markContainingBlockForUpdate(null);
 	}
@@ -242,13 +242,10 @@ public class FluidPlacerBlockEntity extends IEBaseBlockEntity implements IEServe
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			redstoneControlInverted = !redstoneControlInverted;
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")),
-					true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")));
 			setChanged();
 			this.markContainingBlockForUpdate(null);
 		}

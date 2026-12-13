@@ -40,7 +40,7 @@ public class SpeedloaderItem extends InternalStorageItem implements IBulletConta
 	public InteractionResultHolder<ItemStack> use(Level world, Player player, @Nonnull InteractionHand hand)
 	{
 		ItemStack stack = player.getItemInHand(hand);
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 			openGui(player, hand);
 		return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
 	}

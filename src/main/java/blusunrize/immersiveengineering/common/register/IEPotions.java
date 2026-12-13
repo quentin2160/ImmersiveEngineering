@@ -103,14 +103,14 @@ public class IEPotions
 				if(living.onGround())
 					living.moveRelative(0, new Vec3(0, 1, 0.005));
 				EquipmentSlot hand = living.getRandom().nextBoolean()?EquipmentSlot.MAINHAND: EquipmentSlot.OFFHAND;
-				if(!living.level().isClientSide&&living.getRandom().nextInt(300)==0&&!living.getItemBySlot(hand).isEmpty())
+				if(!living.level().isClientSide()&&living.getRandom().nextInt(300)==0&&!living.getItemBySlot(hand).isEmpty())
 				{
 					ItemEntity dropped = living.spawnAtLocation(living.getItemBySlot(hand).copy(), 1);
 					dropped.setPickUpDelay(20);
 					living.setItemSlot(hand, ItemStack.EMPTY);
 				}
 			}
-			else if(this==IEPotions.CONCRETE_FEET.value()&&!living.level().isClientSide)
+			else if(this==IEPotions.CONCRETE_FEET.value()&&!living.level().isClientSide())
 			{
 				BlockState state = living.level().getBlockState(living.blockPosition());
 				return state.is(IETags.concreteForFeet);

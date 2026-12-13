@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
@@ -118,7 +119,7 @@ public class MetalPressLogic
 	public void onEntityCollision(IMultiblockContext<State> ctx, BlockPos posInMultiblock, Entity entity)
 	{
 		final Level world = ctx.getLevel().getRawLevel();
-		if(world.isClientSide||!INPUT_POS.posInMultiblock().equals(posInMultiblock))
+		if(world.isClientSide()||!INPUT_POS.posInMultiblock().equals(posInMultiblock))
 			return;
 		if(entity instanceof ItemEntity itemEntity&&entity.isAlive()&&!itemEntity.getItem().isEmpty())
 		{
@@ -280,7 +281,7 @@ public class MetalPressLogic
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
 			readCommonNBT(provider, nbt);
-			renderAsActive = nbt.getBoolean("active");
+			renderAsActive = nbt.getBooleanOr("active", false);
 		}
 
 		private void writeCommonNBT(Provider provider, CompoundTag nbt)
@@ -293,7 +294,7 @@ public class MetalPressLogic
 
 		private void readCommonNBT(Provider provider, CompoundTag nbt)
 		{
-			mold = ItemStack.parseOptional(provider, nbt.getCompound("mold"));
+			mold = NbtCompat.parseOptionalStack(provider, nbt.getCompoundOrEmpty("mold"));
 			processor.fromNBT(nbt.get("processor"), State::loadProcess, provider);
 		}
 
@@ -313,9 +314,9 @@ public class MetalPressLogic
 				BiFunction<Level, Identifier, MetalPressRecipe> getRecipe, CompoundTag tag, Provider provider
 		)
 		{
-			if(tag.contains("baseRecipe", Tag.TAG_STRING))
+			if(tag.contains("baseRecipe"))
 				return new SpecialMetalPressProcess(
-						tag, Identifier.parse(tag.getString("baseRecipe")), provider
+						tag, Identifier.parse(tag.getStringOr("baseRecipe", "")), provider
 				);
 			else
 				return new MultiblockProcessInWorld<>(getRecipe, tag, provider);

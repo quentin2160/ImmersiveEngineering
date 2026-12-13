@@ -85,11 +85,11 @@ public class MachineInterfaceBlockEntity extends IEBaseBlockEntity implements IE
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		ListTag list = nbt.getList("configurations", Tag.TAG_COMPOUND);
+		ListTag list = nbt.getListOrEmpty("configurations");
 		configurations.clear();
 		for(int i = 0; i < list.size(); i++)
-			configurations.add(MachineInterfaceConfig.readFromNBT(list.getCompound(i)));
-		inputColor = DyeColor.byId(nbt.getInt("inputColor"));
+			configurations.add(MachineInterfaceConfig.readFromNBT(list.getCompoundOrEmpty(i)));
+		inputColor = DyeColor.byId(nbt.getIntOr("inputColor", 0));
 	}
 
 	@Override
@@ -106,16 +106,16 @@ public class MachineInterfaceBlockEntity extends IEBaseBlockEntity implements IE
 	{
 		if(message.contains("configuration"))
 		{
-			int idx = message.getInt("idx");
+			int idx = message.getIntOr("idx", 0);
 			if(idx >= this.configurations.size())
-				this.configurations.add(MachineInterfaceConfig.readFromNBT(message.getCompound("configuration")));
+				this.configurations.add(MachineInterfaceConfig.readFromNBT(message.getCompoundOrEmpty("configuration")));
 			else
-				this.configurations.set(idx, MachineInterfaceConfig.readFromNBT(message.getCompound("configuration")));
+				this.configurations.set(idx, MachineInterfaceConfig.readFromNBT(message.getCompoundOrEmpty("configuration")));
 		}
-		else if(message.getBoolean("delete"))
-			this.configurations.remove(message.getInt("idx"));
+		else if(message.getBooleanOr("delete", false))
+			this.configurations.remove(message.getIntOr("idx", 0));
 		else if(message.contains("inputColor"))
-			this.inputColor = DyeColor.byId(message.getInt("inputColor"));
+			this.inputColor = DyeColor.byId(message.getIntOr("inputColor", 0));
 		setChanged();
 		this.markContainingBlockForUpdate(null);
 	}
@@ -123,9 +123,9 @@ public class MachineInterfaceBlockEntity extends IEBaseBlockEntity implements IE
 	@Override
 	public InteractionResult interact(Direction side, Player player, InteractionHand hand, ItemStack heldItem, float hitX, float hitY, float hitZ)
 	{
-		if(getLevelNonnull().isClientSide)
+		if(getLevelNonnull().isClientSide())
 			ImmersiveEngineering.proxy.openTileScreen(Lib.GUIID_MachineInterface, this);
-		return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+		return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 	}
 
 	@Override
@@ -216,9 +216,9 @@ public class MachineInterfaceBlockEntity extends IEBaseBlockEntity implements IE
 		static MachineInterfaceConfig<?> readFromNBT(CompoundTag nbt)
 		{
 			return new MachineInterfaceConfig<>(
-					nbt.getInt("selectedCheck"),
-					nbt.getInt("selectedOption"),
-					DyeColor.byId(nbt.getInt("outputColor"))
+					nbt.getIntOr("selectedCheck", 0),
+					nbt.getIntOr("selectedOption", 0),
+					DyeColor.byId(nbt.getIntOr("outputColor", 0))
 			);
 		}
 

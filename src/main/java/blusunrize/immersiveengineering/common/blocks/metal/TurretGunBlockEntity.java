@@ -151,7 +151,7 @@ public class TurretGunBlockEntity extends TurretBlockEntity<TurretGunBlockEntity
 		CompoundTag tag = new CompoundTag();
 		tag.putBoolean("cycle", true);
 		PacketDistributor.sendToPlayersTrackingChunk(
-				(ServerLevel)level, new ChunkPos(worldPosition), new MessageBlockEntitySync(getBlockPos(), tag)
+				(ServerLevel)level, ChunkPos.containing(worldPosition), new MessageBlockEntitySync(getBlockPos(), tag)
 		);
 	}
 
@@ -204,7 +204,7 @@ public class TurretGunBlockEntity extends TurretBlockEntity<TurretGunBlockEntity
 		super.readCustomNBT(nbt, descPacket, provider);
 		if(!descPacket)
 		{
-			expelCasings = nbt.getBoolean("expelCasings");
+			expelCasings = nbt.getBooleanOr("expelCasings", false);
 			ContainerHelper.loadAllItems(nbt, inventory, provider);
 		}
 	}

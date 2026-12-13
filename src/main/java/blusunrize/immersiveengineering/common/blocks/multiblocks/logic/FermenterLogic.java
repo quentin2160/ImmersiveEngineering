@@ -279,8 +279,8 @@ public class FermenterLogic
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			energy.deserializeNBT(provider, nbt.get("energy"));
-			tank.readFromNBT(provider, nbt.getCompound("tank"));
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
+			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
 			processor.fromNBT(
 					nbt.get("processor"),
 					(getRecipe, data, p) -> new MultiblockProcessInMachine<>(getRecipe, data),
@@ -297,7 +297,7 @@ public class FermenterLogic
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			active = nbt.getBoolean("active");
+			active = nbt.getBooleanOr("active", false);
 		}
 
 		@Override

@@ -179,11 +179,11 @@ public class HammerItem extends IEBaseItem
 		List<Identifier> result = new ArrayList<>();
 		for(int i = 0; i < data.size(); ++i)
 		{
-			String listEntry = data.getString(i);
+			String listEntry = data.getStringOr(i, "");
 			Identifier asRL = Identifier.tryParse(listEntry);
 			if(asRL==null||MultiblockHandler.getByUniqueName(asRL)==null)
 			{
-				if(player!=null&&!player.getCommandSenderWorld().isClientSide)
+				if(player!=null&&!player.getCommandSenderWorld().isClientSide())
 					player.sendSystemMessage(Component.literal("Invalid "+prefix+" entry: "+listEntry));
 				return null;
 			}
@@ -245,7 +245,7 @@ public class HammerItem extends IEBaseItem
 	@Override
 	public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity entity, InteractionHand hand)
 	{
-		if(!player.level().isClientSide&&RotationUtil.rotateEntity(entity, player))
+		if(!player.level().isClientSide()&&RotationUtil.rotateEntity(entity, player))
 			return InteractionResult.SUCCESS;
 		else
 			return InteractionResult.PASS;

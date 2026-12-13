@@ -109,7 +109,7 @@ public class ChemthrowerItem extends UpgradeableToolItem implements IAdvancedFlu
 		ItemStack stack = player.getItemInHand(hand);
 		if(player.isShiftKeyDown())
 		{
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 				setIgniteEnable(stack, !isIgniteEnable(stack));
 		}
 		else
@@ -153,7 +153,7 @@ public class ChemthrowerItem extends UpgradeableToolItem implements IAdvancedFlu
 						player.setDeltaMovement(player.getDeltaMovement().subtract(vecDir.scale(0.0025*range)));
 					if(ignite)
 						chem.igniteForSeconds(10);
-					if(!player.level().isClientSide)
+					if(!player.level().isClientSide())
 						player.level().addFreshEntity(chem);
 				}
 				if(remainingUseDuration%4==0)

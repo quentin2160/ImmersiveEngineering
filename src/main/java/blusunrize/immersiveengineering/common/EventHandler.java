@@ -119,7 +119,7 @@ public class EventHandler
 		if(event.getTarget() instanceof AbstractMinecart cart&&stack.getItem() instanceof IShaderItem shaderItem)
 		{
 			final ShaderWrapper wrapper = cart.getData(IEDataAttachments.MINECART_SHADER);
-			if(wrapper!=null&&!event.getLevel().isClientSide)
+			if(wrapper!=null&&!event.getLevel().isClientSide())
 			{
 				wrapper.setShader(shaderItem.getShaderName());
 				PacketDistributor.sendToPlayersTrackingEntity(cart, new MessageMinecartShaderSync(cart.getId(), Optional.ofNullable(wrapper.getShader())));
@@ -192,7 +192,7 @@ public class EventHandler
 	public void onWorldTick(LevelTickEvent.Pre event)
 	{
 		final var level = event.getLevel();
-		if(level.isClientSide)
+		if(level.isClientSide())
 			return;
 		GlobalWireNetwork.getNetwork(level).update(level);
 
@@ -434,7 +434,7 @@ public class EventHandler
 	@SubscribeEvent
 	public void onBlockRightclick(RightClickBlock event)
 	{
-		if(event.getLevel().isClientSide)
+		if(event.getLevel().isClientSide())
 			return;
 		BlockPos pos = event.getPos();
 		BlockState state = event.getLevel().getBlockState(pos);

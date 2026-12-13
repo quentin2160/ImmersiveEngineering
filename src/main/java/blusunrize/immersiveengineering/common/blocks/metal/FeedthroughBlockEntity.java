@@ -92,12 +92,12 @@ public class FeedthroughBlockEntity extends ImmersiveConnectableBlockEntity impl
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		reference = WireType.getValue(nbt.getString(WIRE));
-		offset = nbt.getInt(OFFSET);
+		reference = WireType.getValue(nbt.getStringOr(WIRE, ""));
+		offset = nbt.getIntOr(OFFSET, 0);
 		HolderGetter<Block> lookup = this.level != null ?
 				this.level.holderLookup(Registries.BLOCK) :
 				BuiltInRegistries.BLOCK.asLookup();
-		stateForMiddle = NbtUtils.readBlockState(lookup, nbt.getCompound(MIDDLE_STATE));
+		stateForMiddle = NbtUtils.readBlockState(lookup, nbt.getCompoundOrEmpty(MIDDLE_STATE));
 	}
 
 	@Override
@@ -238,9 +238,9 @@ public class FeedthroughBlockEntity extends ImmersiveConnectableBlockEntity impl
 	@Override
 	public ConnectionPoint getTargetedPoint(TargetingInfo info, Vec3i offset)
 	{
-		if(offset.equals(getFacing().getNormal()))
+		if(offset.equals(getFacing().getUnitVec3i()))
 			return getPositivePoint();
-		else if(offset.equals(getFacing().getOpposite().getNormal()))
+		else if(offset.equals(getFacing().getOpposite().getUnitVec3i()))
 			return getNegativePoint();
 		else
 			return null;

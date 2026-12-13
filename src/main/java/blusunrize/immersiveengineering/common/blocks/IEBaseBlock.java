@@ -158,7 +158,7 @@ public class IEBaseBlock extends Block implements IIEBlock, SimpleWaterloggedBlo
 	@SuppressWarnings("deprecation")
 	public boolean triggerEvent(BlockState state, Level worldIn, BlockPos pos, int eventID, int eventParam)
 	{
-		if(worldIn.isClientSide&&eventID==255)
+		if(worldIn.isClientSide()&&eventID==255)
 		{
 			worldIn.sendBlockUpdated(pos, state, state, 3);
 			return true;

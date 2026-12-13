@@ -256,13 +256,13 @@ public class RefineryLogic
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			energy.deserializeNBT(provider, nbt.get("energy"));
-			tanks.readNBT(provider, nbt.getCompound("tanks"));
+			tanks.readNBT(provider, nbt.getCompoundOrEmpty("tanks"));
 			processor.fromNBT(
 					nbt.get("processor"),
 					(getRecipe, data, p) -> new MultiblockProcessInMachine<>(getRecipe, data),
 					provider
 			);
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
 		}
 
 		@Override
@@ -274,7 +274,7 @@ public class RefineryLogic
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			active = nbt.getBoolean("active");
+			active = nbt.getBooleanOr("active", false);
 		}
 
 		@Override
@@ -316,9 +316,9 @@ public class RefineryLogic
 
 		public void readNBT(Provider provider, CompoundTag tag)
 		{
-			leftInput.readFromNBT(provider, tag.getCompound("leftIn"));
-			rightInput.readFromNBT(provider, tag.getCompound("rightIn"));
-			output.readFromNBT(provider, tag.getCompound("out"));
+			leftInput.readFromNBT(provider, tag.getCompoundOrEmpty("leftIn"));
+			rightInput.readFromNBT(provider, tag.getCompoundOrEmpty("rightIn"));
+			output.readFromNBT(provider, tag.getCompoundOrEmpty("out"));
 		}
 	}
 }

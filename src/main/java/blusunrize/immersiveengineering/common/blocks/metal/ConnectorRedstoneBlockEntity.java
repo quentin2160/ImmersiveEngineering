@@ -104,7 +104,7 @@ public class ConnectorRedstoneBlockEntity extends ImmersiveConnectableBlockEntit
 	@Override
 	public void onChange(ConnectionPoint cp, RedstoneNetworkHandler handler)
 	{
-		if(!level.isClientSide&&SafeChunkUtils.isChunkSafe(level, worldPosition))
+		if(!level.isClientSide()&&SafeChunkUtils.isChunkSafe(level, worldPosition))
 		{
 			output = handler.getValue(redstoneChannel.getId());
 			if(!isRemoved()&&isRSOutput())
@@ -160,7 +160,7 @@ public class ConnectorRedstoneBlockEntity extends ImmersiveConnectableBlockEntit
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(level.isClientSide)
+		if(level.isClientSide())
 			ImmersiveEngineering.proxy.openTileScreen(Lib.GUIID_RedstoneConnector, this);
 		return InteractionResult.SUCCESS;
 	}
@@ -209,9 +209,9 @@ public class ConnectorRedstoneBlockEntity extends ImmersiveConnectableBlockEntit
 	public void receiveMessageFromClient(CompoundTag message)
 	{
 		if(message.contains("ioMode"))
-			ioMode = IOSideConfig.VALUES[message.getInt("ioMode")];
+			ioMode = IOSideConfig.VALUES[message.getIntOr("ioMode", 0)];
 		if(message.contains("redstoneChannel"))
-			redstoneChannel = DyeColor.byId(message.getInt("redstoneChannel"));
+			redstoneChannel = DyeColor.byId(message.getIntOr("redstoneChannel", 0));
 		updateAfterConfigure();
 	}
 
@@ -228,9 +228,9 @@ public class ConnectorRedstoneBlockEntity extends ImmersiveConnectableBlockEntit
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		ioMode = IOSideConfig.VALUES[nbt.getInt("ioMode")];
-		redstoneChannel = DyeColor.byId(nbt.getInt("redstoneChannel"));
-		output = nbt.getInt("output");
+		ioMode = IOSideConfig.VALUES[nbt.getIntOr("ioMode", 0)];
+		redstoneChannel = DyeColor.byId(nbt.getIntOr("redstoneChannel", 0));
+		output = nbt.getIntOr("output", 0);
 	}
 
 	@Override

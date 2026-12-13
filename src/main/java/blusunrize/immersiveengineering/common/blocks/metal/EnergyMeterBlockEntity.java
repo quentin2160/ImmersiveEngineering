@@ -86,7 +86,7 @@ public class EnergyMeterBlockEntity extends ImmersiveConnectableBlockEntity impl
 		if(transfer > 0)
 			transferred = Utils.formatDouble(transfer, "0.###");
 		ChatUtils.sendServerNoSpamMessages(player, Component.translatable(Lib.CHAT_INFO+"energyTransfered", packets, transferred));
-		return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+		return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 	}
 
 	@Override

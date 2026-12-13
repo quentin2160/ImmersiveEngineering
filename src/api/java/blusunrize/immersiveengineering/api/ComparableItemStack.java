@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.api;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
@@ -84,7 +85,7 @@ public class ComparableItemStack
 
 	public CompoundTag writeToNBT(HolderLookup.Provider provider, CompoundTag nbt)
 	{
-		nbt.put("stack", stack.save(provider));
+		nbt.put("stack", NbtCompat.save(stack, provider));
 		nbt.putBoolean("useNBT", compareComponents);
 		return nbt;
 	}
@@ -92,9 +93,9 @@ public class ComparableItemStack
 	public static ComparableItemStack readFromNBT(HolderLookup.Provider provider, CompoundTag nbt)
 	{
 		ComparableItemStack comp = new ComparableItemStack(
-				ItemStack.parse(provider, nbt.getCompound("stack")).orElseThrow(), false
+				NbtCompat.parseStack(provider, nbt.getCompoundOrEmpty("stack")).orElseThrow(), false
 		);
-		comp.compareComponents = nbt.getBoolean("useNBT");
+		comp.compareComponents = nbt.getBooleanOr("useNBT", false);
 		return comp;
 	}
 }

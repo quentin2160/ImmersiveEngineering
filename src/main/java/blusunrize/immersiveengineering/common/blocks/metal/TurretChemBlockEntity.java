@@ -95,7 +95,7 @@ public class TurretChemBlockEntity extends TurretBlockEntity<TurretChemBlockEnti
 
 				float scatter = isGas?.15f: .05f;
 				float range = isGas?.5f: 1f;
-//				if(getUpgrades(stack).getBoolean("focus"))
+//				if(getUpgrades(stack).getBooleanOr("focus", false))
 //				{
 //					range += .25f;
 //					scatter -= .025f;
@@ -113,7 +113,7 @@ public class TurretChemBlockEntity extends TurretBlockEntity<TurretChemBlockEnti
 					chem.setDeltaMovement(vecDir.scale(range));
 					if(ignite)
 						chem.igniteForSeconds(10);
-					if(!level.isClientSide)
+					if(!level.isClientSide())
 						level.addFreshEntity(chem);
 				}
 				if(tick%4==0)
@@ -133,8 +133,8 @@ public class TurretChemBlockEntity extends TurretBlockEntity<TurretChemBlockEnti
 		super.readCustomNBT(nbt, descPacket, provider);
 		if(!descPacket)
 		{
-			tank.readFromNBT(provider, nbt.getCompound("tank"));
-			ignite = nbt.getBoolean("ignite");
+			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			ignite = nbt.getBooleanOr("ignite", false);
 		}
 	}
 

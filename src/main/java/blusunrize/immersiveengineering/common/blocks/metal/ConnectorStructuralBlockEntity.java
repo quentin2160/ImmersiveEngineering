@@ -55,7 +55,7 @@ public class ConnectorStructuralBlockEntity extends ImmersiveConnectableBlockEnt
 	@Override
 	public boolean hammerUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			rotation += player.isShiftKeyDown()?-22.5f: 22.5f;
 			rotation %= 360;
@@ -76,8 +76,8 @@ public class ConnectorStructuralBlockEntity extends ImmersiveConnectableBlockEnt
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		rotation = nbt.getFloat("rotation");
-		if(level!=null&&level.isClientSide)
+		rotation = nbt.getFloatOr("rotation", 0);
+		if(level!=null&&level.isClientSide())
 			this.markContainingBlockForUpdate(null);
 	}
 

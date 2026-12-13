@@ -27,7 +27,7 @@ import javax.annotation.Nullable;
  */
 public class BlastFurnaceRecipe extends IESerializableRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<BlastFurnaceRecipe>> SERIALIZER;
+	public static IERecipeSerializer.Holder<BlastFurnaceRecipe> SERIALIZER;
 	public static final CachedRecipeList<BlastFurnaceRecipe> RECIPES = new CachedRecipeList<>(IERecipeTypes.BLAST_FURNACE);
 
 	public final IngredientWithSize input;

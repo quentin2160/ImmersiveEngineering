@@ -112,7 +112,7 @@ public class IEWorldGen
 	@SubscribeEvent
 	public static void chunkDataSave(ChunkDataEvent.Save event)
 	{
-		CompoundTag levelTag = event.getData().getCompound("Level");
+		CompoundTag levelTag = event.getData().getCompoundOrEmpty("Level");
 		CompoundTag nbt = new CompoundTag();
 		levelTag.put("ImmersiveEngineering", nbt);
 		nbt.putBoolean(IEServerConfig.ORES.retrogen_key.get(), true);
@@ -126,7 +126,7 @@ public class IEWorldGen
 		LevelAccessor world = event.getLevel();
 		if(event.getChunk().getPersistedStatus()!=ChunkStatus.FULL||!(world instanceof Level))
 			return;
-		if(event.getData().getCompound("ImmersiveEngineering").contains(IEServerConfig.ORES.retrogen_key.get()))
+		if(event.getData().getCompoundOrEmpty("ImmersiveEngineering").contains(IEServerConfig.ORES.retrogen_key.get()))
 			return;
 		if(IEServerConfig.ORES.retrogen_log_flagChunk.get())
 			IELogger.info("Chunk "+event.getChunk().getPos()+" has been flagged for Ore RetroGeneration by IE.");

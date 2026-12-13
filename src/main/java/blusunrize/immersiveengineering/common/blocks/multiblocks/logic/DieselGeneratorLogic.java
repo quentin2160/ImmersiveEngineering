@@ -240,9 +240,9 @@ public class DieselGeneratorLogic
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			tank.readFromNBT(provider, nbt.getCompound("tank0"));
-			active = nbt.getBoolean("active");
-			consumeTick = nbt.getInt("consumeTick");
+			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank0"));
+			active = nbt.getBooleanOr("active", false);
+			consumeTick = nbt.getIntOr("consumeTick", 0);
 		}
 
 		@Override
@@ -255,7 +255,7 @@ public class DieselGeneratorLogic
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
 			final boolean oldActive = active;
-			active = nbt.getBoolean("active");
+			active = nbt.getBooleanOr("active", false);
 			if(active&&!oldActive)
 				animation_fanFadeIn = 80;
 			else if(!active&&oldActive)

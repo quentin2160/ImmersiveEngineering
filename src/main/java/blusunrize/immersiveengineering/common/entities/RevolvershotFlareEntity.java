@@ -55,7 +55,7 @@ public class RevolvershotFlareEntity extends RevolvershotEntity
 	public void tick()
 	{
 		super.tick();
-		if(level().isClientSide)
+		if(level().isClientSide())
 		{
 			var color = getColour();
 			level().addParticle(new DustParticleOptions(color.toVector3f(), 1), getX(), getY(), getZ(), 0, 0, 0);
@@ -87,7 +87,7 @@ public class RevolvershotFlareEntity extends RevolvershotEntity
 	{
 		if(tickCount <= 40)
 		{
-			if(!this.level().isClientSide)
+			if(!this.level().isClientSide())
 				if(mop instanceof EntityHitResult)
 				{
 					Entity hit = ((EntityHitResult)mop).getEntity();

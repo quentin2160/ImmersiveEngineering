@@ -115,7 +115,7 @@ public class ThermoelectricGenBlockEntity extends IEBaseBlockEntity implements I
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		this.energyOutput = nbt.getInt("enegyOutput");
+		this.energyOutput = nbt.getIntOr("enegyOutput", 0);
 	}
 
 	@Override

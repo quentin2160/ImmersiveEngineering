@@ -348,14 +348,14 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		int[] sideConfigArray = nbt.getIntArray("sideConfig");
+		int[] sideConfigArray = nbt.getIntArray("sideConfig").orElse(new int[0]);
 		for(Direction d : DirectionUtils.VALUES)
 			sideConfig.put(d, IOSideConfig.VALUES[sideConfigArray[d.ordinal()]]);
-		if(nbt.contains("placeCobble", Tag.TAG_BYTE))
-			placeCobble = nbt.getBoolean("placeCobble");
-		tank.readFromNBT(provider, nbt.getCompound("tank"));
+		if(nbt.contains("placeCobble"))
+			placeCobble = nbt.getBooleanOr("placeCobble", false);
+		tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
 		EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
-		redstoneControlInverted = nbt.getBoolean("redstoneInverted");
+		redstoneControlInverted = nbt.getBooleanOr("redstoneInverted", false);
 		if(descPacket)
 			this.markContainingBlockForUpdate(null);
 	}
@@ -416,13 +416,10 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 				return master.screwdriverUseSide(side, player, hand, hitVec);
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			redstoneControlInverted = !redstoneControlInverted;
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")),
-					true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")));
 			setChanged();
 			this.markContainingBlockForUpdate(null);
 		}

@@ -82,7 +82,7 @@ public class ModWorkbenchContainer extends IEBaseContainerOld<ModWorkbenchBlockE
 			// "empty" tool to the client, so if the slots use the tool inventory the behavior become highly dependent
 			// on slot update order
 			Slot[] slots = upgradeableTool.getWorkbenchSlots(
-					this, tool, world, () -> inventoryPlayer.player, world.isClientSide?clientInventory: toolInv
+					this, tool, world, () -> inventoryPlayer.player, world.isClientSide()?clientInventory: toolInv
 			);
 			if(slots!=null)
 				for(Slot s : slots)
@@ -222,7 +222,7 @@ public class ModWorkbenchContainer extends IEBaseContainerOld<ModWorkbenchBlockE
 	{
 		super.clicked(id, dragType, clickType, player);
 		tile.markContainingBlockForUpdate(null);
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 			broadcastChanges();
 	}
 

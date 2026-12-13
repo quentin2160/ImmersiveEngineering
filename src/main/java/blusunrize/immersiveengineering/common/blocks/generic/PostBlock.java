@@ -84,7 +84,7 @@ public class PostBlock extends IEBaseBlock implements IPostBlock, IModelOffsetPr
 				{
 					BlockPos armPos = armStart.relative(d);
 					BlockState armState = world.getBlockState(armPos);
-					if(armState.getBlock()==this&&armState.getValue(HORIZONTAL_OFFSET).getOffset().equals(d.getNormal()))
+					if(armState.getBlock()==this&&armState.getValue(HORIZONTAL_OFFSET).getOffset().equals(d.getUnitVec3i()))
 						world.removeBlock(armPos, false);
 				}
 				for(int i = 0; i <= highestBlock; ++i)
@@ -139,7 +139,7 @@ public class PostBlock extends IEBaseBlock implements IPostBlock, IModelOffsetPr
 			return false;
 		BlockState armState = world.getBlockState(center.relative(side));
 		return armState.getBlock()==expected&&armState.getValue(POST_SLAVE)==highest
-				&&armState.getValue(HORIZONTAL_OFFSET).getOffset().equals(side.getNormal());
+				&&armState.getValue(HORIZONTAL_OFFSET).getOffset().equals(side.getUnitVec3i());
 	}
 
 	@Override
@@ -406,10 +406,10 @@ public class PostBlock extends IEBaseBlock implements IPostBlock, IModelOffsetPr
 		{
 			return switch(this)
 					{
-						case NORTH -> Direction.NORTH.getNormal();
-						case SOUTH -> Direction.SOUTH.getNormal();
-						case EAST -> Direction.EAST.getNormal();
-						case WEST -> Direction.WEST.getNormal();
+						case NORTH -> Direction.NORTH.getUnitVec3i();
+						case SOUTH -> Direction.SOUTH.getUnitVec3i();
+						case EAST -> Direction.EAST.getUnitVec3i();
+						case WEST -> Direction.WEST.getUnitVec3i();
 						case NONE -> BlockPos.ZERO;
 					};
 		}

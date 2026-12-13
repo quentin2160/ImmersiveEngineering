@@ -255,10 +255,10 @@ public class CokeOvenLogic implements IMultiblockLogic<State>, IServerTickableCo
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			tank.readFromNBT(provider, nbt.getCompound("tank"));
-			process = nbt.getInt("process");
-			processMax = nbt.getInt("processMax");
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
+			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			process = nbt.getIntOr("process", 0);
+			processMax = nbt.getIntOr("processMax", 0);
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
 		}
 
 		@Override

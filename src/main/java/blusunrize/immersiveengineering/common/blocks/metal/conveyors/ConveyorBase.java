@@ -80,7 +80,7 @@ public abstract class ConveyorBase implements IConveyorBelt
 	@Override
 	public boolean changeConveyorDirection()
 	{
-		if(!tile.getLevel().isClientSide)
+		if(!tile.getLevel().isClientSide())
 			direction = direction==ConveyorDirection.HORIZONTAL?ConveyorDirection.UP: direction==ConveyorDirection.UP?ConveyorDirection.DOWN: ConveyorDirection.HORIZONTAL;
 		return true;
 	}
@@ -144,13 +144,13 @@ public abstract class ConveyorBase implements IConveyorBelt
 	@Override
 	public void readConveyorNBT(CompoundTag nbt)
 	{
-		direction = ConveyorDirection.values()[nbt.getInt("direction")];
-		if(nbt.contains("dyeColour", Tag.TAG_INT))
-			dyeColour = DyeColor.byId(nbt.getInt("dyeColour"));
+		direction = ConveyorDirection.values()[nbt.getIntOr("direction", 0)];
+		if(nbt.contains("dyeColour"))
+			dyeColour = DyeColor.byId(nbt.getIntOr("dyeColour", 0));
 		else
 			dyeColour = null;
-		if(nbt.contains("cover", Tag.TAG_STRING))
-			cover = BuiltInRegistries.BLOCK.get(Identifier.parse(nbt.getString("cover")));
+		if(nbt.contains("cover"))
+			cover = BuiltInRegistries.BLOCK.get(Identifier.parse(nbt.getStringOr("cover", "")));
 	}
 
 	/* ============ RENDERING ============ */
@@ -250,7 +250,7 @@ public abstract class ConveyorBase implements IConveyorBelt
 
 	public void dropCover(Player player)
 	{
-		if(tile!=null&&!tile.getLevel().isClientSide&&cover!=Blocks.AIR&&tile.getLevel().getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS))
+		if(tile!=null&&!tile.getLevel().isClientSide()&&cover!=Blocks.AIR&&tile.getLevel().getGameRules().getBooleanOr(GameRules.RULE_DOBLOCKDROPS, false))
 		{
 			ItemEntity entityitem = player.drop(new ItemStack(cover), false);
 			if(entityitem!=null)

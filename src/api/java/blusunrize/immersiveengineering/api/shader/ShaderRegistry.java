@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.api.shader;
 
+import blusunrize.immersiveengineering.api.utils.IngredientUtils;
+
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
@@ -108,7 +110,7 @@ public class ShaderRegistry
 		return shaderRegistry.get(name)
 				.setCrateLoot(loot)
 				.setBagLoot(bags)
-				.setReplicationCost(() -> new IngredientWithSize(Ingredient.of(defaultReplicationCost), 10-rarityWeightMap.get(rarity)));
+				.setReplicationCost(() -> new IngredientWithSize(IngredientUtils.of(defaultReplicationCost), 10-rarityWeightMap.get(rarity)));
 	}
 
 	public static <T extends ShaderCase> T registerShaderCase(Identifier name, T shader, Rarity rarity)

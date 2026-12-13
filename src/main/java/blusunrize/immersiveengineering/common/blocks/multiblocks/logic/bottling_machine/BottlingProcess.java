@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.bottling_machine;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
@@ -64,14 +65,14 @@ public class BottlingProcess extends MultiblockProcessInWorld<BottlingMachineRec
 			State state
 	)
 	{
-		super(nbt.getBoolean("isFilling")?($, $1) -> DUMMY_RECIPE.value(): getRecipe, nbt, provider);
+		super(nbt.getBooleanOr("isFilling", false)?($, $1) -> DUMMY_RECIPE.value(): getRecipe, nbt, provider);
 		this.tank = state.tank;
 		this.allowPartialFill = () -> state.allowPartialFill;
-		this.isFilling = nbt.getBoolean("isFilling");
-		final ListTag filledNBT = nbt.getList("filledContainer", CompoundTag.TAG_COMPOUND);
+		this.isFilling = nbt.getBooleanOr("isFilling", false);
+		final ListTag filledNBT = nbt.getListOrEmpty("filledContainer");
 		this.filledContainer = new ArrayList<>();
 		for(int i = 0; i < filledNBT.size(); i++)
-			this.filledContainer.add(ItemStack.parseOptional(provider, filledNBT.getCompound(i)));
+			this.filledContainer.add(NbtCompat.parseOptionalStack(provider, filledNBT.getCompoundOrEmpty(i)));
 	}
 
 	public BottlingProcess(RecipeHolder<BottlingMachineRecipe> recipe, NonNullList<ItemStack> inputItem, State state)
@@ -96,7 +97,7 @@ public class BottlingProcess extends MultiblockProcessInWorld<BottlingMachineRec
 	public static InWorldProcessLoader<BottlingMachineRecipe> loader(State state)
 	{
 		return (getRecipe, tag, provider) -> {
-			if(tag.getBoolean("isFilling"))
+			if(tag.getBooleanOr("isFilling", false))
 				return new BottlingProcess((level, resourceLocation) -> DUMMY_RECIPE.value(), provider, tag, state);
 			return new BottlingProcess(getRecipe, provider, tag, state);
 		};
@@ -154,7 +155,7 @@ public class BottlingProcess extends MultiblockProcessInWorld<BottlingMachineRec
 		nbt.putBoolean("isFilling", isFilling);
 		final ListTag filledNBT = new ListTag();
 		for(ItemStack stack : this.filledContainer)
-			filledNBT.add(stack.saveOptional(provider));
+			filledNBT.add(NbtCompat.saveOptional(stack, provider));
 		nbt.put("filledContainer", filledNBT);
 	}
 }

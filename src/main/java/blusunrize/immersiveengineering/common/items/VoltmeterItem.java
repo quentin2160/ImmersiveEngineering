@@ -91,7 +91,7 @@ public class VoltmeterItem extends IEBaseItem
 		}
 		if(player!=null&&player.isShiftKeyDown())
 		{
-			if(level.isClientSide)
+			if(level.isClientSide())
 				return InteractionResult.SUCCESS;
 			// either measure loss
 			if(!measureLoss(level, pos, player, context))

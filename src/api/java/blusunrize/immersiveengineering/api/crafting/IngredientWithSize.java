@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
+import blusunrize.immersiveengineering.api.utils.IngredientUtils;
+
 public class IngredientWithSize implements Predicate<ItemStack>
 {
 	private static final Codec<IngredientWithSize> COUNT_CODEC = RecordCodecBuilder.create(inst -> inst.group(
@@ -66,7 +68,7 @@ public class IngredientWithSize implements Predicate<ItemStack>
 
 	public IngredientWithSize(TagKey<Item> basePredicate, int count)
 	{
-		this(Ingredient.of(basePredicate), count);
+		this(IngredientUtils.of(basePredicate), count);
 	}
 
 	public IngredientWithSize(TagKey<Item> basePredicate)
@@ -85,11 +87,7 @@ public class IngredientWithSize implements Predicate<ItemStack>
 	@Nonnull
 	public ItemStack[] getMatchingStacks()
 	{
-		ItemStack[] baseStacks = basePredicate.getItems();
-		ItemStack[] ret = new ItemStack[baseStacks.length];
-		for(int i = 0; i < baseStacks.length; ++i)
-			ret[i] = baseStacks[i].copyWithCount(this.count);
-		return ret;
+		return basePredicate.items().map(h -> new ItemStack(h, this.count)).toArray(ItemStack[]::new);
 	}
 
 	@Nonnull
@@ -126,7 +124,7 @@ public class IngredientWithSize implements Predicate<ItemStack>
 
 	public static IngredientWithSize of(ItemStack stack)
 	{
-		return new IngredientWithSize(Ingredient.of(stack), stack.getCount());
+		return new IngredientWithSize(IngredientUtils.of(stack), stack.getCount());
 	}
 
 	public ItemStack getRandomizedExampleStack(int rand)

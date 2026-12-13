@@ -68,7 +68,7 @@ public class MaintenanceKitContainer extends ItemContainer
 			wasUsed = true;
 			IItemHandler toolInv = Objects.requireNonNull(tool.getCapability(ItemHandler.ITEM));
 			Slot[] slots = upgradeableTool.getWorkbenchSlots(
-					this, tool, world, () -> player, world.isClientSide?clientInventory: toolInv
+					this, tool, world, () -> player, world.isClientSide()?clientInventory: toolInv
 			);
 			if(slots!=null)
 				for(Slot s : slots)

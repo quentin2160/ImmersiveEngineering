@@ -156,14 +156,14 @@ public class BlueprintShelfBlockEntity extends IEBaseBlockEntity implements IIEI
 				player.spawnAtLocation(stackInSlot, 0);
 			this.inventory.set(targetedSlot, ItemStack.EMPTY);
 			this.setState(state.setValue(BlueprintShelfBlock.BLUEPRINT_SLOT_FILLED[targetedSlot], false));
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		else if(isStackValid(targetedSlot, heldItem))
 		{
 			this.inventory.set(targetedSlot, heldItem.copyWithCount(1));
 			heldItem.shrink(1);
 			this.setState(state.setValue(BlueprintShelfBlock.BLUEPRINT_SLOT_FILLED[targetedSlot], true));
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		return InteractionResult.FAIL;
 	}

@@ -31,7 +31,7 @@ import java.util.stream.Stream;
 
 public class ClocheRecipe extends IESerializableRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<ClocheRecipe>> SERIALIZER;
+	public static IERecipeSerializer.Holder<ClocheRecipe> SERIALIZER;
 
 	public final List<StackWithChance> outputs;
 	public final Ingredient seed;

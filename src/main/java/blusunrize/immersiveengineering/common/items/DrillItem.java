@@ -35,7 +35,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -189,9 +189,7 @@ public class DrillItem extends DieselToolItem
 		{
 			boolean mode = !isSingleBlockMode(stack);
 			stack.set(DRILL_SINGLEBLOCK, mode);
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"drill_mode."+(mode?"single": "multi")), true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"drill_mode."+(mode?"single": "multi")));
 			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.PASS;
@@ -276,7 +274,7 @@ public class DrillItem extends DieselToolItem
 	}
 
 	@Override
-	public Tier getHarvestLevel(ItemStack stack, @Nullable Player player)
+	public ToolMaterial getHarvestLevel(ItemStack stack, @Nullable Player player)
 	{
 		ItemStack head = getHead(stack);
 		if(!head.isEmpty()&&canToolBeUsed(stack))
@@ -313,7 +311,7 @@ public class DrillItem extends DieselToolItem
 	public boolean mineBlock(ItemStack stack, Level world, BlockState centerState, BlockPos centerPos, LivingEntity entity)
 	{
 		// early exit for client
-		if(world.isClientSide||!(entity instanceof ServerPlayer player))
+		if(world.isClientSide()||!(entity instanceof ServerPlayer player))
 			return false;
 		// Damage head for center block
 		onBlockMined(centerState, world, centerPos, stack, entity);

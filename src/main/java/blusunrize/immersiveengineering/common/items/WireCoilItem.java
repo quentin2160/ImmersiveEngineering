@@ -113,12 +113,12 @@ public class WireCoilItem extends IEBaseItem implements IWireCoil
 			if(cpHere==null||!iicHere.canConnectCable(wire, cpHere, masterOffsetHere)||
 					!coil.canConnectCable(stack, tileEntity))
 			{
-				if(!world.isClientSide)
+				if(!world.isClientSide())
 					player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"wrongCable"));
 				return InteractionResult.FAIL;
 			}
 
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 			{
 				final WireLink storedLink = stack.get(IEApiDataComponents.WIRE_LINK);
 				if(storedLink==null)

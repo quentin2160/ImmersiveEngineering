@@ -141,7 +141,7 @@ public class WirecutterItem extends IEBaseItem
 			if(!(tileEntity instanceof IImmersiveConnectable))
 				return InteractionResult.PASS;
 
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 			{
 				IImmersiveConnectable nodeHere = (IImmersiveConnectable)tileEntity;
 				GlobalWireNetwork net = GlobalWireNetwork.getNetwork(world);
@@ -168,7 +168,7 @@ public class WirecutterItem extends IEBaseItem
 	public InteractionResultHolder<ItemStack> use(Level world, Player player, @Nonnull InteractionHand hand)
 	{
 		ItemStack stack = player.getItemInHand(hand);
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 		{
 			double reachDistance = player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE);
 			Connection target = WireUtils.getTargetConnection(world, player, null, reachDistance);

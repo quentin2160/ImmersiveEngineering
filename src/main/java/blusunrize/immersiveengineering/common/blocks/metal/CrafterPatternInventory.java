@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.tool.assembler.AssemblerHandler;
 import blusunrize.immersiveengineering.api.tool.assembler.RecipeQuery;
 import blusunrize.immersiveengineering.common.util.InventoryCraftingFalse;
@@ -60,10 +61,10 @@ public class CrafterPatternInventory
 		Collections.fill(this.inv, ItemStack.EMPTY);
 		for(int i = 0; i < list.size(); i++)
 		{
-			CompoundTag itemTag = list.getCompound(i);
-			int slot = itemTag.getByte("Slot")&255;
+			CompoundTag itemTag = list.getCompoundOrEmpty(i);
+			int slot = itemTag.getByteOr("Slot", (byte)0)&255;
 			if(slot < NUM_SLOTS)
-				this.inv.set(slot, ItemStack.parseOptional(provider, itemTag));
+				this.inv.set(slot, NbtCompat.parseOptionalStack(provider, itemTag));
 		}
 	}
 

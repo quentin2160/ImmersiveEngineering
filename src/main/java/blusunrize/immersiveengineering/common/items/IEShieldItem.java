@@ -96,7 +96,7 @@ public class IEShieldItem extends UpgradeableToolItem
 	public void inventoryTick(ItemStack stack, Level world, Entity ent, int slot, boolean inHand)
 	{
 		super.inventoryTick(stack, world, ent, slot, inHand);
-		if(world.isClientSide)
+		if(world.isClientSide())
 			return;
 
 		if(ent instanceof LivingEntity)

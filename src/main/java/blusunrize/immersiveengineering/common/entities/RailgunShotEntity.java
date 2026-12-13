@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler.IRailgunProjectile;
 import blusunrize.immersiveengineering.common.config.IEServerConfig;
@@ -110,7 +111,7 @@ public class RailgunShotEntity extends IEProjectileEntity
 	@Override
 	public void baseTick()
 	{
-		if(this.getAmmo().isEmpty()&&this.level().isClientSide)
+		if(this.getAmmo().isEmpty()&&this.level().isClientSide())
 			this.ammo = getAmmoSynced();
 		super.baseTick();
 	}
@@ -118,7 +119,7 @@ public class RailgunShotEntity extends IEProjectileEntity
 	@Override
 	protected void onHitEntity(EntityHitResult result)
 	{
-		if(!this.level().isClientSide&&!getAmmo().isEmpty())
+		if(!this.level().isClientSide()&&!getAmmo().isEmpty())
 		{
 			IRailgunProjectile projectileProperties = getProjectileProperties();
 			if(projectileProperties!=null)
@@ -143,7 +144,7 @@ public class RailgunShotEntity extends IEProjectileEntity
 	protected void onHitBlock(BlockHitResult result)
 	{
 		super.onHitBlock(result);
-		if(!this.level().isClientSide&&!getAmmo().isEmpty())
+		if(!this.level().isClientSide()&&!getAmmo().isEmpty())
 		{
 			IRailgunProjectile projectileProperties = getProjectileProperties();
 			if(projectileProperties!=null)
@@ -170,6 +171,6 @@ public class RailgunShotEntity extends IEProjectileEntity
 	public void readAdditionalSaveData(CompoundTag nbt)
 	{
 		super.readAdditionalSaveData(nbt);
-		this.ammo = ItemStack.parseOptional(level().registryAccess(), nbt.getCompound("ammo"));
+		this.ammo = NbtCompat.parseOptionalStack(level().registryAccess(), nbt.getCompoundOrEmpty("ammo"));
 	}
 }

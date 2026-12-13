@@ -195,7 +195,7 @@ public class Utils
 		return s.substring(0, 1).toUpperCase(Locale.ENGLISH)+s.substring(1).toLowerCase(Locale.ENGLISH);
 	}
 
-	public static String getHarvestLevelName(Tier lvl)
+	public static String getHarvestLevelName(ToolMaterial lvl)
 	{
 		// TODO this is terrible
 		if(lvl instanceof Tiers named)
@@ -547,7 +547,7 @@ public class Utils
 					((LiquidBlockContainer)blockstate.getBlock()).placeLiquid(worldIn, posIn, blockstate, ((FlowingFluid)fluid).getSource(false));
 				else
 				{
-					if(!worldIn.isClientSide&&(flag||flag1)&&!blockstate.liquid())
+					if(!worldIn.isClientSide()&&(flag||flag1)&&!blockstate.liquid())
 						worldIn.destroyBlock(posIn, true);
 
 					worldIn.setBlock(posIn, fluid.defaultFluidState().createLegacyBlock(), 11);

@@ -62,7 +62,7 @@ public class CrateMenu extends AbstractContainerMenu implements IScreenMessageRe
 	{
 		if(container instanceof WoodenCrateBlockEntity crate)
 		{
-			crate.setCustomName(Component.literal(nbt.getString("name")));
+			crate.setCustomName(Component.literal(nbt.getStringOr("name", "")));
 			crate.doGraphicalUpdates();
 		}
 	}

@@ -375,12 +375,12 @@ public class Villages
 		public static void onTrade(TradeWithVillagerEvent ev)
 		{
 			AbstractVillager villager = ev.getAbstractVillager();
-			CompoundTag randomizedOffers = villager.getPersistentData().getCompound(RerollingItemListing.RANDOMIZED_OFFERS_KEY);
+			CompoundTag randomizedOffers = villager.getPersistentData().getCompoundOrEmpty(RerollingItemListing.RANDOMIZED_OFFERS_KEY);
 			int offerIndex = villager.getOffers().indexOf(ev.getMerchantOffer());
 			String offerIndexS = String.valueOf(offerIndex);
 			if(randomizedOffers.contains(offerIndexS))
 			{
-				GenerateOffer offerFunction = RerollingItemListing.OFFER_FUNCTIONS.get(randomizedOffers.getString(offerIndexS));
+				GenerateOffer offerFunction = RerollingItemListing.OFFER_FUNCTIONS.get(randomizedOffers.getStringOr(offerIndexS, ""));
 				MerchantOffer offer = offerFunction.generateOffer(villager, ev.getEntity(), villager.getRandom());
 				offer.increaseUses();
 				villager.getOffers().set(offerIndex, offer);
@@ -490,7 +490,7 @@ public class Villages
 
 				// make note that this is a randomized trade
 				CompoundTag traderData = trader.getPersistentData();
-				CompoundTag randomizedOffers = traderData.getCompound(RANDOMIZED_OFFERS_KEY);
+				CompoundTag randomizedOffers = traderData.getCompoundOrEmpty(RANDOMIZED_OFFERS_KEY);
 				int offerIndex = villager.getOffers().size();
 				randomizedOffers.putString(String.valueOf(offerIndex), this.functionKey);
 				traderData.put(RANDOMIZED_OFFERS_KEY, randomizedOffers);
@@ -520,7 +520,7 @@ public class Villages
 			CompoundTag traderData = trader.getPersistentData();
 			List<Long> soldMaps = new ArrayList<>();
 			if(traderData.contains(TRADER_SOLD_KEY))
-				for(long l : traderData.getLongArray(TRADER_SOLD_KEY))
+				for(long l : traderData.getLongArray(TRADER_SOLD_KEY).orElse(new long[0]))
 					soldMaps.add(l);
 			// get veins in 16 chunk radius, ordered by their rarity (lowest weight first)
 			List<MineralVein> veins = ExcavatorHandler.findVeinsForVillager(world, merchantPos, SEARCH_RADIUS, soldMaps);

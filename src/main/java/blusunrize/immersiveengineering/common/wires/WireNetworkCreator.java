@@ -33,7 +33,7 @@ public class WireNetworkCreator
 	public static final Function<IAttachmentHolder, GlobalWireNetwork> CREATOR = holder -> {
 		if(holder instanceof Level level)
 			return new GlobalWireNetwork(
-					level.isClientSide, new DefaultProxyProvider(level), new WireSyncManager(level)
+					level.isClientSide(), new DefaultProxyProvider(level), new WireSyncManager(level)
 			);
 		else
 			throw new RuntimeException("Wire networks should only ever be attached to levels, got "+holder);

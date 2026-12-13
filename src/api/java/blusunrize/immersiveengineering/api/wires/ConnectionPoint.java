@@ -28,13 +28,13 @@ public record ConnectionPoint(@Nonnull BlockPos position, int index) implements 
 
 	public ConnectionPoint(CompoundTag nbt)
 	{
-		this(NbtUtils.readBlockPos(nbt, "position").orElseThrow(), nbt.getInt("index"));
+		this(nbt.read("position", BlockPos.CODEC).orElseThrow(), nbt.getIntOr("index", 0));
 	}
 
 	public CompoundTag createTag()
 	{
 		CompoundTag ret = new CompoundTag();
-		ret.put("position", NbtUtils.writeBlockPos(position));
+		ret.store("position", BlockPos.CODEC, position);
 		ret.putInt("index", index);
 		return ret;
 	}

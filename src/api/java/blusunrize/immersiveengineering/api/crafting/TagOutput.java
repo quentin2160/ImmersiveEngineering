@@ -24,7 +24,7 @@ import java.util.function.Function;
 
 public class TagOutput
 {
-	public static final TagOutput EMPTY = new TagOutput(new IngredientWithSize(Ingredient.EMPTY));
+	public static final TagOutput EMPTY = new TagOutput(ItemStack.EMPTY);
 	public static final DualCodec<RegistryFriendlyByteBuf, TagOutput> CODECS = new DualCodec<>(
 			Codec.either(IngredientWithSize.CODEC, IECodecs.ITEM_STACK_COUNT_OPTIONAL).xmap(TagOutput::new, out -> out.rawData),
 			ItemStack.OPTIONAL_STREAM_CODEC.map(TagOutput::new, TagOutput::get)

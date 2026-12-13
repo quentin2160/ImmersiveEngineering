@@ -146,10 +146,10 @@ public class FurnaceHandler<R extends IESerializableRecipe>
 	{
 		if(!(nbt instanceof CompoundTag compound))
 			return;
-		process = compound.getInt("process");
-		processMax = compound.getInt("processMax");
-		burnTime = compound.getInt("burnTime");
-		lastBurnTime = compound.getInt("lastBurnTime");
+		process = compound.getIntOr("process", 0);
+		processMax = compound.getIntOr("processMax", 0);
+		burnTime = compound.getIntOr("burnTime", 0);
+		lastBurnTime = compound.getIntOr("lastBurnTime", 0);
 	}
 
 	private boolean isAnyInputEmpty(IItemHandler inv)

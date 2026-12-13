@@ -99,12 +99,12 @@ public abstract class MultiblockBEHelperCommon<State extends IMultiblockState> i
 		for(final ComponentInstance<?> component : helper.getComponentInstances())
 		{
 			final InteractionResult componentResult = component.click(
-					getPositionInMB(), player, hand, hit, player.level().isClientSide
+					getPositionInMB(), player, hand, hit, player.level().isClientSide()
 			);
 			if(componentResult!=InteractionResult.TRY_WITH_EMPTY_HAND)
 				return componentResult;
 		}
-		return multiblock.logic().click(ctx, getPositionInMB(), player, hand, hit, player.level().isClientSide);
+		return multiblock.logic().click(ctx, getPositionInMB(), player, hand, hit, player.level().isClientSide());
 	}
 
 	@Override

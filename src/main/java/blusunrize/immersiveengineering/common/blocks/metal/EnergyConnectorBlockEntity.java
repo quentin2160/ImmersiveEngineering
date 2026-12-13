@@ -185,9 +185,9 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		CompoundTag toMachine = nbt.getCompound("toMachine");
+		CompoundTag toMachine = nbt.getCompoundOrEmpty("toMachine");
 		EnergyHelper.deserializeFrom(storageToMachine, toMachine, provider);
-		CompoundTag toNet = nbt.getCompound("toNet");
+		CompoundTag toNet = nbt.getCompoundOrEmpty("toNet");
 		EnergyHelper.deserializeFrom(storageToNet, toNet, provider);
 	}
 
@@ -195,7 +195,7 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 	public Vec3 getConnectionOffset(ConnectionPoint here, ConnectionPoint other, WireType type)
 	{
 		Direction side = getFacing().getOpposite();
-		double lengthFromHalf = LENGTH.getFloat(Pair.of(voltage, relay))-type.getRenderDiameter()/2-.5;
+		double lengthFromHalf = LENGTH.getFloatOr(Pair.of(voltage, relay), 0)-type.getRenderDiameter()/2-.5;
 		return new Vec3(.5+lengthFromHalf*side.getStepX(),
 				.5+lengthFromHalf*side.getStepY(),
 				.5+lengthFromHalf*side.getStepZ());
@@ -261,7 +261,7 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 	@Override
 	public VoxelShape getBlockBounds(@Nullable CollisionContext ctx)
 	{
-		float length = LENGTH.getFloat(Pair.of(voltage, relay));
+		float length = LENGTH.getFloatOr(Pair.of(voltage, relay), 0);
 		return getConnectorBounds(getFacing(), length);
 	}
 
@@ -313,7 +313,7 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 		@Override
 		public int receiveEnergy(int maxReceive, boolean simulate)
 		{
-			if(level.isClientSide||relay)
+			if(level.isClientSide()||relay)
 				return 0;
 			maxReceive = Math.min(getMaxInput()-currentTickToNet, maxReceive);
 			if(maxReceive <= 0)

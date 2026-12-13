@@ -106,8 +106,8 @@ public class FakeLightBlock extends IEEntityBlock<FakeLightBlockEntity>
 		@Override
 		public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 		{
-			if(nbt.contains("floodlightCoords", Tag.TAG_COMPOUND))
-				floodlightCoords = NbtUtils.readBlockPos(nbt, "floodlightCoords").orElseThrow();
+			if(nbt.contains("floodlightCoords"))
+				floodlightCoords = nbt.read("floodlightCoords", BlockPos.CODEC).orElseThrow();
 			else
 				floodlightCoords = null;
 		}
@@ -116,7 +116,7 @@ public class FakeLightBlock extends IEEntityBlock<FakeLightBlockEntity>
 		public void writeCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 		{
 			if(floodlightCoords!=null)
-				nbt.put("floodlightCoords", NbtUtils.writeBlockPos(floodlightCoords));
+				nbt.store("floodlightCoords", BlockPos.CODEC, floodlightCoords);
 		}
 
 		public void setFloodlightCoords(BlockPos pos)

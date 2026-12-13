@@ -118,7 +118,7 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 				target = (LivingEntity)targets.get(randomTarget);
 				if(target!=null)
 				{
-					if(!level.isClientSide)
+					if(!level.isClientSide())
 					{
 						energyDrain = IEServerConfig.MACHINES.teslacoil_consumption_active.get();
 						if(lowPower)
@@ -240,7 +240,7 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 		CompoundTag tag = new CompoundTag();
 		tag.putInt("targetEntity", target.getId());
 		PacketDistributor.sendToPlayersTrackingChunk(
-				(ServerLevel)level, new ChunkPos(worldPosition), new MessageBlockEntitySync(getBlockPos(), tag)
+				(ServerLevel)level, ChunkPos.containing(worldPosition), new MessageBlockEntitySync(getBlockPos(), tag)
 		);
 	}
 
@@ -251,16 +251,16 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 		tag.putDouble("tV", tV);
 		tag.putDouble("tH", tH);
 		PacketDistributor.sendToPlayersTrackingChunk(
-				(ServerLevel)level, new ChunkPos(worldPosition), new MessageBlockEntitySync(getBlockPos(), tag)
+				(ServerLevel)level, ChunkPos.containing(worldPosition), new MessageBlockEntitySync(getBlockPos(), tag)
 		);
 	}
 
 	@Override
 	public void receiveMessageFromServer(CompoundTag message)
 	{
-		if(message.contains("targetEntity", Tag.TAG_INT))
+		if(message.contains("targetEntity"))
 		{
-			Entity target = level.getEntity(message.getInt("targetEntity"));
+			Entity target = level.getEntity(message.getIntOr("targetEntity", 0));
 			if(target instanceof LivingEntity)
 			{
 				double dx = target.getX()-getBlockPos().getX();
@@ -307,8 +307,8 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 				level.playLocalSound(coilPos.x, coilPos.y, coilPos.z, IESounds.tesla.value(), SoundSource.BLOCKS, 2.5F, 0.5F+ApiUtils.RANDOM.nextFloat(), true);
 			}
 		}
-		else if(message.contains("tL", Tag.TAG_DOUBLE))
-			initFreeStreamer(message.getDouble("tL"), message.getDouble("tV"), message.getDouble("tH"));
+		else if(message.contains("tL"))
+			initFreeStreamer(message.getDoubleOr("tL", 0), message.getDoubleOr("tV", 0), message.getDoubleOr("tH", 0));
 	}
 
 	public void initFreeStreamer(double tL, double tV, double tH)
@@ -363,8 +363,8 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		redstoneControlInverted = nbt.getBoolean("redstoneInverted");
-		lowPower = nbt.getBoolean("lowPower");
+		redstoneControlInverted = nbt.getBooleanOr("redstoneInverted", false);
+		lowPower = nbt.getBooleanOr("lowPower", false);
 		EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
 	}
 
@@ -411,7 +411,7 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 				return ((TeslaCoilBlockEntity)te).screwdriverUseSide(side, player, hand, hitVec);
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			if(player.isShiftKeyDown())
 			{
@@ -423,19 +423,14 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 				else
 				{
 					lowPower = !lowPower;
-					player.displayClientMessage(
-							Component.translatable(Lib.CHAT_INFO+"tesla."+(lowPower?"lowPower": "highPower")), true
-					);
+					player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"tesla."+(lowPower?"lowPower": "highPower")));
 					setChanged();
 				}
 			}
 			else
 			{
 				redstoneControlInverted = !redstoneControlInverted;
-				player.displayClientMessage(
-						Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")),
-						true
-				);
+				player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")));
 				setChanged();
 				this.markContainingBlockForUpdate(null);
 			}

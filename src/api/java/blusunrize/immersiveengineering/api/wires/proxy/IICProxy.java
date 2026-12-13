@@ -99,21 +99,21 @@ public class IICProxy implements IImmersiveConnectable
 
 	public static IICProxy readFromNBT(Level world, CompoundTag nbt)
 	{
-		ListTag internalNBT = nbt.getList("internal", Tag.TAG_COMPOUND);
+		ListTag internalNBT = nbt.getListOrEmpty("internal");
 		List<Connection> internal = new ArrayList<>(internalNBT.size());
 		for(Tag c : internalNBT)
 			internal.add(new Connection((CompoundTag)c));
-		ListTag pointNBT = nbt.getList("points", Tag.TAG_COMPOUND);
+		ListTag pointNBT = nbt.getListOrEmpty("points");
 		List<ConnectionPoint> points = new ArrayList<>();
 		for(Tag c : pointNBT)
 			points.add(new ConnectionPoint((CompoundTag)c));
-		return new IICProxy(world, NbtUtils.readBlockPos(nbt, "pos").orElseThrow(), internal, points);
+		return new IICProxy(world, nbt.read("pos", BlockPos.CODEC).orElseThrow(), internal, points);
 	}
 
 	public CompoundTag writeToNBT()
 	{
 		CompoundTag ret = new CompoundTag();
-		ret.put("pos", NbtUtils.writeBlockPos(pos));
+		ret.store("pos", BlockPos.CODEC, pos);
 		ListTag points = new ListTag();
 		for(ConnectionPoint cp : this.points)
 			points.add(cp.createTag());

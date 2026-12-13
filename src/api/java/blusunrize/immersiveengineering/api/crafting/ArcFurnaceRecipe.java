@@ -30,7 +30,7 @@ import java.util.Random;
  */
 public class ArcFurnaceRecipe extends MultiblockRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<ArcFurnaceRecipe>> SERIALIZER;
+	public static IERecipeSerializer.Holder<ArcFurnaceRecipe> SERIALIZER;
 	public static final SetRestrictedField<RecipeMultiplier> MULTIPLIERS = SetRestrictedField.common();
 
 	public final IngredientWithSize input;

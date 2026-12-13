@@ -171,7 +171,7 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 		else
 		{
 			SkyhookUserData data = player.getData(IEDataAttachments.SKYHOOK_USER.get());
-			if(data.hook!=null&&!world.isClientSide)
+			if(data.hook!=null&&!world.isClientSide())
 			{
 				data.dismount();
 				IELogger.logger.info("Player left voluntarily");
@@ -201,7 +201,7 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 	public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity player, int timeLeft)
 	{
 		super.releaseUsing(stack, worldIn, player, timeLeft);
-		if(!worldIn.isClientSide)
+		if(!worldIn.isClientSide())
 			player.getData(IEDataAttachments.SKYHOOK_USER.get()).release();
 	}
 

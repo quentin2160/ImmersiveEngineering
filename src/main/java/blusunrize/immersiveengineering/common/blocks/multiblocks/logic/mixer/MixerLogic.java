@@ -311,9 +311,9 @@ public class MixerLogic
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			tank.readFromNBT(nbt.getCompound("tank"), provider);
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
-			outputAll = nbt.getBoolean("outputAll");
+			tank.readFromNBT(nbt.getCompoundOrEmpty("tank"), provider);
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			outputAll = nbt.getBooleanOr("outputAll", false);
 			processor.fromNBT(nbt.get("processor"), (getRecipe, data, p) -> new MixingProcess(getRecipe, data, tank), provider);
 		}
 
@@ -328,9 +328,9 @@ public class MixerLogic
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			tank.readFromNBT(nbt.getCompound("tank"), provider);
-			isActive = nbt.getBoolean("isActive");
-			animation_agitator = nbt.getFloat("animation_agitator");
+			tank.readFromNBT(nbt.getCompoundOrEmpty("tank"), provider);
+			isActive = nbt.getBooleanOr("isActive", false);
+			animation_agitator = nbt.getFloatOr("animation_agitator", 0);
 		}
 
 		@Override

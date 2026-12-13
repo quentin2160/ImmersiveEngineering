@@ -151,7 +151,7 @@ public class AutoWorkbenchMenu extends IEContainerMenu
 	@Override
 	public void receiveMessageFromScreen(CompoundTag nbt)
 	{
-		if(nbt.contains("recipe", Tag.TAG_INT))
-			this.selectedRecipe.set(nbt.getInt("recipe"));
+		if(nbt.contains("recipe"))
+			this.selectedRecipe.set(nbt.getIntOr("recipe", 0));
 	}
 }

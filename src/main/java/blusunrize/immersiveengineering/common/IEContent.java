@@ -109,7 +109,7 @@ public class IEContent
 		/*CONVEYORS*/
 		ConveyorHandler.registerMagnetSuppression((entity, iConveyorTile) -> {
 			CompoundTag data = entity.getPersistentData();
-			if(!data.getBoolean(Lib.MAGNET_PREVENT_NBT))
+			if(!data.getBooleanOr(Lib.MAGNET_PREVENT_NBT, false))
 				data.putBoolean(Lib.MAGNET_PREVENT_NBT, true);
 		}, (entity, iConveyorTile) -> {
 			entity.getPersistentData().remove(Lib.MAGNET_PREVENT_NBT);

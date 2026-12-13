@@ -230,9 +230,9 @@ public class RadioTowerLogic
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			frequency = nbt.getInt("frequency");
-			savedFrequencies = nbt.getIntArray("savedFrequencies");
-			energy.deserializeNBT(provider, nbt.getCompound("energy"));
+			frequency = nbt.getIntOr("frequency", 0);
+			savedFrequencies = nbt.getIntArray("savedFrequencies").orElse(new int[0]);
+			energy.deserializeNBT(provider, nbt.getCompoundOrEmpty("energy"));
 		}
 
 		@Override

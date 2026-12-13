@@ -114,7 +114,7 @@ public class AlloySmelterLogic implements IMultiblockLogic<State>, IServerTickab
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			inventory.deserializeNBT(provider, nbt.getCompound("inventory"));
+			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
 			furnace.readNBT(nbt.get("furnace"));
 		}
 

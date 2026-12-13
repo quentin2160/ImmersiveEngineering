@@ -100,7 +100,7 @@ public class ElectricLanternBlockEntity extends ImmersiveConnectableBlockEntity 
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		energyStorage = nbt.getInt("energyStorage");
+		energyStorage = nbt.getIntOr("energyStorage", 0);
 	}
 
 	@Override
@@ -168,7 +168,7 @@ public class ElectricLanternBlockEntity extends ImmersiveConnectableBlockEntity 
 	@Override
 	public boolean hammerUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			setFacing(getFacing().getOpposite());
 			for(ConnectionPoint cp : getConnectionPoints())

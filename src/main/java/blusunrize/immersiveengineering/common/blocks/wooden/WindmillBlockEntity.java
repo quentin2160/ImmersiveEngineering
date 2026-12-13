@@ -179,9 +179,9 @@ public class WindmillBlockEntity extends IEBaseBlockEntity implements IEServerTi
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		sails = nbt.getInt("sails");
-		rotation = nbt.getFloat("rotation");
-		turnSpeed = nbt.getFloat("turnSpeed");
+		sails = nbt.getIntOr("sails", 0);
+		rotation = nbt.getFloatOr("rotation", 0);
+		turnSpeed = nbt.getFloatOr("turnSpeed", 0);
 	}
 
 	@Override
@@ -227,7 +227,7 @@ public class WindmillBlockEntity extends IEBaseBlockEntity implements IEServerTi
 			if(!player.getAbilities().instabuild)
 				heldItem.shrink(1);
 			this.setChanged();
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

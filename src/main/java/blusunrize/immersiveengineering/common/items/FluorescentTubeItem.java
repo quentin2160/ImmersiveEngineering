@@ -59,7 +59,7 @@ public class FluorescentTubeItem extends IEBaseItem implements IConfigurableTool
 		Player player = ctx.getPlayer();
 		if(side==Direction.UP&&player!=null)
 		{
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 			{
 				ItemStack stack = ctx.getItemInHand();
 				Vec3 look = player.getLookAngle();
@@ -186,7 +186,7 @@ public class FluorescentTubeItem extends IEBaseItem implements IConfigurableTool
 	{
 		super.inventoryTick(stack, worldIn, entityIn, itemSlot, isSelected);
 		var state = stack.get(IEDataComponents.FLUORESCENT_TUBE_LIT);
-		if(!worldIn.isClientSide&&state!=null)
+		if(!worldIn.isClientSide()&&state!=null)
 		{
 			if(state.time > 1)
 				stack.set(IEDataComponents.FLUORESCENT_TUBE_LIT, new LitState(state.strength, state.time-1));

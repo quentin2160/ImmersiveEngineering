@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import net.minecraft.client.input.MouseButtonEvent;
 
 import blusunrize.immersiveengineering.api.Lib;
@@ -164,7 +165,7 @@ public class FluidSorterScreen extends IEContainerScreen<FluidSorterMenu>
 			if(fluid.isEmpty())
 				tag.remove("filter");
 			else
-				tag.put("filter", fluid.save(provider));
+				tag.put("filter", NbtCompat.save(fluid, provider));
 		sendUpdateToServer(tag);
 	}
 

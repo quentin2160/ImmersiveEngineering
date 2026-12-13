@@ -21,6 +21,13 @@ import java.util.List;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+import java.util.Arrays;
+import java.util.stream.Stream;
+
 public class IngredientUtils
 {
 	public static boolean stacksMatchIngredientList(List<Ingredient> list, NonNullList<ItemStack> stacks)
@@ -35,7 +42,37 @@ public class IngredientUtils
 
 	public static Ingredient createIngredientFromList(List<ItemStack> list)
 	{
-		return Ingredient.of(list.toArray(new ItemStack[0]));
+		return Ingredient.of(list.stream().map(ItemStack::getItem));
+	}
+
+	/**
+	 * Replacement for the removed Ingredient.of(TagKey). Must only be called once tags are bound!
+	 */
+	public static Ingredient of(TagKey<Item> tag)
+	{
+		return Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(tag));
+	}
+
+	/**
+	 * Replacement for the removed Ingredient.of(ItemStack): respects components if the stack has any
+	 */
+	public static Ingredient of(ItemStack stack)
+	{
+		if(stack.getComponentsPatch().isEmpty())
+			return Ingredient.of(stack.getItem());
+		return DataComponentIngredient.of(false, stack);
+	}
+
+	public static Ingredient of(ItemStack... stacks)
+	{
+		if(stacks.length==1)
+			return of(stacks[0]);
+		return Ingredient.of(Arrays.stream(stacks).map(ItemStack::getItem));
+	}
+
+	public static Stream<ItemStack> getStacks(Ingredient ingredient)
+	{
+		return ingredient.items().map(ItemStack::new);
 	}
 
 	private static <T> boolean stacksMatchList(List<T> list, NonNullList<ItemStack> stacks, Function<T, Integer> size,

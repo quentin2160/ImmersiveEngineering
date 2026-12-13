@@ -291,32 +291,32 @@ public class ClocheBlockEntity extends IEBaseBlockEntity implements IEServerTick
 		nbt.putFloat("growth", growth);
 		nbt.putBoolean("renderActive", renderActive);
 		PacketDistributor.sendToPlayersTrackingChunk(
-				(ServerLevel)level, new ChunkPos(worldPosition), new MessageBlockEntitySync(getBlockPos(), nbt)
+				(ServerLevel)level, ChunkPos.containing(worldPosition), new MessageBlockEntitySync(getBlockPos(), nbt)
 		);
 	}
 
 	@Override
 	public void receiveMessageFromServer(CompoundTag message)
 	{
-		renderGrowth = message.getFloat("growth");
-		renderActive = message.getBoolean("renderActive");
+		renderGrowth = message.getFloatOr("growth", 0);
+		renderActive = message.getBooleanOr("renderActive", false);
 	}
 
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		final ItemStack oldSoil = inventory.get(SLOT_SOIL);
-		dummy = nbt.getInt("dummy");
+		dummy = nbt.getIntOr("dummy", 0);
 		// loadAllItems skips empty items, so if a slot was emptied it won't be properly synced without the fill call
 		Collections.fill(inventory, ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(nbt, inventory, provider);
-		fertilizerAmount = nbt.getInt("fertilizerAmount");
-		fertilizerMod = nbt.getFloat("fertilizerMod");
-		tank.readFromNBT(provider, nbt.getCompound("tank"));
+		fertilizerAmount = nbt.getIntOr("fertilizerAmount", 0);
+		fertilizerMod = nbt.getFloatOr("fertilizerMod", 0);
+		tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
 		if(!descPacket)
 		{
 			EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
-			growth = nbt.getFloat("growth");
+			growth = nbt.getFloatOr("growth", 0);
 		}
 		renderBB = null;
 		if(descPacket&&level!=null&&!ItemStack.matches(oldSoil, inventory.get(SLOT_SOIL)))

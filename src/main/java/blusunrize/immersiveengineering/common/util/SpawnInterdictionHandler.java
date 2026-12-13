@@ -125,7 +125,7 @@ public class SpawnInterdictionHandler
 	void removeFromInterdictionTiles(T tile)
 	{
 		Level level = tile.getLevel();
-		if(level!=null&&!level.isClientSide)
+		if(level!=null&&!level.isClientSide())
 			synchronized(interdictionTiles)
 			{
 				Set<ISpawnInterdiction> inDimension = interdictionTiles.get(level.dimension());

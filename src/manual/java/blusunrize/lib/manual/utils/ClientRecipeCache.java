@@ -20,11 +20,21 @@ import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 public class ClientRecipeCache
 {
 	private static RecipeMap recipes = RecipeMap.EMPTY;
+	private static int generation = 0;
 
 	@SubscribeEvent
 	public static void onRecipesReceived(RecipesReceivedEvent ev)
 	{
 		recipes = ev.getRecipeMap();
+		++generation;
+	}
+
+	/**
+	 * @return a counter that is incremented every time new recipes are received from the server
+	 */
+	public static int getGeneration()
+	{
+		return generation;
 	}
 
 	public static RecipeMap get()

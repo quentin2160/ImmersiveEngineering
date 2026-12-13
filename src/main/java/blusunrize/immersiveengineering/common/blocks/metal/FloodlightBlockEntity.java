@@ -305,23 +305,23 @@ public class FloodlightBlockEntity extends ImmersiveConnectableBlockEntity imple
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		energyStorage = nbt.getInt("energy");
-		redstoneControlInverted = nbt.getBoolean("redstoneControlInverted");
-		facing = Direction.from3DDataValue(nbt.getInt("facing"));
-		rotY = nbt.getFloat("rotY");
-		rotX = nbt.getFloat("rotX");
-		int lightAmount = nbt.getInt("lightAmount");
+		energyStorage = nbt.getIntOr("energy", 0);
+		redstoneControlInverted = nbt.getBooleanOr("redstoneControlInverted", false);
+		facing = Direction.from3DDataValue(nbt.getIntOr("facing", 0));
+		rotY = nbt.getFloatOr("rotY", 0);
+		rotX = nbt.getFloatOr("rotX", 0);
+		int lightAmount = nbt.getIntOr("lightAmount", 0);
 		fakeLights.clear();
 		for(int i = 0; i < lightAmount; i++)
 		{
-			int[] icc = nbt.getIntArray("fakeLight_"+i);
+			int[] icc = nbt.getIntArray("fakeLight_"+i).orElse(new int[0]);
 			fakeLights.add(new BlockPos(icc[0], icc[1], icc[2]));
 		}
-		if(level!=null&&level.isClientSide)
+		if(level!=null&&level.isClientSide())
 			this.markContainingBlockForUpdate(null);
 		if(descPacket&&nbt.contains("computerOn"))
 		{
-			boolean computerOn = nbt.getBoolean("computerOn");
+			boolean computerOn = nbt.getBooleanOr("computerOn", false);
 			computerControl.setOneRef();
 			computerControl.setEnabled(computerOn);
 		}
@@ -414,7 +414,7 @@ public class FloodlightBlockEntity extends ImmersiveConnectableBlockEntity imple
 	@Override
 	public boolean hammerUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			if(side.getAxis()==this.getFacing().getAxis())
 				turnY(player.isShiftKeyDown(), false);
@@ -427,13 +427,10 @@ public class FloodlightBlockEntity extends ImmersiveConnectableBlockEntity imple
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			redstoneControlInverted = !redstoneControlInverted;
-			player.displayClientMessage(
-					Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")),
-					true
-			);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"rsControl."+(redstoneControlInverted?"invertedOn": "invertedOff")));
 			setChanged();
 			this.markContainingBlockForUpdate(null);
 		}

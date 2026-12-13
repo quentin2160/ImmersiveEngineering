@@ -77,7 +77,7 @@ public class TransformerBlockEntity extends AbstractTransformerBlockEntity imple
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		dummy = nbt.getInt("dummy");
+		dummy = nbt.getIntOr("dummy", 0);
 	}
 
 	@Override

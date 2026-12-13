@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.entities.illager;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.common.entities.ai.RevolverAttackGoal;
 import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
@@ -114,7 +115,7 @@ public class Commando extends EngineerIllager
 	{
 		super.readAdditionalSaveData(compound);
 		if(compound.contains("revolverAmmo"))
-			this.revolverAmmo = ItemStack.parseOptional(level().registryAccess(), compound.getCompound("revolverAmmo"));
+			this.revolverAmmo = NbtCompat.parseOptionalStack(level().registryAccess(), compound.getCompoundOrEmpty("revolverAmmo"));
 	}
 
 	public ItemStack getRevolverAmmo()

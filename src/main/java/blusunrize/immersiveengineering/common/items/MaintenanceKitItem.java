@@ -31,7 +31,7 @@ public class MaintenanceKitItem extends IEBaseItem
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level world, Player player, @Nonnull InteractionHand hand)
 	{
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 			openGui(player, hand);
 		ItemStack stack = player.getItemInHand(hand);
 		return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);

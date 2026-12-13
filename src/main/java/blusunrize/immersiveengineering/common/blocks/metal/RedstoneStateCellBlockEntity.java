@@ -92,7 +92,7 @@ public class RedstoneStateCellBlockEntity extends ConnectorRedstoneBlockEntity
 	@Override
 	public void onChange(ConnectionPoint cp, RedstoneNetworkHandler handler)
 	{
-		if(!level.isClientSide&&SafeChunkUtils.isChunkSafe(level, worldPosition))
+		if(!level.isClientSide()&&SafeChunkUtils.isChunkSafe(level, worldPosition))
 		{
 			int setVal = handler.getValue(redstoneChannelSet.getId());
 			int resetVal = handler.getValue(redstoneChannelReset.getId());
@@ -129,7 +129,7 @@ public class RedstoneStateCellBlockEntity extends ConnectorRedstoneBlockEntity
 	@Override
 	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(level.isClientSide)
+		if(level.isClientSide())
 			ImmersiveEngineering.proxy.openTileScreen(Lib.GUIID_RedstoneStateCell, this);
 		return InteractionResult.SUCCESS;
 	}
@@ -138,11 +138,11 @@ public class RedstoneStateCellBlockEntity extends ConnectorRedstoneBlockEntity
 	public void receiveMessageFromClient(CompoundTag message)
 	{
 		if(message.contains("redstoneChannelSet"))
-			redstoneChannelSet = DyeColor.byId(message.getInt("redstoneChannelSet"));
+			redstoneChannelSet = DyeColor.byId(message.getIntOr("redstoneChannelSet", 0));
 		if(message.contains("redstoneChannelReset"))
-			redstoneChannelReset = DyeColor.byId(message.getInt("redstoneChannelReset"));
+			redstoneChannelReset = DyeColor.byId(message.getIntOr("redstoneChannelReset", 0));
 		if(message.contains("redstoneChannel"))
-			redstoneChannel = DyeColor.byId(message.getInt("redstoneChannel"));
+			redstoneChannel = DyeColor.byId(message.getIntOr("redstoneChannel", 0));
 		updateAfterConfigure();
 	}
 
@@ -159,9 +159,9 @@ public class RedstoneStateCellBlockEntity extends ConnectorRedstoneBlockEntity
 	public void readCustomNBT(@Nonnull CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		super.readCustomNBT(nbt, descPacket, provider);
-		redstoneChannelSet = DyeColor.byId(nbt.getInt("redstoneChannelSet"));
-		redstoneChannelReset = DyeColor.byId(nbt.getInt("redstoneChannelReset"));
-		wasToggled = nbt.getBoolean("wasToggled");
+		redstoneChannelSet = DyeColor.byId(nbt.getIntOr("redstoneChannelSet", 0));
+		redstoneChannelReset = DyeColor.byId(nbt.getIntOr("redstoneChannelReset", 0));
+		wasToggled = nbt.getBooleanOr("wasToggled", false);
 	}
 
 	@Override

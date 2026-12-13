@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import com.google.common.base.Suppliers;
+import blusunrize.immersiveengineering.api.crafting.IERecipeSerializer;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.api.energy.GeneratorFuel;
@@ -95,67 +97,67 @@ public class RecipeSerializers
 
 	static
 	{
-		AlloyRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		AlloyRecipe.SERIALIZER = registerIE(
 				"alloy", AlloyRecipeSerializer::new
 		);
-		BlastFurnaceRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		BlastFurnaceRecipe.SERIALIZER = registerIE(
 				"blast_furnace", BlastFurnaceRecipeSerializer::new
 		);
-		BlastFurnaceFuel.SERIALIZER = RECIPE_SERIALIZERS.register(
+		BlastFurnaceFuel.SERIALIZER = registerIE(
 				"blast_furnace_fuel", BlastFurnaceFuelSerializer::new
 		);
-		CokeOvenRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		CokeOvenRecipe.SERIALIZER = registerIE(
 				"coke_oven", CokeOvenRecipeSerializer::new
 		);
-		ClocheRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		ClocheRecipe.SERIALIZER = registerIE(
 				"cloche", ClocheRecipeSerializer::new
 		);
-		ClocheFertilizer.SERIALIZER = RECIPE_SERIALIZERS.register(
+		ClocheFertilizer.SERIALIZER = registerIE(
 				"fertilizer", ClocheFertilizerSerializer::new
 		);
-		BlueprintCraftingRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		BlueprintCraftingRecipe.SERIALIZER = registerIE(
 				"blueprint", BlueprintCraftingRecipeSerializer::new
 		);
-		MetalPressRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		MetalPressRecipe.SERIALIZER = registerIE(
 				"metal_press", MetalPressRecipeSerializer::new
 		);
-		ArcFurnaceRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		ArcFurnaceRecipe.SERIALIZER = registerIE(
 				"arc_furnace", ArcFurnaceRecipeSerializer::new
 		);
-		BottlingMachineRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		BottlingMachineRecipe.SERIALIZER = registerIE(
 				"bottling_machine", BottlingMachineRecipeSerializer::new
 		);
-		CrusherRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		CrusherRecipe.SERIALIZER = registerIE(
 				"crusher", CrusherRecipeSerializer::new
 		);
-		SawmillRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		SawmillRecipe.SERIALIZER = registerIE(
 				"sawmill", SawmillRecipeSerializer::new
 		);
-		FermenterRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		FermenterRecipe.SERIALIZER = registerIE(
 				"fermenter", FermenterRecipeSerializer::new
 		);
-		SqueezerRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		SqueezerRecipe.SERIALIZER = registerIE(
 				"squeezer", SqueezerRecipeSerializer::new
 		);
-		RefineryRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		RefineryRecipe.SERIALIZER = registerIE(
 				"refinery", RefineryRecipeSerializer::new
 		);
-		MixerRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		MixerRecipe.SERIALIZER = registerIE(
 				"mixer", MixerRecipeSerializer::new
 		);
-		MineralMix.SERIALIZER = RECIPE_SERIALIZERS.register(
+		MineralMix.SERIALIZER = registerIE(
 				"mineral_mix", MineralMixSerializer::new
 		);
-		GeneratorFuel.SERIALIZER = RECIPE_SERIALIZERS.register(
+		GeneratorFuel.SERIALIZER = registerIE(
 				"generator_fuel", GeneratorFuelSerializer::new
 		);
-		ThermoelectricSource.SERIALIZER = RECIPE_SERIALIZERS.register(
+		ThermoelectricSource.SERIALIZER = registerIE(
 				"thermoelectric_source", ThermoelectricSourceSerializer::new
 		);
-		WindmillBiome.SERIALIZER = RECIPE_SERIALIZERS.register(
+		WindmillBiome.SERIALIZER = registerIE(
 				"windmill_biome", WindmillBiomeSerializer::new
 		);
-		GeneratedListRecipe.SERIALIZER = RECIPE_SERIALIZERS.register(
+		GeneratedListRecipe.SERIALIZER = registerIE(
 				"generated_list", GeneratedListSerializer::new
 		);
 	}
@@ -168,5 +170,12 @@ public class RecipeSerializers
 	private static <T extends Recipe<?>> Supplier<SimpleRecipeSerializer<T>> special(Function<CraftingBookCategory, T> create)
 	{
 		return special(() -> create.apply(CraftingBookCategory.MISC));
+	}
+
+	private static <R extends Recipe<?>> IERecipeSerializer.Holder<R> registerIE(String name, Supplier<? extends IERecipeSerializer<R>> make)
+	{
+		Supplier<IERecipeSerializer<R>> ieSerializer = Suppliers.memoize(make::get);
+		Supplier<RecipeSerializer<R>> registered = RECIPE_SERIALIZERS.register(name, () -> ieSerializer.get().vanilla());
+		return new IERecipeSerializer.Holder<>(ieSerializer, registered);
 	}
 }

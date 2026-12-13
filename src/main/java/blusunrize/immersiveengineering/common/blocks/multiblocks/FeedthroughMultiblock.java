@@ -146,7 +146,7 @@ public class FeedthroughMultiblock implements IMultiblock
 				return false;
 		}
 		//Form
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 		{
 			BlockState state = Connectors.FEEDTHROUGH.defaultBlockState().setValue(FACING_ALL, side);
 			BlockPos masterPos = pos.relative(side);

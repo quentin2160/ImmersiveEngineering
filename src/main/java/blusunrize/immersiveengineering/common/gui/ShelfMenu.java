@@ -114,8 +114,8 @@ public class ShelfMenu extends IEContainerMenu
 	public void receiveMessageFromScreen(CompoundTag nbt)
 	{
 		super.receiveMessageFromScreen(nbt);
-		if(nbt.contains("backside", Tag.TAG_BYTE))
-			backside.set(nbt.getBoolean("backside"));
+		if(nbt.contains("backside"))
+			backside.set(nbt.getBooleanOr("backside", false));
 	}
 
 	@Nonnull

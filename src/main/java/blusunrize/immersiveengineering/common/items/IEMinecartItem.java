@@ -63,7 +63,7 @@ public class IEMinecartItem extends IEBaseItem
 		else
 		{
 			ItemStack itemstack = context.getItemInHand();
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 			{
 				RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock?((BaseRailBlock)blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null): RailShape.NORTH_SOUTH;
 				double d0 = 0.0D;

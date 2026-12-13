@@ -181,7 +181,7 @@ public class SheetmetalTankLogic implements IServerTickableComponent<State>, MBO
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			tank.readFromNBT(provider, nbt.getCompound("tank"));
+			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
 			structureMemo.readSaveNBT(nbt, provider);
 		}
 

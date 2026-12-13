@@ -34,7 +34,7 @@ public class ManualItem extends IEBaseItem
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level world, Player player, @Nonnull InteractionHand hand)
 	{
-		if(world.isClientSide)
+		if(world.isClientSide())
 			ImmersiveEngineering.proxy.openManual();
 		return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
 	}

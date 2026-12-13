@@ -107,7 +107,7 @@ public class CoresampleBlockEntity extends IEBaseBlockEntity implements IStateBa
 	{
 		if(player.isShiftKeyDown())
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 			{
 				ItemEntity entityitem = new ItemEntity(
 						level, player.getX(), player.getY(), player.getZ(), makeSampleStack(), 0, 0, 0
@@ -115,11 +115,11 @@ public class CoresampleBlockEntity extends IEBaseBlockEntity implements IStateBa
 				level.removeBlock(worldPosition, false);
 				level.addFreshEntity(entityitem);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		else if(!heldItem.isEmpty()&&heldItem.getItem()==Items.FILLED_MAP)
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 			{
 				MapItemSavedData mapData = MapItem.getSavedData(heldItem, player.getCommandSenderWorld());
 				if(mapData!=null)
@@ -127,7 +127,7 @@ public class CoresampleBlockEntity extends IEBaseBlockEntity implements IStateBa
 					if(mapData.dimension!=containedSample.position().dimension())
 					{
 						player.sendSystemMessage(Component.translatable(Lib.CHAT_INFO+"coresample.mapDimension"));
-						return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+						return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 					}
 
 					String ident = CORESAMPLE_MAP_PREFIX+containedSample.position().position();
@@ -168,7 +168,7 @@ public class CoresampleBlockEntity extends IEBaseBlockEntity implements IStateBa
 					}
 				}
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

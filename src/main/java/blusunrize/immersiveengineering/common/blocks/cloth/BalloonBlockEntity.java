@@ -65,15 +65,15 @@ public class BalloonBlockEntity extends ImmersiveConnectableBlockEntity implemen
 		final int oldStyle = style;
 		final DyeColor oldC0 = colour0;
 		final DyeColor oldC1 = colour1;
-		style = nbt.getInt("style");
-		int tmpIdx = nbt.getInt("colour0");
+		style = nbt.getIntOr("style", 0);
+		int tmpIdx = nbt.getIntOr("colour0", 0);
 		colour0 = tmpIdx >= 0&&tmpIdx < DyeColor.values().length?DyeColor.byId(tmpIdx): null;
-		tmpIdx = nbt.getInt("colour1");
+		tmpIdx = nbt.getIntOr("colour1", 0);
 		colour1 = tmpIdx >= 0&&tmpIdx < DyeColor.values().length?DyeColor.byId(tmpIdx): null;
 		if(oldStyle!=style||oldC0!=colour0||oldC1!=colour1)
 			requestModelDataUpdate();
-		if(nbt.contains("shader", Tag.TAG_COMPOUND))
-			shader = ShaderWrapper_Direct.SERIALIZER.read(this, nbt.getCompound("shader"), provider);
+		if(nbt.contains("shader"))
+			shader = ShaderWrapper_Direct.SERIALIZER.read(this, nbt.getCompoundOrEmpty("shader"), provider);
 		markContainingBlockForUpdate(null);
 	}
 
@@ -140,7 +140,7 @@ public class BalloonBlockEntity extends ImmersiveConnectableBlockEntity implemen
 	{
 		if(player.isShiftKeyDown())
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 			{
 				ItemEntity entityitem = new ItemEntity(level, player.getX(), player.getY(), player.getZ(),
 						new ItemStack(level.getBlockState(getBlockPos()).getBlock()),
@@ -154,7 +154,7 @@ public class BalloonBlockEntity extends ImmersiveConnectableBlockEntity implemen
 		{
 			this.shader.setShader(shaderItem.getShaderName());
 			markContainingBlockForUpdate(null);
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		int target = 0;
 		if(side.getAxis()==Axis.Y&&style==0)
@@ -189,13 +189,13 @@ public class BalloonBlockEntity extends ImmersiveConnectableBlockEntity implemen
 			colour1 = heldDye;
 		}
 		markContainingBlockForUpdate(null);
-		return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+		return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 	}
 
 	@Override
 	public boolean hammerUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
-		if(!level.isClientSide)
+		if(!level.isClientSide())
 		{
 			style = 1-style;
 			markContainingBlockForUpdate(null);

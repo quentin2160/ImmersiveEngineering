@@ -32,7 +32,7 @@ import java.util.List;
 
 public class WindmillBiome extends IESerializableRecipe
 {
-	public static DeferredHolder<RecipeSerializer<?>, IERecipeSerializer<WindmillBiome>> SERIALIZER;
+	public static IERecipeSerializer.Holder<WindmillBiome> SERIALIZER;
 
 	public static final CachedRecipeList<WindmillBiome> ALL_BIOMES = new CachedRecipeList<>(IERecipeTypes.WINDMILL_BIOME);
 

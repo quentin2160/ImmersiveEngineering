@@ -130,12 +130,12 @@ public class MultiblockBEHelperMaster<State extends IMultiblockState>
 	private void load(CompoundTag in, BiConsumer<IMultiblockState, CompoundTag> loadSingle)
 	{
 		loadSingle.accept(state, in);
-		ListTag savedComponents = in.getList("componentNBT", Tag.TAG_COMPOUND);
+		ListTag savedComponents = in.getListOrEmpty("componentNBT");
 		int nextIndex = 0;
 		for(final ComponentInstance<?> component : componentInstances)
 			if(component.state() instanceof IMultiblockState saveable)
 			{
-				loadSingle.accept(saveable, savedComponents.getCompound(nextIndex));
+				loadSingle.accept(saveable, savedComponents.getCompoundOrEmpty(nextIndex));
 				++nextIndex;
 				if(nextIndex >= savedComponents.size())
 					break;

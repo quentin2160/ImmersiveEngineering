@@ -68,8 +68,8 @@ public class ToolboxBlockEntity extends IEBaseBlockEntity implements IStateBased
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		if(nbt.contains("name", Tag.TAG_STRING))
-			this.name = Component.Serializer.fromJson(nbt.getString("name"), provider);
+		if(nbt.contains("name"))
+			this.name = Component.Serializer.fromJson(nbt.getStringOr("name", ""), provider);
 		this.enchantments = IECodecs.fromNbtOrThrow(ItemEnchantments.CODEC, nbt.get("enchantments"));
 		if(!descPacket)
 			ContainerHelper.loadAllItems(nbt, inventory, provider);
@@ -90,7 +90,7 @@ public class ToolboxBlockEntity extends IEBaseBlockEntity implements IStateBased
 	{
 		if(player.isShiftKeyDown())
 		{
-			if(!level.isClientSide)
+			if(!level.isClientSide())
 			{
 				ItemEntity entityitem = new ItemEntity(level, player.getX(), player.getY(), player.getZ(),
 				    getPickBlock(player, getBlockState(), new BlockHitResult(new Vec3(hitX, hitY, hitZ), side, worldPosition, false)),
@@ -98,7 +98,7 @@ public class ToolboxBlockEntity extends IEBaseBlockEntity implements IStateBased
 				level.removeBlock(getBlockPos(), false);
 				level.addFreshEntity(entityitem);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide);
+			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

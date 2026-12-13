@@ -70,7 +70,7 @@ public class TagUtils
 	public static boolean isIngot(RegistryAccess tags, ItemStack stack)
 	{
 		var registry = tags.lookupOrThrow(Registries.ITEM);
-		var tag = registry.getTag(Tags.Items.INGOTS);
+		var tag = registry.get(Tags.Items.INGOTS);
 		if (tag.isPresent())
 			return tag.get().contains(Holder.direct(stack.getItem()));
 		return false;

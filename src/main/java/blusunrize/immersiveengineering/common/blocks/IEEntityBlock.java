@@ -93,7 +93,7 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 	public <T2 extends BlockEntity>
 	BlockEntityTicker<T2> getTicker(Level world, BlockState state, BlockEntityType<T2> type)
 	{
-		BlockEntityTicker<T2> baseTicker = getClassData().makeBaseTicker(world.isClientSide);
+		BlockEntityTicker<T2> baseTicker = getClassData().makeBaseTicker(world.isClientSide());
 		if(makeEntity instanceof MultiblockBEType<?> multiBEType&&type!=multiBEType.master())
 			return null;
 		return baseTicker;
@@ -253,7 +253,7 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 		if(tile instanceof IDirectionalBE&&Utils.isHammer(heldItem)&&((IDirectionalBE)tile).canHammerRotate(
 				side,
 				hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)),
-				player)&&!world.isClientSide)
+				player)&&!world.isClientSide())
 		{
 			Direction f = ((IDirectionalBE)tile).getFacing();
 			Direction oldF = f;
@@ -315,7 +315,7 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 	@SuppressWarnings("deprecation")
 	public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving)
 	{
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 		{
 			BlockEntity tile = world.getBlockEntity(pos);
 			if(tile instanceof IEBaseBlockEntity)

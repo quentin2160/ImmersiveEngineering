@@ -57,10 +57,10 @@ public class StructuralArmBlockEntity extends IEBaseBlockEntity implements IStat
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		int oldLength = totalLength, oldPos = slopePosition;
-		totalLength = nbt.getInt("totalLength");
-		slopePosition = nbt.getInt("slopePosition");
-		onCeiling = nbt.getBoolean("onCeiling");
-		if(level!=null&&level.isClientSide&&(oldLength!=totalLength||slopePosition!=oldPos))
+		totalLength = nbt.getIntOr("totalLength", 0);
+		slopePosition = nbt.getIntOr("slopePosition", 0);
+		onCeiling = nbt.getBooleanOr("onCeiling", false);
+		if(level!=null&&level.isClientSide()&&(oldLength!=totalLength||slopePosition!=oldPos))
 		{
 			BlockState state = level.getBlockState(worldPosition);
 			level.sendBlockUpdated(worldPosition, state, state, 3);
@@ -68,8 +68,8 @@ public class StructuralArmBlockEntity extends IEBaseBlockEntity implements IStat
 		// In IE 134 and below the tile field is used instead of the blockstate property. The TE field is now only used
 		// to handle worlds saved with those versions and should be removed once compat is no longer a concern.
 		// Note that the blockstate is not actively replaced, so this will be the next MC version break (1.17).
-		if(nbt.contains("facing", Tag.TAG_INT))
-			this.facing = DirectionUtils.VALUES[nbt.getInt("facing")];
+		if(nbt.contains("facing"))
+			this.facing = DirectionUtils.VALUES[nbt.getIntOr("facing", 0)];
 		else
 			this.facing = null;
 	}
@@ -88,7 +88,7 @@ public class StructuralArmBlockEntity extends IEBaseBlockEntity implements IStat
 	public void onNeighborBlockChange(BlockPos otherPos)
 	{
 		super.onNeighborBlockChange(otherPos);
-		if(level.isClientSide)
+		if(level.isClientSide())
 			return;
 		boolean positive;
 		if(otherPos.equals(worldPosition.relative(getFacing(), 1)))

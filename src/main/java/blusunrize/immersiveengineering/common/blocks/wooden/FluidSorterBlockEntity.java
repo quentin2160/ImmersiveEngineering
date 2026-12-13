@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.fluid.IFluidPipe;
@@ -71,7 +72,7 @@ public class FluidSorterBlockEntity extends IEBaseBlockEntity implements IIntera
 	public int routeFluid(Direction inputSide, FluidStack stack, FluidAction doFill)
 	{
 		int ret = 0;
-		if(!level.isClientSide&&canRoute())
+		if(!level.isClientSide()&&canRoute())
 		{
 			boolean first = startRouting();
 			Direction[][] validOutputs = getValidOutputs(inputSide, stack);
@@ -192,12 +193,12 @@ public class FluidSorterBlockEntity extends IEBaseBlockEntity implements IIntera
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		sortWithNBT = nbt.getByteArray("sortWithNBT");
+		sortWithNBT = nbt.getByteArray("sortWithNBT").orElse(new byte[0]);
 		for(int side = 0; side < 6; side++)
 		{
-			ListTag filterList = nbt.getList("filter_"+side, 10);
+			ListTag filterList = nbt.getListOrEmpty("filter_"+side);
 			for(int i = 0; i < filterList.size(); i++)
-				filters[side][i] = FluidStack.parseOptional(provider, filterList.getCompound(i));
+				filters[side][i] = NbtCompat.parseOptionalFluid(provider, filterList.getCompoundOrEmpty(i));
 		}
 	}
 

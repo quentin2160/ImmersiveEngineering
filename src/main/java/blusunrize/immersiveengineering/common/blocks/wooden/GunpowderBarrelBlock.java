@@ -51,7 +51,7 @@ public class GunpowderBarrelBlock extends TntBlock
 	@Override
 	public void onCaughtFire(BlockState state, Level world, BlockPos pos, @org.jetbrains.annotations.Nullable Direction face, @org.jetbrains.annotations.Nullable LivingEntity igniter)
 	{
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 		{
 			GunpowderBarrelEntity explosive = spawnExplosive(world, pos, state, igniter);
 			world.playSound(null, explosive.getX(), explosive.getY(), explosive.getZ(), SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -63,7 +63,7 @@ public class GunpowderBarrelBlock extends TntBlock
 	public void onBlockExploded(BlockState state, Level world, BlockPos pos, Explosion explosion)
 	{
 		super.onBlockExploded(state, world, pos, explosion);
-		if(!world.isClientSide)
+		if(!world.isClientSide())
 		{
 			GunpowderBarrelEntity explosive = spawnExplosive(world, pos, state, explosion.getIndirectSourceEntity());
 			explosive.setFuse((short)(world.random.nextInt(explosive.getFuse()/4)+explosive.getFuse()/8));

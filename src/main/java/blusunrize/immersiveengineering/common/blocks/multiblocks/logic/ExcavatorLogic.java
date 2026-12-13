@@ -427,7 +427,7 @@ public class ExcavatorLogic implements IMultiblockLogic<State>, IServerTickableC
 		@Override
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
-			active = nbt.getBoolean("active");
+			active = nbt.getBooleanOr("active", false);
 		}
 
 		public IEnergyStorage getEnergy()

@@ -222,7 +222,7 @@ public class BulletHandler
 				return;
 			EntityHitResult target = (EntityHitResult)rtr;
 			Entity hitEntity = target.getEntity();
-			if(!world.isClientSide&&hitEntity!=null&&damageSourceGetter!=null)
+			if(!world.isClientSide()&&hitEntity!=null&&damageSourceGetter!=null)
 			{
 				Entity shooter = null;
 				if(shooterUUID!=null&&world instanceof ServerLevel serverLevel)

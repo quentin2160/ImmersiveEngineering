@@ -8,6 +8,7 @@
 
 package blusunrize.lib.manual;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.lib.manual.ManualEntry.SpecialElementData;
 import blusunrize.lib.manual.SplitResult.Token;
 import blusunrize.lib.manual.Tree.AbstractNode;

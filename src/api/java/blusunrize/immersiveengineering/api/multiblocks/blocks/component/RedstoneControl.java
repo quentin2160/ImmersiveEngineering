@@ -78,7 +78,7 @@ public class RedstoneControl<S> implements IMultiblockComponent<RSState>, StateW
 		{
 			final boolean inverted = !ctx.getState().rsEnablesMachine;
 			ctx.getState().rsEnablesMachine = inverted;
-			player.displayClientMessage(
+			player.sendOverlayMessage(
 					Component.translatable(Lib.CHAT_INFO+"rsControl."+(inverted?"invertedOn": "invertedOff")), true
 			);
 			ctx.markMasterDirty();
@@ -126,7 +126,7 @@ public class RedstoneControl<S> implements IMultiblockComponent<RSState>, StateW
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			rsEnablesMachine = nbt.getBoolean("rsEnablesMachine");
+			rsEnablesMachine = nbt.getBooleanOr("rsEnablesMachine", false);
 		}
 
 		public ComputerControlState getComputerControlState()

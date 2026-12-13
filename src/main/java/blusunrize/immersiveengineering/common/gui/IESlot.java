@@ -305,7 +305,7 @@ public abstract class IESlot extends Slot
 		@Override
 		public void onTake(Player thePlayer, ItemStack stack)
 		{
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 				upgradeableTool.removeUpgrade(toolStack, thePlayer, stack);
 			super.onTake(thePlayer, stack);
 		}
@@ -314,7 +314,7 @@ public abstract class IESlot extends Slot
 		public void setChanged()
 		{
 			super.setChanged();
-			if(!world.isClientSide)
+			if(!world.isClientSide())
 			{
 				upgradeableTool.recalculateUpgrades(toolStack, world, getPlayer.get());
 				if(container instanceof ModWorkbenchContainer)
