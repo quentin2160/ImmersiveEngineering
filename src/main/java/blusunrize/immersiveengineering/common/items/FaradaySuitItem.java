@@ -18,18 +18,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.ArmorMaterial.Layer;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
 import java.util.Map;
 
-public class FaradaySuitItem extends ArmorItem implements IElectricEquipment
+public class FaradaySuitItem extends Item implements IElectricEquipment
 {
-	public FaradaySuitItem(Type type)
+	public FaradaySuitItem(ArmorType type)
 	{
-		super(IEArmorMaterials.FARADAY, type, IEArmorMaterials.getProperties(IEArmorMaterials.FARADAY, type));
+		super(IEArmorMaterials.getProperties(IEArmorMaterials.FARADAY, type));
 	}
 
 	@Override

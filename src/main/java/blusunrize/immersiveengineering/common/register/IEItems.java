@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import net.minecraft.world.item.Item;
+import java.util.List;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.Lib;
@@ -26,7 +28,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.ArmorItem.Type;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
@@ -41,6 +43,8 @@ import java.util.function.Supplier;
 
 public final class IEItems
 {
+	private static final List<ArmorType> HUMANOID_ARMOR = List.of(ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS);
+
 	public static final int COKE_BURN_TIME = 3200;
 	public static final DeferredRegister<Item> REGISTER = DeferredRegister.create(BuiltInRegistries.ITEM, Lib.MODID);
 
@@ -173,22 +177,22 @@ public final class IEItems
 		public static final ItemRegObject<ManualItem> MANUAL = register("manual", ManualItem::new);
 		public static final ItemRegObject<VoltmeterItem> VOLTMETER = register("voltmeter", VoltmeterItem::new);
 
-		public static final ItemRegObject<PickaxeItem> STEEL_PICK = register(
+		public static final ItemRegObject<Item> STEEL_PICK = register(
 				"pickaxe_steel", IETools.createPickaxe(Lib.MATERIAL_Steel)
 		);
-		public static final ItemRegObject<ShovelItem> STEEL_SHOVEL = register(
+		public static final ItemRegObject<Item> STEEL_SHOVEL = register(
 				"shovel_steel", IETools.createShovel(Lib.MATERIAL_Steel)
 		);
-		public static final ItemRegObject<AxeItem> STEEL_AXE = register(
+		public static final ItemRegObject<Item> STEEL_AXE = register(
 				"axe_steel", IETools.createAxe(Lib.MATERIAL_Steel)
 		);
-		public static final ItemRegObject<HoeItem> STEEL_HOE = register(
+		public static final ItemRegObject<Item> STEEL_HOE = register(
 				"hoe_steel", IETools.createHoe(Lib.MATERIAL_Steel)
 		);
-		public static final ItemRegObject<SwordItem> STEEL_SWORD = register(
+		public static final ItemRegObject<Item> STEEL_SWORD = register(
 				"sword_steel", IETools.createSword(Lib.MATERIAL_Steel)
 		);
-		public static final Map<Type, ItemRegObject<ArmorItem>> STEEL_ARMOR = new EnumMap<>(Type.class);
+		public static final Map<ArmorType, ItemRegObject<Item>> STEEL_ARMOR = new EnumMap<>(ArmorType.class);
 
 		public static final ItemRegObject<ToolboxItem> TOOLBOX = register("toolbox", ToolboxItem::new);
 
@@ -217,12 +221,11 @@ public final class IEItems
 
 		private static void init()
 		{
-			for(var slot : ArmorItem.Type.values())
-				if(slot!=Type.BODY)
-					STEEL_ARMOR.put(slot, register(
-							"armor_steel_"+slot.getName().toLowerCase(Locale.ENGLISH),
-							() -> new ArmorItem(IEArmorMaterials.STEEL, slot, IEArmorMaterials.getProperties(IEArmorMaterials.STEEL, slot))
-					));
+			for(var slot : HUMANOID_ARMOR)
+				STEEL_ARMOR.put(slot, register(
+						"armor_steel_"+slot.getName().toLowerCase(Locale.ENGLISH),
+						() -> new Item(IEArmorMaterials.getProperties(IEArmorMaterials.STEEL, slot))
+				));
 		}
 	}
 
@@ -295,7 +298,7 @@ public final class IEItems
 		public static final ItemRegObject<EarmuffsItem> EARMUFFS = register("earmuffs", EarmuffsItem::new);
 		public static final ItemRegObject<CoresampleItem> CORESAMPLE = register("coresample", CoresampleItem::new);
 		public static final ItemRegObject<GraphiteElectrodeItem> GRAPHITE_ELECTRODE = register("graphite_electrode", GraphiteElectrodeItem::new);
-		public static final Map<Type, ItemRegObject<FaradaySuitItem>> FARADAY_SUIT = new EnumMap<>(Type.class);
+		public static final Map<ArmorType, ItemRegObject<FaradaySuitItem>> FARADAY_SUIT = new EnumMap<>(ArmorType.class);
 		public static final ItemRegObject<FluorescentTubeItem> FLUORESCENT_TUBE = register("fluorescent_tube", FluorescentTubeItem::new);
 		public static final ItemRegObject<PowerpackItem> POWERPACK = register("powerpack", PowerpackItem::new);
 		public static final ItemRegObject<IEShieldItem> SHIELD = register("shield", IEShieldItem::new);
@@ -329,11 +332,10 @@ public final class IEItems
 				IEItems.Misc.TOOL_UPGRADES.put(upgrade, register(
 						"toolupgrade_"+upgrade.name().toLowerCase(Locale.US), () -> new ToolUpgradeItem(upgrade)
 				));
-			for(Type slot : Type.values())
-				if(slot!=Type.BODY)
-					IEItems.Misc.FARADAY_SUIT.put(slot, register(
-							"armor_faraday_"+slot.name().toLowerCase(Locale.ENGLISH), () -> new FaradaySuitItem(slot)
-					));
+			for(ArmorType slot : HUMANOID_ARMOR)
+				IEItems.Misc.FARADAY_SUIT.put(slot, register(
+						"armor_faraday_"+slot.name().toLowerCase(Locale.ENGLISH), () -> new FaradaySuitItem(slot)
+				));
 			for(var shader : ShaderRegistry.shaderRegistry.entrySet())
 			{
 				Identifier shaderLoc = shader.getKey();

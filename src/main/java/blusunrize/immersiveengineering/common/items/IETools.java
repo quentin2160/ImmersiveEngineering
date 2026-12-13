@@ -22,41 +22,28 @@ import static net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID;
 
 public class IETools
 {
-	public static Supplier<ShovelItem> createShovel(ToolMaterial tier)
+	public static Supplier<Item> createShovel(ToolMaterial tier)
 	{
-		return () -> new ShovelItem(tier, toolProperties(tier, 1.5, -3));
+		return () -> new ShovelItem(tier, 1.5f, -3, new Item.Properties());
 	}
 
-	public static Supplier<AxeItem> createAxe(ToolMaterial tier)
+	public static Supplier<Item> createAxe(ToolMaterial tier)
 	{
-		return () -> new AxeItem(tier, toolProperties(tier, 6, -3.1));
+		return () -> new AxeItem(tier, 6, -3.1f, new Item.Properties());
 	}
 
-	public static Supplier<PickaxeItem> createPickaxe(ToolMaterial tier)
+	public static Supplier<Item> createPickaxe(ToolMaterial tier)
 	{
-		return () -> new PickaxeItem(tier, toolProperties(tier, 1, -2.8));
+		return () -> new Item(new Item.Properties().pickaxe(tier, 1, -2.8f));
 	}
 
-	public static Supplier<SwordItem> createSword(ToolMaterial tier)
+	public static Supplier<Item> createSword(ToolMaterial tier)
 	{
-		return () -> new SwordItem(tier, toolProperties(tier, 3, -2.4));
+		return () -> new Item(new Item.Properties().sword(tier, 3, -2.4f));
 	}
 
-	public static Supplier<HoeItem> createHoe(ToolMaterial tier)
+	public static Supplier<Item> createHoe(ToolMaterial tier)
 	{
-		return () -> new HoeItem(tier, toolProperties(tier, -2, -1));
-	}
-
-	private static Item.Properties toolProperties(ToolMaterial tier, double attackDamage, double attackSpeed)
-	{
-		return new Item.Properties().stacksTo(1).attributes(ItemAttributeModifiers.builder().add(
-				Attributes.ATTACK_DAMAGE,
-				new AttributeModifier(BASE_ATTACK_DAMAGE_ID, (attackDamage+tier.getAttackDamageBonus()), Operation.ADD_VALUE),
-				EquipmentSlotGroup.MAINHAND
-		).add(
-				Attributes.ATTACK_SPEED,
-				new AttributeModifier(BASE_ATTACK_SPEED_ID, attackSpeed, Operation.ADD_VALUE),
-				EquipmentSlotGroup.MAINHAND
-		).build());
+		return () -> new HoeItem(tier, -2, -1, new Item.Properties());
 	}
 }
