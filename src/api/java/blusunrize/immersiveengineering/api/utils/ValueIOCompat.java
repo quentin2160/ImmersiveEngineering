@@ -91,7 +91,7 @@ public final class ValueIOCompat
 
 	public static void loadAllItems(CompoundTag tag, NonNullList<ItemStack> items, HolderLookup.Provider provider)
 	{
-		ValueIOCompat.loadAllItems(TagValueInput.create(ProblemReporter.DISCARDING, provider, tag), items);
+		ContainerHelper.loadAllItems(TagValueInput.create(ProblemReporter.DISCARDING, provider, tag), items);
 	}
 
 	public static CompoundTag saveAllItems(CompoundTag tag, NonNullList<ItemStack> items, HolderLookup.Provider provider)
@@ -102,7 +102,7 @@ public final class ValueIOCompat
 	public static CompoundTag saveAllItems(CompoundTag tag, NonNullList<ItemStack> items, boolean alsoWhenEmpty, HolderLookup.Provider provider)
 	{
 		TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
-		ValueIOCompat.saveAllItems(output, items, alsoWhenEmpty);
+		ContainerHelper.saveAllItems(output, items, alsoWhenEmpty);
 		tag.merge(output.buildResult());
 		return tag;
 	}
