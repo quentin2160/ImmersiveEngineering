@@ -72,7 +72,7 @@ public class IEMinecartItem extends IEBaseItem
 			{
 				RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock?((BaseRailBlock)blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null): RailShape.NORTH_SOUTH;
 				double d0 = 0.0D;
-				if(railshape.isAscending())
+				if(railshape.isSlope())
 					d0 = 0.5D;
 
 				IEMinecartEntity minecartEntity = this.createCart(world, (double)blockpos.getX()+0.5D, (double)blockpos.getY()+0.0625D+d0, (double)blockpos.getZ()+0.5D, itemstack);
@@ -129,7 +129,7 @@ public class IEMinecartItem extends IEBaseItem
 			double d3;
 			if(blockstate.is(BlockTags.RAILS))
 			{
-				if(railshape.isAscending())
+				if(railshape.isSlope())
 					d3 = 0.6D;
 				else
 					d3 = 0.1D;
@@ -141,7 +141,7 @@ public class IEMinecartItem extends IEBaseItem
 
 				BlockState blockstate1 = world.getBlockState(blockpos.below());
 				RailShape railshape1 = blockstate1.getBlock() instanceof BaseRailBlock?((BaseRailBlock)blockstate1.getBlock()).getRailDirection(blockstate1, world, blockpos.below(), null): RailShape.NORTH_SOUTH;
-				if(direction!=Direction.DOWN&&railshape1.isAscending())
+				if(direction!=Direction.DOWN&&railshape1.isSlope())
 					d3 = -0.4D;
 				else
 					d3 = -0.9D;

@@ -87,8 +87,7 @@ public class PotionBucketItem extends IEBaseItem
 
 	private static Component getPotionName(Optional<Holder<Potion>> potion)
 	{
-		String potionKey = Potion.getName(potion, Items.POTION.getDescriptionId()+".effect.");
-		return Component.translatable(potionKey);
+		return new PotionContents(potion, Optional.empty(), List.of(), Optional.empty()).getName(Items.POTION.getDescriptionId()+".effect.");
 	}
 
 	@Nonnull
@@ -105,7 +104,7 @@ public class PotionBucketItem extends IEBaseItem
 	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flagIn)
 	{
 		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);
-		stack.getOrDefault(POTION_CONTENTS, PotionContents.EMPTY).addPotionTooltip(tooltip::add, 1.0F, ctx.tickRate());
+		stack.getOrDefault(POTION_CONTENTS, PotionContents.EMPTY).addToTooltip(ctx, tooltipAdder, flagIn, stack);
 	}
 
 	private static class FluidHandler implements IFluidHandlerItem

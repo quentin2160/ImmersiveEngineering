@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.entities.ai;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,7 +45,7 @@ public abstract class ShieldCombatGoal<T extends AbstractIllager> extends Goal
 
 	protected boolean isHoldingShield()
 	{
-		return this.mob.isHolding(is -> is.canPerformAction(ItemAbilities.SHIELD_BLOCK));
+		return this.mob.isHolding(is -> is.has(DataComponents.BLOCKS_ATTACKS));
 	}
 
 	protected boolean hasTarget()
@@ -94,7 +95,7 @@ public abstract class ShieldCombatGoal<T extends AbstractIllager> extends Goal
 
 	protected boolean isUsingShield()
 	{
-		return mob.getUseItem().canPerformAction(ItemAbilities.SHIELD_BLOCK);
+		return mob.getUseItem().has(DataComponents.BLOCKS_ATTACKS);
 	}
 
 	protected void startUsingShield()

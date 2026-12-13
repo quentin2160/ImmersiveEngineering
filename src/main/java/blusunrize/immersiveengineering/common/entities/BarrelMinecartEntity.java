@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.world.phys.Vec3;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.common.blocks.wooden.WoodenBarrelBlockEntity;
 import blusunrize.immersiveengineering.common.register.IEBlocks;
@@ -56,7 +57,7 @@ public class BarrelMinecartEntity extends IEMinecartEntity<WoodenBarrelBlockEnti
 	public static <T extends BarrelMinecartEntity>
 	void registerCapabilities(RegisterCapabilitiesEvent ev, Supplier<EntityType<T>> type)
 	{
-		ev.registerEntity(LegacyCapabilities.FLUID_ENTITY, type.get(), (e, $) -> e.minecartFluidHandler);
+		ev.registerEntity(LegacyCapabilities.FLUID_ENTITY.capability(), type.get(), (e, $) -> LegacyCapabilities.FLUID_ENTITY.toNew().apply(e.minecartFluidHandler));
 	}
 
 	@Override
@@ -82,9 +83,9 @@ public class BarrelMinecartEntity extends IEMinecartEntity<WoodenBarrelBlockEnti
 
 	@Nonnull
 	@Override
-	public InteractionResult interact(@Nonnull Player player, @Nonnull InteractionHand hand)
+	public InteractionResult interact(@Nonnull Player player, @Nonnull InteractionHand hand, Vec3 location)
 	{
-		if(super.interact(player, hand)==InteractionResult.SUCCESS)
+		if(super.interact(player, hand, location)==InteractionResult.SUCCESS)
 			return InteractionResult.SUCCESS;
 		ItemStack itemstack = player.getItemInHand(hand);
 		if(FluidUtil.getFluidHandler(itemstack).isPresent())

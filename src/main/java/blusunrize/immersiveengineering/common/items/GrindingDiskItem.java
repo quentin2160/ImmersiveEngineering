@@ -28,8 +28,7 @@ import java.util.function.Predicate;
 
 public class GrindingDiskItem extends SawbladeItem
 {
-	private static final Set<ItemAbility> TOOL_ACTIONS = ImmutableSet.of(
-			ItemAbilities.PICKAXE_DIG, ItemAbilities.AXE_STRIP, ItemAbilities.AXE_SCRAPE, ItemAbilities.AXE_WAX_OFF, Lib.WIRECUTTER_DIG
+	private static final Set<ItemAbility> TOOL_ACTIONS = ImmutableSet.of( ItemAbilities.AXE_STRIP, ItemAbilities.AXE_SCRAPE, ItemAbilities.AXE_WAX_OFF, Lib.WIRECUTTER_DIG
 	);
 	private static final ListTag ENCHANTS = new ListTag();
 	public static final Identifier TEXTURE = ImmersiveEngineering.rl("item/grindingdisk_blade");

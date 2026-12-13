@@ -159,7 +159,7 @@ public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 			level().addFreshEntity(ent);
 			discard();
 		}
-		return super.hurtServer(serverLevel, source, amount);
+		return true;
 	}
 
 	@Override
@@ -180,7 +180,7 @@ public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 
 	@Nonnull
 	@Override
-	public InteractionResult interactAt(Player player, Vec3 targetVec3, InteractionHand hand)
+	public InteractionResult interact(Player player, InteractionHand hand, Vec3 targetVec3)
 	{
 		if(Utils.isHammer(player.getItemInHand(hand)))
 		{
@@ -201,6 +201,6 @@ public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 			}
 			return InteractionResult.SUCCESS;
 		}
-		return super.interactAt(player, targetVec3, hand);
+		return super.interact(player, hand, targetVec3);
 	}
 }

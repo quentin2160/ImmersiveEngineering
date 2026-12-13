@@ -58,7 +58,7 @@ public class EngineersBlueprintItem extends IEBaseItem
 		List<RecipeHolder<BlueprintCraftingRecipe>> recipes = BlueprintCraftingRecipe.findRecipes(world, key);
 		if(recipes.isEmpty())
 			return;
-		if(Screen.hasShiftDown())
+		if(net.minecraft.client.Minecraft.getInstance().hasShiftDown())
 		{
 			list.add(Component.translatable(Lib.DESC_INFO+"blueprint.creates1").withStyle(ChatFormatting.GRAY));
 			for(RecipeHolder<BlueprintCraftingRecipe> recipe : recipes)

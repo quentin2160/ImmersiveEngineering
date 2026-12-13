@@ -93,7 +93,7 @@ public class HammerItem extends IEBaseItem
 		if(list.isEmpty())
 			return;
 		MutableComponent title = Component.translatable(titleKey);
-		if(!Screen.hasShiftDown())
+		if(!net.minecraft.client.Minecraft.getInstance().hasShiftDown())
 			tooltip.add(title.append(" ").append(Component.translatable(Lib.DESC_INFO+"holdShift")));
 		else
 		{

@@ -163,7 +163,7 @@ public class PotionFluid extends Fluid
 		if(potionData==null)
 			return;
 		List<MobEffectInstance> effects = new ArrayList<>();
-		potionData.forEachEffect(effects::add);
+		potionData.forEachEffect(effects::add, 1.0F);
 		if(effects.isEmpty())
 			tooltip.accept(Component.translatable("effect.none").withStyle(ChatFormatting.GRAY));
 		else
@@ -205,7 +205,7 @@ public class PotionFluid extends Fluid
 		{
 			var potionData = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
 			PotionBottleType s = stack.getOrDefault(IEDataComponents.POTION_BOTTLE_TYPE, PotionBottleType.REGULAR);
-			return Component.translatable(Potion.getName(potionData.potion(), s.getBottleItem().getDescriptionId()+".effect."));
+			return potionData.getName(s.getBottleItem().getDescriptionId()+".effect.");
 		}
 
 		@Override

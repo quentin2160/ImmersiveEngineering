@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
@@ -251,7 +252,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 	}
 
 	@Override
-	public boolean hurt(DamageSource source, float amount)
+	public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount)
 	{
 		return false;
 	}

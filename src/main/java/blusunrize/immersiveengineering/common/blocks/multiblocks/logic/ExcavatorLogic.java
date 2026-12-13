@@ -281,8 +281,7 @@ public class ExcavatorLogic implements IMultiblockLogic<State>, IServerTickableC
 		{
 			if(!block.canHarvestBlock(blockstate, rawLevel, absolutePos, fakePlayer))
 				return ItemStack.EMPTY;
-			if(block.onDestroyedByPlayer(
-					blockstate, rawLevel, absolutePos, fakePlayer, true, blockstate.getFluidState()
+			if(block.onDestroyedByPlayer(blockstate, rawLevel, absolutePos, fakePlayer, fakePlayer.getMainHandItem(), true, blockstate.getFluidState()
 			))
 			{
 				block.destroy(rawLevel, absolutePos, blockstate);

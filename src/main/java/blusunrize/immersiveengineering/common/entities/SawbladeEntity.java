@@ -168,7 +168,7 @@ public class SawbladeEntity extends IEProjectileEntity
 		{
 		super.addAdditionalSaveData(valueOutput);
 		if(!this.ammo.isEmpty())
-			nbt.put("ammo", this.ammo.save(level().registryAccess()));
+			nbt.put("ammo", NbtCompat.saveOptional(this.ammo, level().registryAccess()));
 		} finally
 		{
 			ValueIOCompat.writeAll(valueOutput, nbt);

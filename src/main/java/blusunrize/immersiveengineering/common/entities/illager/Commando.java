@@ -115,7 +115,7 @@ public class Commando extends EngineerIllager
 		{
 		super.addAdditionalSaveData(valueOutput);
 		if(!this.revolverAmmo.isEmpty())
-			compound.put("revolverAmmo", this.revolverAmmo.save(level().registryAccess()));
+			compound.put("revolverAmmo", NbtCompat.saveOptional(this.revolverAmmo, level().registryAccess()));
 		} finally
 		{
 			ValueIOCompat.writeAll(valueOutput, compound);

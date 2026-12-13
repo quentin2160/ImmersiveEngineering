@@ -124,7 +124,7 @@ public class ShaderItem extends IEBaseItem implements IShaderItem, IColouredItem
 						.withStyle(rarity.getStyleModifier())
 				)
 		);
-		if(!Screen.hasShiftDown())
+		if(!net.minecraft.client.Minecraft.getInstance().hasShiftDown())
 			list.add(Component.translatable(Lib.DESC_INFO+"shader.applyTo")
 					.append(" ")
 					.append(Component.translatable(Lib.DESC_INFO+"holdShift")).withStyle(ChatFormatting.GRAY)

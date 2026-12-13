@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import javax.annotation.Nonnull;
@@ -50,7 +50,7 @@ public class CrateMinecartEntity extends IEMinecartEntity<WoodenCrateBlockEntity
 	public static <T extends CrateMinecartEntity>
 	void registerCapabilities(RegisterCapabilitiesEvent ev, Supplier<EntityType<T>> type)
 	{
-		ev.registerEntity(ItemHandler.ENTITY_AUTOMATION, type.get(), (e, $) -> e.containedBlockEntity.getInventoryCap());
+		ev.registerEntity(LegacyCapabilities.ITEM_ENTITY.capability(), type.get(), (e, $) -> LegacyCapabilities.ITEM_ENTITY.toNew().apply(e.containedBlockEntity.getInventoryCap()));
 	}
 
 	@Override
