@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.common.crafting.serializers;
 
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.core.NonNullList;
 import blusunrize.immersiveengineering.api.utils.codec.IEDualCodecs;
 import malte0811.dualcodecs.DualCodecs;
 import malte0811.dualcodecs.DualCompositeMapCodecs;
@@ -23,10 +25,14 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 public class DamageToolRecipeSerializer implements CodecRecipeSerializer<DamageToolRecipe>
 {
 	public static final DualMapCodec<RegistryFriendlyByteBuf, DamageToolRecipe> CODECS = DualCompositeMapCodecs.composite(
-			DualCodecs.STRING.fieldOf("group"), ShapelessRecipe::getGroup,
-			DualCodecs.ITEM_STACK.fieldOf("result"), r -> r.getResultItem(null),
+			DualCodecs.STRING.fieldOf("group"), ShapelessRecipe::group,
+			DualCodecs.ITEM_STACK.fieldOf("result"), DamageToolRecipe::getResult,
 			DualCodecs.INGREDIENT.fieldOf("tool"), DamageToolRecipe::getTool,
-			IEDualCodecs.NONNULL_INGREDIENTS.fieldOf("ingredients"), ShapelessRecipe::getIngredients,
+			IEDualCodecs.NONNULL_INGREDIENTS.fieldOf("ingredients"), r -> {
+				NonNullList<Ingredient> withoutTool = NonNullList.create();
+				withoutTool.addAll(r.getIngredients().subList(0, r.getIngredients().size()-1));
+				return withoutTool;
+			},
 			DamageToolRecipe::new
 	);
 

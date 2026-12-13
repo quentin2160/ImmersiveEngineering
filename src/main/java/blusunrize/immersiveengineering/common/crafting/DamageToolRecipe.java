@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import net.minecraft.world.item.ItemStackTemplate;
+import java.util.ArrayList;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
@@ -21,15 +23,36 @@ import java.util.List;
 
 public class DamageToolRecipe extends ShapelessRecipe
 {
-	public DamageToolRecipe(String group, ItemStack result, Ingredient tool, NonNullList<Ingredient> input)
+	private final List<Ingredient> ingredients;
+	private final ItemStack result;
+
+	public DamageToolRecipe(String group, ItemStack result, Ingredient tool, List<Ingredient> input)
 	{
-		super(group, CraftingBookCategory.MISC, result, addTo(tool, input));
+		this(group, result, addTo(tool, input));
 	}
 
-	private static NonNullList<Ingredient> addTo(Ingredient additional, NonNullList<Ingredient> old)
+	private DamageToolRecipe(String group, ItemStack result, List<Ingredient> allIngredients)
 	{
-		old.add(additional);
-		return old;
+		super(new CommonInfo(true), new CraftingBookInfo(CraftingBookCategory.MISC, group), ItemStackTemplate.fromNonEmptyStack(result), allIngredients);
+		this.ingredients = allIngredients;
+		this.result = result;
+	}
+
+	private static List<Ingredient> addTo(Ingredient additional, List<Ingredient> old)
+	{
+		List<Ingredient> result = new ArrayList<>(old);
+		result.add(additional);
+		return result;
+	}
+
+	public List<Ingredient> getIngredients()
+	{
+		return ingredients;
+	}
+
+	public ItemStack getResult()
+	{
+		return result;
 	}
 
 	@Nonnull
@@ -89,9 +112,10 @@ public class DamageToolRecipe extends ShapelessRecipe
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	@SuppressWarnings("unchecked")
+	public RecipeSerializer<ShapelessRecipe> getSerializer()
 	{
-		return RecipeSerializers.DAMAGE_TOOL_SERIALIZER.get();
+		return (RecipeSerializer<ShapelessRecipe>)(RecipeSerializer<?>)RecipeSerializers.DAMAGE_TOOL_SERIALIZER.get();
 	}
 
 	public Ingredient getTool()
