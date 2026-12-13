@@ -62,7 +62,7 @@ public class ToolboxItem extends InternalStorageItem
 		ItemStack stack = player.getItemInHand(hand);
 		if(!world.isClientSide())
 			openGui(player, hand);
-		return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

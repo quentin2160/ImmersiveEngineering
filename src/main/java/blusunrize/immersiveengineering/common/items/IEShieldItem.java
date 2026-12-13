@@ -44,7 +44,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -145,7 +145,7 @@ public class IEShieldItem extends UpgradeableToolItem
 		{
 			Vec3 look = player.getLookAngle();
 			//Offsets Player position by look backwards, then truncates cone at 1
-			List<LivingEntity> targets = Utils.getTargetsInCone(player.getCommandSenderWorld(), player.position().subtract(look), player.getLookAngle().scale(9), 1.57079f, .5f);
+			List<LivingEntity> targets = Utils.getTargetsInCone(player.level(), player.position().subtract(look), player.getLookAngle().scale(9), 1.57079f, .5f);
 			for(LivingEntity t : targets)
 				if(!player.equals(t))
 				{
@@ -210,9 +210,9 @@ public class IEShieldItem extends UpgradeableToolItem
 
 	@Nonnull
 	@Override
-	public UseAnim getUseAnimation(ItemStack stack)
+	public ItemUseAnimation getUseAnimation(ItemStack stack)
 	{
-		return UseAnim.BLOCK;
+		return ItemUseAnimation.BLOCK;
 	}
 
 	@Override

@@ -111,7 +111,7 @@ public class LevelStageRenders
 			return;
 		final Pair<PoseStack, BufferSource> context = prepare(event);
 		final PoseStack transform = context.getFirst();
-		ResourceKey<Level> dimension = mc().player.getCommandSenderWorld().dimension();
+		ResourceKey<Level> dimension = mc().player.level().dimension();
 		List<Identifier> keyList = new ArrayList<>(MineralMix.RECIPES.getRecipeNames(mc().level));
 		keyList.sort(Comparator.comparing(Identifier::toString));
 		BlockPos feetPos = mc().player.blockPosition();

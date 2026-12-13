@@ -33,7 +33,7 @@ public class MaintenanceKitItem extends IEBaseItem
 		if(!world.isClientSide())
 			openGui(player, hand);
 		ItemStack stack = player.getItemInHand(hand);
-		return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Nullable

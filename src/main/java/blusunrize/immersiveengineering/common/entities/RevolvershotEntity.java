@@ -178,7 +178,7 @@ public class RevolvershotEntity extends IEProjectileEntity
 		{
 			Player shooter = level().getPlayerByUUID(shooterUUID);
 			float percentualDrain = .15f/(bullet==null?1: bullet.bullet.getProjectileCount(shooter));
-			((LivingEntity)hitEntity).addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 15, 4));
+			((LivingEntity)hitEntity).addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 15, 4));
 			for(EquipmentSlot slot : EquipmentSlot.values())
 			{
 				ItemStack stack = ((LivingEntity)hitEntity).getItemBySlot(slot);
@@ -205,7 +205,7 @@ public class RevolvershotEntity extends IEProjectileEntity
 		try
 		{
 		super.addAdditionalSaveData(valueOutput);
-		nbt.putByte("inGround", (byte)(this.inGround?1: 0));
+		nbt.putByte("isInGround()", (byte)(this.isInGround()?1: 0));
 		nbt.put("bullet", BulletData.CODECS.toNBT(bullet));
 		} finally
 		{

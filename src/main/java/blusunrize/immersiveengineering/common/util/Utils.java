@@ -346,7 +346,7 @@ public class Utils
 	{
 		AABB aabb = new AABB(target.getX()-radius, target.getY()-radius, target.getZ()-radius, target.getX()+radius, target.getY()+radius, target.getZ()+radius);
 
-		List<Monster> list = target.getCommandSenderWorld().getEntitiesOfClass(Monster.class, aabb);
+		List<Monster> list = target.level().getEntitiesOfClass(Monster.class, aabb);
 		for(Monster mob : list)
 			if(predicate==null||predicate.test(mob))
 			{
@@ -421,7 +421,7 @@ public class Utils
 		if(player instanceof ServerPlayer)
 		{
 			PlayerAdvancements advancements = ((ServerPlayer)player).getAdvancements();
-			ServerAdvancementManager manager = ((ServerLevel)player.getCommandSenderWorld()).getServer().getAdvancements();
+			ServerAdvancementManager manager = ((ServerLevel)player.level()).getServer().getAdvancements();
 			AdvancementHolder advancement = manager.get(IEApi.ieLoc(name));
 			if(advancement!=null)
 				return advancements.getOrStartProgress(advancement).isDone();
@@ -434,7 +434,7 @@ public class Utils
 		if(player instanceof ServerPlayer)
 		{
 			PlayerAdvancements advancements = ((ServerPlayer)player).getAdvancements();
-			ServerAdvancementManager manager = ((ServerLevel)player.getCommandSenderWorld()).getServer().getAdvancements();
+			ServerAdvancementManager manager = ((ServerLevel)player.level()).getServer().getAdvancements();
 			AdvancementHolder advancement = manager.get(IEApi.ieLoc(name));
 			if(advancement!=null)
 				advancements.award(advancement, "code_trigger");

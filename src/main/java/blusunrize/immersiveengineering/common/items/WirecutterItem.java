@@ -179,6 +179,6 @@ public class WirecutterItem extends IEBaseItem
 					ItemUtils.damageDirect(stack, 1);
 			}
 		}
-		return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
+		return InteractionResult.SUCCESS;
 	}
 }

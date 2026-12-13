@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.util.ARGB;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
@@ -58,12 +59,12 @@ public class RevolvershotFlareEntity extends RevolvershotEntity
 		if(level().isClientSide())
 		{
 			var color = getColour();
-			level().addParticle(new DustParticleOptions(color.toVector3f(), 1), getX(), getY(), getZ(), 0, 0, 0);
+			level().addParticle(new DustParticleOptions(ARGB.colorFromFloat(1f, (float)color.x, (float)color.y, (float)color.z), 1), getX(), getY(), getZ(), 0, 0, 0);
 			if(tickCount > 40)
 				for(int i = 0; i < 20; i++)
 				{
 					Vec3 v = new Vec3(ApiUtils.RANDOM.nextDouble()-.5, ApiUtils.RANDOM.nextDouble()-.5, ApiUtils.RANDOM.nextDouble()-.5);
-					level().addParticle(new DustParticleOptions(color.toVector3f(), 1), getX()+v.x, getY()+v.y, getZ()+v.z, v.x/10, v.y/10, v.z/10);
+					level().addParticle(new DustParticleOptions(ARGB.colorFromFloat(1f, (float)color.x, (float)color.y, (float)color.z), 1), getX()+v.x, getY()+v.y, getZ()+v.z, v.x/10, v.y/10, v.z/10);
 				}
 		}
 		if(tickCount==40)
@@ -111,7 +112,7 @@ public class RevolvershotFlareEntity extends RevolvershotEntity
 		for(int i = 0; i < 80; i++)
 		{
 			Vec3 v = new Vec3((ApiUtils.RANDOM.nextDouble()-.5)*i > 40?2: 1, (ApiUtils.RANDOM.nextDouble()-.5)*i > 40?2: 1, (ApiUtils.RANDOM.nextDouble()-.5)*i > 40?2: 1);
-			level().addParticle(new DustParticleOptions(getColour().toVector3f(), 1), getX()+v.x, getY()+v.y, getZ()+v.z, v.x/10, v.y/10, v.z/10);
+			level().addParticle(new DustParticleOptions(ARGB.colorFromFloat(1f, (float)getColour().x, (float)getColour().y, (float)getColour().z), 1), getX()+v.x, getY()+v.y, getZ()+v.z, v.x/10, v.y/10, v.z/10);
 		}
 	}
 }

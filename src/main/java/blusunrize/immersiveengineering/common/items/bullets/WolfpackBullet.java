@@ -95,8 +95,8 @@ public class WolfpackBullet extends BulletHandler.DamagingBullet<Unit>
 			// target setting only works for owned wolves, but buffs are given to all allied wolves!
 			if(player.equals(wolf.getOwner()) && possibleTarget!=null && wolf.getTarget()==null && !PlayerUtils.isAllied(player, possibleTarget))
 				wolf.setTarget(possibleTarget);
-			wolf.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200));
-			wolf.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 1));
+			wolf.addEffect(new MobEffectInstance(MobEffects.SPEED, 200));
+			wolf.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 1));
 		});
 	}
 }

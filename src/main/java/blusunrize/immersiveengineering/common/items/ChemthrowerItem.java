@@ -44,7 +44,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags.Fluids;
@@ -94,9 +94,9 @@ public class ChemthrowerItem extends UpgradeableToolItem implements IAdvancedFlu
 
 	@Nonnull
 	@Override
-	public UseAnim getUseAnimation(ItemStack stack)
+	public ItemUseAnimation getUseAnimation(ItemStack stack)
 	{
-		return UseAnim.NONE;
+		return ItemUseAnimation.NONE;
 	}
 
 	@Override
@@ -118,7 +118,7 @@ public class ChemthrowerItem extends UpgradeableToolItem implements IAdvancedFlu
 		}
 		else
 			player.startUsingItem(hand);
-		return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

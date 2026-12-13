@@ -85,7 +85,7 @@ public class IESaveData extends SavedData
 			for(ResourceKey<Level> dimension : ExcavatorHandler.getMineralVeinList().keySet())
 			{
 				CompoundTag dimTag = new CompoundTag();
-				dimTag.putString("dimension", dimension.location().toString());
+				dimTag.putString("dimension", dimension.identifier().toString());
 				ListTag mineralList = new ListTag();
 				for(MineralVein mineralVein : ExcavatorHandler.getMineralVeinList().get(dimension))
 					mineralList.add(mineralVein.writeToNBT());

@@ -36,7 +36,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemAttributeModifiers.Entry;
 import net.minecraft.world.level.Level;
@@ -111,14 +111,14 @@ public abstract class DieselToolItem extends UpgradeableToolItem implements IAdv
 	@Override
 	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity player)
 	{
-		consumeDurability(stack, target.getCommandSenderWorld(), null, null, player);
+		consumeDurability(stack, target.level(), null, null, player);
 		return;
 	}
 
 	@Override
-	public UseAnim getUseAnimation(ItemStack stack)
+	public ItemUseAnimation getUseAnimation(ItemStack stack)
 	{
-		return UseAnim.BOW;
+		return ItemUseAnimation.BOW;
 	}
 
 	/* ------------- FLUID ------------- */

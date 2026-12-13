@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common;
 
+import net.minecraft.world.item.ItemStack;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.crafting.IERecipeTypes;
@@ -239,12 +240,12 @@ public class IEContent
 
 		// TODO move to IEFluids/constructors?
 		IEFluids.CREOSOTE.getBlock().setEffect(IEPotions.FLAMMABLE, 100, 0);
-		IEFluids.ETHANOL.getBlock().setEffect(MobEffects.CONFUSION, 70, 0);
+		IEFluids.ETHANOL.getBlock().setEffect(MobEffects.NAUSEA, 70, 0);
 		IEFluids.BIODIESEL.getBlock().setEffect(IEPotions.FLAMMABLE, 100, 1);
 		IEFluids.HIGH_POWER_BIODIESEL.getBlock().setEffect(IEPotions.FLAMMABLE, 100, 2);
-		IEFluids.CONCRETE.getBlock().setEffect(MobEffects.MOVEMENT_SLOWDOWN, 20, 3);
+		IEFluids.CONCRETE.getBlock().setEffect(MobEffects.SLOWNESS, 20, 3);
 		IEFluids.REDSTONE_ACID.getBlock().setEffect(IEPotions.CONDUCTIVE, 100, 1);
-		IEFluids.ACETALDEHYDE.getBlock().setEffect(MobEffects.CONFUSION, 70, 0);
+		IEFluids.ACETALDEHYDE.getBlock().setEffect(MobEffects.NAUSEA, 70, 0);
 		IEFluids.PHENOLIC_RESIN.getBlock().setEffect(IEPotions.STICKY, 40, 1);
 
 		ChemthrowerEffects.register();

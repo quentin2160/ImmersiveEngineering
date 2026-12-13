@@ -53,7 +53,7 @@ public class SawbladeRenderer extends EntityRenderer<SawbladeEntity>
 	public void render(SawbladeEntity entity, float entityYaw, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn)
 	{
 		BlockPos blockPos = entity.blockPosition();
-		BlockState state = entity.getCommandSenderWorld().getBlockState(blockPos);
+		BlockState state = entity.level().getBlockState(blockPos);
 		BakedModel model = MODEL.get();
 
 		matrixStackIn.pushPose();

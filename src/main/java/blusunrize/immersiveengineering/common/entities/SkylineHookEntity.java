@@ -112,7 +112,7 @@ public class SkylineHookEntity extends Entity
 		this.connection = c;
 		this.start = start;
 		Vec3 pos = connection.getPoint(this.linePos, start).add(Vec3.atLowerCornerOf(start.position()));
-		this.moveTo(pos.x, pos.y, pos.z, this.getYRot(), this.getXRot());
+		this.snapTo(pos.x, pos.y, pos.z, this.getYRot(), this.getXRot());
 		if(!connection.getCatenaryData().isVertical())
 			this.angle = Math.atan2(connection.getCatenaryData().getDeltaZ(), connection.getCatenaryData().getDeltaX());
 		ignoreCollisions.clear();
@@ -503,7 +503,7 @@ public class SkylineHookEntity extends Entity
 		{
 			ItemStack held = ((Player)passenger).getItemInHand(hand);
 			if(held.getItem()==Misc.SKYHOOK.asItem())
-				((Player)passenger).getCooldowns().addCooldown(Misc.SKYHOOK.asItem(), 10);
+				((Player)passenger).getCooldowns().addCooldown(new ItemStack(Misc.SKYHOOK), 10);
 		}
 	}
 

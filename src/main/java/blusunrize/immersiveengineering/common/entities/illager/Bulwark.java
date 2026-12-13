@@ -96,7 +96,7 @@ public class Bulwark extends EngineerIllager
 
 	@Nullable
 	@Override
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData)
+	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData spawnData)
 	{
 		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Weapons.CHEMTHROWER));
 		this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Misc.SHIELD));

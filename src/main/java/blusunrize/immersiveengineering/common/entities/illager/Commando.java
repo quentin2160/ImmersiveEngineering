@@ -137,7 +137,7 @@ public class Commando extends EngineerIllager
 	}
 
 	@Nullable
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData)
+	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData spawnData)
 	{
 		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Weapons.REVOLVER));
 		this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));

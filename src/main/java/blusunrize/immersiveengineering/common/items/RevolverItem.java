@@ -230,9 +230,9 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 
 	@Nonnull
 	@Override
-	public UseAnim getUseAnimation(@Nonnull ItemStack stack)
+	public ItemUseAnimation getUseAnimation(@Nonnull ItemStack stack)
 	{
-		return UseAnim.BOW;
+		return ItemUseAnimation.BOW;
 	}
 
 	@Nonnull

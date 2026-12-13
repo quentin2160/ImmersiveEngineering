@@ -110,7 +110,7 @@ public class CoresampleItem extends IEBaseItem
 		ResourceKey<Level> dimension = data.position.dimension;
 		if(dimension!=null)
 		{
-			String s2 = dimension.location().getPath();
+			String s2 = dimension.identifier().getPath();
 			if(s2.toLowerCase(Locale.ENGLISH).startsWith("the_"))
 				s2 = s2.substring(4);
 			list.add(Component.literal(Utils.toCamelCase(s2)).withStyle(baseColor));

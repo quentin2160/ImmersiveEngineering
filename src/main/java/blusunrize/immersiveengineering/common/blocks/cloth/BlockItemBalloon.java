@@ -53,10 +53,10 @@ public class BlockItemBalloon extends BlockItemIE
 					if(itemStackIn.getCount() <= 0)
 						playerIn.setItemInHand(hand, ItemStack.EMPTY);
 				}
-				return new InteractionResultHolder<>(InteractionResult.SUCCESS, itemStackIn);
+				return InteractionResult.SUCCESS;
 			}
 			else
-				return new InteractionResultHolder<>(InteractionResult.PASS, itemStackIn);
+				return InteractionResult.PASS;
 		}
 	}
 
@@ -96,7 +96,7 @@ public class BlockItemBalloon extends BlockItemIE
 		final ItemStack newStack = player.getItemInHand(hand).copy();
 		int newOffset = ((getOffset(newStack)+1)%5);
 		newStack.set(IEDataComponents.BALLOON_OFFSET, newOffset);
-		return new InteractionResultHolder<>(InteractionResult.SUCCESS, newStack);
+		return InteractionResult.SUCCESS;
 	}
 
 	private int getOffset(ItemStack stack)

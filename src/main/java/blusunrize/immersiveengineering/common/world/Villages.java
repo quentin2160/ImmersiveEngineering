@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.world;
 
+import net.minecraft.world.item.ItemStack;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.*;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
@@ -514,7 +515,7 @@ public class Villages
 		public static RerollingItemListing INSTANCE = RerollingItemListing.register("orevein_map", (trader, player, random) -> {
 			if(trader==null)
 				return null;
-			Level world = trader.getCommandSenderWorld();
+			Level world = trader.level();
 			BlockPos merchantPos = trader.blockPosition();
 			// extract list of already sold veins from the trader
 			CompoundTag traderData = trader.getPersistentData();

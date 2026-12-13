@@ -48,7 +48,7 @@ public class ShaderBagItem extends IEBaseItem implements IColouredItem
 			{
 				Identifier shader = ShaderRegistry.getRandomShader(player.getUUID(), player.getRandom(), rarity, true);
 				if(shader==null)
-					return new InteractionResultHolder<>(InteractionResult.FAIL, stack);
+					return InteractionResult.FAIL;
 				ItemStack shaderItem = ShaderRegistry.makeShaderStack(shader);
 				Rarity shaderRarity = shaderItem.getRarity();
 				if(ShaderRegistry.sortedRarityMap.indexOf(shaderRarity) <= ShaderRegistry.sortedRarityMap.indexOf(Rarity.EPIC)&&
@@ -56,10 +56,10 @@ public class ShaderBagItem extends IEBaseItem implements IColouredItem
 					Utils.unlockIEAdvancement(player, "main/secret_luckofthedraw");
 				stack.shrink(1);
 				if(stack.getCount() <= 0)
-					return new InteractionResultHolder<>(InteractionResult.SUCCESS, shaderItem);
+					return InteractionResult.SUCCESS;
 				if(!player.getInventory().add(shaderItem))
 					player.drop(shaderItem, false, true);
 			}
-		return new InteractionResultHolder<>(InteractionResult.PASS, stack);
+		return InteractionResult.PASS;
 	}
 }

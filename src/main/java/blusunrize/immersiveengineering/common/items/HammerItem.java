@@ -188,7 +188,7 @@ public class HammerItem extends IEBaseItem
 			Identifier asRL = Identifier.tryParse(listEntry);
 			if(asRL==null||MultiblockHandler.getByUniqueName(asRL)==null)
 			{
-				if(player!=null&&!player.getCommandSenderWorld().isClientSide())
+				if(player!=null&&!player.level().isClientSide())
 					player.sendSystemMessage(Component.literal("Invalid "+prefix+" entry: "+listEntry));
 				return null;
 			}

@@ -274,7 +274,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				{
 					int i = event.getItemFrameEntity().getRotation();
 					BlueprintCraftingRecipe recipe = recipes.get(i%recipes.size()).value();
-					BlueprintLines blueprint = recipe==null?null: BlueprintRenderer.getBlueprintDrawable(recipe, event.getItemFrameEntity().getCommandSenderWorld());
+					BlueprintLines blueprint = recipe==null?null: BlueprintRenderer.getBlueprintDrawable(recipe, event.getItemFrameEntity().level());
 					if(blueprint!=null)
 					{
 						PoseStack transform = event.getPoseStack();

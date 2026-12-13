@@ -121,7 +121,7 @@ public class CoresampleBlockEntity extends IEBaseBlockEntity implements IStateBa
 		{
 			if(!level.isClientSide())
 			{
-				MapItemSavedData mapData = MapItem.getSavedData(heldItem, player.getCommandSenderWorld());
+				MapItemSavedData mapData = MapItem.getSavedData(heldItem, player.level());
 				if(mapData!=null)
 				{
 					if(mapData.dimension!=containedSample.position().dimension())

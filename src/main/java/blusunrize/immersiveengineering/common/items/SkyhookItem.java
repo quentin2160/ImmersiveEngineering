@@ -168,7 +168,7 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 
 		ItemStack stack = player.getItemInHand(hand);
 		if(player.getCooldowns().isOnCooldown(this))
-			return new InteractionResultHolder<>(InteractionResult.PASS, stack);
+			return InteractionResult.PASS;
 		if(player.isShiftKeyDown())
 		{
 			boolean limitSpeed = toggleSpeedLimit(stack);
@@ -191,7 +191,7 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 				player.startUsingItem(hand);
 			}
 		}
-		return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

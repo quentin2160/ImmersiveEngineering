@@ -46,7 +46,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.energy.ComponentEnergyStorage;
@@ -136,9 +136,9 @@ public class RailgunItem extends UpgradeableToolItem implements IZoomTool, IScro
 
 	@Nonnull
 	@Override
-	public UseAnim getUseAnimation(ItemStack stack)
+	public ItemUseAnimation getUseAnimation(ItemStack stack)
 	{
-		return UseAnim.NONE;
+		return ItemUseAnimation.NONE;
 	}
 
 	@Nonnull
@@ -152,9 +152,9 @@ public class RailgunItem extends UpgradeableToolItem implements IZoomTool, IScro
 		{
 			player.startUsingItem(hand);
 			playChargeSound(player, stack);
-			return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
+			return InteractionResult.SUCCESS;
 		}
-		return new InteractionResultHolder<>(InteractionResult.PASS, stack);
+		return InteractionResult.PASS;
 	}
 
 	public static void playChargeSound(LivingEntity living, ItemStack railgun)

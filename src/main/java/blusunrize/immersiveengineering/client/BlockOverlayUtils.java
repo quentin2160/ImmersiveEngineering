@@ -435,7 +435,7 @@ public class BlockOverlayUtils
 		ItemStack frameItem = frameEntity.getItem();
 		if(frameItem.getItem()!=Items.FILLED_MAP)
 			return;
-		Level world = frameEntity.getCommandSenderWorld();
+		Level world = frameEntity.level();
 		MapItemSavedData mapData = MapItem.getSavedData(frameItem, world);
 		if(mapData==null)
 			return;

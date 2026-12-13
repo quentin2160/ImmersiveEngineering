@@ -51,7 +51,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 	public IEProjectileEntity(EntityType<? extends IEProjectileEntity> type, Level world, double x, double y, double z)
 	{
 		this(type, world);
-		this.moveTo(x, y, z, this.getYRot(), this.getXRot());
+		this.snapTo(x, y, z, this.getYRot(), this.getXRot());
 		this.setPos(x, y, z);
 	}
 
@@ -73,7 +73,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 		this(type, world);
 		float yaw = living!=null?living.getYRot(): 0;
 		float pitch = living!=null?living.getXRot(): 0;
-		this.moveTo(x, y, z, yaw, pitch);
+		this.snapTo(x, y, z, yaw, pitch);
 		this.setPos(this.getX(), this.getY(), this.getZ());
 		setDeltaMovement(ax, ay, az);
 		setOwner(living);
@@ -102,7 +102,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 
 	public boolean isInGround()
 	{
-		return this.inGround;
+		return this.isInGround();
 	}
 
 	@Override
@@ -130,7 +130,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 
 		// Vanilla has a fun issue where it ignores a block hit result if it found any entities instead
 		// so we check for block hits here again...
-		if(!this.isRemoved() && !this.inGround)
+		if(!this.isRemoved() && !this.isInGround())
 		{
 			Vec3 vec32 = this.position();
 			Vec3 vec33 = vec32.add(delta);
@@ -142,7 +142,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 			}
 		}
 
-		if(!this.inGround)
+		if(!this.isInGround())
 		{
 			// restore rotations
 			this.setXRot(xRotPrev);
@@ -175,7 +175,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 	@Override
 	public void playerTouch(Player player)
 	{
-		if(!this.level().isClientSide()&&(this.inGround||this.isNoPhysics())&&this.shakeTime <= 0)
+		if(!this.level().isClientSide()&&(this.isInGround()||this.isNoPhysics())&&this.shakeTime <= 0)
 		{
 			boolean flag = this.pickup==AbstractArrow.Pickup.ALLOWED
 					||this.pickup==AbstractArrow.Pickup.CREATIVE_ONLY&&player.getAbilities().instabuild

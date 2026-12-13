@@ -333,7 +333,7 @@ public class EventHandler
 		}
 		if(event.getPosition().isPresent())
 		{
-			BlockEntity te = event.getEntity().getCommandSenderWorld().getBlockEntity(event.getPosition().get());
+			BlockEntity te = event.getEntity().level().getBlockEntity(event.getPosition().get());
 			if(te instanceof IEntityProof&&!((IEntityProof)te).canEntityDestroy(event.getEntity()))
 				event.setCanceled(true);
 		}
