@@ -137,8 +137,8 @@ public class EventHandler
 			targetPlayer.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
 			// Alert players
 			Component msg = Component.literal("!").withStyle(ChatFormatting.RED, ChatFormatting.BOLD);
-			targetPlayer.displayClientMessage(msg, true);
-			event.getEntity().displayClientMessage(msg, true);
+			targetPlayer.sendOverlayMessage(msg);
+			event.getEntity().sendOverlayMessage(msg);
 			event.getLevel().playSeededSound(
 					null, user.getX(), user.getY(), user.getZ(),
 					IESounds.alert, SoundSource.RECORDS, 1, 1,

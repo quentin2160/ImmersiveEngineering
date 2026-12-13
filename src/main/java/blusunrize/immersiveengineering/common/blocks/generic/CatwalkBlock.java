@@ -17,7 +17,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -84,7 +83,7 @@ public class CatwalkBlock extends IEBaseBlock implements IColouredBlock, IHammer
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand,
+	public InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand,
 										   BlockHitResult hit)
 	{
 		if(this.isDyeable&&Utils.isDye(stack))
@@ -92,7 +91,7 @@ public class CatwalkBlock extends IEBaseBlock implements IColouredBlock, IHammer
 			DyeColor dye = Utils.getDye(stack);
 			if(dye!=null)
 				world.setBlock(pos, state.setValue(DYE_PROPERTY, dye), 3);
-			return ItemInteractionResult.sidedSuccess(world.isClientSide);
+			return InteractionResult.SUCCESS;
 		}
 		return super.useItemOn(stack, state, world, pos, player, hand, hit);
 	}
@@ -113,7 +112,7 @@ public class CatwalkBlock extends IEBaseBlock implements IColouredBlock, IHammer
 			if(prop!=null)
 			{
 				world.setBlock(pos, state.setValue(prop, !state.getValue(prop)), 3);
-				return InteractionResult.sidedSuccess(world.isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 		}
 		return InteractionResult.PASS;

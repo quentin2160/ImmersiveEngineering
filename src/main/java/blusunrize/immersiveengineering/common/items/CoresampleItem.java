@@ -186,7 +186,7 @@ public class CoresampleItem extends IEBaseItem
 	)
 	{
 		public static final DualCodec<ByteBuf, VeinSample> CODECS = DualCompositeCodecs.composite(
-				DualCodecs.RESOURCE_LOCATION.fieldOf("mineral"), VeinSample::mineral,
+				DualCodecs.IDENTIFIER.fieldOf("mineral"), VeinSample::mineral,
 				DualCodecs.INT.fieldOf("depletion"), VeinSample::depletion,
 				DualCodecs.DOUBLE.fieldOf("saturation"), VeinSample::saturation,
 				DualCodecs.DOUBLE.fieldOf("percentage"), VeinSample::percentageInTotalSample,
@@ -214,7 +214,7 @@ public class CoresampleItem extends IEBaseItem
 
 	public record CoresampleMapData(Map<String, List<Identifier>> mapDataToMinerals)
 	{
-		public static final DualCodec<ByteBuf, CoresampleMapData> CODECS = IEDualCodecs.forMap(DualCodecs.STRING, DualCodecs.RESOURCE_LOCATION.listOf())
+		public static final DualCodec<ByteBuf, CoresampleMapData> CODECS = IEDualCodecs.forMap(DualCodecs.STRING, DualCodecs.IDENTIFIER.listOf())
 				.fieldOf("mapDataToMinerals")
 				.codec()
 				.map(CoresampleMapData::new, CoresampleMapData::mapDataToMinerals);

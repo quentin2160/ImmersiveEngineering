@@ -74,7 +74,7 @@ public class RobotWolfItem extends IEBaseItem
 			if(wolf!=null)
 			{
 				// Set variant, tame and buff it
-				level.registryAccess().registryOrThrow(Registries.WOLF_VARIANT).getHolder(REGISTRY_KEY).ifPresent(wolf::setVariant);
+				level.registryAccess().lookupOrThrow(Registries.WOLF_VARIANT).getHolder(REGISTRY_KEY).ifPresent(wolf::setVariant);
 				wolf.tame(player);
 				wolf.setOrderedToSit(true);
 				wolf.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6);

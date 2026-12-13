@@ -31,7 +31,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class ManualElementCrafting extends SpecialManualElements
 {

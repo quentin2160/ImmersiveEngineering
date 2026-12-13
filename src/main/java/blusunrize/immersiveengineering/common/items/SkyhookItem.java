@@ -164,9 +164,9 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 		{
 			boolean limitSpeed = toggleSpeedLimit(stack);
 			if(limitSpeed)
-				player.displayClientMessage(Component.translatable("chat.immersiveengineering.info.skyhookLimited"), true);
+				player.sendOverlayMessage(Component.translatable("chat.immersiveengineering.info.skyhookLimited"));
 			else
-				player.displayClientMessage(Component.translatable("chat.immersiveengineering.info.skyhookUnlimited"), true);
+				player.sendOverlayMessage(Component.translatable("chat.immersiveengineering.info.skyhookUnlimited"));
 		}
 		else
 		{

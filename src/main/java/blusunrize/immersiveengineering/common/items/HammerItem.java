@@ -184,7 +184,7 @@ public class HammerItem extends IEBaseItem
 			if(asRL==null||MultiblockHandler.getByUniqueName(asRL)==null)
 			{
 				if(player!=null&&!player.getCommandSenderWorld().isClientSide)
-					player.displayClientMessage(Component.literal("Invalid "+prefix+" entry: "+listEntry), false);
+					player.sendSystemMessage(Component.literal("Invalid "+prefix+" entry: "+listEntry));
 				return null;
 			}
 			result.add(asRL);
@@ -271,8 +271,8 @@ public class HammerItem extends IEBaseItem
 	)
 	{
 		public static final DualCodec<ByteBuf, MultiblockRestriction> CODECS = DualCompositeCodecs.composite(
-				DualCodecs.RESOURCE_LOCATION.listOf().optionalFieldOf("allowed"), MultiblockRestriction::allowed,
-				DualCodecs.RESOURCE_LOCATION.listOf().optionalFieldOf("forbidden"), MultiblockRestriction::forbidden,
+				DualCodecs.IDENTIFIER.listOf().optionalFieldOf("allowed"), MultiblockRestriction::allowed,
+				DualCodecs.IDENTIFIER.listOf().optionalFieldOf("forbidden"), MultiblockRestriction::forbidden,
 				MultiblockRestriction::new
 		);
 		public static final MultiblockRestriction DEFAULT = new MultiblockRestriction(

@@ -44,7 +44,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -402,14 +402,14 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 	public AABB renderBB;
 
 	@Override
-	public ItemInteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
+	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
 		if(isDummy())
 		{
 			BlockEntity te = level.getBlockEntity(getBlockPos().relative(getFacing(), -1));
 			if(te instanceof TeslaCoilBlockEntity)
 				return ((TeslaCoilBlockEntity)te).screwdriverUseSide(side, player, hand, hitVec);
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
 		if(!level.isClientSide)
 		{
@@ -440,7 +440,7 @@ public class TeslaCoilBlockEntity extends IEBaseBlockEntity implements IEServerT
 				this.markContainingBlockForUpdate(null);
 			}
 		}
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

@@ -21,7 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -211,37 +211,37 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 	}
 
 	@Override
-	public ItemInteractionResult hammerUseSide(Direction side, Player player, InteractionHand hand, Level w, BlockPos pos, BlockHitResult hit)
+	public InteractionResult hammerUseSide(Direction side, Player player, InteractionHand hand, Level w, BlockPos pos, BlockHitResult hit)
 	{
 		BlockEntity tile = w.getBlockEntity(pos);
 		if(tile instanceof IHammerInteraction)
 		{
 			boolean b = ((IHammerInteraction)tile).hammerUseSide(side, player, hand, hit.getLocation());
 			if(b)
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			else
-				return ItemInteractionResult.FAIL;
+				return InteractionResult.FAIL;
 		}
 		return super.hammerUseSide(side, player, hand, w, pos, hit);
 	}
 
 	@Override
-	public ItemInteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Level w, BlockPos pos, BlockHitResult hit)
+	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Level w, BlockPos pos, BlockHitResult hit)
 	{
 		BlockEntity tile = w.getBlockEntity(pos);
 		if(tile instanceof IScrewdriverInteraction interaction)
 		{
-			ItemInteractionResult teResult = interaction.screwdriverUseSide(side, player, hand, hit.getLocation());
-			if(teResult!=ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+			InteractionResult teResult = interaction.screwdriverUseSide(side, player, hand, hit.getLocation());
+			if(teResult!=InteractionResult.TRY_WITH_EMPTY_HAND)
 				return teResult;
 		}
 		return super.screwdriverUseSide(side, player, hand, w, pos, hit);
 	}
 
 	@Override
-	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
+	public InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
 	{
-		ItemInteractionResult superResult = super.useItemOn(stack, state, world, pos, player, hand, hit);
+		InteractionResult superResult = super.useItemOn(stack, state, world, pos, player, hand, hit);
 		if(superResult.consumesAction())
 			return superResult;
 		final Direction side = hit.getDirection();
@@ -278,12 +278,12 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 			tile.setChanged();
 			world.sendBlockUpdated(pos, state, state, 3);
 			world.blockEvent(tile.getBlockPos(), tile.getBlockState().getBlock(), 255, 0);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 		if(tile instanceof IPlayerInteraction interaction)
 		{
 			var res = interaction.interact(side, player, hand, heldItem, hitX, hitY, hitZ);
-			if(res.consumesAction()||res==ItemInteractionResult.FAIL)
+			if(res.consumesAction()||res==InteractionResult.FAIL)
 				return res;
 		}
 		if(tile instanceof MenuProvider menuProvider&&hand==InteractionHand.MAIN_HAND&&!player.isShiftKeyDown())
@@ -306,7 +306,7 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 				else
 					serverPlayer.openMenu(menuProvider);
 			}
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 		return superResult;
 	}

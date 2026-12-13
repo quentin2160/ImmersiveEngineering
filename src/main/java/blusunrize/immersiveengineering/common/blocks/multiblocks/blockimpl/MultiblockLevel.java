@@ -134,9 +134,9 @@ public record MultiblockLevel(
 	}
 
 	@Override
-	public int getMaxBuildHeight()
+	public int getMaxY()
 	{
-		return level().getMaxBuildHeight();
+		return level().getMaxY();
 	}
 
 	@Override

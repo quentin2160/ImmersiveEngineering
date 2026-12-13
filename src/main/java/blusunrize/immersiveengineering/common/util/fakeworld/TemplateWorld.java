@@ -263,7 +263,7 @@ public class TemplateWorld extends Level
 	@Override
 	public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z)
 	{
-		return Holder.direct(registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS));
+		return Holder.direct(registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS));
 	}
 
 	@Override

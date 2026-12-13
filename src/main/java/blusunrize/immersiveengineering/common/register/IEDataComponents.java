@@ -152,7 +152,7 @@ public class IEDataComponents
 		}
 		IEApiDataComponents.WIRE_LINK = make("wire_link", WireLink.CODECS);
 		IEApiDataComponents.BLUEPRINT_TYPE = make("blueprint", DualCodecs.STRING);
-		IEApiDataComponents.ATTACHED_SHADER = make("shader", DualCodecs.RESOURCE_LOCATION);
+		IEApiDataComponents.ATTACHED_SHADER = make("shader", DualCodecs.IDENTIFIER);
 		IEApiDataComponents.FLUID_PRESSURIZED = make("fluid_pressurized", DualCodecs.unit(Unit.INSTANCE));
 	}
 

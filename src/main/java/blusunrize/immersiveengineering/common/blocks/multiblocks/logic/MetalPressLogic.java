@@ -44,7 +44,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -148,7 +148,7 @@ public class MetalPressLogic
 	}
 
 	@Override
-	public ItemInteractionResult click(IMultiblockContext<State> ctx, BlockPos posInMultiblock, Player player, InteractionHand hand, BlockHitResult absoluteHit, boolean isClient)
+	public InteractionResult click(IMultiblockContext<State> ctx, BlockPos posInMultiblock, Player player, InteractionHand hand, BlockHitResult absoluteHit, boolean isClient)
 	{
 		final State state = ctx.getState();
 		final Level level = ctx.getLevel().getRawLevel();
@@ -159,7 +159,7 @@ public class MetalPressLogic
 		else if(MetalPressRecipe.isValidMold(level, heldItem))
 			newMold = heldItem;
 		if(newMold==null)
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 
 		ItemStack oldMold = state.mold;
 		state.mold = newMold.copyWithCount(1);
@@ -173,7 +173,7 @@ public class MetalPressLogic
 		}
 		ctx.markMasterDirty();
 		ctx.requestMasterBESync();
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

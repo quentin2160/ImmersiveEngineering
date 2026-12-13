@@ -99,7 +99,7 @@ public class DrillItem extends DieselToolItem
 	public void finishUpgradeRecalculation(ItemStack stack, RegistryAccess registries)
 	{
 		super.finishUpgradeRecalculation(stack, registries);
-		final var fortune = registries.registryOrThrow(Registries.ENCHANTMENT)
+		final var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT)
 				.getHolder(Enchantments.FORTUNE)
 				.orElseThrow();
 		final var newEnchantments = new ItemEnchantments.Mutable(
@@ -192,9 +192,9 @@ public class DrillItem extends DieselToolItem
 			player.displayClientMessage(
 					Component.translatable(Lib.CHAT_INFO+"drill_mode."+(mode?"single": "multi")), true
 			);
-			return InteractionResultHolder.success(stack);
+			return InteractionResult.SUCCESS;
 		}
-		return InteractionResultHolder.pass(stack);
+		return InteractionResult.PASS;
 	}
 
 	public boolean canToolBeUsed(ItemStack drill)

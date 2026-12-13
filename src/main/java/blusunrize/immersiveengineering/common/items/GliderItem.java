@@ -55,10 +55,10 @@ public class GliderItem extends IEBaseItem implements Equipable
 			if(!level.isClientSide())
 				player.awardStat(Stats.ITEM_USED.get(this));
 			heldItem.setCount(0);
-			return InteractionResultHolder.sidedSuccess(heldItem, level.isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		else
-			return InteractionResultHolder.fail(heldItem);
+			return InteractionResult.FAIL;
 	}
 
 	@Override
@@ -79,7 +79,7 @@ public class GliderItem extends IEBaseItem implements Equipable
 				double speed = entity.getDeltaMovement().length();
 				int itemDamage = speed > 1.5?3: 1;
 				if(itemDamage > 1&&entity instanceof Player player)
-					player.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"glider.too_fast"), true);
+					player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"glider.too_fast"));
 				// It also makes worrying noises!
 				if(itemDamage>1 && (nextFlightTick+40)%60==0)
 					entity.level().playSound(null, entity, IESounds.glider.value(), SoundSource.PLAYERS, 1, 1);

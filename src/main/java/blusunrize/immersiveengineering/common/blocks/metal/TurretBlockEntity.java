@@ -39,7 +39,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
@@ -348,14 +348,14 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 	public AABB renderBB;
 
 	@Override
-	public ItemInteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
+	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
 		if(isDummy())
 		{
 			BlockEntity te = level.getBlockEntity(getBlockPos().below());
 			if(te instanceof TurretBlockEntity<?>)
 				return ((TurretBlockEntity<?>)te).screwdriverUseSide(side, player, hand, hitVec);
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 		}
 		if(player.isShiftKeyDown()&&!level.isClientSide)
 		{
@@ -369,7 +369,7 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 			setChanged();
 			this.markContainingBlockForUpdate(null);
 		}
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
@@ -400,7 +400,7 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 	{
 		if(hasOwnerRights(player))
 			return true;
-		player.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"notOwner", owner), true);
+		player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"notOwner", owner));
 		return false;
 	}
 

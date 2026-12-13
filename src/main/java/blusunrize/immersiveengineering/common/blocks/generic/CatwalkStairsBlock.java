@@ -85,7 +85,7 @@ public class CatwalkStairsBlock extends CatwalkBlock
 				case EAST -> hitVec.z < 0?RAILING_LEFT: RAILING_RIGHT;
 			};
 			world.setBlock(pos, state.setValue(railing, !state.getValue(railing)), 3);
-			return InteractionResult.sidedSuccess(world.isClientSide);
+			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.PASS;
 	}

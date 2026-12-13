@@ -39,7 +39,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Blocks;
@@ -400,21 +400,21 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 					master = (FluidPumpBlockEntity)tmp;
 			}
 			master.placeCobble = !master.placeCobble;
-			p.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"pump.placeCobble."+master.placeCobble), true);
+			p.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"pump.placeCobble."+master.placeCobble));
 			return true;
 		}
 		return false;
 	}
 
 	@Override
-	public ItemInteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
+	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Vec3 hitVec)
 	{
 		if(isDummy())
 		{
 			BlockEntity te = level.getBlockEntity(worldPosition.below());
 			if(te instanceof FluidPumpBlockEntity master)
 				return master.screwdriverUseSide(side, player, hand, hitVec);
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
 		if(!level.isClientSide)
 		{
@@ -426,7 +426,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 			setChanged();
 			this.markContainingBlockForUpdate(null);
 		}
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	private final Map<Direction, IFluidHandler> sidedFluidHandler = new EnumMap<>(Direction.class);

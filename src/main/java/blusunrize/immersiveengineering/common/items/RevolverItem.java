@@ -231,29 +231,29 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 		if(player.isShiftKeyDown())
 		{
 			openGui(player, hand);
-			return InteractionResultHolder.sidedSuccess(revolver, world.isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 
 		// not yet fully drawn
 		if(player.getAttackStrengthScale(1) < 1)
-			return InteractionResultHolder.pass(revolver);
+			return InteractionResult.PASS;
 
 		if(this.getUpgrades(revolver).has(UpgradeEffect.NERF))
 		{
 			world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1f, 0.6f);
-			return InteractionResultHolder.sidedSuccess(revolver, world.isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 
 		// on cooldown, can't be used
 		if(player.getCooldowns().isOnCooldown(this))
-			return InteractionResultHolder.pass(revolver);
+			return InteractionResult.PASS;
 
 		NonNullList<ItemStack> bullets = getBullets(revolver);
 		// check if empty and try to use speedloader
 		if(bullets.stream().noneMatch(stack -> stack.getItem() instanceof BulletItem))
 		{
 			if(useSpeedloader(world, player, revolver, hand, bullets))
-				return InteractionResultHolder.sidedSuccess(revolver, world.isClientSide());
+				return InteractionResult.SUCCESS;
 		}
 
 		ItemStack bulletStack = bullets.get(0);
@@ -297,7 +297,7 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 
 		rotateCylinder(revolver, player, true, bullets);
 		player.getCooldowns().addCooldown(this, getMaxShootCooldown(revolver));
-		return InteractionResultHolder.sidedSuccess(revolver, world.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 public boolean useSpeedloader(Level level, Player player, ItemStack revolver, InteractionHand hand, NonNullList<ItemStack> bullets)

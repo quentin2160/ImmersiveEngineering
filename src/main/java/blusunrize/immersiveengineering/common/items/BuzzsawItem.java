@@ -450,7 +450,7 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 					if(context.getPlayer()!=null)
 						this.damageHead(head, 1, context.getPlayer());
 				}
-				return InteractionResult.sidedSuccess(level.isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 		}
 		return InteractionResult.PASS;

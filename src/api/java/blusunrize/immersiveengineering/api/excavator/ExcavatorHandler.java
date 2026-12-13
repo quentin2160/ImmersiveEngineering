@@ -176,7 +176,7 @@ public class ExcavatorHandler
 					Set<Holder<Biome>> biomes = new HashSet<>();
 					BiomeManager biomeManager = worldGenLevel.getBiomeManager();
 					int surfaceHeight = worldGenLevel.getHeight(Types.WORLD_SURFACE_WG, finalPos.x(), finalPos.z());
-					for(int i = worldGenLevel.getMinBuildHeight(); i <= surfaceHeight; i++)
+					for(int i = worldGenLevel.getMinY(); i <= surfaceHeight; i++)
 						biomes.add(biomeManager.getNoiseBiomeAtPosition(pos.x(), i, pos.z()));
 					MineralSelection selection = new MineralSelection(world, biomes);
 					if(selection.getTotalWeight() > 0)

@@ -90,7 +90,7 @@ public class LightningRodLogic implements IMultiblockLogic<State>, IServerTickab
 		int height = 0;
 		boolean broken = false;
 		BlockPos lastFence = null;
-		for(int i = absoluteMasterPos.getY()+2; i < level.getMaxBuildHeight()-1; i++)
+		for(int i = absoluteMasterPos.getY()+2; i < level.getMaxY()-1; i++)
 		{
 			BlockPos pos = new BlockPos(absoluteMasterPos.getX(), i, absoluteMasterPos.getZ());
 			if(!broken&&isFence(level, pos))
@@ -205,7 +205,7 @@ public class LightningRodLogic implements IMultiblockLogic<State>, IServerTickab
 		{
 			int i = height+absoluteFencePositions.size();
 			final int masterY = level.getAbsoluteOrigin().getY();
-			if(ApiUtils.RANDOM.nextInt(4096*level.getMaxBuildHeight()) < i*(masterY+i))
+			if(ApiUtils.RANDOM.nextInt(4096*level.getMaxY()) < i*(masterY+i))
 				return absoluteFencePositions.get(ApiUtils.RANDOM.nextInt(absoluteFencePositions.size()));
 			else
 				return null;

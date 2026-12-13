@@ -31,7 +31,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -302,28 +302,28 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 	}
 
 	@Override
-	public ItemInteractionResult interact(Direction side, Player player, InteractionHand hand, ItemStack heldItem, float hitX, float hitY, float hitZ)
+	public InteractionResult interact(Direction side, Player player, InteractionHand hand, ItemStack heldItem, float hitX, float hitY, float hitZ)
 	{
 		Optional<FluidStack> fOptional = FluidUtil.getFluidContained(heldItem);
 		boolean metal = this instanceof MetalBarrelBlockEntity;
 		if(!metal)
 		{
-			ItemInteractionResult ret = fOptional.map((f) -> {
+			InteractionResult ret = fOptional.map((f) -> {
 				if(f.getFluid().is(Tags.Fluids.GASEOUS))
 				{
-					player.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"noGasAllowed"), true);
-					return ItemInteractionResult.FAIL;
+					player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"noGasAllowed"));
+					return InteractionResult.FAIL;
 				}
 				else if(f.getFluid().getFluidType().getTemperature(f) >= WoodenBarrelBlockEntity.IGNITION_TEMPERATURE)
 				{
-					player.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"tooHot"), true);
+					player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"tooHot"));
 					// TODO this still places the hot fluid, not great for health&safety
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 				}
 				else
-					return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-			}).orElse(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
-			if(ret!=ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+					return InteractionResult.TRY_WITH_EMPTY_HAND;
+			}).orElse(InteractionResult.TRY_WITH_EMPTY_HAND);
+			if(ret!=InteractionResult.TRY_WITH_EMPTY_HAND)
 				return ret;
 		}
 
@@ -331,9 +331,9 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 		{
 			this.setChanged();
 			this.markContainingBlockForUpdate(null);
-			return ItemInteractionResult.sidedSuccess(player.level().isClientSide);
+			return InteractionResult.sidedSuccess(player.level().isClientSide);
 		}
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	@Override

@@ -70,7 +70,7 @@ public class ApiUtils
 	//Based on net.minecraft.entity.EntityLivingBase.knockBack
 	public static void knockbackNoSource(LivingEntity entity, double strength, double xRatio, double zRatio)
 	{
-		entity.hasImpulse = true;
+		entity.needsSync = true;
 		Vec3 motionOld = entity.getDeltaMovement();
 		Vec3 toAdd = (new Vec3(xRatio, 0.0D, zRatio)).normalize().scale(strength);
 		entity.setDeltaMovement(

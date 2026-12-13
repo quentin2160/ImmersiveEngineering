@@ -19,7 +19,7 @@ import blusunrize.immersiveengineering.api.multiblocks.blocks.util.ShapeType;
 import com.google.common.base.Preconditions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -178,7 +178,7 @@ public class MultiblockPartBlock<State extends IMultiblockState> extends Block i
 
 	@Nonnull
 	@Override
-	public ItemInteractionResult useItemOn(
+	public InteractionResult useItemOn(
 			@Nonnull ItemStack stack,
 			@Nonnull BlockState state,
 			@Nonnull Level level,
@@ -192,7 +192,7 @@ public class MultiblockPartBlock<State extends IMultiblockState> extends Block i
 		if(bEntity instanceof IMultiblockBE<?> multiblockBE)
 			return multiblockBE.getHelper().click(player, hand, hit);
 		else
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	@Override

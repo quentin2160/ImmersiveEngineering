@@ -288,7 +288,7 @@ public class ExcavatorLogic implements IMultiblockLogic<State>, IServerTickableC
 				ItemStack tool = new ItemStack(Items.IRON_PICKAXE);
 				tool.enchant(
 						serverLevel.registryAccess()
-								.registryOrThrow(Registries.ENCHANTMENT)
+								.lookupOrThrow(Registries.ENCHANTMENT)
 								.getHolder(Enchantments.SILK_TOUCH)
 								.orElseThrow(),
 						1

@@ -40,7 +40,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -174,13 +174,13 @@ public class RefineryLogic
 	}
 
 	@Override
-	public ItemInteractionResult click(
+	public InteractionResult click(
 			IMultiblockContext<State> ctx, BlockPos posInMultiblock,
 			Player player, InteractionHand hand, BlockHitResult absoluteHit, boolean isClient
 	)
 	{
 		if(isClient)
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		final State state = ctx.getState();
 		IFluidHandler tank = null;
 		if(FLUID_INPUTS.contains(posInMultiblock))
@@ -194,7 +194,7 @@ public class RefineryLogic
 		}
 		else
 			player.openMenu(IEMenuTypes.REFINERY.provide(ctx, posInMultiblock));
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

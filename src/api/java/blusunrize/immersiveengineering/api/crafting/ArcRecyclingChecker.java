@@ -87,7 +87,7 @@ public class ArcRecyclingChecker
 	public static void allowPrefixedTagForRecycling(String prefix)
 	{
 		allowEnumeratedItemsForRecycling(
-				tags -> tags.registryOrThrow(Registries.ITEM).getTags()
+				tags -> tags.lookupOrThrow(Registries.ITEM).getTags()
 						.filter(e -> e.getFirst().location().getPath().startsWith(prefix))
 						.map(Pair::getSecond)
 						.flatMap(HolderSet::stream)
@@ -97,7 +97,7 @@ public class ArcRecyclingChecker
 
 	public static void allowItemTagForRecycling(TagKey<Item> tagKey)
 	{
-		allowEnumeratedItemsForRecycling(tags -> TagUtils.elementStream(tags.registryOrThrow(Registries.ITEM), tagKey));
+		allowEnumeratedItemsForRecycling(tags -> TagUtils.elementStream(tags.lookupOrThrow(Registries.ITEM), tagKey));
 	}
 
 	/**

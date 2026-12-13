@@ -120,8 +120,8 @@ public class LevelStageRenders
 		final long maxDistance = mc().options.renderDistance().get()*24L;
 		final long maxDistanceSq = maxDistance*maxDistance;
 		Multimap<ResourceKey<Level>, MineralVein> minerals;
-		final var minHeight = mc().level.getMinBuildHeight();
-		final var maxHeight = mc().level.getMaxBuildHeight();
+		final var minHeight = mc().level.getMinY();
+		final var maxHeight = mc().level.getMaxY();
 		synchronized(minerals = ExcavatorHandler.getMineralVeinList())
 		{
 			for(MineralVein vein : minerals.get(dimension))

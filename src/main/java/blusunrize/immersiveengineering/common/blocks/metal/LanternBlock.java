@@ -19,7 +19,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -71,11 +71,11 @@ public class LanternBlock extends IEBaseBlock implements IBlockOverlayText
 	}
 
 	@Override
-	public ItemInteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Level level, BlockPos pos, BlockHitResult hit)
+	public InteractionResult screwdriverUseSide(Direction side, Player player, InteractionHand hand, Level level, BlockPos pos, BlockHitResult hit)
 	{
 		if(level instanceof ServerLevel)
 			level.setBlock(pos, level.getBlockState(pos).cycle(IEProperties.INT_16), 3);
-		return ItemInteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.sidedSuccess(level.isClientSide());
 	}
 
 	@Override

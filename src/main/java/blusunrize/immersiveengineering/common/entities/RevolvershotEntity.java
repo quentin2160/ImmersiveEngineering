@@ -257,7 +257,7 @@ public class RevolvershotEntity extends IEProjectileEntity
 
 	public record BulletData<T>(IBullet<T> bullet, T data)
 	{
-		public static final DualCodec<RegistryFriendlyByteBuf, BulletData<?>> CODECS = DualCodecs.RESOURCE_LOCATION
+		public static final DualCodec<RegistryFriendlyByteBuf, BulletData<?>> CODECS = DualCodecs.IDENTIFIER
 				.<RegistryFriendlyByteBuf>castStream()
 				.dispatch(
 						bd -> BulletHandler.findRegistryName(bd.bullet),

@@ -133,12 +133,12 @@ public class PowerpackItem extends UpgradeableToolItem
 		ItemStack heldItem = player.getItemInHand(hand);
 		EquipmentSlot slot = player.getEquipmentSlotForItem(heldItem);
 		if(!player.getItemBySlot(slot).isEmpty())
-			return InteractionResultHolder.fail(heldItem);
+			return InteractionResult.FAIL;
 		player.setItemSlot(slot, heldItem.copy());
 		if(!world.isClientSide())
 			player.awardStat(Stats.ITEM_USED.get(this));
 		heldItem.setCount(0);
-		return InteractionResultHolder.sidedSuccess(heldItem, world.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

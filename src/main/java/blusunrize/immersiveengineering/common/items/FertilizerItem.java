@@ -32,7 +32,7 @@ public class FertilizerItem extends IEBaseItem
 		{
 			if(!level.isClientSide)
 				level.levelEvent(1505, clickedPos, 0);
-			return InteractionResult.sidedSuccess(level.isClientSide);
+			return InteractionResult.SUCCESS;
 		}
 		else
 		{
@@ -42,7 +42,7 @@ public class FertilizerItem extends IEBaseItem
 			{
 				if(!level.isClientSide)
 					level.levelEvent(1505, offsetPos, 0);
-				return InteractionResult.sidedSuccess(level.isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 			else
 				return InteractionResult.PASS;

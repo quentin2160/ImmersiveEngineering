@@ -60,7 +60,7 @@ public interface ClocheRenderFunction
 	 */
 	BiMap<Identifier, DualMapCodec<? super RegistryFriendlyByteBuf, ? extends ClocheRenderFunction>> RENDER_FUNCTION_FACTORIES = HashBiMap.create();
 
-	DualCodec<RegistryFriendlyByteBuf, ClocheRenderFunction> CODECS = DualCodecs.RESOURCE_LOCATION.<RegistryFriendlyByteBuf>castStream().dispatch(
+	DualCodec<RegistryFriendlyByteBuf, ClocheRenderFunction> CODECS = DualCodecs.IDENTIFIER.<RegistryFriendlyByteBuf>castStream().dispatch(
 			f -> RENDER_FUNCTION_FACTORIES.inverse().get(f.codec()), RENDER_FUNCTION_FACTORIES::get
 	);
 }

@@ -84,7 +84,7 @@ public class IEWorldGen
 		var server = ServerLifecycleHooks.getCurrentServer();
 		if(server!=null)
 		{
-			Registry<PlacedFeature> registry = server.registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
+			Registry<PlacedFeature> registry = server.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
 			for(final PlacedFeature feature : registry)
 				if(isRetrogenFeature(feature))
 					enabledFeatures.add(feature);

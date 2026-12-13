@@ -193,7 +193,7 @@ public class IEShieldItem extends UpgradeableToolItem
 	{
 		ItemStack itemstack = playerIn.getItemInHand(handIn);
 		playerIn.startUsingItem(handIn);
-		return InteractionResultHolder.consume(itemstack);
+		return InteractionResult.CONSUME;
 	}
 
 	@Nonnull

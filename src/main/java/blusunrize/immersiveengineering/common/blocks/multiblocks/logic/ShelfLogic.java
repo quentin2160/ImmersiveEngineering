@@ -36,7 +36,7 @@ import net.minecraft.network.chat.Component.Serializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -109,13 +109,13 @@ public class ShelfLogic implements IMultiblockLogic<State>, MBOverlayText<State>
 	}
 
 	@Override
-	public ItemInteractionResult click(
+	public InteractionResult click(
 			IMultiblockContext<State> ctx, BlockPos posInMultiblock,
 			Player player, InteractionHand hand, BlockHitResult absoluteHit, boolean isClient
 	)
 	{
 		if(posInMultiblock.getY() < 1)
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		if(!isClient)
 		{
 			final State state = ctx.getState();
@@ -143,7 +143,7 @@ public class ShelfLogic implements IMultiblockLogic<State>, MBOverlayText<State>
 			else
 				player.openMenu(IEMenuTypes.SHELF.provide(ctx, posInMultiblock));
 		}
-		return ItemInteractionResult.sidedSuccess(isClient);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

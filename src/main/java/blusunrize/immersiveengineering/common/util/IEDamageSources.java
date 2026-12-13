@@ -179,7 +179,7 @@ public class IEDamageSources
 
 	private static Holder<DamageType> typeHolder(Level level, ResourceKey<DamageType> typeKey)
 	{
-		final Registry<DamageType> registry = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
+		final Registry<DamageType> registry = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE);
 		return registry.getHolderOrThrow(typeKey);
 	}
 }

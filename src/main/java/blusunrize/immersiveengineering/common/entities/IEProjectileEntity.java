@@ -133,7 +133,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 			if(blockHitResult.getType()!=HitResult.Type.MISS&&!EventHooks.onProjectileImpact(this, blockHitResult))
 			{
 				this.onHit(blockHitResult);
-				this.hasImpulse = true;
+				this.needsSync = true;
 			}
 		}
 

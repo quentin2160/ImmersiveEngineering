@@ -37,7 +37,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -257,21 +257,21 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 	}
 
 	@Override
-	public ItemInteractionResult interact(Direction side, Player player, InteractionHand hand, ItemStack heldItem, float hitX, float hitY, float hitZ)
+	public InteractionResult interact(Direction side, Player player, InteractionHand hand, ItemStack heldItem, float hitX, float hitY, float hitZ)
 	{
 		if(heldItem.is(IETags.hammers)&&player.isCrouching())
 		{
 			if(!player.getCooldowns().isOnCooldown(heldItem.getItem())&&!isSealed())
 			{
 				if(++sealingProgress >= HITS_TO_SEAL)
-					player.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"crate_sealed"), true);
+					player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"crate_sealed"));
 				player.playSound(SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR);
 				player.getCooldowns().addCooldown(heldItem.getItem(), 10);
-				return ItemInteractionResult.sidedSuccess(Objects.requireNonNull(getLevel()).isClientSide);
+				return InteractionResult.sidedSuccess(Objects.requireNonNull(getLevel()).isClientSide);
 			}
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 		}
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	@Nullable

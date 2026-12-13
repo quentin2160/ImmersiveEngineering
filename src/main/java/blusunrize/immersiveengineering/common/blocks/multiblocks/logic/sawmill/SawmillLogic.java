@@ -50,7 +50,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -236,7 +236,7 @@ public class SawmillLogic
 	}
 
 	@Override
-	public ItemInteractionResult click(
+	public InteractionResult click(
 			IMultiblockContext<State> ctx, BlockPos posInMultiblock,
 			Player player, InteractionHand hand, BlockHitResult absoluteHit, boolean isClient
 	)
@@ -247,14 +247,14 @@ public class SawmillLogic
 		{
 			if(!isClient&&player.isShiftKeyDown()&&heldItem.isEmpty())
 				hurtEntity(player, ctx);
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 		}
 		if(player.isShiftKeyDown()&&!state.sawblade.isEmpty()&&heldItem.isEmpty())
 		{
 			player.setItemInHand(hand, state.sawblade.copy());
 			state.sawblade = ItemStack.EMPTY;
 			ctx.markDirtyAndSync();
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 		else if(heldItem.is(IETags.sawblades))
 		{
@@ -270,9 +270,9 @@ public class SawmillLogic
 					player.spawnAtLocation(tempBlade, 0);
 			}
 			ctx.markDirtyAndSync();
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	private void hurtEntity(Entity toHurt, IMultiblockContext<State> ctx)

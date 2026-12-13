@@ -126,7 +126,7 @@ public class Villages
 
 	private static void addToPool(Identifier poolId, Identifier toAdd, RegistryAccess regAccess)
 	{
-		Registry<StructureTemplatePool> registry = regAccess.registryOrThrow(Registries.TEMPLATE_POOL);
+		Registry<StructureTemplatePool> registry = regAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
 		StructureTemplatePool pool = Objects.requireNonNull(registry.get(poolId), poolId.getPath());
 		TemplatePoolAccess poolAccess = (TemplatePoolAccess)pool;
 		if(!(poolAccess.getRawTemplates() instanceof ArrayList))

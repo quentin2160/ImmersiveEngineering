@@ -40,6 +40,7 @@ sourceSets {
         compileClasspath = main.compileClasspath
     }
     api {
+        java.srcDir "$rootDir/src/vendor/dualcodecs/java"
         compileClasspath = main.compileClasspath
         compileClasspath += manual.output
         runtimeClasspath += manual.output
@@ -132,12 +133,6 @@ dependencies {
         version {
             strictly '[3.0.0,4)'
             prefer '3.0.0'
-        }
-    }
-    jarJar(implementation("malte0811:DualCodecs")) {
-        version {
-            strictly "[${version_dualcodecs},1)"
-            prefer "${version_dualcodecs}"
         }
     }
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.12.2")

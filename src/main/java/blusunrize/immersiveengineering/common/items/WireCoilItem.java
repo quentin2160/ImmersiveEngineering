@@ -114,7 +114,7 @@ public class WireCoilItem extends IEBaseItem implements IWireCoil
 					!coil.canConnectCable(stack, tileEntity))
 			{
 				if(!world.isClientSide)
-					player.displayClientMessage(Component.translatable(Lib.CHAT_WARN+"wrongCable"), true);
+					player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"wrongCable"));
 				return InteractionResult.FAIL;
 			}
 
@@ -130,22 +130,22 @@ public class WireCoilItem extends IEBaseItem implements IWireCoil
 					int maxLengthSq = coil.getMaxLength(stack); //not squared yet
 					maxLengthSq *= maxLengthSq;
 					if(!storedLink.dimension().equals(world.dimension()))
-						player.displayClientMessage(Component.translatable(Lib.CHAT_WARN+"wrongDimension"), true);
+						player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"wrongDimension"));
 					else if(storedLink.cp().position().equals(masterPos))
-						player.displayClientMessage(Component.translatable(Lib.CHAT_WARN+"sameConnection"), true);
+						player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"sameConnection"));
 					else if(distanceSq > maxLengthSq)
-						player.displayClientMessage(Component.translatable(Lib.CHAT_WARN+"tooFar"), true);
+						player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"tooFar"));
 					else
 					{
 						if(!(tileEntityLinkingPos instanceof IImmersiveConnectable iicLink))
-							player.displayClientMessage(Component.translatable(Lib.CHAT_WARN+"invalidPoint"), true);
+							player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"invalidPoint"));
 						else
 						{
 							if(!iicLink.canConnectCable(wire, storedLink.cp(), storedLink.offset())||
 									!iicLink.getConnectionMaster(wire, storedLink.target()).equals(storedLink.cp().position())||
 									!coil.canConnectCable(stack, tileEntityLinkingPos))
 							{
-								player.displayClientMessage(Component.translatable(Lib.CHAT_WARN+"invalidPoint"), true);
+								player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"invalidPoint"));
 							}
 							else
 							{
@@ -162,7 +162,7 @@ public class WireCoilItem extends IEBaseItem implements IWireCoil
 												connectionExists = true;
 								}
 								if(connectionExists)
-									player.displayClientMessage(Component.translatable(Lib.CHAT_WARN+"connectionExists"), true);
+									player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"connectionExists"));
 								else
 								{
 									Set<BlockPos> ignore = new HashSet<>();
@@ -192,7 +192,7 @@ public class WireCoilItem extends IEBaseItem implements IWireCoil
 									}
 									else
 									{
-										player.displayClientMessage(Component.translatable(Lib.CHAT_WARN+"cantSee"), true);
+										player.sendOverlayMessage(Component.translatable(Lib.CHAT_WARN+"cantSee"));
 										PacketDistributor.sendToPlayer(
 												(ServerPlayer)player,
 												new MessageObstructedConnection(failedReasons, new SyncedConnection(conn))

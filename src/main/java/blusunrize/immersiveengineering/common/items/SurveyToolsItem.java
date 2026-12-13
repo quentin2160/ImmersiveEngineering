@@ -80,7 +80,7 @@ public class SurveyToolsItem extends IEBaseItem
 		BlockPos pos = context.getClickedPos();
 		if(!CAN_USE_ON.stream().anyMatch(predicate -> predicate.test(world, pos)))
 		{
-			player.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"survey.wrong_block"), true);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"survey.wrong_block"));
 			return InteractionResult.FAIL;
 		}
 		player.startUsingItem(context.getHand());
@@ -97,7 +97,7 @@ public class SurveyToolsItem extends IEBaseItem
 		MineralVein vein = ExcavatorHandler.getRandomMineral(world, pos);
 		if(vein==null||vein.getMineral(world)==null)
 		{
-			player.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"survey.no_vein"), true);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"survey.no_vein"));
 			return stack;
 		}
 
@@ -121,7 +121,7 @@ public class SurveyToolsItem extends IEBaseItem
 		});
 		if(tooClose)
 		{
-			player.displayClientMessage(Component.translatable(Lib.CHAT_INFO+"survey.too_close"), true);
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"survey.too_close"));
 			return stack;
 		}
 
@@ -152,7 +152,7 @@ public class SurveyToolsItem extends IEBaseItem
 			};
 		}
 		// Send message to player
-		player.displayClientMessage(response, false);
+		player.sendSystemMessage(response);
 		addHintedPosition(stack, world.dimension(), vein.getPos(), new HintedPosition(pos.getX(), pos.getZ(), response));
 
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 1.0F+(world.random.nextFloat()-world.random.nextFloat())*0.4F);

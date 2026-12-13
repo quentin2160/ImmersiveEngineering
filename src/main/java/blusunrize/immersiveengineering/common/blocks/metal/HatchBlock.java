@@ -79,7 +79,7 @@ public class HatchBlock extends IEBaseBlock
 				if(!extractItem.isEmpty())
 				{
 					player.setItemInHand(InteractionHand.MAIN_HAND, extractItem);
-					return InteractionResult.sidedSuccess(level.isClientSide);
+					return InteractionResult.SUCCESS;
 				}
 			}
 		return super.useWithoutItem(state, level, pos, player, hitResult);

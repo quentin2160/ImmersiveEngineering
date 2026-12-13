@@ -60,7 +60,7 @@ public interface IMultiblockLevel
 
 	boolean isRaining();
 
-	int getMaxBuildHeight();
+	int getMaxY();
 
 	Level getRawLevel();
 

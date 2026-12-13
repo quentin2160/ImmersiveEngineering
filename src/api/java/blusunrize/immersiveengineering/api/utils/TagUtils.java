@@ -69,7 +69,7 @@ public class TagUtils
 	// TODO do we actually need RegAccess here when using during arc recycling
 	public static boolean isIngot(RegistryAccess tags, ItemStack stack)
 	{
-		var registry = tags.registryOrThrow(Registries.ITEM);
+		var registry = tags.lookupOrThrow(Registries.ITEM);
 		var tag = registry.getTag(Tags.Items.INGOTS);
 		if (tag.isPresent())
 			return tag.get().contains(Holder.direct(stack.getItem()));
@@ -81,7 +81,7 @@ public class TagUtils
 	}
 
 	public static <T> Stream<T> elementStream(RegistryAccess tags, TagKey<T> key) {
-		return holderStream(tags.registryOrThrow(key.registry()), key).map(Holder::value);
+		return holderStream(tags.lookupOrThrow(key.registry()), key).map(Holder::value);
 	}
 
 	public static <T> Stream<T> elementStream(Registry<T> registry, TagKey<T> tag) {
@@ -89,7 +89,7 @@ public class TagUtils
 	}
 
 	public static <T> Stream<Holder<T>> holderStream(RegistryAccess tags, ResourceKey<Registry<T>> registry, Identifier tag) {
-		return holderStream(tags.registryOrThrow(registry), TagKey.create(registry, tag));
+		return holderStream(tags.lookupOrThrow(registry), TagKey.create(registry, tag));
 	}
 
 	public static <T> Stream<Holder<T>> holderStream(Registry<T> registry, TagKey<T> tag) {

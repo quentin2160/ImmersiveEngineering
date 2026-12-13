@@ -30,7 +30,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -115,7 +115,7 @@ public class SheetmetalTankLogic implements IServerTickableComponent<State>, MBO
 	}
 
 	@Override
-	public ItemInteractionResult click(
+	public InteractionResult click(
 			IMultiblockContext<State> ctx, BlockPos posInMultiblock,
 			Player player, InteractionHand hand, BlockHitResult absoluteHit,
 			boolean isClient
@@ -124,10 +124,10 @@ public class SheetmetalTankLogic implements IServerTickableComponent<State>, MBO
 		if(FluidUtils.interactWithFluidHandler(player, hand, ctx.getState().tank))
 		{
 			ctx.markDirtyAndSync();
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 		else
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	@Override

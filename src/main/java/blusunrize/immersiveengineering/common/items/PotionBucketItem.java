@@ -92,7 +92,7 @@ public class PotionBucketItem extends IEBaseItem
 	)
 	{
 		ItemStack stack = playerIn.getItemInHand(handIn);
-		return InteractionResultHolder.pass(stack);
+		return InteractionResult.PASS;
 	}
 
 	@Override

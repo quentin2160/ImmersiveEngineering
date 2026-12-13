@@ -9,7 +9,7 @@
 
 package blusunrize.immersiveengineering.api.excavator;
 
-import net.minecraft.ResourceLocationException;
+import net.minecraft.IdentifierException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
@@ -115,7 +115,7 @@ public class MineralVein
 			MineralVein info = new MineralVein(pos, id, radius);
 			info.depletion = tag.getInt("depletion");
 			return info;
-		} catch(ResourceLocationException ex)
+		} catch(IdentifierException ex)
 		{
 			return null;
 		}
