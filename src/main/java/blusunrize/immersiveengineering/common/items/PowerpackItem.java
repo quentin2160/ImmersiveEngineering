@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.energy.WrappingEnergyStorage;
@@ -41,7 +42,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -128,7 +128,7 @@ public class PowerpackItem extends UpgradeableToolItem
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand)
+	public InteractionResult use(Level world, Player player, InteractionHand hand)
 	{
 		ItemStack heldItem = player.getItemInHand(hand);
 		EquipmentSlot slot = player.getEquipmentSlotForItem(heldItem);

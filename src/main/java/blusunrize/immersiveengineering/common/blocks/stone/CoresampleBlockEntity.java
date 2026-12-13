@@ -115,7 +115,7 @@ public class CoresampleBlockEntity extends IEBaseBlockEntity implements IStateBa
 				level.removeBlock(worldPosition, false);
 				level.addFreshEntity(entityitem);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		else if(!heldItem.isEmpty()&&heldItem.getItem()==Items.FILLED_MAP)
 		{
@@ -127,7 +127,7 @@ public class CoresampleBlockEntity extends IEBaseBlockEntity implements IStateBa
 					if(mapData.dimension!=containedSample.position().dimension())
 					{
 						player.sendSystemMessage(Component.translatable(Lib.CHAT_INFO+"coresample.mapDimension"));
-						return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+						return InteractionResult.SUCCESS;
 					}
 
 					String ident = CORESAMPLE_MAP_PREFIX+containedSample.position().position();
@@ -168,7 +168,7 @@ public class CoresampleBlockEntity extends IEBaseBlockEntity implements IStateBa
 					}
 				}
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

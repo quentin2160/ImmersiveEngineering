@@ -258,7 +258,7 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 			player.setItemInHand(hand, stored);
 			setChanged();
 			this.markContainingBlockForUpdate(null);
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		else if(!inventory.get(0).isEmpty())
 		{
@@ -267,7 +267,7 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 			inventory.set(0, ItemStack.EMPTY);
 			setChanged();
 			this.markContainingBlockForUpdate(null);
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.util.IESounds;
@@ -15,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -44,7 +44,7 @@ public class GliderItem extends IEBaseItem implements Equipable
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
+	public InteractionResult use(Level level, Player player, InteractionHand hand)
 	{
 		ItemStack heldItem = player.getItemInHand(hand);
 		EquipmentSlot slot = player.getEquipmentSlotForItem(heldItem);

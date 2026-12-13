@@ -125,7 +125,7 @@ public class MachineInterfaceBlockEntity extends IEBaseBlockEntity implements IE
 	{
 		if(getLevelNonnull().isClientSide())
 			ImmersiveEngineering.proxy.openTileScreen(Lib.GUIID_MachineInterface, this);
-		return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

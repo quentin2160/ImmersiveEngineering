@@ -331,7 +331,7 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 		{
 			this.setChanged();
 			this.markContainingBlockForUpdate(null);
-			return InteractionResult.sidedSuccess(player.level().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

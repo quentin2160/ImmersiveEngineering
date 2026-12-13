@@ -8,9 +8,7 @@
  */
 
 @ParametersAreNonnullByDefault
-@MethodsReturnNonnullByDefault
 package blusunrize.immersiveengineering.common.util.compat.jei.fermenter;
 
-import net.minecraft.MethodsReturnNonnullByDefault;
 
 import javax.annotation.ParametersAreNonnullByDefault;

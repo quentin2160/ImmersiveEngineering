@@ -1,0 +1,43 @@
+# Port 1.21.1 → Minecraft 26.1.2 / NeoForge 26.1.2.114
+
+Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-cache compileJava`.
+
+## Status
+
+| Source set | State |
+|---|---|
+| build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
+| `manual` | **compiles** |
+| `api` | **compiles** |
+| `main` | in progress (~2,200 errors in javac's first phase; more will appear in later phases) |
+| `datagen`, `test` | not started |
+| optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
+
+## Decisions / compatibility layers
+
+- **DualCodecs** is vendored (`src/vendor/dualcodecs`, MIT, upstream master = 1.21.11, v0.2): the published 0.1.2 references `ResourceLocation`. BlockModelSplitter 3.0.0 has no MC references and is used as-is.
+- **`ResourceLocation` → `Identifier`**, `GuiGraphics` → `GuiGraphicsExtractor`, `render*` → `extract*`: applied mechanically.
+- **Block entity / entity NBT**: `api/utils/ValueIOCompat` bridges `ValueInput/ValueOutput` ↔ `CompoundTag` (`MapCodec.assumeMapUnsafe(CompoundTag.CODEC)`), so IE's CompoundTag-based helpers stay unchanged. The save format is unchanged.
+- **ItemStack/FluidStack NBT**: `api/utils/NbtCompat` (codec based) replaces `save/parse/parseOptional`.
+- **Recipes**: `RecipeSerializer` is now a record. `IERecipeSerializer` wraps one (`vanilla()`), recipe classes hold an `IERecipeSerializer.Holder`, and registration goes through `RecipeSerializers.registerIE`. `RecipeIds` converts between `Identifier` and `ResourceKey<Recipe<?>>` and resolves results through `display()`.
+- **Client recipes**: the client no longer has a `RecipeManager`. `blusunrize.lib.manual.utils.ClientRecipeCache` caches what `RecipesReceivedEvent` delivers, and `CachedRecipeList` uses it on the client. **TODO (main):** call `OnDatapackSyncEvent#sendRecipes` for all IE recipe types and `RecipeType.CRAFTING` (the manual needs it).
+- **Capabilities (transfer API)**: IE keeps its legacy `IItemHandler/IFluidHandler/IEnergyStorage` logic.
+  - Lookups: `api/utils/CapabilityUtils.get*` wraps the new handlers (`IItemHandler.of`, …).
+  - Exposing: `api/utils/transfer/Legacy*Adapter.wrap(...)` turns legacy handlers into `ResourceHandler`/`EnergyHandler`. Operations are simulated, then applied on root transaction commit. **TODO:** switch registrations (`BlockCapabilityRegistration`, `ItemCapabilityRegistration`, entities) to `Capabilities.Item/Fluid/Energy.*` + adapters. Item capabilities must use `ItemAccess` (e.g. `ItemAccessEnergyHandler`), because mutating the passed stack no longer persists.
+- **BERs**: `api/client/compat/LegacyBlockEntityRenderer` + `RecordingBufferSource` let the old immediate-mode `render(be, pt, poseStack, buffers, light, overlay)` code run on the render-state/submit pipeline (vertices are recorded, then replayed via `submitCustomGeometry`). Switch IE renderers from `BlockEntityRenderer<T>` to `LegacyBlockEntityRenderer<T>`.
+- **Block models**: `ICacheKeyProvider` is now a `DynamicBlockStateModel`. The render layer is per quad (`BakedQuad.MaterialInfo`), so cache keys no longer include side or layer.
+- **Multiblocks**: `Block#onRemove` is gone, and disassembly moved to `preRemoveSideEffects` on the master and dummy BEs. `neighborChanged` no longer receives the neighbor position (`fromPos` = own pos, marked TODO).
+- **Wire network**: no longer extends `SavedData` (level attachment only). The pre-1.20.4 migration and the `DataStorageAccess` mixin are removed.
+- `ItemCallback.USE_IEOBJ_RENDER`/BEWLR removed: dynamic IEOBJ items need a special item model.
+
+## Remaining work in `main` (by size)
+
+1. Client models (`client/models`, ~250 errors): `BakedModel`/`ItemOverrides`/`IUnbakedGeometry`/`ChunkRenderTypeSet` → `BlockStateModel` (+ `UnbakedModelLoader`) and item models (`ItemModel.Unbaked`, `items/*.json`), special item renderers.
+2. Block-related code (`common/blocks`, ~460): capability registration, block method signatures, BE sync, shapes/state API.
+3. Items (`common/items`, ~270): `use` → `InteractionResult`, armor (`ArmorItem` removed → equipment/`Equippable`), `UseAnim` → `ItemUseAnimation`, tooltips, item capabilities via `ItemAccess`.
+4. Rendering (`client/render`, `client/fx`, `client/gui`): BER bridge, entity render states, particles (`TextureSheetParticle` removed), GUI pipelines.
+5. Crafting (`common/crafting`): vanilla-like recipe classes (`CraftingInput`, `PlacementInfo`, displays), loot function/condition types now `MapCodec`s.
+6. Mixins (`immersiveengineering.mixins.json`): check every target and accessor against 26.1.
+7. Datagen: `ExistingFileHelper` and Neo's model/blockstate generators are gone → vanilla `ModelProvider`/`BlockModelGenerators`.
+
+Scripts used for the mechanical passes are not part of the repo; every mechanical change is visible in the branch history.

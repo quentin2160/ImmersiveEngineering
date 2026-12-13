@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.*;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader;
@@ -25,7 +26,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -190,7 +190,7 @@ public class IEShieldItem extends UpgradeableToolItem
 
 	@Nonnull
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, @Nonnull InteractionHand handIn)
+	public InteractionResult use(Level worldIn, Player playerIn, @Nonnull InteractionHand handIn)
 	{
 		ItemStack itemstack = playerIn.getItemInHand(handIn);
 		playerIn.startUsingItem(handIn);

@@ -16,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -34,7 +33,7 @@ public class BlockItemBalloon extends BlockItemIE
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand hand)
+	public InteractionResult use(Level worldIn, Player playerIn, InteractionHand hand)
 	{
 		if(playerIn.isShiftKeyDown())
 			return increaseOffset(playerIn, hand);
@@ -67,7 +66,7 @@ public class BlockItemBalloon extends BlockItemIE
 		Player player = context.getPlayer();
 		if(player!=null&&player.isShiftKeyDown())
 		{
-			final InteractionResultHolder<ItemStack> resultHolder = increaseOffset(player, context.getHand());
+			final InteractionResult resultHolder = increaseOffset(player, context.getHand());
 			player.setItemInHand(context.getHand(), resultHolder.getObject());
 			return resultHolder.getResult();
 		}
@@ -92,7 +91,7 @@ public class BlockItemBalloon extends BlockItemIE
 		return ret;
 	}
 
-	private InteractionResultHolder<ItemStack> increaseOffset(Player player, InteractionHand hand)
+	private InteractionResult increaseOffset(Player player, InteractionHand hand)
 	{
 		final ItemStack newStack = player.getItemInHand(hand).copy();
 		int newOffset = ((getOffset(newStack)+1)%5);

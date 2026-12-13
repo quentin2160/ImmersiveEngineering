@@ -185,7 +185,7 @@ public class BreakerSwitchBlockEntity extends ImmersiveConnectableBlockEntity im
 			level.blockEvent(getBlockPos(), getBlockState().getBlock(), active?1: 0, 0);
 			notifyNeighbours();
 			updateConductivity();
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		else
 			return InteractionResult.TRY_WITH_EMPTY_HAND;

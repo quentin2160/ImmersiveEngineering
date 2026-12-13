@@ -227,7 +227,7 @@ public class WindmillBlockEntity extends IEBaseBlockEntity implements IEServerTi
 			if(!player.getAbilities().instabuild)
 				heldItem.shrink(1);
 			this.setChanged();
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

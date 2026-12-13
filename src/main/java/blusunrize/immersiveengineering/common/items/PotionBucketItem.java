@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.common.fluids.PotionFluid;
 import blusunrize.immersiveengineering.common.items.ItemCapabilityRegistration.ItemCapabilityRegistrar;
 import blusunrize.immersiveengineering.common.register.IEItems.Misc;
@@ -16,7 +17,6 @@ import net.minecraft.core.Holder.Reference;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab.Output;
 import net.minecraft.world.item.ItemStack;
@@ -87,7 +87,7 @@ public class PotionBucketItem extends IEBaseItem
 
 	@Nonnull
 	@Override
-	public InteractionResultHolder<ItemStack> use(
+	public InteractionResult use(
 			@Nonnull Level worldIn, @Nonnull Player playerIn, @Nonnull InteractionHand handIn
 	)
 	{

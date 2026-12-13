@@ -175,7 +175,7 @@ public class ConveyorBeltBlockEntity<T extends IConveyorBelt> extends IEBaseBloc
 				this.setChanged();
 				this.markContainingBlockForUpdate(null);
 				level.blockEvent(getBlockPos(), this.getBlockState().getBlock(), 0, 0);
-				return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+				return InteractionResult.SUCCESS;
 			}
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;

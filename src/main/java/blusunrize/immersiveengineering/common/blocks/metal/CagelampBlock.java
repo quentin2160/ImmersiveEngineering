@@ -104,7 +104,7 @@ public class CagelampBlock extends IEBaseBlock implements IBlockOverlayText
 			else
 				level.setBlock(pos, state.cycle(IEProperties.INT_16), 3);
 		}
-		return InteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

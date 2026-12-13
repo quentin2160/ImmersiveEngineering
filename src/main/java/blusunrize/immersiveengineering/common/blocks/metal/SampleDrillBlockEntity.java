@@ -256,7 +256,7 @@ public class SampleDrillBlockEntity extends IEBaseBlockEntity implements IEServe
 				setChanged();
 				this.markContainingBlockForUpdate(null);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		else if(this.process <= 0)
 		{
@@ -266,7 +266,7 @@ public class SampleDrillBlockEntity extends IEBaseBlockEntity implements IEServe
 				setChanged();
 				this.markContainingBlockForUpdate(null);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

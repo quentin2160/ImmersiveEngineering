@@ -75,7 +75,7 @@ public class LanternBlock extends IEBaseBlock implements IBlockOverlayText
 	{
 		if(level instanceof ServerLevel)
 			level.setBlock(pos, level.getBlockState(pos).cycle(IEProperties.INT_16), 3);
-		return InteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

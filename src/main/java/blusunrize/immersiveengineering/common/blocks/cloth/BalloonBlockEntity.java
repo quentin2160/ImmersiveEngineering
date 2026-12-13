@@ -154,7 +154,7 @@ public class BalloonBlockEntity extends ImmersiveConnectableBlockEntity implemen
 		{
 			this.shader.setShader(shaderItem.getShaderName());
 			markContainingBlockForUpdate(null);
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		int target = 0;
 		if(side.getAxis()==Axis.Y&&style==0)
@@ -189,7 +189,7 @@ public class BalloonBlockEntity extends ImmersiveConnectableBlockEntity implemen
 			colour1 = heldDye;
 		}
 		markContainingBlockForUpdate(null);
-		return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

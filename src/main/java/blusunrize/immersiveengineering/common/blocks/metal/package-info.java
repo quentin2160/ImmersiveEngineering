@@ -8,7 +8,6 @@
  */
 
 @ParametersAreNonnullByDefault
-@MethodsReturnNonnullByDefault
 package blusunrize.immersiveengineering.common.blocks.metal;
 
 import com.mojang.blaze3d.MethodsReturnNonnullByDefault;

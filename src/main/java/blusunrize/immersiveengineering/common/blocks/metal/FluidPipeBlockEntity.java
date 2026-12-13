@@ -705,7 +705,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 				level.blockEvent(getBlockPos(), getBlockState().getBlock(), 255, 0);
 				markChunkDirty();
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		else if(!heldItem.isEmpty()&&!player.isShiftKeyDown())
 			return setColorOrCoverFrom(heldItem, player);
@@ -724,7 +724,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 				markContainingBlockForUpdate(null);
 				level.blockEvent(getBlockPos(), getBlockState().getBlock(), 255, 0);
 			}
-			return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		Block heldBlock = Block.byItem(heldItem.getItem());
 		if(heldBlock==Blocks.AIR)
@@ -742,7 +742,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 					this.markContainingBlockForUpdate(null);
 					level.blockEvent(getBlockPos(), getBlockState().getBlock(), 255, 0);
 				}
-				return InteractionResult.sidedSuccess(getLevelNonnull().isClientSide());
+				return InteractionResult.SUCCESS;
 			}
 		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}

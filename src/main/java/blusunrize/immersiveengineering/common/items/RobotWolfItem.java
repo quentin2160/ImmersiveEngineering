@@ -107,7 +107,7 @@ public class RobotWolfItem extends IEBaseItem
 		{
 			// Robot wolves do not use normal food and don't interact with spawn eggs
 			event.setCanceled(true);
-			event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide()));
+			event.setCancellationResult(InteractionResult.SUCCESS);
 		}
 		else if(wolf.getHealth() < wolf.getMaxHealth())
 		{
@@ -119,7 +119,7 @@ public class RobotWolfItem extends IEBaseItem
 				heldItems.getSecond().stack().consume(1, event.getEntity());
 				event.getEntity().playSound(SoundEvents.ANVIL_USE);
 				event.setCanceled(true);
-				event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide()));
+				event.setCancellationResult(InteractionResult.SUCCESS);
 			});
 		}
 	}
