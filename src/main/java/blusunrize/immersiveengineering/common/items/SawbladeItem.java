@@ -35,7 +35,7 @@ public class SawbladeItem extends IEBaseItem
 
 	public SawbladeItem(int maxDamage, float sawbladeSpeed, float sawbladeDamage, Identifier texture)
 	{
-		super(RegistryIds.itemProperties().durability(maxDamage).setNoRepair());
+		super(RegistryIds.itemProperties().durability(maxDamage));
 		this.sawbladeSpeed = sawbladeSpeed;
 		this.sawbladeDamage = sawbladeDamage;
 		this.texture = texture;

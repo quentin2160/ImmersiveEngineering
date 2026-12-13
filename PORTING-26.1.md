@@ -43,9 +43,9 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 - Gunpowder barrel: `DirectionalMiningExplosion` extends `ServerExplosion` and destroys its own block list.
 - Item hooks that became components (`isEnchantable`, `getEnchantmentValue`, `isValidRepairItem`…) are kept but marked TODO: they must move into `Item.Properties`.
 
-## Runtime blocker to address before the first launch
+## Registry ids for items/blocks (Properties#setId)
 
-Since 1.21.2, `Item.Properties` and `BlockBehaviour.Properties` **must have their registry id set** (`setId(ResourceKey)`) before the item or block is constructed. Otherwise construction fails with "Item id not set" / "Block id not set". IE creates its `Properties` inside the constructors of its items and blocks, through `register(name, Supplier<…>)`. Item and block registration has to move to `Function<Properties, T>` (like NeoForge's `DeferredRegister.Items#registerItem` / `Blocks#registerBlock`), and every item/block constructor has to take the `Properties` it is given. This compiles today but **will crash at registration**.
+Since 1.21.2, item and block properties must know their registry id before construction. `api/utils/RegistryIds` keeps the id being registered in a ThreadLocal while the registry supplier runs. All `IEItems`/`IEBlocks`/multiblock registrations go through `RegistryIds.withId`; items build their properties with `RegistryIds.itemProperties()` (`.useBlockDescriptionPrefix()` for block items); blocks get `RegistryIds.applyBlockId`. Any new item or block must follow the same pattern, or construction fails with "Item id not set".
 
 ## Remaining work in `main` (by size)
 
