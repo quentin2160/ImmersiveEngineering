@@ -12,7 +12,6 @@
     "accessors.CraftingContainerAccess",
     "accessors.CropBlockAccess",
     "accessors.DamageSourcesAccess",
-    "accessors.DataStorageAccess",
     "accessors.ExplosionAccess",
     "accessors.FlowingFluidAccess",
     "accessors.FurnaceTEAccess",

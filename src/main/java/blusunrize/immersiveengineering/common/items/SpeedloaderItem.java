@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.client.render.tooltip.RevolverServerTooltip;
 import blusunrize.immersiveengineering.common.items.IEItemInterfaces.IBulletContainer;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes;
@@ -54,7 +55,7 @@ public class SpeedloaderItem extends InternalStorageItem implements IBulletConta
 
 	public boolean isEmpty(ItemStack stack)
 	{
-		IItemHandler inv = stack.getCapability(ItemHandler.ITEM);
+		IItemHandler inv = CapabilityUtils.getItemHandler(stack);
 		if(inv==null)
 			return true;
 		for(int i = 0; i < inv.getSlots(); i++)

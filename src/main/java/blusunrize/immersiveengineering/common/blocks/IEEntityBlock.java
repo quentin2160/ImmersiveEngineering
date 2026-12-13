@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
+import net.minecraft.world.level.redstone.Orientation;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.*;
@@ -158,7 +162,7 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader world, BlockPos pos, Player player)
+	public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player)
 	{
 		BlockEntity tile = world.getBlockEntity(pos);
 		if(tile instanceof IBlockEntityDrop&&target instanceof BlockHitResult)
@@ -313,8 +317,10 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving)
+	protected void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving)
 	{
+		// TODO 1.21.2+: the neighbor position is no longer passed to neighborChanged
+		BlockPos fromPos = pos;
 		if(!world.isClientSide())
 		{
 			BlockEntity tile = world.getBlockEntity(pos);
@@ -399,7 +405,7 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos)
+	protected int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos, Direction direction)
 	{
 		BlockEntity te = world.getBlockEntity(pos);
 		if(te instanceof IEBlockInterfaces.IComparatorOverride compOverride)
@@ -446,7 +452,7 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity)
+	protected void entityInside(BlockState state, Level world, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise)
 	{
 		BlockEntity te = world.getBlockEntity(pos);
 		if(te instanceof IEBaseBlockEntity)

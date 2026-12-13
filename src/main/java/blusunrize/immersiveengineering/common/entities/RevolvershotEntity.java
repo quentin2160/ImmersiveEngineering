@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
 import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
@@ -194,17 +199,25 @@ public class RevolvershotEntity extends IEProjectileEntity
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag nbt)
+	protected void addAdditionalSaveData(ValueOutput valueOutput)
 	{
-		super.addAdditionalSaveData(nbt);
+		CompoundTag nbt = new CompoundTag();
+		try
+		{
+		super.addAdditionalSaveData(valueOutput);
 		nbt.putByte("inGround", (byte)(this.inGround?1: 0));
 		nbt.put("bullet", BulletData.CODECS.toNBT(bullet));
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, nbt);
+		}
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag nbt)
+	protected void readAdditionalSaveData(ValueInput valueInput)
 	{
-		super.readAdditionalSaveData(nbt);
+		CompoundTag nbt = ValueIOCompat.readAll(valueInput);
+		super.readAdditionalSaveData(valueInput);
 		this.bullet = BulletData.CODECS.fromNBT(nbt.get("bullet"));
 	}
 

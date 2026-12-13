@@ -45,6 +45,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.function.BiConsumer;
 
+import net.minecraft.server.level.ServerLevel;
+
 public class ChemthrowerHandler
 {
 	public static final SetRestrictedField<BiConsumer<Level, BlockPos>> SOLIDIFY_CONCRETE_POWDER = SetRestrictedField.common();
@@ -119,7 +121,7 @@ public class ChemthrowerHandler
 		{
 			if(this.source!=null)
 			{
-				if(target.hurt(source, damage))
+				if(ApiUtils.hurt(target, source, damage))
 				{
 					target.invulnerableTime = (int)(target.invulnerableTime*.75);
 					if(source.is(DamageTypeTags.IS_FIRE)&&!target.fireImmune())
@@ -170,7 +172,10 @@ public class ChemthrowerHandler
 						MobEffectInstance e = this.potionEffects[iEffect];
 						MobEffect effect = e.getEffect().value();
 						if(effect.isInstantenous())
-							effect.applyInstantenousEffect(projectile, shooter, target, e.getAmplifier(), 1);
+						{
+							if(target.level() instanceof ServerLevel serverLevel)
+								effect.applyInstantenousEffect(serverLevel, projectile, shooter, target, e.getAmplifier(), 1);
+						}
 						else
 						{
 							MobEffectInstance newEffect = new MobEffectInstance(e.getEffect(), e.getDuration(), e.getAmplifier());
@@ -197,7 +202,7 @@ public class ChemthrowerHandler
 				target.clearFire();
 
 			if(target instanceof Blaze||target instanceof EnderMan)
-				if(target.hurt(getPlayerDrownDamage(shooter, target.damageSources()), 3))
+				if(ApiUtils.hurt(target, getPlayerDrownDamage(shooter, target.damageSources()), 3))
 					target.invulnerableTime = (int)(target.invulnerableTime*.75);
 		}
 

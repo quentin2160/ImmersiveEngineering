@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.IETags;
 import net.minecraft.core.BlockPos;
@@ -326,9 +328,9 @@ public class IEBaseBlock extends Block implements IIEBlock, SimpleWaterloggedBlo
 		}
 
 		@Override
-		public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn)
+		protected void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn, InsideBlockEffectApplier effectApplier, boolean isPrecise)
 		{
-			super.entityInside(state, worldIn, pos, entityIn);
+			super.entityInside(state, worldIn, pos, entityIn, effectApplier, isPrecise);
 			if(entityIn instanceof LivingEntity&&isLadder(state, worldIn, pos, (LivingEntity)entityIn))
 				applyLadderLogic(entityIn);
 		}

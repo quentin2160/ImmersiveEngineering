@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.energy.WrappingEnergyStorage;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
@@ -112,7 +113,7 @@ public class PowerpackItem extends UpgradeableToolItem
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
 	{
-		IEnergyStorage energy = stack.getCapability(EnergyStorage.ITEM);
+		IEnergyStorage energy = CapabilityUtils.getEnergyStorage(stack);
 		if(energy!=null)
 		{
 			String stored = energy.getEnergyStored()+"/"+getMaxEnergyStored(stack);
@@ -151,7 +152,7 @@ public class PowerpackItem extends UpgradeableToolItem
 
 	public static void tickWornPack(ItemStack itemStack, Level world, Player player)
 	{
-		IEnergyStorage packEnergy = itemStack.getCapability(EnergyStorage.ITEM);
+		IEnergyStorage packEnergy = CapabilityUtils.getEnergyStorage(itemStack);
 		if(packEnergy==null)
 			return;
 		var upgrades = getUpgradesStatic(itemStack);
@@ -186,7 +187,7 @@ public class PowerpackItem extends UpgradeableToolItem
 
 	private static int insertInto(ItemStack insertInto, int maxAmount)
 	{
-		IEnergyStorage equippedEnergy = insertInto.getCapability(Capabilities.EnergyStorage.ITEM);
+		IEnergyStorage equippedEnergy = CapabilityUtils.getEnergyStorage(insertInto);
 		Item insertItem = insertInto.getItem();
 		if(equippedEnergy!=null&&!(insertItem instanceof PowerpackItem)&&!(insertItem instanceof BlockItem))
 			return equippedEnergy.receiveEnergy(Math.min(maxAmount, ITEM_CHARGE_RATE), false);
@@ -308,7 +309,7 @@ public class PowerpackItem extends UpgradeableToolItem
 			// check if NBT blacklisted (e.g.: on a conveyor)
 			return !itemEntity.getPersistentData().contains(Lib.MAGNET_PREVENT_NBT);
 		});
-		IEnergyStorage magnetEnergy = itemStack.getCapability(EnergyStorage.ITEM);
+		IEnergyStorage magnetEnergy = CapabilityUtils.getEnergyStorage(itemStack);
 		for(ItemEntity itemEntity : items)
 			if(itemEntity.distanceTo(player) > 0.001&&magnetEnergy.extractEnergy(MAGNET_CONSUMPTION, false) >= MAGNET_CONSUMPTION)
 			{
@@ -331,14 +332,14 @@ public class PowerpackItem extends UpgradeableToolItem
 	{
 		if(!capacitorConfigMap.get().containsKey(capacitor.getItem()))
 			return;
-		IItemHandler cap = container.getCapability(ItemHandler.ITEM);
+		IItemHandler cap = CapabilityUtils.getItemHandler(container);
 		if(cap instanceof IItemHandlerModifiable modifiable)
 			modifiable.setStackInSlot(0, capacitor);
 	}
 
 	public static ItemStack getCapacitorStatic(ItemStack container)
 	{
-		IItemHandler cap = container.getCapability(ItemHandler.ITEM);
+		IItemHandler cap = CapabilityUtils.getItemHandler(container);
 		if(cap!=null)
 		{
 			ItemStack capacitor = cap.getStackInSlot(0);
@@ -349,7 +350,7 @@ public class PowerpackItem extends UpgradeableToolItem
 
 	public static ItemStack getBannerStatic(ItemStack container)
 	{
-		IItemHandler cap = container.getCapability(ItemHandler.ITEM);
+		IItemHandler cap = CapabilityUtils.getItemHandler(container);
 		if(cap!=null)
 		{
 			ItemStack banner = cap.getStackInSlot(1);
@@ -378,7 +379,7 @@ public class PowerpackItem extends UpgradeableToolItem
 		registerCapabilitiesISI(registrar);
 		registrar.register(EnergyStorage.ITEM, stack -> {
 			final ItemStack capacitor = getCapacitorStatic(stack);
-			final IEnergyStorage capacitorStorage = capacitor.getCapability(EnergyStorage.ITEM);
+			final IEnergyStorage capacitorStorage = CapabilityUtils.getEnergyStorage(capacitor);
 			if(capacitorStorage==null)
 				return null;
 			return new WrappingEnergyStorage(capacitorStorage, true, true, () -> setCapacitorStatic(stack, capacitor));
@@ -407,7 +408,7 @@ public class PowerpackItem extends UpgradeableToolItem
 	@Override
 	public void removeFromWorkbench(Player player, ItemStack stack)
 	{
-		IItemHandler inv = stack.getCapability(ItemHandler.ITEM);
+		IItemHandler inv = CapabilityUtils.getItemHandler(stack);
 		if(inv!=null&&!inv.getStackInSlot(0).isEmpty()&&!inv.getStackInSlot(2).isEmpty()&&!inv.getStackInSlot(3).isEmpty())
 			Utils.unlockIEAdvancement(player, "tools/upgrade_powerpack");
 	}

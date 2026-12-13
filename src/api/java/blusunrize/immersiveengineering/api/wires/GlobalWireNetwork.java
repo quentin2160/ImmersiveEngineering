@@ -37,7 +37,6 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -57,7 +56,7 @@ import static blusunrize.immersiveengineering.api.utils.SafeChunkUtils.getSafeBE
 import static blusunrize.immersiveengineering.api.utils.SafeChunkUtils.isChunkSafe;
 
 @EventBusSubscriber(modid = Lib.MODID)
-public class GlobalWireNetwork extends SavedData implements IWorldTickable
+public class GlobalWireNetwork implements IWorldTickable
 {
 	public static final SetRestrictedField<BooleanSupplier> SANITIZE_CONNECTIONS = SetRestrictedField.common();
 	public static final SetRestrictedField<BooleanSupplier> VALIDATE_CONNECTIONS = SetRestrictedField.common();
@@ -236,7 +235,13 @@ public class GlobalWireNetwork extends SavedData implements IWorldTickable
 		queuedLoads.clear();
 	}
 
-	@Override
+	/**
+	 * Level data attachments are always saved, so there is nothing to mark dirty (this used to be SavedData)
+	 */
+	public void setDirty()
+	{
+	}
+
 	public CompoundTag save(CompoundTag savedNBT, Provider provider)
 	{
 		ListTag locals = new ListTag();

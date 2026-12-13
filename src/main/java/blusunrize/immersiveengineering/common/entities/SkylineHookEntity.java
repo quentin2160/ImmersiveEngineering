@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.utils.PlayerUtils;
@@ -438,14 +443,22 @@ public class SkylineHookEntity extends Entity
 	}
 
 	@Override
-	protected void addAdditionalSaveData(CompoundTag nbt)
+	protected void addAdditionalSaveData(ValueOutput valueOutput)
 	{
+		CompoundTag nbt = new CompoundTag();
+		try
+		{
 		nbt.putFloat("slopeModifier", this.slopeModifier);
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, nbt);
+		}
 	}
 
 	@Override
-	protected void readAdditionalSaveData(CompoundTag nbt)
+	protected void readAdditionalSaveData(ValueInput valueInput)
 	{
+		CompoundTag nbt = ValueIOCompat.readAll(valueInput);
 		this.slopeModifier = nbt.getFloatOr("slopeModifier", 0);
 		this.setSlopeModifier(this.slopeModifier);
 	}

@@ -22,7 +22,7 @@ import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 
 import java.util.concurrent.CompletableFuture;
 
-import static net.minecraft.advancements.critereon.ItemPredicate.Builder.item;
+import static net.minecraft.advancements.criterion.ItemPredicate.Builder.item;
 import static net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition.invert;
 import static net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance;
 import static net.minecraft.world.level.storage.loot.predicates.MatchTool.toolMatches;

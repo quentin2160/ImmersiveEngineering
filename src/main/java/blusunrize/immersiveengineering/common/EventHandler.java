@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IETags;
@@ -256,7 +257,7 @@ public class EventHandler
 			if(!powerpack.isEmpty()&&PowerpackItem.getUpgradesStatic(powerpack).has(UpgradeEffect.TESLA))
 				if(event.getSource().getEntity() instanceof LivingEntity attacker&&attacker.distanceToSqr(player) < 4)
 				{
-					IEnergyStorage packStorage = powerpack.getCapability(EnergyStorage.ITEM);
+					IEnergyStorage packStorage = CapabilityUtils.getEnergyStorage(powerpack);
 					if(packStorage!=null&&packStorage.extractEnergy(PowerpackItem.TESLA_CONSUMPTION, true)==PowerpackItem.TESLA_CONSUMPTION)
 					{
 						packStorage.extractEnergy(PowerpackItem.TESLA_CONSUMPTION, false);

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.tool.ToolboxHandler;
 import blusunrize.immersiveengineering.common.blocks.metal.ToolboxBlockEntity;
@@ -44,7 +45,7 @@ public class ToolboxMenu extends IEContainerMenu implements ICallbackContainer
 		return new ToolboxMenu(
 				itemCtx(type, id, invPlayer, slot, stack),
 				invPlayer,
-				Objects.requireNonNull(stack.getCapability(ItemHandler.ITEM))
+				Objects.requireNonNull(CapabilityUtils.getItemHandler(stack))
 		).setBlockedSlot(invPlayer);
 	}
 

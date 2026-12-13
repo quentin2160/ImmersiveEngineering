@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.api.multiblocks.blocks.registry;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.client.IModelOffsetProvider;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.MultiblockRegistration;
@@ -47,17 +52,27 @@ public class MultiblockBlockEntityDummy<State extends IMultiblockState>
 	}
 
 	@Override
-	protected void loadAdditional(CompoundTag tag, Provider provider)
+	protected void loadAdditional(ValueInput valueInput)
 	{
-		super.loadAdditional(tag, provider);
+		CompoundTag tag = ValueIOCompat.readAll(valueInput);
+		HolderLookup.Provider provider = valueInput.lookup();
+		super.loadAdditional(valueInput);
 		helper.load(tag, provider);
 	}
 
 	@Override
-	protected void saveAdditional(@Nonnull CompoundTag tag, Provider provider)
+	protected void saveAdditional(ValueOutput valueOutput)
 	{
-		super.saveAdditional(tag, provider);
+		CompoundTag tag = new CompoundTag();
+		HolderLookup.Provider provider = ValueIOCompat.registries(level);
+		try
+		{
+		super.saveAdditional(valueOutput);
 		helper.saveAdditional(tag, provider);
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, tag);
+		}
 	}
 
 	@Nonnull
@@ -68,15 +83,27 @@ public class MultiblockBlockEntityDummy<State extends IMultiblockState>
 	}
 
 	@Override
-	public void handleUpdateTag(CompoundTag tag, Provider provider)
+	public void handleUpdateTag(ValueInput valueInput)
 	{
+		CompoundTag tag = ValueIOCompat.readAll(valueInput);
+		HolderLookup.Provider provider = valueInput.lookup();
 		helper.handleUpdateTag(tag, provider);
 	}
 
 	@Override
-	public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, Provider provider)
+	public void onDataPacket(Connection net, ValueInput valueInput)
 	{
-		helper.onDataPacket(pkt.getTag(), provider);
+		HolderLookup.Provider provider = valueInput.lookup();
+		CompoundTag pktTag = ValueIOCompat.readAll(valueInput);
+		helper.onDataPacket(pktTag, provider);
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state)
+	{
+		// Replaces Block#onRemove (removed in 1.21.5)
+		super.preRemoveSideEffects(pos, state);
+		getHelper().disassemble();
 	}
 
 	@Nullable

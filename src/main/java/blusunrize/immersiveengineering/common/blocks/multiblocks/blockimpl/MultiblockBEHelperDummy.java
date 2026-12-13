@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.blockimpl;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.api.multiblocks.blocks.MultiblockRegistration;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockBEHelperDummy;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockBEHelperMaster;
@@ -74,9 +79,17 @@ public class MultiblockBEHelperDummy<State extends IMultiblockState>
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag tag, Provider provider)
+	protected void saveAdditional(ValueOutput valueOutput)
 	{
+		CompoundTag tag = new CompoundTag();
+		HolderLookup.Provider provider = ValueIOCompat.registries(level);
+		try
+		{
 		tag.store("posInMB", BlockPos.CODEC, this.positionInMB);
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, tag);
+		}
 	}
 
 	@Override
@@ -88,8 +101,10 @@ public class MultiblockBEHelperDummy<State extends IMultiblockState>
 	}
 
 	@Override
-	public void handleUpdateTag(CompoundTag tag, Provider provider)
+	public void handleUpdateTag(ValueInput valueInput)
 	{
+		CompoundTag tag = ValueIOCompat.readAll(valueInput);
+		HolderLookup.Provider provider = valueInput.lookup();
 		load(tag, provider);
 	}
 

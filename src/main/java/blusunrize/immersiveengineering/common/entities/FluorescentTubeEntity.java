@@ -8,6 +8,12 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.api.tool.ITeslaEntity;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.common.blocks.metal.TeslaCoilBlockEntity;
@@ -114,8 +120,9 @@ public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 	}
 
 	@Override
-	protected void readAdditionalSaveData(CompoundTag nbt)
+	protected void readAdditionalSaveData(ValueInput valueInput)
 	{
+		CompoundTag nbt = ValueIOCompat.readAll(valueInput);
 		CompoundTag comp = nbt.getCompoundOrEmpty("nbt");
 		rgb = Color4.load(comp.get("color"));
 		angleHorizontal = nbt.getFloatOr("angleHor", 0);
@@ -123,13 +130,20 @@ public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 	}
 
 	@Override
-	protected void addAdditionalSaveData(CompoundTag nbt)
+	protected void addAdditionalSaveData(ValueOutput valueOutput)
 	{
+		CompoundTag nbt = new CompoundTag();
+		try
+		{
 		CompoundTag comp = new CompoundTag();
 		comp.put("color", rgb.save());
 		angleHorizontal = nbt.getFloatOr("angleHor", 0);
 		nbt.put("nbt", comp);
 		nbt.putFloat("angleHor", angleHorizontal);
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, nbt);
+		}
 	}
 
 	@Override
@@ -143,7 +157,7 @@ public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 			level().addFreshEntity(ent);
 			discard();
 		}
-		return super.hurt(source, amount);
+		return ApiUtils.hurt(super, source, amount);
 	}
 
 	@Override

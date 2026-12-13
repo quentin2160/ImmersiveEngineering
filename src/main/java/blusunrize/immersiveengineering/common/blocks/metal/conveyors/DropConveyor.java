@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal.conveyors;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.tool.conveyor.BasicConveyorType;
 import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
@@ -89,7 +90,7 @@ public class DropConveyor extends ConveyorBase
 		if(tile instanceof IConveyorBlockEntity)
 			return true;
 		// Inventories should only be targeted by insertion, not dropping
-		if(world.getCapability(ItemHandler.BLOCK, pos, Direction.UP)!=null)
+		if(CapabilityUtils.getItemHandler(world, pos, Direction.UP)!=null)
 			return false;
 		BlockState state = world.getBlockState(pos);
 		VoxelShape shape = state.getCollisionShape(world, pos);

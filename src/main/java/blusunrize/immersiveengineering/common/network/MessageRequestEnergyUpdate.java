@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.network;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.utils.FastEither;
 import blusunrize.immersiveengineering.common.items.VoltmeterItem.RemoteEnergyData;
 import com.mojang.datafixers.util.Either;
@@ -37,11 +38,11 @@ public record MessageRequestEnergyUpdate(Either<BlockPos, Integer> pos) implemen
 		context.enqueueWork(() -> {
 			Level level = context.player().level();
 			IEnergyStorage storage = pos.map(
-					bp -> level.getCapability(EnergyStorage.BLOCK, bp, null),
+					bp -> CapabilityUtils.getEnergyStorage(level, bp, null),
 					id -> {
 						Entity entity = level.getEntity(id);
 						if(entity!=null)
-							return entity.getCapability(EnergyStorage.ENTITY, null);
+							return CapabilityUtils.getEnergyStorage(entity);
 						else
 							return null;
 					}

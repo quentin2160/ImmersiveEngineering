@@ -8,6 +8,12 @@
 
 package blusunrize.immersiveengineering.api.multiblocks.blocks.registry;
 
+import net.minecraft.core.Direction;
+
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
+import net.minecraft.world.level.redstone.Orientation;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.MultiblockRegistration;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.MultiblockRegistration.ExtraComponent;
@@ -158,24 +164,6 @@ public class MultiblockPartBlock<State extends IMultiblockState> extends Block i
 			return Shapes.block();
 	}
 
-	@Override
-	public void onRemove(BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, BlockState newState, boolean isMoving)
-	{
-		if(state.getBlock()!=newState.getBlock())
-		{
-			BlockEntity blockEntity = level.getBlockEntity(pos);
-			if(blockEntity instanceof IMultiblockBE<?> multiblockBE)
-			{
-				// Remove the BE here before disassembling: The block is already gone, so setting the block state here
-				// to a block providing a BE will produce strange results otherwise
-				super.onRemove(state, level, pos, newState, isMoving);
-				multiblockBE.getHelper().disassemble();
-				return;
-			}
-		}
-		super.onRemove(state, level, pos, newState, isMoving);
-	}
-
 	@Nonnull
 	@Override
 	public InteractionResult useItemOn(
@@ -196,7 +184,7 @@ public class MultiblockPartBlock<State extends IMultiblockState> extends Block i
 	}
 
 	@Override
-	public void entityInside(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Entity entity)
+	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise)
 	{
 		final BlockEntity bEntity = level.getBlockEntity(pos);
 		if(bEntity instanceof IMultiblockBE<?> multiblockBE)
@@ -212,30 +200,25 @@ public class MultiblockPartBlock<State extends IMultiblockState> extends Block i
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public int getAnalogOutputSignal(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos)
+	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction)
 	{
 		if(multiblock.hasComparatorOutput()&&level.getBlockEntity(pos) instanceof IMultiblockBE<?> multiblockBE)
 			return multiblockBE.getHelper().getComparatorValue();
-		return super.getAnalogOutputSignal(state, level, pos);
+		return super.getAnalogOutputSignal(state, level, pos, direction);
 	}
 
 	@Override
-	public void neighborChanged(
-			@Nonnull BlockState state,
-			@Nonnull Level level,
-			@Nonnull BlockPos pos,
-			@Nonnull Block block,
-			@Nonnull BlockPos fromPos,
-			boolean isMoving
-	)
+	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving)
 	{
-		super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+		// TODO 1.21.2+: the neighbor position is no longer passed to neighborChanged
+		BlockPos fromPos = pos;
+		super.neighborChanged(state, level, pos, block, orientation, isMoving);
 		if(multiblock.redstoneInputAware()&&level.getBlockEntity(pos) instanceof IMultiblockBE<?> multiblockBE)
 			multiblockBE.getHelper().onNeighborChanged(fromPos);
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player)
+	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player)
 	{
 		if(level.getBlockEntity(pos) instanceof IMultiblockBE<?> multiblockBE)
 			return multiblockBE.getHelper().getPickBlock();

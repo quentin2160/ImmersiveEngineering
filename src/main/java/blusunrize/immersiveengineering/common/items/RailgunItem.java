@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader;
@@ -125,7 +126,7 @@ public class RailgunItem extends UpgradeableToolItem implements IZoomTool, IScro
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> list, TooltipFlag flag)
 	{
-		IEnergyStorage energy = Objects.requireNonNull(stack.getCapability(EnergyStorage.ITEM));
+		IEnergyStorage energy = Objects.requireNonNull(CapabilityUtils.getEnergyStorage(stack));
 		String stored = energy.getEnergyStored()+"/"+getMaxEnergyStored(stack);
 		list.add(Component.translatable(Lib.DESC+"info.energyStored", stored).withStyle(ChatFormatting.GRAY));
 	}
@@ -143,7 +144,7 @@ public class RailgunItem extends UpgradeableToolItem implements IZoomTool, IScro
 	{
 		ItemStack stack = player.getItemInHand(hand);
 		int consumption = IEServerConfig.TOOLS.railgun_consumption.get();
-		IEnergyStorage energy = Objects.requireNonNull(stack.getCapability(EnergyStorage.ITEM));
+		IEnergyStorage energy = Objects.requireNonNull(CapabilityUtils.getEnergyStorage(stack));
 		if(energy.extractEnergy(consumption, true)==consumption&&!findAmmo(stack, player).isEmpty())
 		{
 			player.startUsingItem(hand);
@@ -188,7 +189,7 @@ public class RailgunItem extends UpgradeableToolItem implements IZoomTool, IScro
 			if(inUse < getChargeTime(stack))
 				return;
 			int consumption = IEServerConfig.TOOLS.railgun_consumption.get();
-			IEnergyStorage energy = Objects.requireNonNull(stack.getCapability(EnergyStorage.ITEM));
+			IEnergyStorage energy = Objects.requireNonNull(CapabilityUtils.getEnergyStorage(stack));
 			if(energy.extractEnergy(consumption, true)==consumption)
 			{
 				ItemStack ammo = findAmmo(stack, player);
@@ -325,7 +326,7 @@ public class RailgunItem extends UpgradeableToolItem implements IZoomTool, IScro
 	@Override
 	public void removeFromWorkbench(Player player, ItemStack stack)
 	{
-		IItemHandler inv = stack.getCapability(ItemHandler.ITEM);
+		IItemHandler inv = CapabilityUtils.getItemHandler(stack);
 		if(inv!=null&&!inv.getStackInSlot(0).isEmpty()&&!inv.getStackInSlot(1).isEmpty())
 			Utils.unlockIEAdvancement(player, "tools/upgrade_railgun");
 	}

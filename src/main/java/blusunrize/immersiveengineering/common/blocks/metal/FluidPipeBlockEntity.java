@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
@@ -139,7 +140,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 							openList.add(nextPos);
 						else
 						{
-							IFluidHandler handler = world.getCapability(FluidHandler.BLOCK, nextPos, fd.getOpposite());
+							IFluidHandler handler = CapabilityUtils.getFluidHandler(world, nextPos, fd.getOpposite());
 							if(handler!=null&&handler.getTanks() > 0)
 								fluidHandlers.add(new DirectionalFluidOutput(handler, fd, adjacentTile, nextPos));
 						}

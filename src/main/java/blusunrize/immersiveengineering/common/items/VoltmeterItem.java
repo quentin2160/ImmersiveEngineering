@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.TargetingInfo;
@@ -79,7 +80,7 @@ public class VoltmeterItem extends IEBaseItem
 		Player player = context.getPlayer();
 		if((player==null||!player.isShiftKeyDown()))
 		{
-			IEnergyStorage energyCap = level.getCapability(EnergyStorage.BLOCK, pos, null);
+			IEnergyStorage energyCap = CapabilityUtils.getEnergyStorage(level, pos, null);
 			if(energyCap!=null)
 			{
 				int max = energyCap.getMaxEnergyStored();

@@ -27,6 +27,10 @@ import static blusunrize.immersiveengineering.api.IEApiDataComponents.ATTACHED_S
 /**
  * @author BluSunrize - 09.11.2016
  */
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 public class CapabilityShader
 {
 	// TODO probably rework
@@ -106,7 +110,7 @@ public class CapabilityShader
 
 	public static class ShaderWrapper_Direct implements ShaderWrapper
 	{
-		public static final IAttachmentSerializer<CompoundTag, ShaderWrapper_Direct> SERIALIZER = new WrapperSerializer();
+		public static final IAttachmentSerializer<ShaderWrapper_Direct> SERIALIZER = new WrapperSerializer();
 
 		@Nullable
 		private Identifier shader = null;
@@ -136,10 +140,10 @@ public class CapabilityShader
 		}
 	}
 
-	public static final class WrapperSerializer implements IAttachmentSerializer<CompoundTag, ShaderWrapper_Direct>
+	public static final class WrapperSerializer implements IAttachmentSerializer<ShaderWrapper_Direct>
 	{
 		@Override
-		public CompoundTag write(ShaderWrapper_Direct attachment, Provider provider)
+		public boolean write(ShaderWrapper_Direct attachment, ValueOutput output)
 		{
 			CompoundTag nbt = new CompoundTag();
 			var shader = attachment.getShader();
@@ -148,12 +152,14 @@ public class CapabilityShader
 			else
 				nbt.putString("IE:NoShader", "");
 			nbt.putString("IE:ShaderType", attachment.getShaderType().toString());
-			return nbt;
+			ValueIOCompat.writeAll(output, nbt);
+			return true;
 		}
 
 		@Override
-		public ShaderWrapper_Direct read(IAttachmentHolder holder, CompoundTag tag, Provider provider)
+		public ShaderWrapper_Direct read(IAttachmentHolder holder, ValueInput input)
 		{
+			CompoundTag tag = ValueIOCompat.readAll(input);
 			ShaderWrapper_Direct wrapper = new ShaderWrapper_Direct(Identifier.parse(tag.getStringOr("IE:ShaderType", "")));
 			if(!tag.contains("IE:NoShader"))
 				wrapper.setShader(Identifier.parse(tag.getStringOr("IE:Shader", "")));

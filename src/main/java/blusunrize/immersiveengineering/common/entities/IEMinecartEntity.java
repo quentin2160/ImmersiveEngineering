@@ -9,6 +9,11 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IComparatorOverride;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IInteractionObjectIE;
 import net.minecraft.core.component.DataComponents;
@@ -129,20 +134,28 @@ public abstract class IEMinecartEntity<T extends BlockEntity> extends AbstractMi
 
 
 	@Override
-	protected void addAdditionalSaveData(@Nonnull CompoundTag compound)
+	protected void addAdditionalSaveData(ValueOutput valueOutput)
 	{
-		super.addAdditionalSaveData(compound);
+		CompoundTag compound = new CompoundTag();
+		try
+		{
+		super.addAdditionalSaveData(valueOutput);
 		if(this.containedBlockEntity!=null)
 		{
 			CompoundTag bEntityData = this.containedBlockEntity.saveWithoutMetadata(level().registryAccess());
 			compound.merge(bEntityData);
 		}
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, compound);
+		}
 	}
 
 	@Override
-	protected void readAdditionalSaveData(@Nonnull CompoundTag compound)
+	protected void readAdditionalSaveData(ValueInput valueInput)
 	{
-		super.readAdditionalSaveData(compound);
+		CompoundTag compound = ValueIOCompat.readAll(valueInput);
+		super.readAdditionalSaveData(valueInput);
 		this.containedBlockEntity = getTileProvider().get();
 		this.containedBlockEntity.loadCustomOnly(compound, level().registryAccess());
 		this.updateSynchedData();

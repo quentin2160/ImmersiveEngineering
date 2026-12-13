@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.api.fluid;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -54,7 +55,7 @@ public class FluidUtils
 	)
 	{
 		ItemStack containerCopy = container.copyWithCount(1);
-		IFluidHandlerItem handler = containerCopy.getCapability(FluidHandler.ITEM);
+		IFluidHandlerItem handler = CapabilityUtils.getFluidHandler(containerCopy);
 		if(handler==null)
 			return FluidActionResult.FAILURE;
 		final FluidStack simulatedMoved = FluidUtil.tryFluidTransfer(

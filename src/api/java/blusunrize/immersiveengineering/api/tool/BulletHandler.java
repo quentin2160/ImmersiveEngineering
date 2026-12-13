@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.api.tool;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.api.utils.SetRestrictedField;
 import com.google.common.base.Preconditions;
@@ -229,7 +230,7 @@ public class BulletHandler
 					shooter = serverLevel.getEntity(shooterUUID);
 				if(shooter == null && projectile instanceof Projectile p)
 					shooter = p.getOwner();
-				if(hitEntity.hurt(damageSourceGetter.getSource(projectile, shooter, hitEntity), getDamage(hitEntity, headshot)))
+				if(ApiUtils.hurt(hitEntity, damageSourceGetter.getSource(projectile, shooter, hitEntity), getDamage(hitEntity, headshot)))
 				{
 					if(resetHurt)
 						hitEntity.invulnerableTime = 0;

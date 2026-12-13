@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.entities.illager;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.common.entities.ai.RevolverAttackGoal;
@@ -103,17 +108,25 @@ public class Commando extends EngineerIllager
 
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag compound)
+	protected void addAdditionalSaveData(ValueOutput valueOutput)
 	{
-		super.addAdditionalSaveData(compound);
+		CompoundTag compound = new CompoundTag();
+		try
+		{
+		super.addAdditionalSaveData(valueOutput);
 		if(!this.revolverAmmo.isEmpty())
 			compound.put("revolverAmmo", this.revolverAmmo.save(level().registryAccess()));
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, compound);
+		}
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag compound)
+	protected void readAdditionalSaveData(ValueInput valueInput)
 	{
-		super.readAdditionalSaveData(compound);
+		CompoundTag compound = ValueIOCompat.readAll(valueInput);
+		super.readAdditionalSaveData(valueInput);
 		if(compound.contains("revolverAmmo"))
 			this.revolverAmmo = NbtCompat.parseOptionalStack(level().registryAccess(), compound.getCompoundOrEmpty("revolverAmmo"));
 	}

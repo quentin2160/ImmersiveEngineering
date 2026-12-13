@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
@@ -86,7 +87,7 @@ public class DrillItem extends DieselToolItem
 	@Override
 	public void removeFromWorkbench(Player player, ItemStack stack)
 	{
-		IItemHandler inv = stack.getCapability(ItemHandler.ITEM);
+		IItemHandler inv = CapabilityUtils.getItemHandler(stack);
 		if(inv!=null)
 		{
 			if(!inv.getStackInSlot(0).isEmpty()&&!inv.getStackInSlot(1).isEmpty()&&!inv.getStackInSlot(2).isEmpty()&&!inv.getStackInSlot(3).isEmpty())
@@ -124,7 +125,7 @@ public class DrillItem extends DieselToolItem
 
 	public static ItemStack getHeadStatic(ItemStack drill)
 	{
-		IItemHandler cap = drill.getCapability(ItemHandler.ITEM);
+		IItemHandler cap = CapabilityUtils.getItemHandler(drill);
 		if(cap!=null)
 		{
 			ItemStack head = cap.getStackInSlot(0);

@@ -9,6 +9,8 @@
 package blusunrize.immersiveengineering.api;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.gamerules.GameRules;
 
 import blusunrize.immersiveengineering.api.utils.TagUtils;
@@ -93,6 +95,14 @@ public class ApiUtils
 			server.schedule(new TickTask(server.getTickCount(), task));
 		else
 			server.submitAsync(task);
+	}
+
+	/**
+	 * Replacement for the removed boolean-returning Entity#hurt
+	 */
+	public static boolean hurt(Entity entity, DamageSource source, float amount)
+	{
+		return entity.level() instanceof ServerLevel serverLevel&&entity.hurtServer(serverLevel, source, amount);
 	}
 
 	public static boolean doBlockDrops(Level level)

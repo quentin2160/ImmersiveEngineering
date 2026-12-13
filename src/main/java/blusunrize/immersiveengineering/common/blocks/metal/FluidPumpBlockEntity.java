@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
 import blusunrize.immersiveengineering.api.IEProperties;
@@ -338,7 +339,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 	private IFluidHandler getEntityFluidHandler(Direction direction)
 	{
 		return level.getEntities(null, new AABB(getBlockPos().relative(direction))).stream()
-				.map(entity -> entity.getCapability(FluidHandler.ENTITY, direction.getOpposite()))
+				.map(entity -> CapabilityUtils.getFluidHandler(entity))
 				.filter(Objects::nonNull)
 				.findFirst()
 				.orElse(null);

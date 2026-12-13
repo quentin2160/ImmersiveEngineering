@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.common.register.IEEntityTypes;
 import blusunrize.immersiveengineering.common.util.DirectionalMiningExplosion;
 import blusunrize.immersiveengineering.mixin.accessors.TNTEntityAccess;
@@ -122,20 +127,28 @@ public class GunpowderBarrelEntity extends PrimedTnt
 	}
 
 	@Override
-	protected void addAdditionalSaveData(CompoundTag tagCompound)
+	protected void addAdditionalSaveData(ValueOutput valueOutput)
 	{
-		super.addAdditionalSaveData(tagCompound);
+		CompoundTag tagCompound = new CompoundTag();
+		try
+		{
+		super.addAdditionalSaveData(valueOutput);
 		tagCompound.putFloat("explosionPower", size);
 		tagCompound.putInt("explosionSmoke", mode.ordinal());
 		tagCompound.putBoolean("explosionFire", isFlaming);
 		if(this.block!=null)
 			tagCompound.putInt("block", Block.getId(this.block));
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, tagCompound);
+		}
 	}
 
 	@Override
-	protected void readAdditionalSaveData(CompoundTag tagCompound)
+	protected void readAdditionalSaveData(ValueInput valueInput)
 	{
-		super.readAdditionalSaveData(tagCompound);
+		CompoundTag tagCompound = ValueIOCompat.readAll(valueInput);
+		super.readAdditionalSaveData(valueInput);
 		size = tagCompound.getFloatOr("explosionPower", 0);
 		mode = BlockInteraction.values()[tagCompound.getIntOr("explosionSmoke", 0)];
 		isFlaming = tagCompound.getBooleanOr("explosionFire", false);

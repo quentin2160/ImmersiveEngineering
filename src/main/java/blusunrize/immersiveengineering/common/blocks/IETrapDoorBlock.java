@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import net.minecraft.world.level.redstone.Orientation;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -65,8 +67,10 @@ public class IETrapDoorBlock extends TrapDoorBlock
 	}
 
 	@Override
-	public void neighborChanged(BlockState blockState, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving)
+	protected void neighborChanged(BlockState blockState, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving)
 	{
+		// TODO 1.21.2+: the neighbor position is no longer passed to neighborChanged
+		BlockPos fromPos = pos;
 		if(this.lockedByRedstone)
 		{
 			boolean flag = level.hasNeighborSignal(pos);
@@ -74,6 +78,6 @@ public class IETrapDoorBlock extends TrapDoorBlock
 				level.setBlock(pos, blockState.setValue(POWERED, flag), 2);
 		}
 		else
-			super.neighborChanged(blockState, level, pos, block, fromPos, isMoving);
+			super.neighborChanged(blockState, level, pos, block, orientation, isMoving);
 	}
 }

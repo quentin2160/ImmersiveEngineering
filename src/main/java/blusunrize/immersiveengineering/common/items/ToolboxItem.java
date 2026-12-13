@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.tool.ToolboxHandler.ToolboxCategory;
 import blusunrize.immersiveengineering.common.register.IEBlocks.MetalDevices;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes;
@@ -92,7 +93,7 @@ public class ToolboxItem extends InternalStorageItem
 		if(slots.length < 1)
 			return 0;
 
-		IItemHandler handler = toolbox.getCapability(ItemHandler.ITEM);
+		IItemHandler handler = CapabilityUtils.getItemHandler(toolbox);
 		if(handler==null)
 			return 0;
 		ItemStack remain = other.copy();

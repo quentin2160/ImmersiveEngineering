@@ -36,7 +36,7 @@ public class IEDualCodecs
 	);
 
 	public static final DualCodec<RegistryFriendlyByteBuf, SizedFluidIngredient> SIZED_FLUID_INGREDIENT = new DualCodec<>(
-			SizedFluidIngredient.FLAT_CODEC,
+			SizedFluidIngredient.CODEC,
 			SizedFluidIngredient.STREAM_CODEC
 	);
 

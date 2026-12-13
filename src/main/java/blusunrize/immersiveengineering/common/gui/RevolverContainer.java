@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.common.items.IEItemInterfaces.IBulletContainer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
@@ -91,7 +92,7 @@ public class RevolverContainer extends InternalStorageItemContainer
 		{
 			int i = 0;
 			ItemStack held = this.secondHand==null?heldItem: (hand==0)==(player.getMainArm()==HumanoidArm.RIGHT)?secondRevolver: heldItem;
-			IItemHandler secondRevolverInventory = secondRevolver.getCapability(ItemHandler.ITEM);
+			IItemHandler secondRevolverInventory = CapabilityUtils.getItemHandler(secondRevolver);
 			IItemHandler inv = this.secondHand==null?this.inv: (hand==0)==(player.getMainArm()==HumanoidArm.RIGHT)?secondRevolverInventory: this.inv;
 			int revolverSlots = ((IBulletContainer)(held).getItem()).getBulletCount(held);
 

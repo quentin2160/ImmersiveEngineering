@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.common.blocks.wooden.CraftingTableBlockEntity;
 import blusunrize.immersiveengineering.mixin.accessors.CraftingContainerAccess;
 import invtweaks.api.container.ChestContainer;
@@ -51,7 +52,7 @@ public class CraftingTableMenu extends IEContainerMenu
 		return new CraftingTableMenu(
 				blockCtx(type, id, be), invPlayer,
 				be.getCraftingInventory(),
-				Objects.requireNonNull(be.getLevel().getCapability(ItemHandler.BLOCK, be.getBlockPos(), null)),
+				Objects.requireNonNull(CapabilityUtils.getItemHandler(be.getLevel(), be.getBlockPos(), null)),
 				ContainerLevelAccess.create(be.getLevel(), be.getBlockPos())
 		);
 	}

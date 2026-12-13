@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler.ChemthrowerEffect;
 import blusunrize.immersiveengineering.common.register.IEEntityDataSerializers;
@@ -150,7 +151,7 @@ public class ChemthrowerShotEntity extends IEProjectileEntity
 			int tempDiff = fluid.getFluidType().getTemperature(fluidStack)-300;
 			int damage = Math.abs(tempDiff)/500;
 			Entity hit = ((EntityHitResult)mop).getEntity();
-			if(hit.hurt(hit.damageSources().lava(), damage))
+			if(ApiUtils.hurt(hit, hit.damageSources().lava(), damage))
 				hit.invulnerableTime = (int)(hit.invulnerableTime*.75);
 		}
 		if(mop.getType()==Type.ENTITY)
@@ -160,7 +161,7 @@ public class ChemthrowerShotEntity extends IEProjectileEntity
 			{
 				Entity hit = ((EntityHitResult)mop).getEntity();
 				hit.igniteForSeconds(f);
-				if(hit.hurt(hit.damageSources().inFire(), 2))
+				if(ApiUtils.hurt(hit, hit.damageSources().inFire(), 2))
 					hit.invulnerableTime = (int)(hit.invulnerableTime*.75);
 			}
 		}

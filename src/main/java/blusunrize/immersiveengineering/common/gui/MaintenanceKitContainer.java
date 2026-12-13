@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.tool.IConfigurableTool;
 import blusunrize.immersiveengineering.api.tool.upgrade.IUpgradeableTool;
@@ -66,7 +67,7 @@ public class MaintenanceKitContainer extends ItemContainer
 		if(tool.getItem() instanceof IUpgradeableTool upgradeableTool)
 		{
 			wasUsed = true;
-			IItemHandler toolInv = Objects.requireNonNull(tool.getCapability(ItemHandler.ITEM));
+			IItemHandler toolInv = Objects.requireNonNull(CapabilityUtils.getItemHandler(tool));
 			Slot[] slots = upgradeableTool.getWorkbenchSlots(
 					this, tool, world, () -> player, world.isClientSide()?clientInventory: toolInv
 			);

@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.api.energy.WrappingEnergyStorage;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
 import blusunrize.immersiveengineering.api.utils.SafeChunkUtils;
@@ -58,19 +63,29 @@ public abstract class IEBaseBlockEntity extends BlockEntity implements Blockstat
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag nbtIn, Provider provider)
+	protected void loadAdditional(ValueInput valueInput)
 	{
-		super.loadAdditional(nbtIn, provider);
+		CompoundTag nbtIn = ValueIOCompat.readAll(valueInput);
+		HolderLookup.Provider provider = valueInput.lookup();
+		super.loadAdditional(valueInput);
 		this.readCustomNBT(nbtIn, false, provider);
 	}
 
 	public abstract void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider);
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt, Provider provider)
+	protected void saveAdditional(ValueOutput valueOutput)
 	{
-		super.saveAdditional(nbt, provider);
+		CompoundTag nbt = new CompoundTag();
+		HolderLookup.Provider provider = ValueIOCompat.registries(level);
+		try
+		{
+		super.saveAdditional(valueOutput);
 		this.writeCustomNBT(nbt, false, provider);
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, nbt);
+		}
 	}
 
 	public abstract void writeCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider);
@@ -86,14 +101,18 @@ public abstract class IEBaseBlockEntity extends BlockEntity implements Blockstat
 	}
 
 	@Override
-	public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, Provider provider)
+	public void onDataPacket(Connection net, ValueInput valueInput)
 	{
-		this.readCustomNBT(pkt.getTag(), true, provider);
+		HolderLookup.Provider provider = valueInput.lookup();
+		CompoundTag pktTag = ValueIOCompat.readAll(valueInput);
+		this.readCustomNBT(pktTag, true, provider);
 	}
 
 	@Override
-	public void handleUpdateTag(CompoundTag tag, Provider provider)
+	public void handleUpdateTag(ValueInput valueInput)
 	{
+		CompoundTag tag = ValueIOCompat.readAll(valueInput);
+		HolderLookup.Provider provider = valueInput.lookup();
 		this.readCustomNBT(tag, true, provider);
 	}
 

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import org.joml.Matrix3x2fStack;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
@@ -231,7 +232,7 @@ public class ItemOverlayUtils
 		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_full_empty"), -24, -68, 31, 62);
 
 		transform.translate(-23, -37);
-		IFluidHandlerItem handler = equipped.getCapability(FluidHandler.ITEM);
+		IFluidHandlerItem handler = CapabilityUtils.getFluidHandler(equipped);
 		if(handler!=null)
 		{
 			int capacity = -1;

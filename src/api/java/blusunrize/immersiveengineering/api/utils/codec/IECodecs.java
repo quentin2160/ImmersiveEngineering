@@ -16,6 +16,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -25,12 +26,12 @@ import java.util.stream.Collectors;
 
 public class IECodecs
 {
-	public static final Codec<ItemStack> ITEM_STACK_COUNT_OPTIONAL = Codec.either(ItemStack.CODEC, ItemStack.SINGLE_ITEM_CODEC).xmap(
+	public static final Codec<ItemStack> ITEM_STACK_COUNT_OPTIONAL = Codec.either(ItemStack.CODEC, Item.CODEC.xmap(ItemStack::new, ItemStack::typeHolder)).xmap(
 			either -> either.map(Function.identity(), Function.identity()),
 			stack -> stack.getCount()==1?Either.right(stack):Either.left(stack)
 	);
 
-	public static final Codec<NonNullList<Ingredient>> NONNULL_INGREDIENTS = Ingredient.LIST_CODEC.xmap(
+	public static final Codec<NonNullList<Ingredient>> NONNULL_INGREDIENTS = Ingredient.CODEC.listOf().xmap(
 			l -> {
 				NonNullList<Ingredient> result = NonNullList.create();
 				result.addAll(l);

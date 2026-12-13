@@ -278,8 +278,7 @@ public abstract class MultiblockRegistrationBuilder<
 		Mutable<BlockEntityType<? extends BE>> resultBox = new MutableObject<>();
 		resultBox.setValue(new BlockEntityType<>(
 				(pos, state) -> construct.make(resultBox.getValue(), pos, state, result),
-				Set.of(block.get()),
-				null
+				Set.of(block.get())
 		));
 		return resultBox.getValue();
 	}

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
@@ -53,7 +54,7 @@ public class EnergyHelper
 
 	public static int forceExtractFlux(ItemStack stack, int energy, boolean simulate)
 	{
-		IEnergyStorage stackEnergy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+		IEnergyStorage stackEnergy = CapabilityUtils.getEnergyStorage(stack);
 		if(stackEnergy==null)
 			return 0;
 		Boolean b = reverseInsertion.get(stack.getItem());
@@ -80,29 +81,29 @@ public class EnergyHelper
 
 	public static int getEnergyStored(ItemStack stack)
 	{
-		IEnergyStorage storage = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+		IEnergyStorage storage = CapabilityUtils.getEnergyStorage(stack);
 		return storage!=null?storage.getEnergyStored(): 0;
 	}
 
 	public static int getMaxEnergyStored(ItemStack stack)
 	{
-		IEnergyStorage storage = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+		IEnergyStorage storage = CapabilityUtils.getEnergyStorage(stack);
 		return storage!=null?storage.getMaxEnergyStored(): 0;
 	}
 
 	public static boolean isFluxReceiver(ItemStack stack)
 	{
-		return stack.getCapability(Capabilities.EnergyStorage.ITEM)!=null;
+		return CapabilityUtils.getEnergyStorage(stack)!=null;
 	}
 
 	public static boolean isFluxRelated(ItemStack stack)
 	{
-		return stack.getCapability(Capabilities.EnergyStorage.ITEM)!=null;
+		return CapabilityUtils.getEnergyStorage(stack)!=null;
 	}
 
 	public static int insertFlux(ItemStack stack, int energy, boolean simulate)
 	{
-		IEnergyStorage storage = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+		IEnergyStorage storage = CapabilityUtils.getEnergyStorage(stack);
 		if(storage!=null)
 			return storage.receiveEnergy(energy, simulate);
 		else

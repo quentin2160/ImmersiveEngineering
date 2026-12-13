@@ -98,7 +98,7 @@ public class ExtractConveyor extends ConveyorBase
 
 		Level world = tile.getLevel();
 		BlockPos neighbour = tile.getBlockPos().relative(this.getExtractDirection());
-		if(!world.isEmptyBlock(neighbour)&&world.getCapability(ItemHandler.BLOCK, neighbour, this.getExtractDirection().getOpposite())!=null)
+		if(!world.isEmptyBlock(neighbour)&&CapabilityUtils.getItemHandler(world, neighbour, this.getExtractDirection().getOpposite())!=null)
 		{
 			BlockState connected = world.getBlockState(neighbour);
 			VoxelShape connectedShape = connected.getShape(world, neighbour);

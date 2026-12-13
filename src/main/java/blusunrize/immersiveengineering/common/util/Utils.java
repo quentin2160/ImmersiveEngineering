@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
@@ -609,7 +610,7 @@ public class Utils
 	{
 		if(stack.isEmpty())
 			return false;
-		return stack.getCapability(FluidHandler.ITEM)!=null;
+		return CapabilityUtils.getFluidHandler(stack)!=null;
 	}
 
 	public static Optional<RecipeHolder<CraftingRecipe>> findCraftingRecipe(CraftingInput crafting, Level world)

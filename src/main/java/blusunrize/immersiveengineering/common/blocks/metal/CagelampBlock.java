@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.world.level.redstone.Orientation;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.blocks.IEBaseBlock;
@@ -76,8 +78,10 @@ public class CagelampBlock extends IEBaseBlock implements IBlockOverlayText
 	}
 
 	@Override
-	public void neighborChanged(BlockState blockState, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving)
+	protected void neighborChanged(BlockState blockState, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving)
 	{
+		// TODO 1.21.2+: the neighbor position is no longer passed to neighborChanged
+		BlockPos fromPos = pos;
 		if(level instanceof ServerLevel serverlevel)
 			this.updateActiveState(blockState, serverlevel, pos);
 	}

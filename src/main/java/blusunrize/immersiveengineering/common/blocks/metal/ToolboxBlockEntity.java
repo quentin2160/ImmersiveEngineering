@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.utils.codec.IECodecs;
@@ -169,7 +170,7 @@ public class ToolboxBlockEntity extends IEBaseBlockEntity implements IStateBased
 		final ItemStack stack = ctx.getItemInHand();
 		if(stack.getItem() instanceof InternalStorageItem)
 		{
-			IItemHandler inv = stack.getCapability(ItemHandler.ITEM, null);
+			IItemHandler inv = CapabilityUtils.getItemHandler(stack);
 			if(inv!=null)
 			{
 				for(int i = 0; i < inv.getSlots(); i++)

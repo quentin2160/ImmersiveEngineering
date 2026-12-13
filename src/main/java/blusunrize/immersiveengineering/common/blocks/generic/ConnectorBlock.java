@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.blocks.generic;
 
+import net.minecraft.world.level.redstone.Orientation;
+import javax.annotation.Nullable;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.TargetingInfo;
 import blusunrize.immersiveengineering.api.wires.Connection;
@@ -59,9 +62,11 @@ public abstract class ConnectorBlock<T extends BlockEntity & IImmersiveConnectab
 	}
 
 	@Override
-	public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving)
+	protected void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving)
 	{
-		super.neighborChanged(state, world, pos, block, fromPos, isMoving);
+		// TODO 1.21.2+: the neighbor position is no longer passed to neighborChanged
+		BlockPos fromPos = pos;
+		super.neighborChanged(state, world, pos, block, orientation, isMoving);
 		BlockEntity te = world.getBlockEntity(pos);
 		if(te instanceof EnergyConnectorBlockEntity)
 		{
@@ -75,7 +80,7 @@ public abstract class ConnectorBlock<T extends BlockEntity & IImmersiveConnectab
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult targetIn, LevelReader world, BlockPos pos, Player player)
+	public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player)
 	{
 		//Select the wire if the player is sneaking
 		//TODO alternative to world instaceof World

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.*;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader.ShaderWrapper_Item;
@@ -86,7 +87,7 @@ public class IEShieldItem extends UpgradeableToolItem
 	{
 		if(getMaxEnergyStored(stack) > 0)
 		{
-			IEnergyStorage energyStorage = stack.getCapability(EnergyStorage.ITEM);
+			IEnergyStorage energyStorage = CapabilityUtils.getEnergyStorage(stack);
 			String stored = energyStorage.getEnergyStored()+"/"+getMaxEnergyStored(stack);
 			list.add(Component.translatable(Lib.DESC+"info.energyStored", stored));
 		}
@@ -103,7 +104,7 @@ public class IEShieldItem extends UpgradeableToolItem
 			inHand |= ((LivingEntity)ent).getItemInHand(InteractionHand.OFF_HAND)==stack;
 
 		boolean blocking = ent instanceof LivingEntity&&((LivingEntity)ent).isBlocking();
-		IEnergyStorage energy = stack.getCapability(EnergyStorage.ITEM);
+		IEnergyStorage energy = CapabilityUtils.getEnergyStorage(stack);
 		if(!inHand||!blocking)//Don't recharge if in use, to avoid flickering
 		{
 			for(var cooldownKey : List.of(UpgradeEffect.FLASH, UpgradeEffect.SHOCK))

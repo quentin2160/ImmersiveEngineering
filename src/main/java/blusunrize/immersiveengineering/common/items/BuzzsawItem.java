@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
@@ -129,7 +130,7 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 	@Override
 	public void removeFromWorkbench(Player player, ItemStack stack)
 	{
-		IItemHandler inv = stack.getCapability(ItemHandler.ITEM);
+		IItemHandler inv = CapabilityUtils.getItemHandler(stack);
 		if(inv!=null&&!inv.getStackInSlot(0).isEmpty()&&!inv.getStackInSlot(1).isEmpty()&&!inv.getStackInSlot(2).isEmpty())
 			Utils.unlockIEAdvancement(player, "tools/upgrade_buzzsaw");
 	}
@@ -138,7 +139,7 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 	public void recalculateUpgrades(ItemStack stack, Level w, Player player)
 	{
 		super.recalculateUpgrades(stack, w, player);
-		IItemHandler inv = stack.getCapability(ItemHandler.ITEM);
+		IItemHandler inv = CapabilityUtils.getItemHandler(stack);
 		if(inv instanceof IItemHandlerModifiable modifiable)
 			for(int iUpgrade = 1; iUpgrade <= 2; iUpgrade++)
 			{
@@ -166,7 +167,7 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 
 	public static ItemStack getSawblade(ItemStack itemStack, int spare)
 	{
-		IItemHandler cap = itemStack.getCapability(ItemHandler.ITEM);
+		IItemHandler cap = CapabilityUtils.getItemHandler(itemStack);
 		if(cap==null)
 			return ItemStack.EMPTY;
 		// handle spares

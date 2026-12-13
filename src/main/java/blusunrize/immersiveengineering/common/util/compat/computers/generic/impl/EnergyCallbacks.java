@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util.compat.computers.generic.impl;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.common.util.compat.computers.generic.Callback;
 import blusunrize.immersiveengineering.common.util.compat.computers.generic.CallbackEnvironment;
 import blusunrize.immersiveengineering.common.util.compat.computers.generic.ComputerCallable;
@@ -22,9 +23,7 @@ public class EnergyCallbacks extends Callback<BlockEntity>
 	@ComputerCallable
 	public int getMaxEnergyStored(CallbackEnvironment<BlockEntity> env)
 	{
-		IEnergyStorage storage = env.object().getLevel().getCapability(
-				EnergyStorage.BLOCK, env.object().getBlockPos(), null
-		);
+		IEnergyStorage storage = env.object().CapabilityUtils.getEnergyStorage(getLevel(), env.object().getBlockPos(), null);
 		if(storage!=null)
 			return storage.getMaxEnergyStored();
 		else
@@ -34,9 +33,7 @@ public class EnergyCallbacks extends Callback<BlockEntity>
 	@ComputerCallable
 	public int getEnergyStored(CallbackEnvironment<BlockEntity> env)
 	{
-		IEnergyStorage storage = env.object().getLevel().getCapability(
-				EnergyStorage.BLOCK, env.object().getBlockPos(), null
-		);
+		IEnergyStorage storage = env.object().CapabilityUtils.getEnergyStorage(getLevel(), env.object().getBlockPos(), null);
 		if(storage!=null)
 			return storage.getEnergyStored();
 		else

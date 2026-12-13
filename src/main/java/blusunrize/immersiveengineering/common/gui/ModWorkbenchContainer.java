@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader;
@@ -76,7 +77,7 @@ public class ModWorkbenchContainer extends IEBaseContainerOld<ModWorkbenchBlockE
 		ItemStack tool = this.getSlot(0).getItem();
 		if(tool.getItem() instanceof IUpgradeableTool upgradeableTool)
 		{
-			IItemHandler toolInv = Objects.requireNonNull(tool.getCapability(ItemHandler.ITEM));
+			IItemHandler toolInv = Objects.requireNonNull(CapabilityUtils.getItemHandler(tool));
 
 			// Use a "simple" inventory on the client rather than the one for the tool stack. The server always syncs an
 			// "empty" tool to the client, so if the slots use the tool inventory the behavior become highly dependent

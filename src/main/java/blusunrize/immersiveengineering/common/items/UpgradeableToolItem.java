@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.tool.upgrade.IUpgrade;
 import blusunrize.immersiveengineering.api.tool.upgrade.IUpgradeableTool;
 import blusunrize.immersiveengineering.api.tool.upgrade.UpgradeData;
@@ -64,7 +65,7 @@ public abstract class UpgradeableToolItem extends InternalStorageItem implements
 		if(w.isClientSide())
 			return;
 		clearUpgrades(stack);
-		IItemHandler inv = stack.getCapability(ItemHandler.ITEM);
+		IItemHandler inv = CapabilityUtils.getItemHandler(stack);
 		if(inv!=null)
 		{
 			var upgrades = getUpgradeBase(stack);

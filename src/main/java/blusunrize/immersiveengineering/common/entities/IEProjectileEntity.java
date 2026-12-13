@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.nbt.CompoundTag;
@@ -226,15 +231,23 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag nbt)
+	protected void addAdditionalSaveData(ValueOutput valueOutput)
 	{
-		super.addAdditionalSaveData(nbt);
+		CompoundTag nbt = new CompoundTag();
+		try
+		{
+		super.addAdditionalSaveData(valueOutput);
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, nbt);
+		}
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag nbt)
+	protected void readAdditionalSaveData(ValueInput valueInput)
 	{
-		super.readAdditionalSaveData(nbt);
+		CompoundTag nbt = ValueIOCompat.readAll(valueInput);
+		super.readAdditionalSaveData(valueInput);
 	}
 
 	@Override

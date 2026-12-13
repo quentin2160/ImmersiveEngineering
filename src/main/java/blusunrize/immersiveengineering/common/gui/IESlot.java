@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader;
@@ -129,7 +130,7 @@ public abstract class IESlot extends Slot
 		@Override
 		public boolean mayPlace(ItemStack itemStack)
 		{
-			IFluidHandlerItem handler = itemStack.getCapability(FluidHandler.ITEM);
+			IFluidHandlerItem handler = CapabilityUtils.getFluidHandler(itemStack);
 			if(handler==null)
 				return false;
 			if(handler.getTanks() <= 0)
@@ -161,7 +162,7 @@ public abstract class IESlot extends Slot
 		@Override
 		public boolean mayPlace(ItemStack itemStack)
 		{
-			IFluidHandlerItem handler = itemStack.getCapability(FluidHandler.ITEM);
+			IFluidHandlerItem handler = CapabilityUtils.getFluidHandler(itemStack);
 			if(handler==null)
 				return false;
 			if(handler.getTanks() <= 0)

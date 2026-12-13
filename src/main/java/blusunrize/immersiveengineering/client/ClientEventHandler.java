@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import org.joml.Matrix3x2fStack;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -223,7 +224,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 		if(event.getItemStack().has(IEDataComponents.CONTAINED_POWERPACK))
 		{
 			ItemStack powerpack = event.getItemStack().get(IEDataComponents.CONTAINED_POWERPACK).attached();
-			IEnergyStorage packStorage = powerpack.getCapability(EnergyStorage.ITEM);
+			IEnergyStorage packStorage = CapabilityUtils.getEnergyStorage(powerpack);
 			if(!powerpack.isEmpty()&&packStorage!=null)
 			{
 				List<Component> tooltip = event.getToolTip();

@@ -14,25 +14,95 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
-import net.neoforged.neoforge.common.extensions.IAbstractMinecartExtension;
 import net.neoforged.neoforge.items.IItemHandler;
 
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import javax.annotation.Nullable;
 import java.util.List;
 
+@SuppressWarnings("removal")
 public class CapabilityUtils
 {
 	public static @Nullable IItemHandler findItemHandlerAtPos(
 			Level world, BlockPos pos, Direction side, boolean allowCart
 	)
 	{
-		IItemHandler blockHandler = world.getCapability(ItemHandler.BLOCK, pos, side);
+		IItemHandler blockHandler = getItemHandler(world, pos, side);
 		if(blockHandler!=null||!allowCart||!BaseRailBlock.isRail(world, pos))
 			return blockHandler;
-		List<Entity> list = world.getEntities((Entity)null, new AABB(pos), entity -> entity instanceof IAbstractMinecartExtension);
+		List<Entity> list = world.getEntities((Entity)null, new AABB(pos), entity -> entity instanceof AbstractMinecart);
 		if(!list.isEmpty())
-			return list.get(world.random.nextInt(list.size())).getCapability(ItemHandler.ENTITY);
+			return getItemHandler(list.get(world.getRandom().nextInt(list.size())));
 		return null;
+	}
+
+	// Legacy views of the 1.21.9+ transfer capabilities, so the (non-transactional) IE logic can keep using them
+
+	public static @Nullable IItemHandler getItemHandler(Level level, BlockPos pos, @Nullable Direction side)
+	{
+		ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
+		return handler!=null?IItemHandler.of(handler): null;
+	}
+
+	public static @Nullable IItemHandler getItemHandler(Entity entity)
+	{
+		ResourceHandler<ItemResource> handler = entity.getCapability(Capabilities.Item.ENTITY, null);
+		return handler!=null?IItemHandler.of(handler): null;
+	}
+
+	public static @Nullable IItemHandler getItemHandler(ItemStack stack)
+	{
+		ResourceHandler<ItemResource> handler = accessFor(stack).getCapability(Capabilities.Item.ITEM);
+		return handler!=null?IItemHandler.of(handler): null;
+	}
+
+	public static @Nullable IFluidHandler getFluidHandler(Level level, BlockPos pos, @Nullable Direction side)
+	{
+		return FluidUtil.getFluidHandler(level, pos, side).orElse(null);
+	}
+
+	public static @Nullable IFluidHandlerItem getFluidHandler(ItemStack stack)
+	{
+		return FluidUtil.getFluidHandler(stack).orElse(null);
+	}
+
+	public static @Nullable IEnergyStorage getEnergyStorage(Level level, BlockPos pos, @Nullable Direction side)
+	{
+		EnergyHandler handler = level.getCapability(Capabilities.Energy.BLOCK, pos, side);
+		return handler!=null?IEnergyStorage.of(handler): null;
+	}
+
+	public static @Nullable IEnergyStorage getEnergyStorage(ItemStack stack)
+	{
+		EnergyHandler handler = accessFor(stack).getCapability(Capabilities.Energy.ITEM);
+		return handler!=null?IEnergyStorage.of(handler): null;
+	}
+
+	/**
+	 * Mirrors FluidUtil#getFluidHandler(ItemStack): changes are written back to the stack where possible
+	 */
+	private static ItemAccess accessFor(ItemStack stack)
+	{
+		var container = VanillaContainerWrapper.of(new SimpleContainer(stack)
+		{
+			@Override
+			public void setItem(int slot, ItemStack newStack, boolean performSideEffects)
+			{
+				getItems().set(slot, newStack);
+			}
+		});
+		return ItemAccess.forHandlerIndex(container, 0);
 	}
 }

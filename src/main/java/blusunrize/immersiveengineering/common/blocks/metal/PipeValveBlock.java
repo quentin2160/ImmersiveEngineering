@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.world.level.redstone.Orientation;
+import javax.annotation.Nullable;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.common.blocks.IEEntityBlock;
 import blusunrize.immersiveengineering.common.register.IEBlockEntities;
@@ -52,9 +55,11 @@ public class PipeValveBlock extends IEEntityBlock<PipeValveBlockEntity>
 
 	@Override
 	@Deprecated
-	public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving)
+	protected void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving)
 	{
-		super.neighborChanged(state, world, pos, block, fromPos, isMoving);
+		// TODO 1.21.2+: the neighbor position is no longer passed to neighborChanged
+		BlockPos fromPos = pos;
+		super.neighborChanged(state, world, pos, block, orientation, isMoving);
 		if(pos.relative(state.getValue(IEProperties.FACING_ALL)).equals(fromPos)||
 				pos.relative(state.getValue(IEProperties.FACING_ALL).getOpposite()).equals(fromPos)) return;
 		else

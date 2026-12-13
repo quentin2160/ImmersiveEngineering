@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
@@ -74,9 +79,11 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag nbt, Provider provider)
+	protected void loadAdditional(ValueInput valueInput)
 	{
-		super.loadAdditional(nbt, provider);
+		CompoundTag nbt = ValueIOCompat.readAll(valueInput);
+		HolderLookup.Provider provider = valueInput.lookup();
+		super.loadAdditional(valueInput);
 		loadIEData(nbt, provider);
 	}
 
@@ -92,13 +99,21 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt, Provider provider)
+	protected void saveAdditional(ValueOutput valueOutput)
 	{
-		super.saveAdditional(nbt, provider);
+		CompoundTag nbt = new CompoundTag();
+		HolderLookup.Provider provider = ValueIOCompat.registries(level);
+		try
+		{
+		super.saveAdditional(valueOutput);
 		nbt.put("enchantments", IECodecs.toNbtOrThrow(ItemEnchantments.CODEC, enchantments));
 		if(!trySaveLootTable(nbt))
 			ContainerHelper.saveAllItems(nbt, inventory, provider);
 		nbt.putInt("sealingProgress", this.sealingProgress);
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, nbt);
+		}
 	}
 
 	@Override
@@ -112,9 +127,11 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 	}
 
 	@Override
-	public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, Provider access)
+	public void onDataPacket(Connection net, ValueInput valueInput)
 	{
-		CompoundTag nonNullTag = pkt.getTag()!=null?pkt.getTag(): new CompoundTag();
+		HolderLookup.Provider access = valueInput.lookup();
+		CompoundTag pktTag = ValueIOCompat.readAll(valueInput);
+		CompoundTag nonNullTag = pktTag!=null?pktTag: new CompoundTag();
 		if(nonNullTag.contains("CustomName"))
 		{
 			Component customName = Component.Serializer.fromJson(nonNullTag.getStringOr("CustomName", ""), access);

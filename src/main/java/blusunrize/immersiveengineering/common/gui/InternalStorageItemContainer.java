@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
@@ -29,7 +30,7 @@ public abstract class InternalStorageItemContainer extends ItemContainer
 	{
 		super(type, id, iinventory, world, entityEquipmentSlot, heldItem);
 		this.entityEquipmentSlot = entityEquipmentSlot;
-		this.inv = Objects.requireNonNull(heldItem.getCapability(ItemHandler.ITEM));
+		this.inv = Objects.requireNonNull(CapabilityUtils.getItemHandler(heldItem));
 		updateSlots();
 	}
 

@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
+
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler.IRailgunProjectile;
@@ -160,17 +165,25 @@ public class RailgunShotEntity extends IEProjectileEntity
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag nbt)
+	protected void addAdditionalSaveData(ValueOutput valueOutput)
 	{
-		super.addAdditionalSaveData(nbt);
+		CompoundTag nbt = new CompoundTag();
+		try
+		{
+		super.addAdditionalSaveData(valueOutput);
 		if(!this.ammo.isEmpty())
 			nbt.put("ammo", this.ammo.save(level().registryAccess()));
+		} finally
+		{
+			ValueIOCompat.writeAll(valueOutput, nbt);
+		}
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag nbt)
+	protected void readAdditionalSaveData(ValueInput valueInput)
 	{
-		super.readAdditionalSaveData(nbt);
+		CompoundTag nbt = ValueIOCompat.readAll(valueInput);
+		super.readAdditionalSaveData(valueInput);
 		this.ammo = NbtCompat.parseOptionalStack(level().registryAccess(), nbt.getCompoundOrEmpty("ammo"));
 	}
 }

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.fluids;
 
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
 import blusunrize.immersiveengineering.common.register.IEFluids;
 import blusunrize.immersiveengineering.common.register.IEFluids.FluidEntry;
 import net.minecraft.Util;
@@ -78,9 +80,9 @@ public class IEFluidBlock extends LiquidBlock
 	}
 
 	@Override
-	public void entityInside(@Nonnull BlockState state, @Nonnull Level worldIn, @Nonnull BlockPos pos, @Nonnull Entity entityIn)
+	protected void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn, InsideBlockEffectApplier effectApplier, boolean isPrecise)
 	{
-		super.entityInside(state, worldIn, pos, entityIn);
+		super.entityInside(state, worldIn, pos, entityIn, effectApplier, isPrecise);
 		if(effect!=null&&entityIn instanceof LivingEntity)
 			((LivingEntity)entityIn).addEffect(new MobEffectInstance(effect, duration, level));
 	}

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.common.fluids.IEItemFluidHandler;
 import blusunrize.immersiveengineering.common.items.ItemCapabilityRegistration.ItemCapabilityRegistrar;
 import blusunrize.immersiveengineering.common.util.Utils;
@@ -57,7 +58,7 @@ public class JerrycanItem extends IEBaseItem
 		Level world = ctx.getLevel();
 		BlockPos pos = ctx.getClickedPos();
 		ItemStack stack = ctx.getItemInHand();
-		if(world.getCapability(FluidHandler.BLOCK, pos, null)==null)
+		if(CapabilityUtils.getFluidHandler(world, pos, null)==null)
 		{
 			FluidStack content = stack.getOrDefault(GENERIC_FLUID, SimpleFluidContent.EMPTY).copy();
 			if(!content.isEmpty()&&Utils.placeFluidBlock(world, pos.relative(ctx.getClickedFace()), content))

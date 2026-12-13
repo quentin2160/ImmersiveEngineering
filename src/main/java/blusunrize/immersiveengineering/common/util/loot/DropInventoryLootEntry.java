@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.util.loot;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IGeneralMultiblock;
 import blusunrize.immersiveengineering.common.util.inventory.IDropInventory;
 import blusunrize.immersiveengineering.common.util.inventory.IEInventoryHandler;
@@ -52,7 +53,7 @@ public class DropInventoryLootEntry extends LootPoolSingletonContainer
 				ieInvBE.getDroppedItems().forEach(output);
 			else if(te!=null&&te.getLevel()!=null)
 			{
-				IItemHandler itemHandler = te.getLevel().getCapability(ItemHandler.BLOCK, te.getBlockPos(), null);
+				IItemHandler itemHandler = CapabilityUtils.getItemHandler(te.getLevel(), te.getBlockPos(), null);
 				if(itemHandler instanceof IEInventoryHandler ieHandler)
 				{
 					for(int i = 0; i < ieHandler.getSlots(); i++)
