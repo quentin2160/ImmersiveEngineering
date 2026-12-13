@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.common.crafting.fluidaware.TurnAndCopyRecipe.MatchLocation;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import net.minecraft.core.HolderLookup.Provider;
@@ -58,8 +60,9 @@ public class TurnAndCopyRecipe extends AbstractShapedRecipe<MatchLocation>
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(@Nonnull CraftingInput matrix, Provider access)
+	public ItemStack assemble(CraftingInput matrix)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		ItemStack out = super.assemble(matrix, access);
 		for(int targetSlot : nbtCopyTargetSlot)
 			// TODO this really needs filtering to specific components!

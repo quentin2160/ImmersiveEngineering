@@ -188,7 +188,7 @@ public class ChemthrowerEffects
 					return;
 				BlockState hit = world.getBlockState(blockHit.getBlockPos());
 				if(hit.getBlock() instanceof WeatheringCopper copperBlock)
-					copperBlock.changeOverTime(hit, serverLevel, blockHit.getBlockPos(), world.random);
+					copperBlock.changeOverTime(hit, serverLevel, blockHit.getBlockPos(), world.getRandom());
 			}
 		});
 		/*TODO

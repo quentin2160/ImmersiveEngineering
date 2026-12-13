@@ -65,7 +65,7 @@ public class BlueprintRenderer
 		{
 			BakedModel ibakedmodel = ClientUtils.mc().getItemRenderer().getModel(stack, world, player, 0);
 			Set<Identifier> textures = new HashSet<>();
-			Collection<BakedQuad> quads = ibakedmodel.getQuads(null, null, world.random, ModelData.EMPTY, null);
+			Collection<BakedQuad> quads = ibakedmodel.getQuads(null, null, world.getRandom(), ModelData.EMPTY, null);
 			final Function<Identifier, TextureAtlasSprite> blockAtlas = ClientUtils.mc().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
 			for(BakedQuad quad : quads)
 			{

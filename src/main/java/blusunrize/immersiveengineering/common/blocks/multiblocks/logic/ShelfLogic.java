@@ -267,7 +267,7 @@ public class ShelfLogic implements IMultiblockLogic<State>, MBOverlayText<State>
 				CompoundTag tag = new CompoundTag();
 				Component name = stack.isEmpty()?Component.empty(): stack.getHoverName();
 				tag.putString("name", Serializer.toJson(name, provider));
-				tag.putString("id", stack.getItemHolder().getKey().location().toString());
+				tag.putString("id", stack.getItemHolder().getKey().identifier().toString());
 				crates.add(tag);
 				cratesAsInt = (cratesAsInt<<1)|(stack.isEmpty()?0: 1);
 			}

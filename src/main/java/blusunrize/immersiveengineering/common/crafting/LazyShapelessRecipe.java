@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.NonNullList;
@@ -35,7 +37,7 @@ public class LazyShapelessRecipe extends ShapelessRecipe
 	}
 
 	@Nonnull
-	@Override
+	
 	public ItemStack getResultItem(Provider access)
 	{
 		return result.get();
@@ -43,8 +45,9 @@ public class LazyShapelessRecipe extends ShapelessRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(@Nonnull CraftingInput p_44260_, Provider access)
+	public ItemStack assemble(CraftingInput p_44260_)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		return result.get().copy();
 	}
 

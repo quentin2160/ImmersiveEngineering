@@ -56,7 +56,7 @@ public abstract class AbstractShapedRecipe<MatchLocation extends IMatchLocation>
 		return this.recipeHeight;
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width >= this.recipeWidth&&height >= this.recipeHeight;

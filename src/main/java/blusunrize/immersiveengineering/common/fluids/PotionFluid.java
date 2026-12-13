@@ -182,7 +182,7 @@ public class PotionFluid extends Fluid
 		}
 		if(potionData.potion().isPresent())
 		{
-			String modID = potionData.potion().get().unwrapKey().orElseThrow().location().getNamespace();
+			String modID = potionData.potion().get().unwrapKey().orElseThrow().identifier().getNamespace();
 			tooltip.accept(Component.translatable(Lib.DESC_INFO+"potionMod", Utils.getModName(modID)).withStyle(ChatFormatting.DARK_GRAY));
 		}
 	}

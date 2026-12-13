@@ -66,7 +66,7 @@ public class GunpowderBarrelBlock extends TntBlock
 		if(!world.isClientSide())
 		{
 			GunpowderBarrelEntity explosive = spawnExplosive(world, pos, state, explosion.getIndirectSourceEntity());
-			explosive.setFuse((short)(world.random.nextInt(explosive.getFuse()/4)+explosive.getFuse()/8));
+			explosive.setFuse((short)(world.getRandom().nextInt(explosive.getFuse()/4)+explosive.getFuse()/8));
 		}
 	}
 

@@ -32,7 +32,7 @@ public record FakeRegisteredHolder<T>(
 	@Override
 	public boolean is(Identifier p_205713_)
 	{
-		return this.key.location().equals(p_205713_);
+		return this.key.identifier().equals(p_205713_);
 	}
 
 	@Override

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
@@ -46,8 +48,9 @@ public record RGBColourationRecipe(Ingredient target) implements CraftingRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(CraftingInput inv, Provider access)
+	public ItemStack assemble(CraftingInput inv)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		int[] colourArray = new int[3];
 		int j = 0;
 		int totalColourSets = 0;
@@ -105,14 +108,14 @@ public record RGBColourationRecipe(Ingredient target) implements CraftingRecipe
 		return ItemStack.EMPTY;
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width >= 2&&height >= 2;
 	}
 
 	@Nonnull
-	@Override
+	
 	public ItemStack getResultItem(Provider access)
 	{
 		return ItemStack.EMPTY;

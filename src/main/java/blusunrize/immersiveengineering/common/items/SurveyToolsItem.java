@@ -155,7 +155,7 @@ public class SurveyToolsItem extends IEBaseItem
 		player.sendSystemMessage(response);
 		addHintedPosition(stack, world.dimension(), vein.getPos(), new HintedPosition(pos.getX(), pos.getZ(), response));
 
-		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 1.0F+(world.random.nextFloat()-world.random.nextFloat())*0.4F);
+		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 1.0F+(world.getRandom().nextFloat()-world.getRandom().nextFloat())*0.4F);
 		stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 
 		return stack;

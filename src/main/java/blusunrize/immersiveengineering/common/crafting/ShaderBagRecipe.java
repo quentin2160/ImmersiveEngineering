@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
 import blusunrize.immersiveengineering.common.items.ShaderBagItem;
 import blusunrize.immersiveengineering.common.register.IEItems.ItemRegObject;
@@ -27,9 +29,9 @@ import javax.annotation.Nonnull;
 
 public class ShaderBagRecipe extends CustomRecipe
 {
-	public ShaderBagRecipe(CraftingBookCategory category)
+	public ShaderBagRecipe()
 	{
-		super(category);
+		super();
 	}
 
 	@Override
@@ -55,8 +57,9 @@ public class ShaderBagRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(CraftingInput inv, Provider access)
+	public ItemStack assemble(CraftingInput inv)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		for(int i = 0; i < inv.size(); i++)
 		{
 			ItemStack stackInSlot = inv.getItem(i);
@@ -74,21 +77,21 @@ public class ShaderBagRecipe extends CustomRecipe
 		return ItemStack.EMPTY;
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width >= 2&&height >= 2;
 	}
 
 	@Nonnull
-	@Override
+	
 	public ItemStack getResultItem(Provider access)
 	{
 		return new ItemStack(Misc.SHADER_BAG.get(Rarity.COMMON), 2);
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	public RecipeSerializer<? extends CustomRecipe> getSerializer()
 	{
 		return RecipeSerializers.SHADER_BAG_SERIALIZER.get();
 	}

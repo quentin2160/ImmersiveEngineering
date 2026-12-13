@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import net.minecraft.world.item.crafting.CustomRecipe;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import blusunrize.immersiveengineering.common.register.IEItems.Misc;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
@@ -29,9 +32,9 @@ public class JerrycanRefillRecipe extends CustomRecipe
 	private final int jerrycanIndex = 0;
 	private final int containerIndex = 1;
 
-	public JerrycanRefillRecipe(CraftingBookCategory category)
+	public JerrycanRefillRecipe()
 	{
-		super(category);
+		super();
 	}
 
 	@Override
@@ -52,8 +55,9 @@ public class JerrycanRefillRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(@Nonnull CraftingInput inv, Provider access)
+	public ItemStack assemble(CraftingInput inv)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		ItemStack[] components = getComponents(inv);
 		ItemStack newContainer = components[containerIndex].copyWithCount(1);
 		IFluidHandlerItem handler = FluidUtil.getFluidHandler(newContainer).orElseThrow(RuntimeException::new);
@@ -93,7 +97,7 @@ public class JerrycanRefillRecipe extends CustomRecipe
 		return c;
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width*height >= 2;
@@ -121,7 +125,7 @@ public class JerrycanRefillRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	public RecipeSerializer<? extends CustomRecipe> getSerializer()
 	{
 		return RecipeSerializers.JERRYCAN_REFILL.get();
 	}

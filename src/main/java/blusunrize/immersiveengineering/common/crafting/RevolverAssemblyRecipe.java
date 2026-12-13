@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.common.crafting.fluidaware.TurnAndCopyRecipe;
 import blusunrize.immersiveengineering.common.items.RevolverItem.Perks;
 import blusunrize.immersiveengineering.common.items.RevolverItem.RevolverPerk;
@@ -39,8 +41,9 @@ public class RevolverAssemblyRecipe extends TurnAndCopyRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(@Nonnull CraftingInput matrix, Provider access)
+	public ItemStack assemble(CraftingInput matrix)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		if(nbtCopyTargetSlot!=null)
 		{
 			ItemStack out = getResultItem(access).copy();

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.common.register.IEItems.Weapons;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import net.minecraft.core.HolderLookup.Provider;
@@ -22,9 +24,9 @@ import javax.annotation.Nonnull;
 
 public class RevolverCycleRecipe extends CustomRecipe
 {
-	public RevolverCycleRecipe(CraftingBookCategory category)
+	public RevolverCycleRecipe()
 	{
-		super(category);
+		super();
 	}
 
 	@Override
@@ -47,8 +49,9 @@ public class RevolverCycleRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(CraftingInput inv, Provider access)
+	public ItemStack assemble(CraftingInput inv)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		ItemStack revolver = ItemStack.EMPTY;
 		for(int i = 0; i < inv.size(); i++)
 		{
@@ -64,21 +67,21 @@ public class RevolverCycleRecipe extends CustomRecipe
 		return revolver;
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width >= 2&&height >= 2;
 	}
 
 	@Nonnull
-	@Override
+	
 	public ItemStack getResultItem(Provider access)
 	{
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	public RecipeSerializer<? extends CustomRecipe> getSerializer()
 	{
 		return RecipeSerializers.REVOLVER_CYCLE_SERIALIZER.get();
 	}

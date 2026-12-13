@@ -538,7 +538,7 @@ public class Utils
 					int i = posIn.getX();
 					int j = posIn.getY();
 					int k = posIn.getZ();
-					worldIn.playSound(null, posIn, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F+(worldIn.random.nextFloat()-worldIn.random.nextFloat())*0.8F);
+					worldIn.playSound(null, posIn, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F+(worldIn.getRandom().nextFloat()-worldIn.getRandom().nextFloat())*0.8F);
 
 					for(int l = 0; l < 8; ++l)
 						worldIn.addParticle(ParticleTypes.LARGE_SMOKE, i+Math.random(), j+Math.random(), k+Math.random(), 0.0D, 0.0D, 0.0D);

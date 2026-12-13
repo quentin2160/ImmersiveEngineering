@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import net.minecraft.world.item.crafting.CustomRecipe;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.common.items.components.AttachedItem;
 import blusunrize.immersiveengineering.common.register.IEDataComponents;
@@ -23,7 +26,7 @@ import net.minecraft.world.level.Level;
 
 import javax.annotation.Nonnull;
 
-public class PowerpackRecipe implements CraftingRecipe
+public class PowerpackRecipe extends CustomRecipe
 {
 	public PowerpackRecipe()
 	{
@@ -60,8 +63,9 @@ public class PowerpackRecipe implements CraftingRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(CraftingInput inv, Provider access)
+	public ItemStack assemble(CraftingInput inv)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		ItemStack powerpack = ItemStack.EMPTY;
 		ItemStack armor = ItemStack.EMPTY;
 		for(int i = 0; i < inv.size(); i++)
@@ -89,14 +93,14 @@ public class PowerpackRecipe implements CraftingRecipe
 		return ItemStack.EMPTY;
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width >= 2&&height >= 2;
 	}
 
 	@Nonnull
-	@Override
+	
 	public ItemStack getResultItem(Provider access)
 	{
 		return new ItemStack(Misc.POWERPACK, 1);
@@ -106,7 +110,7 @@ public class PowerpackRecipe implements CraftingRecipe
 	@Override
 	public NonNullList<ItemStack> getRemainingItems(CraftingInput inv)
 	{
-		NonNullList<ItemStack> remaining = CraftingRecipe.super.getRemainingItems(inv);
+		NonNullList<ItemStack> remaining = super.getRemainingItems(inv);
 		for(int i = 0; i < remaining.size(); i++)
 		{
 			ItemStack stackInSlot = inv.getItem(i);
@@ -128,7 +132,7 @@ public class PowerpackRecipe implements CraftingRecipe
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	public RecipeSerializer<? extends CustomRecipe> getSerializer()
 	{
 		return RecipeSerializers.POWERPACK_SERIALIZER.get();
 	}

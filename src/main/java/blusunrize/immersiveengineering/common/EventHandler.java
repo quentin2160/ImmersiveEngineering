@@ -142,7 +142,7 @@ public class EventHandler
 			event.getLevel().playSeededSound(
 					null, user.getX(), user.getY(), user.getZ(),
 					IESounds.alert, SoundSource.RECORDS, 1, 1,
-					event.getLevel().random.nextLong()
+					event.getLevel().getRandom().nextLong()
 			);
 			Utils.unlockIEAdvancement(targetPlayer, "main/secret_snake");
 			Utils.unlockIEAdvancement(event.getEntity(), "main/secret_snake");
@@ -409,7 +409,7 @@ public class EventHandler
 		level.playSeededSound(
 				null, pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5,
 				IESounds.note_block_resonanz, SoundSource.RECORDS, 3.0F, pitch,
-				level.random.nextLong()
+				level.getRandom().nextLong()
 		);
 
 		// check all players in 48 block range

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.common.items.BulletItem;
 import blusunrize.immersiveengineering.common.items.bullets.IEBullets;
@@ -26,9 +28,9 @@ import javax.annotation.Nonnull;
 
 public class PotionBulletFillRecipe extends CustomRecipe
 {
-	public PotionBulletFillRecipe(CraftingBookCategory category)
+	public PotionBulletFillRecipe()
 	{
-		super(category);
+		super();
 	}
 
 	@Override
@@ -62,8 +64,9 @@ public class PotionBulletFillRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(CraftingInput inv, Provider access)
+	public ItemStack assemble(CraftingInput inv)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		ItemStack bullet = ItemStack.EMPTY;
 		ItemStack potion = ItemStack.EMPTY;
 		for(int i = 0; i < inv.size(); i++)
@@ -80,7 +83,7 @@ public class PotionBulletFillRecipe extends CustomRecipe
 		return newBullet;
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width*height >= 2;
@@ -88,7 +91,7 @@ public class PotionBulletFillRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	public RecipeSerializer<? extends CustomRecipe> getSerializer()
 	{
 		return RecipeSerializers.POTION_BULLET_FILL.get();
 	}

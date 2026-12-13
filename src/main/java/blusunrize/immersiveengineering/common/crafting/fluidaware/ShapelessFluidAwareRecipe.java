@@ -81,7 +81,7 @@ public class ShapelessFluidAwareRecipe extends AbstractFluidAwareRecipe<MatchLoc
 		return new ShapelessRecipe(getGroup(), category(), getResultItem(null), getIngredients());
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width*height >= getIngredients().size();

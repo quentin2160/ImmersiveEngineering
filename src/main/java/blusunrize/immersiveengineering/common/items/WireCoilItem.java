@@ -80,7 +80,7 @@ public class WireCoilItem extends IEBaseItem implements IWireCoil
 			String dimensionName = "";
 			if(link.dimension()!=null)
 			{
-				String s2 = link.dimension().location().getPath();
+				String s2 = link.dimension().identifier().getPath();
 				if(s2.toLowerCase(Locale.ENGLISH).startsWith("the_"))
 					s2 = s2.substring(4);
 				dimensionName = Utils.toCamelCase(s2);

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.common.items.IEBaseItem;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import com.mojang.datafixers.util.Pair;
@@ -27,9 +29,9 @@ import java.util.Optional;
 // (see BluSunrize/ImmersiveEngineering#3994)
 public class IERepairItemRecipe extends CustomRecipe
 {
-	public IERepairItemRecipe(CraftingBookCategory category)
+	public IERepairItemRecipe()
 	{
-		super(category);
+		super();
 	}
 
 	@Override
@@ -40,14 +42,15 @@ public class IERepairItemRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(@Nonnull CraftingInput inv, Provider access)
+	public ItemStack assemble(CraftingInput inv)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		return findInputSlots(inv)
 				.map(p -> combineStacks(p.getFirst(), p.getSecond()))
 				.orElse(ItemStack.EMPTY);
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width*height >= 2;

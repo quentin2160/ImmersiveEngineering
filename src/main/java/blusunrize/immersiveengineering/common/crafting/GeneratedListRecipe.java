@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.api.crafting.cache.IListRecipe;
 import com.google.common.base.Preconditions;
@@ -100,7 +101,7 @@ public class GeneratedListRecipe<R extends Recipe<?>, E> extends IESerializableR
 	}
 
 	@Nonnull
-	@Override
+	
 	public ItemStack getResultItem(Provider access)
 	{
 		return ItemStack.EMPTY;
@@ -138,7 +139,7 @@ public class GeneratedListRecipe<R extends Recipe<?>, E> extends IESerializableR
 				IERecipeTypes.TypeWithClass<T> recipeType
 		)
 		{
-			Identifier serializedKey = serialized.unwrapKey().orElseThrow().location();
+			Identifier serializedKey = serialized.unwrapKey().orElseThrow().identifier();
 			return new RecipeListGenerator<>(makeEarlyResult, generator, serializedKey, recipeType);
 		}
 

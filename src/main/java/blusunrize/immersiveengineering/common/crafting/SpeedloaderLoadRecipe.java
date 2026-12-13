@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
+import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.common.items.BulletItem;
 import blusunrize.immersiveengineering.common.items.SpeedloaderItem;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
@@ -26,9 +28,9 @@ public class SpeedloaderLoadRecipe extends CustomRecipe
 {
 	private final byte[] offsetPattern = {0, 1, 1, 1, 0, -1, -1, -1};
 
-	public SpeedloaderLoadRecipe(CraftingBookCategory category)
+	public SpeedloaderLoadRecipe()
 	{
-		super(category);
+		super();
 	}
 
 	@Override
@@ -86,8 +88,9 @@ public class SpeedloaderLoadRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public ItemStack assemble(CraftingInput inv, Provider access)
+	public ItemStack assemble(CraftingInput inv)
 	{
+		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		ItemStack speedloader = null;
 		int speedloaderX = -1;
 		int speedloaderY = -1;
@@ -123,7 +126,7 @@ public class SpeedloaderLoadRecipe extends CustomRecipe
 		return out;
 	}
 
-	@Override
+	
 	public boolean canCraftInDimensions(int width, int height)
 	{
 		return width*height >= 2;
@@ -131,7 +134,7 @@ public class SpeedloaderLoadRecipe extends CustomRecipe
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	public RecipeSerializer<? extends CustomRecipe> getSerializer()
 	{
 		return RecipeSerializers.SPEEDLOADER_LOAD.get();
 	}
