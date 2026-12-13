@@ -9,6 +9,10 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.common.blocks.generic.ConnectorBlock;
 import blusunrize.immersiveengineering.common.register.IEBlockEntities;
@@ -60,8 +64,7 @@ public class EnergyMeterBlock extends ConnectorBlock<EnergyMeterBlockEntity>
 	}
 
 	@Override
-	public BlockState updateShape(BlockState stateIn, Direction updateSide, BlockState updatedState,
-										  LevelAccessor worldIn, BlockPos currentPos, BlockPos updatedPos)
+	protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess scheduledTicks, BlockPos currentPos, Direction updateSide, BlockPos updatedPos, BlockState updatedState, RandomSource random)
 	{
 		Direction facing = stateIn.getValue(FACING);
 		boolean dummy = stateIn.getValue(DUMMY);

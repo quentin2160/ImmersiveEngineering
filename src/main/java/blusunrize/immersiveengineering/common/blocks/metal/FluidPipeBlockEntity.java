@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
@@ -227,7 +228,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 			}
 		}
 		final Block oldCover = cover;
-		cover = BuiltInRegistries.BLOCK.get(Identifier.parse(nbt.getStringOr("cover", "")));
+		cover = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbt.getStringOr("cover", "")));
 		DyeColor oldColor = color;
 		if(nbt.contains("color"))
 			color = DyeColor.byId(nbt.getIntOr("color", 0));
@@ -321,7 +322,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 	public void onNeighborBlockChange(BlockPos otherPos)
 	{
 		super.onNeighborBlockChange(otherPos);
-		Direction dir = Direction.getNearest(otherPos.getX()-worldPosition.getX(),
+		Direction dir = Direction.getApproximateNearest(otherPos.getX()-worldPosition.getX(),
 				otherPos.getY()-worldPosition.getY(), otherPos.getZ()-worldPosition.getZ());
 		if(updateConnectionByte(dir))
 		{
@@ -684,7 +685,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 
 	public void dropCover(Player player)
 	{
-		if(!level.isClientSide()&&hasCover()&&level.getGameRules().getBooleanOr(GameRules.RULE_DOBLOCKDROPS, false))
+		if(!level.isClientSide()&&hasCover()&&ApiUtils.doBlockDrops(level))
 		{
 			ItemEntity entityitem = player.drop(new ItemStack(cover), false);
 			if(entityitem!=null)

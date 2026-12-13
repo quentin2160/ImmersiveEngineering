@@ -56,7 +56,7 @@ public record LootBlockStateFromLocationPredicate(Holder<Block> block,
 	@Override
 	public boolean test(LootContext lootContext)
 	{
-		Vec3 pos = lootContext.getParamOrNull(LootContextParams.ORIGIN);
+		Vec3 pos = lootContext.getOptionalParameter(LootContextParams.ORIGIN);
 		if(pos==null)
 			return false;
 		BlockState blockstate = lootContext.getLevel().getBlockState(BlockPos.containing(pos));

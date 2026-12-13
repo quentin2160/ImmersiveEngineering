@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 import blusunrize.immersiveengineering.api.utils.shapes.CachedVoxelShapes;
 import blusunrize.immersiveengineering.common.blocks.IEBaseBlock;
 import com.google.common.collect.ImmutableList;
@@ -104,9 +107,9 @@ public class SawdustBlock extends IEBaseBlock
 	}
 
 	@Override
-	public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos)
+	protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess scheduledTicks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
 	{
-		return !stateIn.canSurvive(worldIn, currentPos)?Blocks.AIR.defaultBlockState(): super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+		return !stateIn.canSurvive(worldIn, currentPos)?Blocks.AIR.defaultBlockState(): super.updateShape(stateIn, worldIn, scheduledTicks, currentPos, facing, facingPos, facingState, random);
 	}
 
 	@Override

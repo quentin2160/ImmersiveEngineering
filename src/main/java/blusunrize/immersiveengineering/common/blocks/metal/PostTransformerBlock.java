@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.IPostBlock;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
@@ -50,10 +54,9 @@ public class PostTransformerBlock extends ConnectorBlock<PostTransformerBlockEnt
 	}
 
 	@Override
-	public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn,
-										  BlockPos currentPos, BlockPos facingPos)
+	protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess scheduledTicks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
 	{
-		BlockState baseState = super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+		BlockState baseState = super.updateShape(stateIn, worldIn, scheduledTicks, currentPos, facing, facingPos, facingState, random);
 		return stateForPos(baseState, currentPos, worldIn, Blocks.AIR.defaultBlockState());
 	}
 

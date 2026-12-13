@@ -43,7 +43,7 @@ public class WindmillLootFunction extends LootItemConditionalFunction
 	{
 		if(stack.getItem()==WoodenDevices.WINDMILL.asItem()&&context.hasParam(LootContextParams.BLOCK_ENTITY))
 		{
-			BlockEntity bEntity = context.getParamOrNull(LootContextParams.BLOCK_ENTITY);
+			BlockEntity bEntity = context.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 			if(bEntity instanceof WindmillBlockEntity windmill&&windmill.sails > 0)
 				stack.set(IEDataComponents.WINDMILL_BLADES, windmill.sails);
 		}

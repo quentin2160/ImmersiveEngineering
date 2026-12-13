@@ -359,7 +359,7 @@ public final class IEBlocks
 						.instrument(NoteBlockInstrument.BASS)
 						.sound(SoundType.SAND)
 						.strength(0.5F)
-						.noCollission().noOcclusion(),
+						.noCollision().noOcclusion(),
 				SawdustBlock::new
 		);
 		public static final BlockEntry<IEBaseBlock> FIBERBOARD = BlockEntry.simple("fiberboard",
@@ -906,7 +906,7 @@ public final class IEBlocks
 		private static Supplier<BlockBehaviour.Properties> buildProperties(float strength, MapColor mapColor, NoteBlockInstrument nbi, boolean ignite, Supplier<Block> dropsLike)
 		{
 			return () -> {
-				BlockBehaviour.Properties props = Properties.of().mapColor(mapColor).instrument(nbi).strength(strength).forceSolidOn().noCollission();
+				BlockBehaviour.Properties props = Properties.of().mapColor(mapColor).instrument(nbi).strength(strength).forceSolidOn().noCollision();
 				if(ignite)
 					props.ignitedByLava();
 				if(dropsLike!=null)

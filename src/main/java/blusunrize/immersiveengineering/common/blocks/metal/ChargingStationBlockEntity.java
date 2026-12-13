@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ARGB;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.IEProperties;
@@ -86,7 +89,7 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 					double x = getBlockPos().getX()+.5+(getFacing()==Direction.WEST?-.46875: getFacing()==Direction.EAST?.46875: getFacing()==Direction.NORTH?(-.1875*shift): (.1875*shift));
 					double y = getBlockPos().getY()+.25;
 					double z = getBlockPos().getZ()+.5+(getFacing()==Direction.NORTH?-.46875: getFacing()==Direction.SOUTH?.46875: getFacing()==Direction.EAST?(-.1875*shift): (.1875*shift));
-					level.addParticle(new DustParticleOptions(new Vector3f(1-charge, charge, 0), .5f), x, y, z, .25, .25, .25);
+					level.addParticle(new DustParticleOptions(ARGB.colorFromFloat(1f, 1-charge, charge, 0), .5f), x, y, z, .25, .25, .25);
 				}
 			}
 		}
@@ -262,7 +265,7 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 		else if(!inventory.get(0).isEmpty())
 		{
 			if(!level.isClientSide())
-				player.spawnAtLocation(inventory.get(0).copy(), .5f);
+				player.spawnAtLocation((ServerLevel)player.level(), inventory.get(0).copy(), new Vec3(0, .5f, 0));
 			inventory.set(0, ItemStack.EMPTY);
 			setChanged();
 			this.markContainingBlockForUpdate(null);

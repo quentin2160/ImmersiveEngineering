@@ -42,7 +42,7 @@ public class HempBlock extends CropBlock implements BonemealableBlock
 			.mapColor(MapColor.PLANT)
 			.pushReaction(PushReaction.DESTROY)
 			.sound(SoundType.CROP)
-			.noCollission()
+			.noCollision()
 			.instabreak()
 			.randomTicks();
 

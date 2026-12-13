@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.util.ARGB;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
@@ -141,7 +142,7 @@ public class ClocheBlockEntity extends IEBaseBlockEntity implements IEServerTick
 					renderGrowth = 0;
 				if(ApiUtils.RANDOM.nextInt(8)==0)
 				{
-					Particle p = ((ParticleManagerAccess)Minecraft.getInstance().particleEngine).invokeMakeParticle(new DustParticleOptions(new Vector3f(.55f, .1f, .1f), 1), getBlockPos().getX()+.5, getBlockPos().getY()+2.6875, getBlockPos().getZ()+.5, .25, .25, .25);
+					Particle p = ((ParticleManagerAccess)Minecraft.getInstance().particleEngine).invokeMakeParticle(new DustParticleOptions(ARGB.colorFromFloat(1f, .55f, .1f, .1f), 1), getBlockPos().getX()+.5, getBlockPos().getY()+2.6875, getBlockPos().getZ()+.5, .25, .25, .25);
 					p.setLifetime(20);
 					Minecraft.getInstance().particleEngine.add(p);
 				}

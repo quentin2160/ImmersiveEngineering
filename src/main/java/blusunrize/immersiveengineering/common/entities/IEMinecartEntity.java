@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
@@ -89,7 +90,7 @@ public abstract class IEMinecartEntity<T extends BlockEntity> extends AbstractMi
 			this.writeTileToItem(itemstack);
 			if(this.hasCustomName())
 				itemstack.set(DataComponents.CUSTOM_NAME, this.getCustomName());
-			this.spawnAtLocation(itemstack);
+			this.spawnAtLocation((ServerLevel)this.level(), itemstack);
 		}
 	}
 

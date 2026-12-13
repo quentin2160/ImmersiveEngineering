@@ -282,7 +282,7 @@ public class ShelfLogic implements IMultiblockLogic<State>, MBOverlayText<State>
 			for(int i = 0; i < NUM_CRATES; i++)
 			{
 				CompoundTag tag = names.getCompoundOrEmpty(i);
-				Item item = BuiltInRegistries.ITEM.get(Identifier.parse(tag.getStringOr("id", "")));
+				Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(tag.getStringOr("id", "")));
 				CrateVariant variant = CRATE_VARIANTS.get().get(item);
 				this.renderCrates[i] = variant!=null?variant.crateTexture(): null;
 				this.names[i] = Serializer.fromJson(tag.getStringOr("name", ""), provider);

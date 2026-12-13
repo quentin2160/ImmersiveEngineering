@@ -46,7 +46,7 @@ public class ConveyorCoverLootFunction extends LootItemConditionalFunction
 		Block asBlock = Block.byItem(stack.getItem());
 		if(ConveyorHandler.isConveyorBlock(asBlock)&&context.hasParam(LootContextParams.BLOCK_ENTITY))
 		{
-			BlockEntity te = context.getParamOrNull(LootContextParams.BLOCK_ENTITY);
+			BlockEntity te = context.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 			if(te instanceof IConveyorBlockEntity<?> conveyorBE)
 			{
 				Block cover = conveyorBE.getConveyorInstance().getCover();

@@ -63,15 +63,15 @@ public class BlockIESlab<T extends Block & IIEBlock> extends SlabBlock implement
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos)
+	protected int getLightDampening(BlockState state)
 	{
-		return Math.min(base.get().defaultBlockState().getLightBlock(worldIn, pos), super.getLightBlock(state, worldIn, pos));
+		return Math.min(base.get().defaultBlockState().getLightDampening(), super.getLightDampening(state));
 	}
 
 	@Override
-	public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos)
+	protected boolean propagatesSkylightDown(BlockState state)
 	{
-		return super.propagatesSkylightDown(state, reader, pos)||base.get().defaultBlockState().propagatesSkylightDown(reader, pos);
+		return super.propagatesSkylightDown(state)||base.get().defaultBlockState().propagatesSkylightDown();
 	}
 
 	public static BlockBehaviour.StatePredicate causesSuffocation(Supplier<? extends Block> base)

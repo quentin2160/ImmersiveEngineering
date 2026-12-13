@@ -165,7 +165,7 @@ public abstract class MultiblockBEHelperCommon<State extends IMultiblockState> i
 	public void onNeighborChanged(BlockPos fromPos)
 	{
 		BlockPos delta = fromPos.subtract(be.getBlockPos());
-		Direction sideAbsolute = Direction.getNearest(delta.getX(), delta.getY(), delta.getZ());
+		Direction sideAbsolute = Direction.getApproximateNearest(delta.getX(), delta.getY(), delta.getZ());
 		Preconditions.checkNotNull(sideAbsolute);
 		updateRedstoneValue(sideAbsolute, fromPos);
 	}

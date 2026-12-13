@@ -29,7 +29,7 @@ public class CreateCompatModule extends StandardIECompatModule
 	@Override
 	public void init()
 	{
-		Fluid potionFluid = BuiltInRegistries.FLUID.get(Identifier.fromNamespaceAndPath("create", "potion"));
+		Fluid potionFluid = BuiltInRegistries.FLUID.getValue(Identifier.fromNamespaceAndPath("create", "potion"));
 		//noinspection unchecked
 		DataComponentType<Enum<?>> bottleComponentType = (DataComponentType<Enum<?>>)BuiltInRegistries.DATA_COMPONENT_TYPE.get(
 				Identifier.fromNamespaceAndPath("create", "potion_fluid_bottle_type")

@@ -377,7 +377,7 @@ public class PostBlock extends IEBaseBlock implements IPostBlock, IModelOffsetPr
 	}
 
 	@Override
-	public int getLightBlock(@Nonnull BlockState state, @Nonnull BlockGetter worldIn, @Nonnull BlockPos pos)
+	protected int getLightDampening(BlockState state)
 	{
 		return 0;
 	}

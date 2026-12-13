@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.utils.shapes.CachedShapesWithTransform;
 import blusunrize.immersiveengineering.common.blocks.IEBaseBlock;
@@ -101,8 +105,7 @@ public class DeskBlock<T extends BlockEntity> extends IEEntityBlock<T>
 	}
 
 	@Override
-	public BlockState updateShape(BlockState stateIn, Direction updateSide, BlockState updatedState,
-										  LevelAccessor worldIn, BlockPos currentPos, BlockPos updatedPos)
+	protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess scheduledTicks, BlockPos currentPos, Direction updateSide, BlockPos updatedPos, BlockState updatedState, RandomSource random)
 	{
 		Direction facing = stateIn.getValue(FACING);
 		boolean dummy = stateIn.getValue(DUMMY);

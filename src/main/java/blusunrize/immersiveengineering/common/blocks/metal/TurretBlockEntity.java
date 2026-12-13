@@ -482,8 +482,8 @@ public abstract class TurretBlockEntity<T extends TurretBlockEntity<T>> extends 
 	@Override
 	public void getBlockEntityDrop(LootContext context, Consumer<ItemStack> drop)
 	{
-		BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
-		Entity player = context.getParamOrNull(LootContextParams.THIS_ENTITY);
+		BlockState state = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
+		Entity player = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
 		ItemStack stack = new ItemStack(state.getBlock(), 1);
 		TurretBlockEntity<?> turret = this;
 		if(isDummy())

@@ -32,7 +32,7 @@ public abstract class ShaderBannerBlock extends IEEntityBlock<ShaderBannerBlockE
 			.ignitedByLava()
 			.strength(1.0F)
 			.sound(SoundType.WOOL)
-			.noCollission()
+			.noCollision()
 			.noOcclusion();
 
 	private static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 16.0D, 12.0D);

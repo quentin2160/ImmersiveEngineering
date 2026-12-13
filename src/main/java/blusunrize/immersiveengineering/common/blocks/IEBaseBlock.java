@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 
 import blusunrize.immersiveengineering.api.IEProperties;
@@ -106,14 +109,14 @@ public class IEBaseBlock extends Block implements IIEBlock, SimpleWaterloggedBlo
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos)
+	protected int getLightDampening(BlockState state)
 	{
 		if(this.lightOpacity!=-1)
 			return this.lightOpacity;
 		else if(notNormalBlock)
 			return 0;
 		else
-			return super.getLightBlock(state, worldIn, pos);
+			return super.getLightDampening(state);
 	}
 
 	@Override
@@ -123,9 +126,9 @@ public class IEBaseBlock extends Block implements IIEBlock, SimpleWaterloggedBlo
 	}
 
 	@Override
-	public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos)
+	protected boolean propagatesSkylightDown(BlockState state)
 	{
-		return notNormalBlock||super.propagatesSkylightDown(state, reader, pos);
+		return notNormalBlock||super.propagatesSkylightDown(state);
 	}
 
 	protected BlockState getInitDefaultState()
@@ -217,13 +220,13 @@ public class IEBaseBlock extends Block implements IIEBlock, SimpleWaterloggedBlo
 	}
 
 	@Override
-	public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos)
+	protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess scheduledTicks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
 	{
 		if(stateIn.hasProperty(BlockStateProperties.WATERLOGGED)&&stateIn.getValue(BlockStateProperties.WATERLOGGED))
 			worldIn.getFluidTicks().schedule(new ScheduledTick<>(
 					Fluids.WATER, currentPos, Fluids.WATER.getTickDelay(worldIn), 0
 			));
-		return super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+		return super.updateShape(stateIn, worldIn, scheduledTicks, currentPos, facing, facingPos, facingState, random);
 	}
 
 	@Override

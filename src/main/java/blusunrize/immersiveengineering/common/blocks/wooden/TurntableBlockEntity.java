@@ -74,7 +74,7 @@ public class TurntableBlockEntity extends IEBaseBlockEntity implements IStateBas
 		super.onNeighborBlockChange(otherPos);
 		Direction facing = getFacing();
 		BlockPos difference = otherPos.subtract(worldPosition);
-		Direction otherDir = Direction.getNearest(difference.getX(), difference.getY(), difference.getZ());
+		Direction otherDir = Direction.getApproximateNearest(difference.getX(), difference.getY(), difference.getZ());
 		if(otherDir.getAxis()!=facing.getAxis())
 		{
 			boolean r = this.level.hasSignal(worldPosition.relative(otherDir), otherDir);

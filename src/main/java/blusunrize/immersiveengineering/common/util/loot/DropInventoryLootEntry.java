@@ -45,7 +45,7 @@ public class DropInventoryLootEntry extends LootPoolSingletonContainer
 	{
 		if(context.hasParam(LootContextParams.BLOCK_ENTITY))
 		{
-			BlockEntity te = context.getParamOrNull(LootContextParams.BLOCK_ENTITY);
+			BlockEntity te = context.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 			if(te instanceof IGeneralMultiblock dummyBE)
 				te = (BlockEntity)dummyBE.master();
 			if(te instanceof IDropInventory ieInvBE&&ieInvBE.getDroppedItems()!=null)

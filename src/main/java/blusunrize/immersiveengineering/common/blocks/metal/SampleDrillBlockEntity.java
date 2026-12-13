@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
@@ -251,7 +253,7 @@ public class SampleDrillBlockEntity extends IEBaseBlockEntity implements IEServe
 		{
 			if(!level.isClientSide())
 			{
-				player.spawnAtLocation(this.sample.copy(), .5f);
+				player.spawnAtLocation((ServerLevel)player.level(), this.sample.copy(), new Vec3(0, .5f, 0));
 				this.sample = ItemStack.EMPTY;
 				setChanged();
 				this.markContainingBlockForUpdate(null);

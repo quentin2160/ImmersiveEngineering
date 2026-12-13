@@ -747,8 +747,8 @@ public class Utils
 		if(lootKey==BuiltInLootTables.EMPTY)
 			return;
 		LootParams lootcontext = new LootParams.Builder(originalCtx.getLevel())
-				.withOptionalParameter(LootContextParams.TOOL, originalCtx.getParamOrNull(LootContextParams.TOOL))
-				.withOptionalParameter(LootContextParams.ORIGIN, originalCtx.getParamOrNull(LootContextParams.ORIGIN))
+				.withOptionalParameter(LootContextParams.TOOL, originalCtx.getOptionalParameter(LootContextParams.TOOL))
+				.withOptionalParameter(LootContextParams.ORIGIN, originalCtx.getOptionalParameter(LootContextParams.ORIGIN))
 				.withParameter(LootContextParams.BLOCK_STATE, state)
 				.create(LootContextParamSets.BLOCK);
 		ServerLevel serverworld = lootcontext.getLevel();

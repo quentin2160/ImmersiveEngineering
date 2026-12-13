@@ -329,7 +329,7 @@ public abstract class IEBaseBlockEntity extends BlockEntity implements Blockstat
 	protected void onNeighborBlockChange(BlockPos otherPos)
 	{
 		BlockPos delta = otherPos.subtract(worldPosition);
-		Direction side = Direction.getNearest(delta.getX(), delta.getY(), delta.getZ());
+		Direction side = Direction.getApproximateNearest(delta.getX(), delta.getY(), delta.getZ());
 		Preconditions.checkNotNull(side);
 		updateRSForSide(side);
 	}

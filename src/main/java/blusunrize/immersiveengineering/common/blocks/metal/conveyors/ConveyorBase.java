@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal.conveyors;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler.ConveyorDirection;
@@ -150,7 +151,7 @@ public abstract class ConveyorBase implements IConveyorBelt
 		else
 			dyeColour = null;
 		if(nbt.contains("cover"))
-			cover = BuiltInRegistries.BLOCK.get(Identifier.parse(nbt.getStringOr("cover", "")));
+			cover = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbt.getStringOr("cover", "")));
 	}
 
 	/* ============ RENDERING ============ */
@@ -250,7 +251,7 @@ public abstract class ConveyorBase implements IConveyorBelt
 
 	public void dropCover(Player player)
 	{
-		if(tile!=null&&!tile.getLevel().isClientSide()&&cover!=Blocks.AIR&&tile.getLevel().getGameRules().getBooleanOr(GameRules.RULE_DOBLOCKDROPS, false))
+		if(tile!=null&&!tile.getLevel().isClientSide()&&cover!=Blocks.AIR&&ApiUtils.doBlockDrops(tile.getLevel()))
 		{
 			ItemEntity entityitem = player.drop(new ItemStack(cover), false);
 			if(entityitem!=null)

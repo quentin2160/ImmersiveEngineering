@@ -69,7 +69,7 @@ public class IEDoorBlock extends DoorBlock
 		if(this.lockedByRedstone&&blockState.getValue(POWERED))
 		{
 			level.playSound(player, pos, SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, SoundSource.BLOCKS, 0.25F, level.getRandom().nextFloat()*0.1F+0.9F);
-			return InteractionResult.CONSUME_PARTIAL;
+			return InteractionResult.CONSUME;
 		}
 		return super.useItemOn(stack, blockState, level, pos, player, hand, hitResult);
 	}

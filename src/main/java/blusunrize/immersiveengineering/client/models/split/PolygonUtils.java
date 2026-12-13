@@ -112,7 +112,7 @@ public class PolygonUtils
 					1
 			);
 		}
-		return quadBuilder.bake(-1, Direction.getNearest(normal.x(), normal.y(), normal.z()), data.sprite(), shade);
+		return quadBuilder.bake(-1, Direction.getApproximateNearest(normal.x(), normal.y(), normal.z()), data.sprite(), shade);
 	}
 
 	private static float[] toArray(Vec3d vec, int length)

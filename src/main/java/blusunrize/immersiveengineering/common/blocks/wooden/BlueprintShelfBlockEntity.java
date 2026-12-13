@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.IEProperties;
@@ -154,7 +156,7 @@ public class BlueprintShelfBlockEntity extends IEBaseBlockEntity implements IIEI
 			if(heldItem.isEmpty())
 				player.setItemInHand(hand, stackInSlot);
 			else if(!getLevelNonnull().isClientSide())
-				player.spawnAtLocation(stackInSlot, 0);
+				player.spawnAtLocation((ServerLevel)player.level(), stackInSlot, new Vec3(0, 0, 0));
 			this.inventory.set(targetedSlot, ItemStack.EMPTY);
 			this.setState(state.setValue(BlueprintShelfBlock.BLUEPRINT_SLOT_FILLED[targetedSlot], false));
 			return InteractionResult.SUCCESS;

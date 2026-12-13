@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
@@ -105,7 +106,7 @@ public class IEPotions
 				EquipmentSlot hand = living.getRandom().nextBoolean()?EquipmentSlot.MAINHAND: EquipmentSlot.OFFHAND;
 				if(!living.level().isClientSide()&&living.getRandom().nextInt(300)==0&&!living.getItemBySlot(hand).isEmpty())
 				{
-					ItemEntity dropped = living.spawnAtLocation(living.getItemBySlot(hand).copy(), 1);
+					ItemEntity dropped = living.spawnAtLocation((ServerLevel)living.level(), living.getItemBySlot(hand).copy(), new Vec3(0, 1, 0));
 					dropped.setPickUpDelay(20);
 					living.setItemSlot(hand, ItemStack.EMPTY);
 				}

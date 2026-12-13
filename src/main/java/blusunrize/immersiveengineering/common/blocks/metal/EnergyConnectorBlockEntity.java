@@ -195,7 +195,7 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 	public Vec3 getConnectionOffset(ConnectionPoint here, ConnectionPoint other, WireType type)
 	{
 		Direction side = getFacing().getOpposite();
-		double lengthFromHalf = LENGTH.getFloatOr(Pair.of(voltage, relay), 0)-type.getRenderDiameter()/2-.5;
+		double lengthFromHalf = LENGTH.getFloat(Pair.of(voltage, relay))-type.getRenderDiameter()/2-.5;
 		return new Vec3(.5+lengthFromHalf*side.getStepX(),
 				.5+lengthFromHalf*side.getStepY(),
 				.5+lengthFromHalf*side.getStepZ());
@@ -261,7 +261,7 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 	@Override
 	public VoxelShape getBlockBounds(@Nullable CollisionContext ctx)
 	{
-		float length = LENGTH.getFloatOr(Pair.of(voltage, relay), 0);
+		float length = LENGTH.getFloat(Pair.of(voltage, relay));
 		return getConnectorBounds(getFacing(), length);
 	}
 

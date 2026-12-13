@@ -46,7 +46,7 @@ public class MultiblockDropsLootContainer extends LootPoolSingletonContainer
 	@Override
 	protected void createItemStack(@Nonnull Consumer<ItemStack> output, LootContext context)
 	{
-		if(context.getParamOrNull(LootContextParams.BLOCK_ENTITY) instanceof IMultiblockBE<?> multiblockBE)
+		if(context.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof IMultiblockBE<?> multiblockBE)
 		{
 			final IMultiblockBEHelper<?> helper = multiblockBE.getHelper();
 			dropOriginalBlock(helper, context, output);

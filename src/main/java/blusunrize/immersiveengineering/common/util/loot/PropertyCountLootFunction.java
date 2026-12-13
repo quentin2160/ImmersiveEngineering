@@ -46,7 +46,7 @@ public class PropertyCountLootFunction extends LootItemConditionalFunction
 	@Override
 	protected ItemStack run(@Nonnull ItemStack stack, @Nonnull LootContext context)
 	{
-		BlockState blockstate = context.getParamOrNull(LootContextParams.BLOCK_STATE);
+		BlockState blockstate = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
 		if(blockstate!=null)
 			stack.setCount(getPropertyValue(blockstate));
 		return stack;

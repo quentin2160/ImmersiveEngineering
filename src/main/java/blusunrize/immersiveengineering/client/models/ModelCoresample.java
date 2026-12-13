@@ -241,7 +241,7 @@ public class ModelCoresample extends BakedIEModel
 	{
 		float d = QuadLighter.calculateShade((float)normal.x, (float)normal.y, (float)normal.z, false);
 		BakedQuad quad = ModelUtils.createBakedQuad(
-				vertices, Direction.getNearest(normal.x, normal.y, normal.z), sprite, uvs, new float[]{d, d, d, 1}, false
+				vertices, Direction.getApproximateNearest(normal.x, normal.y, normal.z), sprite, uvs, new float[]{d, d, d, 1}, false
 		);
 		out.add(quad);
 	}

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
@@ -170,7 +172,7 @@ public class MetalPressLogic
 			if(heldItem.isEmpty())
 				player.setItemInHand(hand, oldMold);
 			else if(!isClient)
-				player.spawnAtLocation(oldMold, 0);
+				player.spawnAtLocation((ServerLevel)player.level(), oldMold, new Vec3(0, 0, 0));
 		}
 		ctx.markMasterDirty();
 		ctx.requestMasterBESync();

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.util.ARGB;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.utils.SafeChunkUtils;
@@ -64,7 +65,7 @@ public class RedstoneStateCellBlockEntity extends ConnectorRedstoneBlockEntity
 			Direction dir = getFacing();
 			Vec3 particlePos = Vec3.atCenterOf(getPosition()).add(dir.getStepX()*.25, dir.getStepY()*.25, dir.getStepZ()*.25);
 			serverLevel.sendParticles(
-					new DustParticleOptions(new Vector3f(1, 0, 0), .5f),
+					new DustParticleOptions(ARGB.colorFromFloat(1f, 1, 0, 0), .5f),
 					particlePos.x, particlePos.y, particlePos.z, 4,
 					0.05, 0.05, 0.05, 0
 			);

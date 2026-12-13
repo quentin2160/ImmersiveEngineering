@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.sawmill;
 
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
@@ -268,7 +269,7 @@ public class SawmillLogic
 				if(heldItem.isEmpty())
 					player.setItemInHand(hand, tempBlade);
 				else if(!isClient)
-					player.spawnAtLocation(tempBlade, 0);
+					player.spawnAtLocation((ServerLevel)player.level(), tempBlade, new Vec3(0, 0, 0));
 			}
 			ctx.markDirtyAndSync();
 			return InteractionResult.SUCCESS;
