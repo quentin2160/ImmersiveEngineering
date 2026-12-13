@@ -17,12 +17,7 @@ public class IESeedItem extends BlockItem
 {
 	public IESeedItem(Block cropBlock)
 	{
-		super(cropBlock, RegistryIds.itemProperties().useBlockDescriptionPrefix());
+		super(cropBlock, RegistryIds.itemProperties());
 	}
 
-	@Override
-	public String getDescriptionId()
-	{
-		return this.getOrCreateDescriptionId();
-	}
 }

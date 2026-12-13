@@ -148,12 +148,12 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 
 	@Nonnull
 	@Override
-	public String getDescriptionId(@Nonnull ItemStack stack)
+	public Component getName(@Nonnull ItemStack stack)
 	{
 		String tag = getRevolverDisplayTag(stack);
 		if(!tag.isEmpty())
-			return this.getDescriptionId()+"."+tag;
-		return super.getDescriptionId(stack);
+			return Component.translatable(this.getDescriptionId()+"."+tag);
+		return super.getName(stack);
 	}
 
 	@Override

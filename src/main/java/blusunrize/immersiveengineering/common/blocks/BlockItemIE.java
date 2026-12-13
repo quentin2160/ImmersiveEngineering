@@ -55,11 +55,6 @@ public class BlockItemIE extends BlockItem
 		this(b, RegistryIds.itemProperties().useBlockDescriptionPrefix());
 	}
 
-	@Override
-	public String getDescriptionId()
-	{
-		return getBlock().getDescriptionId();
-	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced)

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.core.component.DataComponents;
+import javax.annotation.Nullable;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.server.level.ServerLevel;
 

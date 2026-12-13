@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.core.component.DataComponents;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.world.entity.EntitySpawnReason;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
@@ -272,7 +273,7 @@ public class PowerpackItem extends UpgradeableToolItem
 						{
 							e.extractEnergy(4096);
 							LightningBolt lightningbolt = EntityType.LIGHTNING_BOLT.create(world, EntitySpawnReason.TRIGGERED);
-							lightningbolt.moveTo(player.getX(), player.getY(), player.getZ());
+							lightningbolt.snapTo(player.getX(), player.getY(), player.getZ());
 							world.addFreshEntity(lightningbolt);
 							Vec3 dir = minecart.getDeltaMovement().normalize();
 							Vec3 orth = dir.yRot((float)Math.toRadians(90));

@@ -103,7 +103,7 @@ public abstract class ShieldCombatGoal<T extends AbstractIllager> extends Goal
 		if(this.shieldCooldown > 0)
 			return;
 		this.mob.startUsingItem(this.mob.getMainHandItem()
-				.canPerformAction(ItemAbilities.SHIELD_BLOCK)?InteractionHand.MAIN_HAND: InteractionHand.OFF_HAND
+				.has(DataComponents.BLOCKS_ATTACKS)?InteractionHand.MAIN_HAND: InteractionHand.OFF_HAND
 		);
 	}
 

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import net.minecraft.world.entity.EntitySpawnReason;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
@@ -76,7 +77,7 @@ public class LightningRodLogic implements IMultiblockLogic<State>, IServerTickab
 			if(strikePosition!=null)
 			{
 				state.energy.setStoredEnergy(IEServerConfig.MACHINES.lightning_output.get());
-				LightningBolt lightningboltentity = EntityType.LIGHTNING_BOLT.create(level.getRawLevel());
+				LightningBolt lightningboltentity = EntityType.LIGHTNING_BOLT.create(level.getRawLevel(), EntitySpawnReason.TRIGGERED);
 				lightningboltentity.snapTo(Vec3.atBottomCenterOf(strikePosition));
 				lightningboltentity.setVisualOnly(true);
 				level.getRawLevel().addFreshEntity(lightningboltentity);

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.IngredientUtils;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib.DamageTypes;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler;
@@ -72,7 +73,7 @@ public class RailgunProjectiles
 		);
 
 		// Blaze Rod
-		RailgunHandler.registerProjectile(() -> Ingredient.of(Tags.Items.RODS_BLAZE), new RailgunHandler.StandardRailgunProjectile(10, 1.05)
+		RailgunHandler.registerProjectile(() -> IngredientUtils.of(Tags.Items.RODS_BLAZE), new RailgunHandler.StandardRailgunProjectile(10, 1.05)
 		{
 			@Override
 			public void onHitTarget(Level world, HitResult target, @Nullable UUID shooter, Entity projectile)
@@ -89,7 +90,7 @@ public class RailgunProjectiles
 		}.setColorMap(new RailgunRenderColors(0xfff32d, 0xffc100, 0xb36b19, 0xbf5a00, 0xbf5a00, 0x953300)));
 
 		// Breeze Rod
-		RailgunHandler.registerProjectile(() -> Ingredient.of(Tags.Items.RODS_BREEZE), new RailgunHandler.StandardRailgunProjectile(16, .9)
+		RailgunHandler.registerProjectile(() -> IngredientUtils.of(Tags.Items.RODS_BREEZE), new RailgunHandler.StandardRailgunProjectile(16, .9)
 		{
 			@Override
 			public double getDamage(Level world, Entity target, @Nullable UUID shooter, Entity projectile)

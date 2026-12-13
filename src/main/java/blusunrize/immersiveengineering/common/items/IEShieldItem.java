@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.core.component.DataComponents;
+import javax.annotation.Nullable;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -133,11 +135,6 @@ public class IEShieldItem extends UpgradeableToolItem
 		}
 	}
 
-	@Override
-	public boolean canPerformAction(ItemStack stack, ItemAbility toolAction)
-	{
-		return ItemAbilities.DEFAULT_SHIELD_ACTIONS.contains(toolAction);
-	}
 
 	public void hitShield(ItemStack stack, Player player, DamageSource source, float amount, LivingDamageEvent.Pre event)
 	{
