@@ -42,7 +42,7 @@ public abstract class MultiblockProcess<R extends MultiblockRecipe, CTX extends 
 
 	public MultiblockProcess(RecipeHolder<R> recipe)
 	{
-		this.recipeId = recipe.id();
+		this.recipeId = recipe.id().identifier();
 		this.getRecipe = ($, $1) -> {
 			throw new RuntimeException("A process initialized with a recipe should never query recipes");
 		};

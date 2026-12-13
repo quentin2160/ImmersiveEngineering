@@ -211,7 +211,7 @@ public class FluidSorterBlockEntity extends IEBaseBlockEntity implements IIntera
 		{
 			ListTag filterList = new ListTag();
 			for(int i = 0; i < filters[side].length; i++)
-				filterList.add(filters[side][i].saveOptional(provider));
+				filterList.add(NbtCompat.saveOptional(filters[side][i], provider));
 			nbt.put("filter_"+side, filterList);
 		}
 	}

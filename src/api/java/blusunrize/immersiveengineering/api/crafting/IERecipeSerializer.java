@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.api.crafting;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import blusunrize.immersiveengineering.api.utils.codec.IEDualCodecs;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
@@ -152,6 +154,16 @@ public abstract class IERecipeSerializer<R extends Recipe<?>>
 		public RecipeSerializer<R> vanilla()
 		{
 			return registered.get();
+		}
+
+		/**
+		 * @return the registry name; available before registration if the registered supplier is a DeferredHolder
+		 */
+		public Identifier id()
+		{
+			if(registered instanceof net.minecraft.core.Holder<?> holder)
+				return holder.unwrapKey().orElseThrow().identifier();
+			return BuiltInRegistries.RECIPE_SERIALIZER.getKey(vanilla());
 		}
 	}
 }

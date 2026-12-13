@@ -63,7 +63,7 @@ public class TurnAndCopyRecipe extends AbstractShapedRecipe<MatchLocation>
 	public ItemStack assemble(CraftingInput matrix)
 	{
 		HolderLookup.Provider access = ValueIOCompat.registries(null);
-		ItemStack out = super.assemble(matrix, access);
+		ItemStack out = super.assemble(matrix);
 		for(int targetSlot : nbtCopyTargetSlot)
 			// TODO this really needs filtering to specific components!
 			out.applyComponents(matrix.getItem(targetSlot).getComponents());
@@ -108,9 +108,10 @@ public class TurnAndCopyRecipe extends AbstractShapedRecipe<MatchLocation>
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+		@SuppressWarnings("unchecked")
+	public RecipeSerializer<ShapedRecipe> getSerializer()
 	{
-		return RecipeSerializers.TURN_AND_COPY_SERIALIZER.get();
+		return (RecipeSerializer<ShapedRecipe>)(RecipeSerializer<?>)RecipeSerializers.TURN_AND_COPY_SERIALIZER.get();
 	}
 
 	public boolean isQuarterTurn()

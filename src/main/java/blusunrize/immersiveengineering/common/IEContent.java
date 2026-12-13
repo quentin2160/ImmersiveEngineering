@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common;
 
+import blusunrize.immersiveengineering.api.utils.IngredientUtils;
+import net.minecraft.core.dispenser.EquipmentDispenseItemBehavior;
 import net.minecraft.world.item.ItemStack;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
@@ -208,7 +210,7 @@ public class IEContent
 			if(/*!o.isVanilla()||*/remain.getItem()!=Items.BUCKET)
 				return null;
 			// Find bucket out of available items
-			Optional<ItemStack> potentialBucket = Arrays.stream(o.getItems())
+			Optional<ItemStack> potentialBucket = IngredientUtils.getStacks(o)
 					.filter(stack -> stack.getItem() instanceof BucketItem)
 					.findFirst();
 			if(potentialBucket.isEmpty())
@@ -216,7 +218,7 @@ public class IEContent
 			final Item bucketItem = potentialBucket.get().getItem();
 			//Explicitly check for vanilla-style non-dynamic container items
 			//noinspection deprecation
-			if(!bucketItem.hasCraftingRemainingItem()||bucketItem.getCraftingRemainingItem()!=Items.BUCKET)
+			if(bucketItem.getCraftingRemainder()==null||bucketItem.getCraftingRemainder().item().value()!=Items.BUCKET)
 				return null;
 			final Fluid contained = ((BucketItem)bucketItem).content;
 			return new FluidStackRecipeQuery(new FluidStack(contained, FluidType.BUCKET_VOLUME));
@@ -231,7 +233,7 @@ public class IEContent
 			if(/*!o.isVanilla()||*/remain.getItem()!=Items.BUCKET)
 				return null;
 			// Find milk bucket out of available items
-			Optional<ItemStack> potentialBucket = Arrays.stream(o.getItems())
+			Optional<ItemStack> potentialBucket = IngredientUtils.getStacks(o)
 					.filter(stack -> stack.getItem()==Items.MILK_BUCKET)
 					.findFirst();
 			if(potentialBucket.isEmpty())
@@ -265,7 +267,7 @@ public class IEContent
 	{
 		((FlowerPotBlock)Blocks.FLOWER_POT).addPlant(Misc.HEMP_PLANT.getId(), Misc.POTTED_HEMP);
 
-		DispenserBlock.registerBehavior(IEItems.Misc.SHIELD, ArmorItem.DISPENSE_ITEM_BEHAVIOR);
+		DispenserBlock.registerBehavior(IEItems.Misc.SHIELD, EquipmentDispenseItemBehavior.INSTANCE);
 		DispenserBlock.registerBehavior(Minecarts.CART_METAL_BARREL, IEMinecartItem.MINECART_DISPENSER_BEHAVIOR);
 		DispenserBlock.registerBehavior(Minecarts.CART_WOODEN_BARREL, IEMinecartItem.MINECART_DISPENSER_BEHAVIOR);
 		DispenserBlock.registerBehavior(Minecarts.CART_REINFORCED_CRATE, IEMinecartItem.MINECART_DISPENSER_BEHAVIOR);
@@ -321,7 +323,12 @@ public class IEContent
 		IEServerConfig.MACHINES.populateAPI();
 		SetRestrictedField.lock(false);
 
-		ShieldDisablingHandler.registerDisablingFunction(Player.class, Player::disableShield);
+		// 26.1: Player#disableShield was removed (shields use the BLOCKS_ATTACKS component), emulate it with a cooldown
+		ShieldDisablingHandler.registerDisablingFunction(Player.class, player -> {
+			ItemStack shield = player.getUseItem();
+			player.getCooldowns().addCooldown(shield, 100);
+			player.stopUsingItem();
+		});
 		ShieldDisablingHandler.registerDisablingFunction(EngineerIllager.class, EngineerIllager::disableShield);
 	}
 

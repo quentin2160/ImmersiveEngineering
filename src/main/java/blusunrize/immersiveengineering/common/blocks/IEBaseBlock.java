@@ -223,9 +223,7 @@ public class IEBaseBlock extends Block implements IIEBlock, SimpleWaterloggedBlo
 	protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess scheduledTicks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
 	{
 		if(stateIn.hasProperty(BlockStateProperties.WATERLOGGED)&&stateIn.getValue(BlockStateProperties.WATERLOGGED))
-			worldIn.getFluidTicks().schedule(new ScheduledTick<>(
-					Fluids.WATER, currentPos, Fluids.WATER.getTickDelay(worldIn), 0
-			));
+			scheduledTicks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
 		return super.updateShape(stateIn, worldIn, scheduledTicks, currentPos, facing, facingPos, facingState, random);
 	}
 

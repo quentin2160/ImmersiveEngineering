@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.api.utils.Color4;
@@ -129,7 +130,7 @@ public record RGBColourationRecipe(Ingredient target) implements CraftingRecipe
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	public RecipeSerializer<? extends CraftingRecipe> getSerializer()
 	{
 		return RecipeSerializers.RGB_SERIALIZER.get();
 	}

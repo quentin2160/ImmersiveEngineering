@@ -302,7 +302,7 @@ public abstract class IEBaseBlockEntity extends BlockEntity implements Blockstat
 	protected void markChunkDirty()
 	{
 		if(this.level!=null&&this.level.hasChunkAt(this.worldPosition))
-			this.level.getChunkAt(this.worldPosition).setUnsaved(true);
+			this.level.getChunkAt(this.worldPosition).markUnsaved();
 	}
 
 	@Override

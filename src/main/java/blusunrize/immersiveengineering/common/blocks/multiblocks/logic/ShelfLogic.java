@@ -34,7 +34,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Component.Serializer;
+import blusunrize.immersiveengineering.api.utils.ComponentCompat;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
@@ -267,8 +267,8 @@ public class ShelfLogic implements IMultiblockLogic<State>, MBOverlayText<State>
 			{
 				CompoundTag tag = new CompoundTag();
 				Component name = stack.isEmpty()?Component.empty(): stack.getHoverName();
-				tag.putString("name", Serializer.toJson(name, provider));
-				tag.putString("id", stack.getItemHolder().getKey().identifier().toString());
+				tag.putString("name", ComponentCompat.toJson(name, provider));
+				tag.putString("id", stack.typeHolder().getKey().identifier().toString());
 				crates.add(tag);
 				cratesAsInt = (cratesAsInt<<1)|(stack.isEmpty()?0: 1);
 			}
@@ -285,7 +285,7 @@ public class ShelfLogic implements IMultiblockLogic<State>, MBOverlayText<State>
 				Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(tag.getStringOr("id", "")));
 				CrateVariant variant = CRATE_VARIANTS.get().get(item);
 				this.renderCrates[i] = variant!=null?variant.crateTexture(): null;
-				this.names[i] = Serializer.fromJson(tag.getStringOr("name", ""), provider);
+				this.names[i] = ComponentCompat.fromJson(tag.getStringOr("name", ""), provider);
 			}
 			this.doUpdate.run();
 		}

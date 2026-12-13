@@ -145,6 +145,12 @@ public class CapabilityShader
 		@Override
 		public boolean write(ShaderWrapper_Direct attachment, ValueOutput output)
 		{
+			ValueIOCompat.writeAll(output, writeNbt(attachment));
+			return true;
+		}
+
+		public static CompoundTag writeNbt(ShaderWrapper_Direct attachment)
+		{
 			CompoundTag nbt = new CompoundTag();
 			var shader = attachment.getShader();
 			if(shader!=null)
@@ -152,14 +158,17 @@ public class CapabilityShader
 			else
 				nbt.putString("IE:NoShader", "");
 			nbt.putString("IE:ShaderType", attachment.getShaderType().toString());
-			ValueIOCompat.writeAll(output, nbt);
-			return true;
+			return nbt;
 		}
 
 		@Override
 		public ShaderWrapper_Direct read(IAttachmentHolder holder, ValueInput input)
 		{
-			CompoundTag tag = ValueIOCompat.readAll(input);
+			return readNbt(ValueIOCompat.readAll(input));
+		}
+
+		public static ShaderWrapper_Direct readNbt(CompoundTag tag)
+		{
 			ShaderWrapper_Direct wrapper = new ShaderWrapper_Direct(Identifier.parse(tag.getStringOr("IE:ShaderType", "")));
 			if(!tag.contains("IE:NoShader"))
 				wrapper.setShader(Identifier.parse(tag.getStringOr("IE:Shader", "")));

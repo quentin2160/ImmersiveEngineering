@@ -34,9 +34,10 @@ public class RevolverAssemblyRecipe extends TurnAndCopyRecipe
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+		@SuppressWarnings("unchecked")
+	public RecipeSerializer<ShapedRecipe> getSerializer()
 	{
-		return RecipeSerializers.REVOLVER_ASSEMBLY_SERIALIZER.get();
+		return (RecipeSerializer<ShapedRecipe>)(RecipeSerializer<?>)RecipeSerializers.REVOLVER_ASSEMBLY_SERIALIZER.get();
 	}
 
 	@Nonnull
@@ -46,7 +47,7 @@ public class RevolverAssemblyRecipe extends TurnAndCopyRecipe
 		HolderLookup.Provider access = ValueIOCompat.registries(null);
 		if(nbtCopyTargetSlot!=null)
 		{
-			ItemStack out = getResultItem(access).copy();
+			ItemStack out = getResultStack().copy();
 			EnumMap<RevolverPerk, Double> mergedPerks = new EnumMap<>(RevolverPerk.class);
 			for(int targetSlot : nbtCopyTargetSlot)
 			{
@@ -60,6 +61,6 @@ public class RevolverAssemblyRecipe extends TurnAndCopyRecipe
 			return out;
 		}
 		else
-			return super.assemble(matrix, access);
+			return super.assemble(matrix);
 	}
 }

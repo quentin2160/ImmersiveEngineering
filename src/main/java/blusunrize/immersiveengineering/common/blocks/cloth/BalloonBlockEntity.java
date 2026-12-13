@@ -73,7 +73,7 @@ public class BalloonBlockEntity extends ImmersiveConnectableBlockEntity implemen
 		if(oldStyle!=style||oldC0!=colour0||oldC1!=colour1)
 			requestModelDataUpdate();
 		if(nbt.contains("shader"))
-			shader = ShaderWrapper_Direct.SERIALIZER.read(this, nbt.getCompoundOrEmpty("shader"), provider);
+			shader = CapabilityShader.WrapperSerializer.readNbt(nbt.getCompoundOrEmpty("shader"));
 		markContainingBlockForUpdate(null);
 	}
 
@@ -84,7 +84,7 @@ public class BalloonBlockEntity extends ImmersiveConnectableBlockEntity implemen
 		nbt.putInt("style", style);
 		nbt.putInt("colour0", colour0!=null?colour0.getId(): -1);
 		nbt.putInt("colour1", colour1!=null?colour1.getId(): -1);
-		nbt.put("shader", ShaderWrapper_Direct.SERIALIZER.write(shader, provider));
+		nbt.put("shader", CapabilityShader.WrapperSerializer.writeNbt(shader));
 	}
 
 	@Nonnull

@@ -135,18 +135,18 @@ public class GeneratedListRecipe<R extends Recipe<?>, E> extends IESerializableR
 		public static <T extends Recipe<?>, ER> RecipeListGenerator<T, ER> fromSerializer(
 				Supplier<ER> makeEarlyResult,
 				Function<ER, List<? extends T>> generator,
-				Holder<? extends RecipeSerializer<?>> serialized,
+				IERecipeSerializer.Holder<?> serialized,
 				IERecipeTypes.TypeWithClass<T> recipeType
 		)
 		{
-			Identifier serializedKey = serialized.unwrapKey().orElseThrow().identifier();
+			Identifier serializedKey = serialized.id();
 			return new RecipeListGenerator<>(makeEarlyResult, generator, serializedKey, recipeType);
 		}
 
 		public static <R extends Recipe<?>>
 		RecipeListGenerator<R, ?> simple(
 				Supplier<List<? extends R>> generator,
-				Holder<? extends RecipeSerializer<?>> serialized,
+				IERecipeSerializer.Holder<?> serialized,
 				IERecipeTypes.TypeWithClass<R> recipeType
 		)
 		{

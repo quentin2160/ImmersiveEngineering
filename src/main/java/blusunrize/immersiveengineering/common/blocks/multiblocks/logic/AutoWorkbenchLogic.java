@@ -253,7 +253,7 @@ public class AutoWorkbenchLogic
 		{
 			nbt.put("processor", processor.toNBT(provider));
 			nbt.putBoolean("active", active);
-			nbt.put("blueprint", inventory.getStackInSlot(BLUEPRINT_SLOT).saveOptional(provider));
+			nbt.put("blueprint", NbtCompat.saveOptional(inventory.getStackInSlot(BLUEPRINT_SLOT), provider));
 			nbt.putInt("selectedRecipe", selectedRecipe);
 		}
 

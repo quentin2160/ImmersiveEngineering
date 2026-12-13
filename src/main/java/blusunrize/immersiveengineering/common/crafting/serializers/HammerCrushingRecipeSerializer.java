@@ -26,7 +26,7 @@ public class HammerCrushingRecipeSerializer extends IERecipeSerializer<LazyShape
 {
 	private final DualMapCodec<RegistryFriendlyByteBuf, LazyShapelessRecipe> codecs = DualCompositeMapCodecs.composite(
 			TagOutput.CODECS.fieldOf("result"), LazyShapelessRecipe::getResult,
-			DualCodecs.INGREDIENT.fieldOf("input"), r -> r.getIngredients().get(0),
+			DualCodecs.INGREDIENT.fieldOf("input"), r -> r.getIngredientList().get(0),
 			(result, input) -> new LazyShapelessRecipe(
 					"", result, NonNullList.of(Ingredient.EMPTY, input, Ingredient.of(IEItems.Tools.HAMMER)), this
 			)

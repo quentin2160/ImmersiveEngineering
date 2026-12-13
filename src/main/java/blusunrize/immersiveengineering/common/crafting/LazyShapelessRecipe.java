@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStackTemplate;
+import java.util.List;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import net.minecraft.core.HolderLookup;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
@@ -28,10 +31,11 @@ public class LazyShapelessRecipe extends ShapelessRecipe
 	private final RecipeSerializer<LazyShapelessRecipe> serializer;
 
 	public LazyShapelessRecipe(
-			String groups, TagOutput result, NonNullList<Ingredient> ingredients, RecipeSerializer<LazyShapelessRecipe> serializer
+			String groups, TagOutput result, List<Ingredient> ingredients, RecipeSerializer<LazyShapelessRecipe> serializer
 	)
 	{
-		super(groups, CraftingBookCategory.MISC, ItemStack.EMPTY, ingredients);
+		// The real result is resolved lazily from a tag; vanilla needs a template, so use a placeholder
+		super(new CommonInfo(true), new CraftingBookInfo(CraftingBookCategory.MISC, groups), new ItemStackTemplate(Items.BARRIER), ingredients);
 		this.result = result;
 		this.serializer = serializer;
 	}
@@ -53,9 +57,15 @@ public class LazyShapelessRecipe extends ShapelessRecipe
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<LazyShapelessRecipe> getSerializer()
+	@SuppressWarnings("unchecked")
+	public RecipeSerializer<ShapelessRecipe> getSerializer()
 	{
-		return serializer;
+		return (RecipeSerializer<ShapelessRecipe>)(RecipeSerializer<?>)serializer;
+	}
+
+	public List<Ingredient> getIngredientList()
+	{
+		return placementInfo().ingredients();
 	}
 
 	public TagOutput getResult()

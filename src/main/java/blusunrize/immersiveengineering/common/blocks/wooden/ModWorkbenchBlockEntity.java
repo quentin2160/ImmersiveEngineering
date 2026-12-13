@@ -115,13 +115,13 @@ public class ModWorkbenchBlockEntity extends IEBaseBlockEntity implements IIEInv
 	{
 		if(!(stack.getItem() instanceof IConfigurableTool))
 			return;
-		for(String key : message.getAllKeys())
+		for(String key : message.keySet())
 		{
 			Tag tag = message.get(key);
 			if(tag instanceof ByteTag)
-				((IConfigurableTool)stack.getItem()).applyConfigOption(stack, key, ((ByteTag)tag).getAsByte()!=0);
+				((IConfigurableTool)stack.getItem()).applyConfigOption(stack, key, ((ByteTag)tag).value()!=0);
 			else if(tag instanceof FloatTag)
-				((IConfigurableTool)stack.getItem()).applyConfigOption(stack, key, ((FloatTag)tag).getAsFloat());
+				((IConfigurableTool)stack.getItem()).applyConfigOption(stack, key, ((FloatTag)tag).value());
 		}
 	}
 
