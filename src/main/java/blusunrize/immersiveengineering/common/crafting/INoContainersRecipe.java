@@ -13,6 +13,9 @@ import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import java.util.List;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
@@ -30,36 +33,16 @@ public interface INoContainersRecipe extends CraftingRecipe
 
 	@Nonnull
 	@Override
-	default ItemStack assemble(@Nonnull CraftingInput pContainer, Provider access)
+	default ItemStack assemble(@Nonnull CraftingInput pContainer)
 	{
-		return baseRecipe().assemble(pContainer, access);
-	}
-
-	@Override
-	default boolean canCraftInDimensions(int pWidth, int pHeight)
-	{
-		return baseRecipe().canCraftInDimensions(pWidth, pHeight);
+		return baseRecipe().assemble(pContainer);
 	}
 
 	@Nonnull
 	@Override
-	default ItemStack getResultItem(Provider access)
-	{
-		return baseRecipe().getResultItem(access);
-	}
-
-	@Nonnull
-	@Override
-	default RecipeSerializer<?> getSerializer()
+	default RecipeSerializer<? extends CraftingRecipe> getSerializer()
 	{
 		return RecipeSerializers.NO_CONTAINER_SERIALIZER.get();
-	}
-
-	@Nonnull
-	@Override
-	default RecipeType<?> getType()
-	{
-		return baseRecipe().getType();
 	}
 
 	@Nonnull
@@ -69,42 +52,40 @@ public interface INoContainersRecipe extends CraftingRecipe
 		return NonNullList.withSize(pContainer.size(), ItemStack.EMPTY);
 	}
 
-	@Nonnull
-	@Override
-	default NonNullList<Ingredient> getIngredients()
-	{
-		return baseRecipe().getIngredients();
-	}
-
 	@Override
 	default boolean isSpecial()
 	{
 		return baseRecipe().isSpecial();
 	}
 
-	@Nonnull
 	@Override
-	default String getGroup()
+	default boolean showNotification()
 	{
-		return baseRecipe().getGroup();
+		return baseRecipe().showNotification();
 	}
 
 	@Nonnull
 	@Override
-	default ItemStack getToastSymbol()
+	default String group()
 	{
-		return baseRecipe().getToastSymbol();
+		return baseRecipe().group();
 	}
 
 	@Override
-	default boolean isIncomplete()
+	default PlacementInfo placementInfo()
 	{
-		return baseRecipe().isIncomplete();
+		return baseRecipe().placementInfo();
+	}
+
+	@Override
+	default List<RecipeDisplay> display()
+	{
+		return baseRecipe().display();
 	}
 
 	@Override
 	default CraftingBookCategory category()
 	{
-		return CraftingBookCategory.MISC;
+		return baseRecipe().category();
 	}
 }

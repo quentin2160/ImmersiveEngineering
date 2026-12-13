@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.util.loot;
 
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IGeneralMultiblock;
 import blusunrize.immersiveengineering.common.util.inventory.IDropInventory;
@@ -18,7 +19,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -73,7 +73,7 @@ public class DropInventoryLootEntry extends LootPoolSingletonContainer
 
 	@Nonnull
 	@Override
-	public LootPoolEntryType getType()
+	public MapCodec<? extends LootPoolEntryContainer> codec()
 	{
 		return IELootFunctions.DROP_INVENTORY.value();
 	}

@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.util.loot;
 
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockBEHelper;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockBEHelperMaster;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockBE;
@@ -22,7 +23,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -79,7 +79,7 @@ public class MultiblockDropsLootContainer extends LootPoolSingletonContainer
 	}
 
 	@Override
-	public LootPoolEntryType getType()
+	public MapCodec<? extends LootPoolEntryContainer> codec()
 	{
 		return IELootFunctions.MULTIBLOCK_DROPS.value();
 	}

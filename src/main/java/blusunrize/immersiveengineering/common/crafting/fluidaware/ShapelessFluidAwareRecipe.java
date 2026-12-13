@@ -9,6 +9,9 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.ItemStackTemplate;
 import blusunrize.immersiveengineering.common.crafting.fluidaware.ShapelessFluidAwareRecipe.MatchLocation;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import net.minecraft.core.NonNullList;
@@ -28,7 +31,7 @@ import java.util.List;
 public class ShapelessFluidAwareRecipe extends AbstractFluidAwareRecipe<MatchLocation>
 {
 	public ShapelessFluidAwareRecipe(
-			String groupIn, NonNullList<Ingredient> recipeItemsIn, ItemStack recipeOutputIn
+			String groupIn, List<Ingredient> recipeItemsIn, ItemStack recipeOutputIn
 	)
 	{
 		super(groupIn, recipeItemsIn, recipeOutputIn);
@@ -36,7 +39,7 @@ public class ShapelessFluidAwareRecipe extends AbstractFluidAwareRecipe<MatchLoc
 
 	public ShapelessFluidAwareRecipe(ShapelessRecipe in)
 	{
-		this(in.getGroup(), in.getIngredients(), in.getResultItem(null));
+		this(in.group(), in.placementInfo().ingredients(), in.assemble(CraftingInput.EMPTY));
 	}
 
 	@Nullable
@@ -57,10 +60,10 @@ public class ShapelessFluidAwareRecipe extends AbstractFluidAwareRecipe<MatchLoc
 			}
 		}
 
-		if(inputs.size()!=getIngredients().size())
+		if(inputs.size()!=getIngredientList().size())
 			return null;
 		//inventory[i] = inputs[slotToInput[i]] = ingredients[matchMap[slotToInput[i]]]
-		int[] matchMap = RecipeMatcher.findMatches(inputs, getIngredients());
+		int[] matchMap = RecipeMatcher.findMatches(inputs, getIngredientList());
 		if(matchMap==null)
 			return null;
 		int[][] slotToIngredient = new int[inv.width()][inv.height()];
@@ -78,13 +81,13 @@ public class ShapelessFluidAwareRecipe extends AbstractFluidAwareRecipe<MatchLoc
 
 	public ShapelessRecipe toVanilla()
 	{
-		return new ShapelessRecipe(getGroup(), category(), getResultItem(null), getIngredients());
+		return new ShapelessRecipe(new Recipe.CommonInfo(showNotification()), new CraftingRecipe.CraftingBookInfo(category(), group()), ItemStackTemplate.fromNonEmptyStack(getResultStack()), getIngredientList());
 	}
 
 	
 	public boolean canCraftInDimensions(int width, int height)
 	{
-		return width*height >= getIngredients().size();
+		return width*height >= getIngredientList().size();
 	}
 
 	@Nonnull

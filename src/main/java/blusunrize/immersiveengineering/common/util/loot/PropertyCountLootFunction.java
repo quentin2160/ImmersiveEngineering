@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -61,7 +60,7 @@ public class PropertyCountLootFunction extends LootItemConditionalFunction
 	}
 
 	@Override
-	public LootItemFunctionType getType()
+	public MapCodec<? extends LootItemFunction> codec()
 	{
 		return IELootFunctions.PROPERTY_COUNT.value();
 	}

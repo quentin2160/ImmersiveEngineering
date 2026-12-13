@@ -32,7 +32,7 @@ public class BasicShapedRecipe extends AbstractShapedRecipe<MatchLocation>
 			{
 				int recX = invX-loc.xOffset;
 				int recY = invY-loc.yOffset;
-				Ingredient expectedContent = Ingredient.EMPTY;
+				Ingredient expectedContent = null;
 				if(recX >= 0&&recY >= 0&&recX < this.getWidth()&&recY < this.getHeight())
 				{
 					int recipeSlot;
@@ -40,10 +40,10 @@ public class BasicShapedRecipe extends AbstractShapedRecipe<MatchLocation>
 						recipeSlot = this.getWidth()-recX-1+recY*this.getWidth();
 					else
 						recipeSlot = recX+recY*this.getWidth();
-					expectedContent = getIngredients().get(recipeSlot);
+					expectedContent = getIngredientList().get(recipeSlot);
 				}
 
-				if(!expectedContent.test(craftingInventory.getItem(invX+invY*craftingInventory.width())))
+				if(!IFluidAwareRecipe.testOrEmpty(expectedContent, craftingInventory.getItem(invX+invY*craftingInventory.width())))
 					return false;
 			}
 

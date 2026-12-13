@@ -93,14 +93,14 @@ public class TurnAndCopyRecipe extends AbstractShapedRecipe<MatchLocation>
 		for(int x = 0; x < inv.width(); x++)
 			for(int y = 0; y < inv.height(); y++)
 			{
-				Ingredient target = Ingredient.EMPTY;
+				Ingredient target = null;
 
 				int index = loc.getListIndex(x, y);
 				if(index >= 0)
-					target = getIngredients().get(index);
+					target = getIngredientList().get(index);
 
 				ItemStack slot = inv.getItem(x+y*inv.width());
-				if(!target.test(slot))
+				if(!IFluidAwareRecipe.testOrEmpty(target, slot))
 					return false;
 			}
 		return true;

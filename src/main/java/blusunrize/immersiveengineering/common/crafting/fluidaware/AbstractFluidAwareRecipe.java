@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import java.util.List;
+import net.minecraft.world.item.crafting.PlacementInfo;
 import blusunrize.immersiveengineering.common.crafting.fluidaware.AbstractFluidAwareRecipe.IMatchLocation;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.NonNullList;
@@ -22,12 +24,12 @@ public abstract class AbstractFluidAwareRecipe<MatchLocation extends IMatchLocat
 {
 	protected final static boolean[] BOOLEANS = {true, false};
 
-	private final NonNullList<Ingredient> recipeItems;
+	private final List<Ingredient> recipeItems;
 	private final ItemStack recipeOutput;
 	private final String group;
 
 	public AbstractFluidAwareRecipe(
-			String groupIn, NonNullList<Ingredient> recipeItemsIn, ItemStack recipeOutputIn
+			String groupIn, List<Ingredient> recipeItemsIn, ItemStack recipeOutputIn
 	)
 	{
 		this.group = groupIn;
@@ -37,21 +39,33 @@ public abstract class AbstractFluidAwareRecipe<MatchLocation extends IMatchLocat
 
 	@Nonnull
 	@Override
-	public String getGroup()
+	public String group()
 	{
 		return this.group;
 	}
 
+	@Override
+	public boolean showNotification()
+	{
+		return true;
+	}
+
+	@Override
+	public PlacementInfo placementInfo()
+	{
+		return PlacementInfo.create(this.recipeItems);
+	}
+
 	@Nonnull
 	@Override
-	public ItemStack getResultItem(Provider access)
+	public ItemStack getResultStack()
 	{
 		return this.recipeOutput;
 	}
 
 	@Nonnull
 	@Override
-	public NonNullList<Ingredient> getIngredients()
+	public List<Ingredient> getIngredientList()
 	{
 		return this.recipeItems;
 	}

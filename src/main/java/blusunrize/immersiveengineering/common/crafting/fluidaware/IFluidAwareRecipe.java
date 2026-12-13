@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import java.util.List;
+import net.minecraft.world.item.ItemStackTemplate;
 import blusunrize.immersiveengineering.common.crafting.fluidaware.AbstractFluidAwareRecipe.IMatchLocation;
 import blusunrize.immersiveengineering.common.util.IELogger;
 import net.minecraft.core.HolderLookup.Provider;
@@ -42,15 +44,16 @@ public interface IFluidAwareRecipe<MatchLocation extends IMatchLocation> extends
 			{
 				final int invIndex = getInventoryIndex(inv, x, y);
 				final int ingrIndex = offset.getListIndex(x, y);
-				if(ingrIndex >= 0&&ingrIndex < getIngredients().size())
+				if(ingrIndex >= 0&&ingrIndex < getIngredientList().size())
 				{
-					Ingredient ingr = getIngredients().get(ingrIndex);
+					Ingredient ingr = getIngredientList().get(ingrIndex);
 					final ItemStack item = inv.getItem(invIndex);
 					ItemStack result = ItemStack.EMPTY;
-					if(ingr.getCustomIngredient() instanceof IngredientFluidStack fluidIngred)
+					ItemStackTemplate remainder = item.getItem().getCraftingRemainder(item);
+					if(ingr!=null&&ingr.getCustomIngredient() instanceof IngredientFluidStack fluidIngred)
 						result = fluidIngred.getExtractedStack(item.copy());
-					else if(item.hasCraftingRemainingItem())
-						result = item.getCraftingRemainingItem();
+					else if(remainder!=null)
+						result = remainder.create();
 					if(result==item)
 						result = result.copy();
 					remaining.set(invIndex, result);
@@ -71,9 +74,21 @@ public interface IFluidAwareRecipe<MatchLocation extends IMatchLocation> extends
 
 	@Nonnull
 	@Override
-	default ItemStack assemble(@Nonnull CraftingInput inv, Provider access)
+	default ItemStack assemble(@Nonnull CraftingInput inv)
 	{
-		return this.getResultItem(access).copy();
+		return this.getResultStack().copy();
+	}
+
+	/**
+	 * @return the ingredients by index, null for empty slots of shaped recipes
+	 */
+	List<Ingredient> getIngredientList();
+
+	ItemStack getResultStack();
+
+	static boolean testOrEmpty(@Nullable Ingredient ingredient, ItemStack stack)
+	{
+		return ingredient==null?stack.isEmpty(): ingredient.test(stack);
 	}
 
 	private int getInventoryIndex(CraftingInput inv, int x, int y)

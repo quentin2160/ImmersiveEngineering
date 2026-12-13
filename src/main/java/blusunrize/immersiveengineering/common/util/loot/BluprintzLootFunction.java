@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.util.loot;
 
+import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.component.DataComponents;
@@ -17,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import javax.annotation.Nonnull;
@@ -47,7 +47,7 @@ public class BluprintzLootFunction extends LootItemConditionalFunction
 
 	@Nonnull
 	@Override
-	public LootItemFunctionType getType()
+	public MapCodec<? extends LootItemFunction> codec()
 	{
 		return IELootFunctions.BLUPRINTZ.value();
 	}

@@ -12,23 +12,23 @@ package blusunrize.immersiveengineering.common.crafting;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
-public class NoContainersShapedRecipe<T extends ShapedRecipe> extends ShapedRecipe implements INoContainersRecipe
+/**
+ * 26.1: no longer extends ShapedRecipe (its serializer type is fixed); the base recipe still provides the shaped display
+ */
+public class NoContainersShapedRecipe<T extends ShapedRecipe> implements INoContainersRecipe
 {
 	private final T baseRecipe;
 
 	public NoContainersShapedRecipe(T baseRecipe)
 	{
-		super(baseRecipe.getGroup(), baseRecipe.category(), baseRecipe.pattern, baseRecipe.getResultItem(null));
 		this.baseRecipe = baseRecipe;
 	}
 
-	@Override
 	public int getWidth()
 	{
 		return baseRecipe.getWidth();
 	}
 
-	@Override
 	public int getHeight()
 	{
 		return baseRecipe.getHeight();
@@ -38,11 +38,5 @@ public class NoContainersShapedRecipe<T extends ShapedRecipe> extends ShapedReci
 	public T baseRecipe()
 	{
 		return baseRecipe;
-	}
-
-	@Override
-	public RecipeSerializer<?> getSerializer()
-	{
-		return INoContainersRecipe.super.getSerializer();
 	}
 }

@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nonnull;
@@ -48,7 +47,7 @@ public record LootBlockStateFromLocationPredicate(Holder<Block> block,
 
 	@Nonnull
 	@Override
-	public LootItemConditionType getType()
+	public MapCodec<? extends LootItemCondition> codec()
 	{
 		return IELootFunctions.BLOCKSTATE.value();
 	}

@@ -9,6 +9,10 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import net.minecraft.world.level.Level;
+import java.util.List;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.ItemStackTemplate;
 import blusunrize.immersiveengineering.common.crafting.fluidaware.AbstractFluidAwareRecipe.IMatchLocation;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import net.minecraft.core.NonNullList;
@@ -21,75 +25,70 @@ import javax.annotation.Nonnull;
 public abstract class AbstractShapedRecipe<MatchLocation extends IMatchLocation>
 		extends ShapedRecipe implements IFluidAwareRecipe<MatchLocation>
 {
-	private final int recipeWidth;
-	private final int recipeHeight;
-	private final CraftingBookCategory category;
+	private final ItemStack result;
 
 	public AbstractShapedRecipe(ShapedRecipe vanilla)
 	{
-		this(
-				vanilla.getGroup(),
-				vanilla.getWidth(), vanilla.getHeight(),
-				vanilla.getResultItem(null), vanilla.category(),
-				vanilla.pattern
+		super(
+				new CommonInfo(vanilla.showNotification()),
+				new CraftingBookInfo(vanilla.category(), vanilla.group()),
+				vanilla.pattern,
+				ItemStackTemplate.fromNonEmptyStack(vanilla.assemble(CraftingInput.EMPTY))
 		);
+		this.result = vanilla.assemble(CraftingInput.EMPTY);
 	}
 
-	public AbstractShapedRecipe(
-			String groupIn, int recipeWidth, int recipeHeight, ItemStack recipeOutput,
-			CraftingBookCategory category, ShapedRecipePattern pattern
-	)
-	{
-		super(groupIn, category, pattern, recipeOutput);
-		this.recipeWidth = recipeWidth;
-		this.recipeHeight = recipeHeight;
-		this.category = category;
-	}
-
-	public int getWidth()
-	{
-		return this.recipeWidth;
-	}
-
-	public int getHeight()
-	{
-		return this.recipeHeight;
-	}
-
-	
 	public boolean canCraftInDimensions(int width, int height)
 	{
-		return width >= this.recipeWidth&&height >= this.recipeHeight;
+		return width >= this.getWidth()&&height >= this.getHeight();
 	}
 
 	@Nonnull
 	@Override
-	public RecipeSerializer<?> getSerializer()
+	@SuppressWarnings("unchecked")
+	public RecipeSerializer<ShapedRecipe> getSerializer()
 	{
-		return RecipeSerializers.IE_SHAPED_SERIALIZER.get();
+		// The IE serializer handles the subclass; generic types of RecipeSerializer are erased at runtime
+		return (RecipeSerializer<ShapedRecipe>)(RecipeSerializer<?>)RecipeSerializers.IE_SHAPED_SERIALIZER.get();
 	}
 
 	public ShapedRecipe toVanilla()
 	{
-		return new ShapedRecipe(getGroup(), category, pattern, getResultItem(null));
+		return new ShapedRecipe(
+				new CommonInfo(showNotification()), new CraftingBookInfo(category(), group()), pattern,
+				ItemStackTemplate.fromNonEmptyStack(result)
+		);
 	}
 
 	@Override
-	public CraftingBookCategory category()
+	public List<Ingredient> getIngredientList()
 	{
-		return category;
+		return getIngredients().stream().map(o -> o.orElse(null)).toList();
 	}
 
 	@Override
-	public boolean isIncomplete()
+	public ItemStack getResultStack()
 	{
-		// Copied from Forge patch to ShapedRecipe
-		NonNullList<Ingredient> nonnulllist = getIngredients();
-		if(nonnulllist.isEmpty())
-			return true;
-		else
-			return nonnulllist.stream()
-					.filter(ingredient -> !ingredient.isEmpty())
-					.anyMatch(Ingredient::hasNoItems);
+		return result;
+	}
+
+	@Nonnull
+	@Override
+	public ItemStack assemble(@Nonnull CraftingInput inv)
+	{
+		return IFluidAwareRecipe.super.assemble(inv);
+	}
+
+	@Nonnull
+	@Override
+	public NonNullList<ItemStack> getRemainingItems(@Nonnull CraftingInput inv)
+	{
+		return IFluidAwareRecipe.super.getRemainingItems(inv);
+	}
+
+	@Override
+	public boolean matches(@Nonnull CraftingInput inv, @Nonnull Level level)
+	{
+		return IFluidAwareRecipe.super.matches(inv, level);
 	}
 }
