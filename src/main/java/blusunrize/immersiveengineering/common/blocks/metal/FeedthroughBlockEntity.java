@@ -9,6 +9,14 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import java.util.ArrayList;
+import java.util.List;
+import blusunrize.immersiveengineering.api.wires.WireApi;
+import blusunrize.immersiveengineering.api.wires.Connection;
+import blusunrize.immersiveengineering.api.wires.GlobalWireNetwork;
+import blusunrize.immersiveengineering.api.wires.ConnectionPoint;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.Level;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.TargetingInfo;
 import blusunrize.immersiveengineering.api.wires.*;
@@ -62,6 +70,53 @@ import static blusunrize.immersiveengineering.api.wires.WireApi.INFOS;
 public class FeedthroughBlockEntity extends ImmersiveConnectableBlockEntity implements IBlockEntityDrop,
 		IBlockBounds, IStateBasedDirectional
 {
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state)
+	{
+		super.preRemoveSideEffects(pos, state);
+		BlockEntity tile = this;
+		Level world = getLevel();
+		if(world!=null&&!world.isClientSide())
+		{
+			FeedthroughBlockEntity feedthrough = (FeedthroughBlockEntity)tile;
+			if(!feedthrough.currentlyDisassembling)
+			{
+				Direction dir = feedthrough.getFacing();
+				//TODO sign is probably wrong somewhere
+				BlockPos centerPos = pos.relative(dir, -feedthrough.offset);
+				//Middle block last, since that has the actual connections
+				for(int offset : new int[]{-1, 1, 0})
+				{
+					if(offset==feedthrough.offset)
+						continue;
+					BlockPos posForOffset = centerPos.relative(dir, offset);
+					BlockEntity tileAtOffset = world.getBlockEntity(posForOffset);
+					if(tileAtOffset instanceof FeedthroughBlockEntity)
+						((FeedthroughBlockEntity)tileAtOffset).currentlyDisassembling = true;
+					if(offset==0)
+						world.setBlockAndUpdate(posForOffset, feedthrough.stateForMiddle);
+					else
+					{
+						BlockState connector = WireApi.INFOS.get(feedthrough.reference).connector()
+								.setValue(IEProperties.FACING_ALL, offset < 0?dir: dir.getOpposite());
+						ConnectionPoint cpOnFeedthrough = new ConnectionPoint(centerPos,
+								FeedthroughBlockEntity.getIndexForOffset(offset));
+						GlobalWireNetwork global = GlobalWireNetwork.getNetwork(world);
+						List<Connection> removedConnections = new ArrayList<>();
+						global.removeAllConnectionsAt(cpOnFeedthrough, removedConnections::add);
+						world.setBlockAndUpdate(posForOffset, connector);
+						ConnectionPoint newEnd = new ConnectionPoint(posForOffset, 0);
+						for(Connection c : removedConnections)
+						{
+							ConnectionPoint otherEnd = c.getOtherEnd(cpOnFeedthrough);
+							global.addConnection(new Connection(c.type, newEnd, otherEnd, global));
+						}
+					}
+				}
+			}
+		}
+	}
+
 	public static final String WIRE = "wire";
 	private static final String OFFSET = "offset";
 	public static final String MIDDLE_STATE = "middle";

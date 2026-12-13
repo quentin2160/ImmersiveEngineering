@@ -31,6 +31,15 @@ import net.minecraft.world.phys.Vec3;
 
 public class TurntableBlockEntity extends IEBaseBlockEntity implements IStateBasedDirectional, IHammerInteraction
 {
+	@Override
+	public void setBlockState(BlockState newState)
+	{
+		BlockState oldState = getBlockState();
+		if(oldState.hasProperty(IEProperties.FACING_ALL)&&newState.hasProperty(IEProperties.FACING_ALL))
+			verticalTransitionRotationMap(oldState.getValue(IEProperties.FACING_ALL), newState.getValue(IEProperties.FACING_ALL));
+		super.setBlockState(newState);
+	}
+
 	//rotationMapping is rotating clockwise around the face of the turntable, starting at NORTH for top/bottom facing turntables and DOWN for sideways facing turntables
 	private Rotation[] rotationMapping = new Rotation[]{Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_90};
 	private boolean[] redstone = {false, false, false, false};

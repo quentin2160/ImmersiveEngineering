@@ -65,51 +65,7 @@ public class FeedthroughBlock extends ConnectorBlock<FeedthroughBlockEntity>
 		return super.getDestroyProgress(state, player, level, pos);
 	}
 
-	@Override
-	public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving)
-	{
-		BlockEntity tile = world.getBlockEntity(pos);
-		if(tile instanceof FeedthroughBlockEntity&&!world.isClientSide()&&newState.getBlock()!=state.getBlock())
-		{
-			FeedthroughBlockEntity feedthrough = (FeedthroughBlockEntity)tile;
-			if(!feedthrough.currentlyDisassembling)
-			{
-				Direction dir = feedthrough.getFacing();
-				//TODO sign is probably wrong somewhere
-				BlockPos centerPos = pos.relative(dir, -feedthrough.offset);
-				//Middle block last, since that has the actual connections
-				for(int offset : new int[]{-1, 1, 0})
-				{
-					if(offset==feedthrough.offset)
-						continue;
-					BlockPos posForOffset = centerPos.relative(dir, offset);
-					BlockEntity tileAtOffset = world.getBlockEntity(posForOffset);
-					if(tileAtOffset instanceof FeedthroughBlockEntity)
-						((FeedthroughBlockEntity)tileAtOffset).currentlyDisassembling = true;
-					if(offset==0)
-						world.setBlockAndUpdate(posForOffset, feedthrough.stateForMiddle);
-					else
-					{
-						BlockState connector = WireApi.INFOS.get(feedthrough.reference).connector()
-								.setValue(IEProperties.FACING_ALL, offset < 0?dir: dir.getOpposite());
-						ConnectionPoint cpOnFeedthrough = new ConnectionPoint(centerPos,
-								FeedthroughBlockEntity.getIndexForOffset(offset));
-						GlobalWireNetwork global = GlobalWireNetwork.getNetwork(world);
-						List<Connection> removedConnections = new ArrayList<>();
-						global.removeAllConnectionsAt(cpOnFeedthrough, removedConnections::add);
-						world.setBlockAndUpdate(posForOffset, connector);
-						ConnectionPoint newEnd = new ConnectionPoint(posForOffset, 0);
-						for(Connection c : removedConnections)
-						{
-							ConnectionPoint otherEnd = c.getOtherEnd(cpOnFeedthrough);
-							global.addConnection(new Connection(c.type, newEnd, otherEnd, global));
-						}
-					}
-				}
-			}
-		}
-		super.onRemove(state, world, pos, newState, isMoving);
-	}
+	// 26.1: Block#onRemove was removed, disassembly moved to FeedthroughBlockEntity#preRemoveSideEffects
 
 	@Override
 	public void fillCreativeTab(Output out)
