@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IHasDummyBlocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
@@ -47,6 +48,16 @@ import java.util.Objects;
 
 public abstract class IEBaseBlockEntity extends BlockEntity implements BlockstateProvider
 {
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state)
+	{
+		// Replaces IEEntityBlock#onRemove (removed in 1.21.5)
+		super.preRemoveSideEffects(pos, state);
+		setOverrideState(state);
+		if(this instanceof IHasDummyBlocks dummyBlocks)
+			dummyBlocks.breakDummies(pos, state);
+	}
+
 	/**
 	 * Set by and for those instances of IGeneralMultiblock that need to drop their inventory
 	 */

@@ -33,7 +33,7 @@ public class CushionBlock extends IEBaseBlock
 	}
 
 	@Override
-	public void fallOn(Level w, BlockState state, BlockPos pos, Entity entity, float fallStrength)
+	public void fallOn(Level w, BlockState state, BlockPos pos, Entity entity, double fallStrength)
 	{
 		entity.fallDistance = 0;
 	}

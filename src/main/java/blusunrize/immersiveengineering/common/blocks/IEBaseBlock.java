@@ -237,7 +237,7 @@ public class IEBaseBlock extends Block implements IIEBlock, SimpleWaterloggedBlo
 
 	@Override
 	public boolean canPlaceLiquid(
-			@Nullable Player player, BlockGetter worldIn, BlockPos pos, BlockState state, Fluid fluidIn
+			@Nullable LivingEntity player, BlockGetter worldIn, BlockPos pos, BlockState state, Fluid fluidIn
 	)
 	{
 		if(!state.hasProperty(BlockStateProperties.WATERLOGGED))
@@ -252,7 +252,7 @@ public class IEBaseBlock extends Block implements IIEBlock, SimpleWaterloggedBlo
 	}
 
 	@Override
-	public ItemStack pickupBlock(@Nullable Player player, LevelAccessor level, BlockPos pos, BlockState state)
+	public ItemStack pickupBlock(@Nullable LivingEntity player, LevelAccessor level, BlockPos pos, BlockState state)
 	{
 		if(state.hasProperty(BlockStateProperties.WATERLOGGED))
 			return SimpleWaterloggedBlock.super.pickupBlock(player, level, pos, state);

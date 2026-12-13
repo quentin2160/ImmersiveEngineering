@@ -84,6 +84,7 @@ public abstract class ConnectorBlock<T extends BlockEntity & IImmersiveConnectab
 	{
 		//Select the wire if the player is sneaking
 		//TODO alternative to world instaceof World
+		HitResult targetIn = player!=null?player.pick(player.blockInteractionRange(), 1, false): null;
 		if(player!=null&&player.isShiftKeyDown()&&world instanceof Level&&targetIn instanceof BlockHitResult)
 		{
 			BlockHitResult target = (BlockHitResult)targetIn;
@@ -105,6 +106,6 @@ public abstract class ConnectorBlock<T extends BlockEntity & IImmersiveConnectab
 				}
 			}
 		}
-		return super.getCloneItemStack(state, targetIn, world, pos, player);
+		return super.getCloneItemStack(world, pos, state, includeData, player);
 	}
 }

@@ -122,20 +122,7 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 		return ret;
 	}
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving)
-	{
-		BlockEntity tile = world.getBlockEntity(pos);
-		if(state.getBlock()!=newState.getBlock())
-		{
-			if(tile instanceof IEBaseBlockEntity)
-				((IEBaseBlockEntity)tile).setOverrideState(state);
-			if(tile instanceof IHasDummyBlocks)
-				((IHasDummyBlocks)tile).breakDummies(pos, state);
-		}
-		super.onRemove(state, world, pos, newState, isMoving);
-	}
+	// 26.1: Block#onRemove was removed, the logic moved to IEBaseBlockEntity#preRemoveSideEffects
 
 	@Override
 	public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, BlockEntity tile, ItemStack stack)
@@ -165,6 +152,8 @@ public class IEEntityBlock<T extends BlockEntity> extends IEBaseBlock implements
 	public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player)
 	{
 		BlockEntity tile = world.getBlockEntity(pos);
+		// 26.1: the hit result is no longer passed in, re-trace it from the player
+		HitResult target = player!=null?player.pick(player.blockInteractionRange(), 1, false): null;
 		if(tile instanceof IBlockEntityDrop&&target instanceof BlockHitResult)
 		{
 			ItemStack s = ((IBlockEntityDrop)tile).getPickBlock(player, world.getBlockState(pos), target);

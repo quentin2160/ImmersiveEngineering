@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.generic;
 
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.IPostBlock;
 import blusunrize.immersiveengineering.api.client.IModelOffsetProvider;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
@@ -68,9 +69,8 @@ public class PostBlock extends IEBaseBlock implements IPostBlock, IModelOffsetPr
 	}
 
 	@Override
-	public void onRemove(@Nonnull BlockState state, Level world, @Nonnull BlockPos pos, BlockState newState, boolean moving)
+	protected void affectNeighborsAfterRemoval(@Nonnull BlockState state, ServerLevel world, @Nonnull BlockPos pos, boolean moving)
 	{
-		if(state.getBlock()!=newState.getBlock())
 		{
 			int dummyState = state.getValue(POST_SLAVE);
 			HorizontalOffset offset = state.getValue(HORIZONTAL_OFFSET);
@@ -91,7 +91,7 @@ public class PostBlock extends IEBaseBlock implements IPostBlock, IModelOffsetPr
 					world.removeBlock(pos.above(i), false);
 			}
 		}
-		super.onRemove(state, world, pos, newState, moving);
+		super.affectNeighborsAfterRemoval(state, world, pos, moving);
 	}
 
 	@Override

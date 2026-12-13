@@ -57,7 +57,7 @@ public class BalloonBlock extends IEEntityBlock<BalloonBlockEntity>
 	}
 
 	@Override
-	public void fallOn(@Nonnull Level w, @Nonnull BlockState state, @Nonnull BlockPos pos, Entity entity, float fallStrength)
+	public void fallOn(@Nonnull Level w, @Nonnull BlockState state, @Nonnull BlockPos pos, Entity entity, double fallStrength)
 	{
 		entity.fallDistance = 0;
 	}

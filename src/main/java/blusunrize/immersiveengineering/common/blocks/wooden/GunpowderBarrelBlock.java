@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.common.entities.GunpowderBarrelEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -49,7 +50,7 @@ public class GunpowderBarrelBlock extends TntBlock
 	}
 
 	@Override
-	public void onCaughtFire(BlockState state, Level world, BlockPos pos, @org.jetbrains.annotations.Nullable Direction face, @org.jetbrains.annotations.Nullable LivingEntity igniter)
+	public boolean onCaughtFire(BlockState state, Level world, BlockPos pos, @org.jetbrains.annotations.Nullable Direction face, @org.jetbrains.annotations.Nullable LivingEntity igniter)
 	{
 		if(!world.isClientSide())
 		{
@@ -57,13 +58,13 @@ public class GunpowderBarrelBlock extends TntBlock
 			world.playSound(null, explosive.getX(), explosive.getY(), explosive.getZ(), SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
 			world.removeBlock(pos, false);
 		}
+		return true;
 	}
 
 	@Override
-	public void onBlockExploded(BlockState state, Level world, BlockPos pos, Explosion explosion)
+	public void onBlockExploded(BlockState state, ServerLevel world, BlockPos pos, Explosion explosion)
 	{
 		super.onBlockExploded(state, world, pos, explosion);
-		if(!world.isClientSide())
 		{
 			GunpowderBarrelEntity explosive = spawnExplosive(world, pos, state, explosion.getIndirectSourceEntity());
 			explosive.setFuse((short)(world.getRandom().nextInt(explosive.getFuse()/4)+explosive.getFuse()/8));
@@ -78,7 +79,7 @@ public class GunpowderBarrelBlock extends TntBlock
 	}
 
 	@Override
-	public void wasExploded(Level worldIn, BlockPos pos, Explosion explosionIn)
+	public void wasExploded(ServerLevel worldIn, BlockPos pos, Explosion explosionIn)
 	{
 
 	}

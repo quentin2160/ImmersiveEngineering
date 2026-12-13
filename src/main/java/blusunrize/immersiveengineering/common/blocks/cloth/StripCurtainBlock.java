@@ -59,7 +59,8 @@ public class StripCurtainBlock extends IEEntityBlock<StripCurtainBlockEntity>
 		builder.add(CEILING_ATTACHED, FACING);
 	}
 
-	@Override
+	// TODO 26.1: Block#appendHoverText was removed, this needs to move to the block item
+
 	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced)
 	{
 		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);

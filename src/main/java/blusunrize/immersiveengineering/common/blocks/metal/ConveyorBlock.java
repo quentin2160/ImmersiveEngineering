@@ -90,7 +90,8 @@ public class ConveyorBlock extends IEEntityBlock<ConveyorBeltBlockEntity<?>> imp
 		builder.add(FACING, BlockStateProperties.WATERLOGGED);
 	}
 
-	@Override
+	// TODO 26.1: Block#appendHoverText was removed, this needs to move to the block item
+
 	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced)
 	{
 		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);
