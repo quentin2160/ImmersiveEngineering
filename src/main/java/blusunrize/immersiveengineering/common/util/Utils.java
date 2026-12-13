@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.crafting.RecipeIds;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
@@ -614,7 +615,7 @@ public class Utils
 
 	public static Optional<RecipeHolder<CraftingRecipe>> findCraftingRecipe(CraftingInput crafting, Level world)
 	{
-		return world.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, crafting, world);
+		return RecipeIds.findRecipe(world, RecipeType.CRAFTING, crafting);
 	}
 
 	public static NonNullList<ItemStack> createNonNullItemStackListFromItemStack(ItemStack stack)

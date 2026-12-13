@@ -9,6 +9,10 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import net.minecraft.world.item.Items;
+import java.util.List;
+import blusunrize.immersiveengineering.api.utils.IngredientUtils;
+import blusunrize.immersiveengineering.api.crafting.RecipeIds;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.ComparableItemStack;
 import blusunrize.immersiveengineering.api.IEApi;
@@ -67,7 +71,8 @@ public class MetalPressPackingRecipes
 	{
 		public MetalPressContainerRecipe(Item mold)
 		{
-			super(TagOutput.EMPTY, new IngredientWithSize(Ingredient.EMPTY), mold, 3200);
+			// 26.1: ingredients can no longer be empty; the input is never used since all matching logic is overridden
+			super(TagOutput.EMPTY, new IngredientWithSize(Ingredient.of(Items.BARRIER)), mold, 3200);
 		}
 
 		@Override
@@ -149,7 +154,7 @@ public class MetalPressPackingRecipes
 		{
 			ItemStack output = originalRecipe.getSecond();
 			input = input.copyWithCount(big?9: 4);
-			return new RecipeHolder<>(
+			return RecipeIds.holder(
 					big?PACK9_ID: PACK4_ID,
 					new RecipeDelegate(
 							output, input, (big?Molds.MOLD_PACKING_9: Molds.MOLD_PACKING_4).get(),
@@ -163,7 +168,7 @@ public class MetalPressPackingRecipes
 		)
 		{
 			ItemStack output = originalRecipe.getSecond();
-			return new RecipeHolder<>(
+			return RecipeIds.holder(
 					UNPACK_ID,
 					new RecipeDelegate(output, input, Molds.MOLD_UNPACKING.get(), originalRecipe.getFirst())
 			);
@@ -182,24 +187,24 @@ public class MetalPressPackingRecipes
 	)
 	{
 		final CraftingRecipe recipe = recipeHolder.value();
-		NonNullList<Ingredient> ingredients = recipe.getIngredients();
+		List<Ingredient> ingredients = recipe.placementInfo().ingredients();
 		if(ingredients.isEmpty()||ingredients.get(0).isEmpty())
 			return null;
-		ItemStack input = ingredients.get(0).getItems()[0];
+		ItemStack input = IngredientUtils.getStacks(ingredients.get(0)).findFirst().orElse(ItemStack.EMPTY);
 		if(PACK4_ID.equals(id))
 		{
 			if(ingredients.size()==4)
-				return RecipeDelegate.getPacking(Pair.of(recipeHolder, recipe.getResultItem(access)), input, false);
+				return RecipeDelegate.getPacking(Pair.of(recipeHolder, RecipeIds.getResult(recipe, access)), input, false);
 		}
 		else if(PACK9_ID.equals(id))
 		{
 			if(ingredients.size()==9)
-				return RecipeDelegate.getPacking(Pair.of(recipeHolder, recipe.getResultItem(access)), input, true);
+				return RecipeDelegate.getPacking(Pair.of(recipeHolder, RecipeIds.getResult(recipe, access)), input, true);
 		}
 		else if(UNPACK_ID.equals(id))
 		{
 			if(ingredients.size()==1)
-				return RecipeDelegate.getUnpacking(Pair.of(recipeHolder, recipe.getResultItem(access)), input);
+				return RecipeDelegate.getUnpacking(Pair.of(recipeHolder, RecipeIds.getResult(recipe, access)), input);
 		}
 		return null;
 	}
@@ -209,9 +214,8 @@ public class MetalPressPackingRecipes
 		CraftingInput invC = InventoryCraftingFalse.createFilledCraftingInventory(
 				gridSize, gridSize, NonNullList.withSize(gridSize*gridSize, stack.copy())
 		);
-		return world.getRecipeManager()
-				.getRecipeFor(RecipeType.CRAFTING, invC, world)
-				.map(recipe -> Pair.of(recipe, recipe.value().assemble(invC, world.registryAccess())))
+		return RecipeIds.findRecipe(world, RecipeType.CRAFTING, invC)
+				.map(recipe -> Pair.of(recipe, recipe.value().assemble(invC)))
 				.orElse(null);
 	}
 

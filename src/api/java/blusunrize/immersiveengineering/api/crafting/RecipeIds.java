@@ -8,6 +8,12 @@
 
 package blusunrize.immersiveengineering.api.crafting;
 
+import blusunrize.lib.manual.utils.ClientRecipeCache;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.server.level.ServerLevel;
+import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -57,5 +63,18 @@ public final class RecipeIds
 				return result;
 		}
 		return ItemStack.EMPTY;
+	}
+
+	/**
+	 * Replacement for Level#getRecipeManager().getRecipeFor: uses the server recipe manager, or the recipes synced to
+	 * the client (only types requested via OnDatapackSyncEvent#sendRecipes)
+	 */
+	public static <I extends RecipeInput, T extends Recipe<I>> Optional<RecipeHolder<T>> findRecipe(
+			Level level, RecipeType<T> type, I input
+	)
+	{
+		if(level instanceof ServerLevel serverLevel)
+			return serverLevel.getServer().getRecipeManager().getRecipeFor(type, input, serverLevel);
+		return ClientRecipeCache.get().getRecipesFor(type, input, level).findFirst();
 	}
 }

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.crafting.RecipeIds;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.common.blocks.wooden.CraftingTableBlockEntity;
 import blusunrize.immersiveengineering.mixin.accessors.CraftingContainerAccess;
@@ -123,14 +124,12 @@ public class CraftingTableMenu extends IEContainerMenu
 		access.execute((world, $) -> {
 			ServerPlayer serverplayerentity = (ServerPlayer)this.player;
 			ItemStack itemstack = ItemStack.EMPTY;
-			Optional<RecipeHolder<CraftingRecipe>> optional = world.getServer().getRecipeManager().getRecipeFor(
-					RecipeType.CRAFTING, craftingInventory.asCraftInput(), world
-			);
+			Optional<RecipeHolder<CraftingRecipe>> optional = RecipeIds.findRecipe(world, RecipeType.CRAFTING, craftingInventory.asCraftInput());
 			if(optional.isPresent())
 			{
 				RecipeHolder<CraftingRecipe> icraftingrecipe = optional.get();
 				if(craftResultInventory.setRecipeUsed(world, serverplayerentity, icraftingrecipe))
-					itemstack = icraftingrecipe.value().assemble(craftingInventory.asCraftInput(), world.registryAccess());
+					itemstack = icraftingrecipe.value().assemble(craftingInventory.asCraftInput());
 			}
 
 			craftResultInventory.setItem(0, itemstack);

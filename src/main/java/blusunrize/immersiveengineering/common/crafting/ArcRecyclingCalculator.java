@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import java.util.List;
+import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
+import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
+import blusunrize.immersiveengineering.api.utils.IngredientUtils;
+import blusunrize.immersiveengineering.api.crafting.RecipeIds;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.crafting.*;
@@ -163,7 +168,7 @@ public class ArcRecyclingCalculator
 		{
 			for(RecipeHolder<?> recipe : recipeList)
 			{
-				RecyclingCalculation calc = getRecycleCalculation(recipe.value().getResultItem(tags), recipe);
+				RecyclingCalculation calc = getRecycleCalculation(RecipeIds.getResult(recipe.value(), tags), recipe);
 				if(calc!=null)
 				{
 					if(calc.isValid())
@@ -187,19 +192,19 @@ public class ArcRecyclingCalculator
 						ImmutableMap.of(brokenDown.getFirst(), brokenDown.getSecond()));
 
 			// Else check recipe inputs
-			NonNullList<Ingredient> inputs = recipe.value().getIngredients();
+			List<Ingredient> inputs = recipe.value() instanceof MultiblockRecipe mbRecipe?mbRecipe.getItemInputs().stream().map(IngredientWithSize::getBaseIngredient).toList(): recipe.value().placementInfo().ingredients();
 			if(!inputs.isEmpty())
 			{
 				int resultCount = stack.getCount();
 				Map<ItemStack, Integer> missingSub = new HashMap<>();
 				Map<ItemStack, Double> outputs = new IdentityHashMap<>();
 				for(Ingredient in : inputs)
-					if(in!=null&&in!=Ingredient.EMPTY)
+					if(in!=null&&!in.isEmpty())
 					{
-						ItemStack[] matchingStacks = in.getItems();
+						ItemStack[] matchingStacks = IngredientUtils.getStacks(in).toArray(ItemStack[]::new);
 						ItemStack inputStack = ItemStack.EMPTY;
 						if(matchingStacks.length > 0)
-							inputStack = IEApi.getPreferredStackbyMod(in.getItems());
+							inputStack = IEApi.getPreferredStackbyMod(matchingStacks);
 						if(inputStack.isEmpty())
 						{
 							IELogger.warn("Recipe has invalid inputs and will be ignored: "+recipe+" ("+recipe.id()+")");
