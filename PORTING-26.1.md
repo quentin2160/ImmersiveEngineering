@@ -9,7 +9,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 | build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
 | `manual` | **compiles** |
 | `api` | **compiles** |
-| `main` | in progress (~1,390 errors: ~750 client, ~550 common, 10 mixins in javac's first phase; more will appear in later phases) |
+| `main` | in progress (~1,310 errors, mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
 | `datagen`, `test` | not started |
 | optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
 
@@ -38,6 +38,9 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 - `ValueIOCompat.save/saveInto/load/loadAndReturn/loadAllItems/saveAllItems` bridge `ValueIOSerializable` (FluidTank, ItemStackHandler, EnergyStorage, `SlotwiseItemHandler`) and `ContainerHelper`.
 - `TooltipCompat.forward`: `appendHoverText` now uses the new `(…, TooltipDisplay, Consumer<Component>, …)` signature.
 - Villager trades (now data driven: `VillagerTrade`/`TradeSet` registries) are set aside in `src/main/oldjava/.../VillagerTrades26Todo.java.txt`, to be rewritten as datagen. Loot functions/entries/conditions are registered directly as `MapCodec`s.
+- Armor: `IEArmorMaterials` are plain `ArmorMaterial` records with equipment assets `immersiveengineering:steel`/`faraday` (**TODO: add `assets/immersiveengineering/equipment/*.json`**). Steel armor and tools are plain `Item`s built with `Item.Properties#humanoidArmor/pickaxe/sword`.
+- `IESaveData` is codec based (`SavedDataType`, file `immersiveengineering/save_data`): **data from 1.21.1 worlds (mineral veins, received shaders) is not migrated**.
+- Gunpowder barrel: `DirectionalMiningExplosion` extends `ServerExplosion` and destroys its own block list.
 - Item hooks that became components (`isEnchantable`, `getEnchantmentValue`, `isValidRepairItem`…) are kept but marked TODO: they must move into `Item.Properties`.
 
 ## Remaining work in `main` (by size)
