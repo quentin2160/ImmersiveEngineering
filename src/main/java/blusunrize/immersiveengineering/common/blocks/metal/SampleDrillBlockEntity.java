@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
@@ -88,7 +89,7 @@ public class SampleDrillBlockEntity extends IEBaseBlockEntity implements IEServe
 		{
 			process++;
 			if (process <= 0.5*IEServerConfig.MACHINES.coredrill_time.get())
-				level.addAlwaysVisibleParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.COBBLESTONE)),
+				level.addAlwaysVisibleParticle(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(new ItemStack(Items.COBBLESTONE))),
 						getBlockPos().getX()+0.5, getBlockPos().getY()+1.125, getBlockPos().getZ()+0.5,
 						ApiUtils.RANDOM.nextDouble()*.125-.0625, 0.0625, ApiUtils.RANDOM.nextDouble()*.125-.0625);
 		}

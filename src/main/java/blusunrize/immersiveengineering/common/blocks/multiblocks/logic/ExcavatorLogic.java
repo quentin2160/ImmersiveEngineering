@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
@@ -234,7 +235,7 @@ public class ExcavatorLogic implements IMultiblockLogic<State>, IServerTickableC
 		double dirY = -0.5;
 		double dirZ = 0.375*outputDir.getStepZ();
 		rawLevel.sendParticles(
-				new ItemParticleOption(ParticleTypes.ITEM, stack),
+				new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(stack)),
 				topCenterAbs.x+dirX,
 				topCenterAbs.y-1,
 				topCenterAbs.z+dirY,

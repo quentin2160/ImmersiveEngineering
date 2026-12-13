@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.api.multiblocks.blocks.component;
 
+import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.CapabilityPosition;
 import net.minecraft.core.BlockPos;
@@ -100,6 +101,33 @@ public interface IMultiblockComponent<State>
 		)
 		{
 			register(capability, (state, position) -> getter.apply(state));
+		}
+
+		// IE's legacy handler types, exposed through the 1.21.9+ transfer capabilities
+
+		default <L, N> void register(LegacyCapabilities.Block<L, N> capability, CapabilityGetter<L, State> getter)
+		{
+			register(capability.capability(), (state, position) -> capability.toNew().apply(getter.getCapability(state, position)));
+		}
+
+		default <L, N> void registerAtBlockPos(LegacyCapabilities.Block<L, N> capability, BlockPos atPosition, Function<State, L> getter)
+		{
+			registerAtBlockPos(capability.capability(), atPosition, s -> capability.toNew().apply(getter.apply(s)));
+		}
+
+		default <L, N> void registerAt(LegacyCapabilities.Block<L, N> capability, CapabilityPosition atPosition, Function<State, L> getter)
+		{
+			registerAt(capability.capability(), atPosition, s -> capability.toNew().apply(getter.apply(s)));
+		}
+
+		default <L, N> void registerAtOrNull(LegacyCapabilities.Block<L, N> capability, CapabilityPosition atPosition, Function<State, L> getter)
+		{
+			registerAtOrNull(capability.capability(), atPosition, s -> capability.toNew().apply(getter.apply(s)));
+		}
+
+		default <L, N> void registerEverywhere(LegacyCapabilities.Block<L, N> capability, Function<State, L> getter)
+		{
+			registerEverywhere(capability.capability(), s -> capability.toNew().apply(getter.apply(s)));
 		}
 	}
 

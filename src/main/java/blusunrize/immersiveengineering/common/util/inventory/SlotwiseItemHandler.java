@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.util.inventory;
 
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.common.util.Utils;
 import net.minecraft.core.HolderLookup.Provider;
@@ -25,7 +28,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.function.Predicate;
 
-public class SlotwiseItemHandler implements IItemHandlerModifiable, Iterable<ItemStack>
+public class SlotwiseItemHandler implements IItemHandlerModifiable, Iterable<ItemStack>, ValueIOSerializable
 {
 	private final ItemStackHandler rawHandler;
 	private final List<IOConstraint> slotConstraints;
@@ -124,6 +127,18 @@ public class SlotwiseItemHandler implements IItemHandlerModifiable, Iterable<Ite
 	public void deserializeNBT(Provider provider, CompoundTag nbt)
 	{
 		ValueIOCompat.load(rawHandler, provider, nbt);
+	}
+
+	@Override
+	public void serialize(ValueOutput output)
+	{
+		rawHandler.serialize(output);
+	}
+
+	@Override
+	public void deserialize(ValueInput input)
+	{
+		rawHandler.deserialize(input);
 	}
 
 	public ItemStackHandler getRawHandler()

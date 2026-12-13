@@ -125,7 +125,7 @@ public class ChunkLoaderLogic
 	{
 		BlockPos masterPos = ctx.getLevel().toAbsolute(ChunkLoaderMultiblock.MASTER_OFFSET);
 		if((ctx.getLevel().getRawLevel() instanceof ServerLevel serverLevel))
-			getChunks(masterPos).forEach(chunk -> TICKET_CONTROLLER.forceChunk(serverLevel, masterPos, chunk.x, chunk.z, add, true));
+			getChunks(masterPos).forEach(chunk -> TICKET_CONTROLLER.forceChunk(serverLevel, masterPos, chunk.x(), chunk.z(), add, true));
 	}
 
 	private static Stream<ChunkPos> getChunks(BlockPos masterPos)
@@ -228,7 +228,7 @@ public class ChunkLoaderLogic
 			Stream<ChunkPos> chunks = ChunkLoaderLogic.getChunks(masterPos);
 			return chunks
 					// find all block entities in the area
-					.flatMap(pos -> level.getChunk(pos.x, pos.z).getBlockEntities().values().stream())
+					.flatMap(pos -> level.getChunk(pos.x(), pos.z()).getBlockEntities().values().stream())
 					// filter to ticking ones
 					.filter(blockEntity -> !masterPos.equals(blockEntity.getBlockPos())&&blockEntity.getBlockState().getTicker(level, blockEntity.getType())!=null);
 		}

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.sawmill;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
@@ -185,7 +186,7 @@ public class SawmillLogic
 			double vY = rawLevel.random.nextDouble()*0.3;
 			double vZ = rawLevel.random.nextDouble()*particleDir.getStepZ()*0.3;
 			rawLevel.addAlwaysVisibleParticle(
-					new ItemParticleOption(ParticleTypes.ITEM, process.get().getCurrentStack(rawLevel, true)),
+					new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(process.get().getCurrentStack(rawLevel, true))),
 					posX, posY, posZ, vX, vY, vZ
 			);
 			//Arbitrary constant is arbitrary, but it's what sounded good in game, so we keep it. Actual length is supposed to be 10t...

@@ -119,8 +119,8 @@ public class FurnaceHandler<R extends IESerializableRecipe>
 			{
 				lastBurnTime = addedBurntime;
 				burnTime += lastBurnTime;
-				if(fuel.hasCraftingRemainingItem()&&fuel.getCount()==1)
-					inv.setStackInSlot(fuelSlot, fuel.getCraftingRemainingItem());
+				if(fuel.getItem().getCraftingRemainder(fuel)!=null&&fuel.getCount()==1)
+					inv.setStackInSlot(fuelSlot, fuel.getItem().getCraftingRemainder(fuel).create());
 				else
 					fuel.shrink(1);
 				setChanged.run();

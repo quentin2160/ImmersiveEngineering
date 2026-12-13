@@ -77,7 +77,7 @@ public class LightningRodLogic implements IMultiblockLogic<State>, IServerTickab
 			{
 				state.energy.setStoredEnergy(IEServerConfig.MACHINES.lightning_output.get());
 				LightningBolt lightningboltentity = EntityType.LIGHTNING_BOLT.create(level.getRawLevel());
-				lightningboltentity.moveTo(Vec3.atBottomCenterOf(strikePosition));
+				lightningboltentity.snapTo(Vec3.atBottomCenterOf(strikePosition));
 				lightningboltentity.setVisualOnly(true);
 				level.getRawLevel().addFreshEntity(lightningboltentity);
 			}

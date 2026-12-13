@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.crafting.CrusherRecipe;
@@ -101,7 +102,7 @@ public class CrusherLogic implements
 		if(!(particleProcess instanceof MultiblockProcessInWorld<?> inWorld)||inWorld.inputItems.isEmpty())
 			return;
 		final ItemStack particleStack = inWorld.inputItems.get(0);
-		final ItemParticleOption particleData = new ItemParticleOption(ParticleTypes.ITEM, particleStack);
+		final ItemParticleOption particleData = new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(particleStack));
 		for(final Vec3 relativeOffset : PARTICLE_POSITIONS)
 		{
 			final Vec3 absolutePos = level.toAbsolute(relativeOffset);
