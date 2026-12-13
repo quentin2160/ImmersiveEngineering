@@ -8,6 +8,8 @@
  */
 
 package blusunrize.immersiveengineering.common.crafting;
+import blusunrize.immersiveengineering.api.utils.IngredientUtils;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
@@ -16,7 +18,7 @@ import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import blusunrize.immersiveengineering.common.register.IEFluids;
 import blusunrize.immersiveengineering.mixin.accessors.PotionBrewingAccess;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -44,10 +46,10 @@ public class PotionHelper
 	public static SizedFluidIngredient getFluidIngredientForType(Holder<Potion> type, int amount, PotionBottleType potionBottleType)
 	{
 		if((type==Potions.WATER||type==null)&&potionBottleType==PotionBottleType.REGULAR)
-			return SizedFluidIngredient.of(FluidTags.WATER, amount);
+			return new SizedFluidIngredient(FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(FluidTags.WATER)), amount);
 		else
 		{
-			DataComponentPredicate.Builder pred = DataComponentPredicate.builder().expect(DataComponents.POTION_CONTENTS, new PotionContents(type));
+			DataComponentExactPredicate.Builder pred = DataComponentExactPredicate.builder().expect(DataComponents.POTION_CONTENTS, new PotionContents(type));
 			if(potionBottleType!=null)
 				pred.expect(IEDataComponents.POTION_BOTTLE_TYPE.get(), potionBottleType);
 			FluidIngredient fluidIngredient = DataComponentFluidIngredient.of(false, pred.build(), IEFluids.POTION);
@@ -85,8 +87,8 @@ public class PotionHelper
 				IngredientWithSize ingredient = new IngredientWithSize(brewingRecipe.getIngredient());
 				Ingredient input = brewingRecipe.getInput();
 				ItemStack output = brewingRecipe.getOutput();
-				if(output.getItem()==Items.POTION&&input.getItems().length > 0)
-					out.apply(getPotion(output), getPotion(input.getItems()[0]), ingredient);
+				if(output.getItem()==Items.POTION&&!input.isEmpty())
+					out.apply(getPotion(output), getPotion(IngredientUtils.getStacks(input).findFirst().orElseThrow()), ingredient);
 			}
 	}
 

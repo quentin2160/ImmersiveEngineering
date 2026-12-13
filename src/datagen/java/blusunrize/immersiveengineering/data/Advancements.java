@@ -39,7 +39,7 @@ import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.criterion.*;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -122,7 +122,7 @@ public class Advancements extends AdvancementProvider
 						Misc.SHADER_BAG.get(Rarity.RARE)
 				))).save(consumer);
 
-		DataComponentPredicate oreMapPredicate = DataComponentPredicate.builder()
+		DataComponentPredicate oreMapPredicate = DataComponentExactPredicate.builder()
 				.expect(DataComponents.ITEM_NAME, Component.translatable("item.immersiveengineering.map_orevein"))
 				.build();
 		AdvancementHolder oremap = AdvancementBuilder.child("buy_oremap", villagers).icon(Items.FILLED_MAP)

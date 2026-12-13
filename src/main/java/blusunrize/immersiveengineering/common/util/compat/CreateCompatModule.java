@@ -12,8 +12,8 @@ import blusunrize.immersiveengineering.common.crafting.PotionHelper;
 import blusunrize.immersiveengineering.common.fluids.PotionFluid.PotionBottleType;
 import blusunrize.immersiveengineering.common.util.compat.IECompatModules.StandardIECompatModule;
 import com.mojang.serialization.JavaOps;
-import net.minecraft.core.component.predicates.DataComponentPredicate;
-import net.minecraft.core.component.predicates.DataComponentPredicate.Builder;
+import net.minecraft.core.component.DataComponentExactPredicate;
+import net.minecraft.core.component.predicates.DataComponentExactPredicate.Builder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,7 +48,7 @@ public class CreateCompatModule extends StandardIECompatModule
 
 
 		PotionHelper.CREATE_POTION_BUILDER = (potionHolder, potionBottleType) -> {
-			Builder pred = DataComponentPredicate.builder()
+			Builder pred = DataComponentExactPredicate.builder()
 					.expect(DataComponents.POTION_CONTENTS, new PotionContents(potionHolder));
 			if(potionBottleType!=null)
 				pred.expect(bottleComponentType, typeConversion.get(potionBottleType));

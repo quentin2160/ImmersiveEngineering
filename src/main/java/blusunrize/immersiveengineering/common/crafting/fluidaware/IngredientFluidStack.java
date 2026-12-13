@@ -9,6 +9,13 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Holder;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
 import blusunrize.immersiveengineering.common.register.IEIngredients;
@@ -28,9 +35,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
-import net.neoforged.neoforge.fluids.crafting.SingleFluidIngredient;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
-import net.neoforged.neoforge.fluids.crafting.TagFluidIngredient;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -43,21 +48,10 @@ import java.util.stream.Stream;
  */
 public record IngredientFluidStack(SizedFluidIngredient fluidIngredient) implements ICustomIngredient
 {
-	private static final MapCodec<SizedFluidIngredient> SIMPLE_SIZED_CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-			NeoForgeExtraCodecs.xor(SingleFluidIngredient.CODEC, TagFluidIngredient.CODEC).forGetter(i ->
-					i.ingredient() instanceof SingleFluidIngredient single?Either.left(single): Either.right((TagFluidIngredient)i.ingredient())),
-			Codec.INT.fieldOf("amount").forGetter(SizedFluidIngredient::amount)
-	).apply(inst, (either, amount) -> either.map(single -> new SizedFluidIngredient(single, amount), tag -> new SizedFluidIngredient(tag, amount))));
-
-	public static final MapCodec<IngredientFluidStack> MAP_CODEC = NeoForgeExtraCodecs.mapWithAlternative(
-			SIMPLE_SIZED_CODEC.xmap(
-					IngredientFluidStack::new,
-					IngredientFluidStack::fluidIngredient
-			),
-			SizedFluidIngredient.FLAT_CODEC.optionalFieldOf("ingredient").xmap(
-					sizedFluidIngredient -> sizedFluidIngredient.map(IngredientFluidStack::new).orElse(null),
-					ingredientFluidStack -> Optional.of(ingredientFluidStack.fluidIngredient)
-			)
+	// 26.1: the flat "tag"/"fluid" + "amount" format was dropped together with Neo's Single/TagFluidIngredient,
+	// recipes now use {"ingredient": <sized fluid ingredient>} (TODO: regenerate recipe data)
+	public static final MapCodec<IngredientFluidStack> MAP_CODEC = SizedFluidIngredient.CODEC.fieldOf("ingredient").xmap(
+			IngredientFluidStack::new, IngredientFluidStack::fluidIngredient
 	);
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, IngredientFluidStack> STREAM_CODEC = SizedFluidIngredient.STREAM_CODEC.map(
@@ -66,16 +60,17 @@ public record IngredientFluidStack(SizedFluidIngredient fluidIngredient) impleme
 
 	public IngredientFluidStack(TagKey<Fluid> tag, int amount)
 	{
-		this(SizedFluidIngredient.of(tag, amount));
+		this(new SizedFluidIngredient(FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(tag)), amount));
 	}
 
 	@Nonnull
 	@Override
-	public Stream<ItemStack> getItems()
+	public Stream<Holder<Item>> items()
 	{
-		return Arrays.stream(this.fluidIngredient.getFluids())
-				.map(FluidUtil::getFilledBucket)
-				.filter(s -> !s.isEmpty());
+		return this.fluidIngredient.ingredient().fluids().stream()
+				.map(fluid -> FluidUtil.getFilledBucket(new FluidStack(fluid, FluidType.BUCKET_VOLUME)))
+				.filter(s -> !s.isEmpty())
+				.map(ItemStack::typeHolder);
 	}
 
 	@Override
@@ -95,13 +90,14 @@ public record IngredientFluidStack(SizedFluidIngredient fluidIngredient) impleme
 
 	public ItemStack getExtractedStack(ItemStack input)
 	{
-		IFluidHandlerItem handler = input.copyWithCount(1).getCapability(LegacyCapabilities.FLUID_ITEM);
+		IFluidHandlerItem handler = CapabilityUtils.getFluidHandler(input.copyWithCount(1));
 		if(handler!=null)
 		{
 			handler.drain(fluidIngredient.amount(), FluidAction.EXECUTE);
 			return handler.getContainer();
 		}
-		return input.getCraftingRemainingItem();
+		ItemStackTemplate remainder = input.getItem().getCraftingRemainder(input);
+		return remainder!=null?remainder.create(): ItemStack.EMPTY;
 	}
 
 	@Override

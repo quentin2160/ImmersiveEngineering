@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ARGB;
@@ -72,7 +73,7 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 	@Override
 	public void tickClient()
 	{
-		IEnergyStorage itemEnergy = inventory.get(0).getCapability(LegacyCapabilities.ENERGY_ITEM);
+		IEnergyStorage itemEnergy = CapabilityUtils.getEnergyStorage(inventory.get(0));
 		if(itemEnergy!=null&&charging)
 		{
 			float charge = 0;
@@ -99,7 +100,7 @@ public class ChargingStationBlockEntity extends IEBaseBlockEntity implements IEC
 	public void tickServer()
 	{
 		this.energyStorage.updateAverage();
-		IEnergyStorage itemEnergy = inventory.get(0).getCapability(LegacyCapabilities.ENERGY_ITEM);
+		IEnergyStorage itemEnergy = CapabilityUtils.getEnergyStorage(inventory.get(0));
 		if(itemEnergy!=null)
 		{
 			if(charging)
