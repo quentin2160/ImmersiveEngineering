@@ -9,7 +9,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 | build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
 | `manual` | **compiles** |
 | `api` | **compiles** |
-| `main` | in progress (~1,310 errors, mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
+| `main` | in progress (~1,290 errors, mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
 | `datagen`, `test` | not started |
 | optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
 
@@ -42,6 +42,10 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 - `IESaveData` is codec based (`SavedDataType`, file `immersiveengineering/save_data`): **data from 1.21.1 worlds (mineral veins, received shaders) is not migrated**.
 - Gunpowder barrel: `DirectionalMiningExplosion` extends `ServerExplosion` and destroys its own block list.
 - Item hooks that became components (`isEnchantable`, `getEnchantmentValue`, `isValidRepairItem`…) are kept but marked TODO: they must move into `Item.Properties`.
+
+## Runtime blocker to address before the first launch
+
+Since 1.21.2, `Item.Properties` and `BlockBehaviour.Properties` **must have their registry id set** (`setId(ResourceKey)`) before the item or block is constructed. Otherwise construction fails with "Item id not set" / "Block id not set". IE creates its `Properties` inside the constructors of its items and blocks, through `register(name, Supplier<…>)`. Item and block registration has to move to `Function<Properties, T>` (like NeoForge's `DeferredRegister.Items#registerItem` / `Blocks#registerBlock`), and every item/block constructor has to take the `Properties` it is given. This compiles today but **will crash at registration**.
 
 ## Remaining work in `main` (by size)
 
