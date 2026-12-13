@@ -9,6 +9,10 @@
 
 package blusunrize.immersiveengineering.common.entities;
 
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.phys.Vec3;
+import blusunrize.immersiveengineering.common.register.IEEntityTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -47,7 +51,7 @@ import java.util.function.Supplier;
 
 public abstract class IEMinecartEntity<T extends BlockEntity> extends AbstractMinecart implements MenuProvider
 {
-	private static final EntityDataAccessor<CompoundTag> DATA_ID_BE_DATA = SynchedEntityData.defineId(IEMinecartEntity.class, EntityDataSerializers.COMPOUND_TAG);
+	private static final EntityDataAccessor<CompoundTag> DATA_ID_BE_DATA = SynchedEntityData.defineId(IEMinecartEntity.class, IEEntityTypes.COMPOUND_TAG_SERIALIZER);
 	protected T containedBlockEntity;
 
 	protected IEMinecartEntity(EntityType<?> type, Level world, double x, double y, double z)
@@ -74,39 +78,32 @@ public abstract class IEMinecartEntity<T extends BlockEntity> extends AbstractMi
 	public abstract void readTileFromItem(LivingEntity placer, ItemStack itemStack);
 
 	@Override
-	@Nonnull
-	public Type getMinecartType()
+	protected void destroy(@Nonnull ServerLevel level, @Nonnull DamageSource source)
 	{
-		return Type.CHEST;
-	}
-
-	@Override
-	public void destroy(@Nonnull DamageSource source)
-	{
-		this.kill();
-		if(this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false))
+		this.kill(level);
+		if(level.getGameRules().get(GameRules.ENTITY_DROPS))
 		{
 			ItemStack itemstack = getPickResult();
 			this.writeTileToItem(itemstack);
 			if(this.hasCustomName())
 				itemstack.set(DataComponents.CUSTOM_NAME, this.getCustomName());
-			this.spawnAtLocation((ServerLevel)this.level(), itemstack);
+			this.spawnAtLocation(level, itemstack);
 		}
 	}
 
-	@Override
+	// TODO 26.1: AbstractMinecart#getComparatorLevel was removed, the comparator override of the contained BE is not used
 	public int getComparatorLevel()
 	{
 		if(this.containedBlockEntity instanceof IComparatorOverride)
 			return ((IComparatorOverride)this.containedBlockEntity).getComparatorInputOverride();
-		return super.getComparatorLevel();
+		return 0;
 	}
 
 	@Override
 	@Nonnull
-	public InteractionResult interact(@Nonnull Player player, @Nonnull InteractionHand hand)
+	public InteractionResult interact(@Nonnull Player player, @Nonnull InteractionHand hand, @Nonnull Vec3 location)
 	{
-		InteractionResult superResult = super.interact(player, hand);
+		InteractionResult superResult = super.interact(player, hand, location);
 		if(superResult==InteractionResult.SUCCESS)
 			return superResult;
 		if(player instanceof ServerPlayer serverPlayer&&this.containedBlockEntity instanceof MenuProvider menuProvider)
@@ -158,7 +155,7 @@ public abstract class IEMinecartEntity<T extends BlockEntity> extends AbstractMi
 		CompoundTag compound = ValueIOCompat.readAll(valueInput);
 		super.readAdditionalSaveData(valueInput);
 		this.containedBlockEntity = getTileProvider().get();
-		this.containedBlockEntity.loadCustomOnly(compound, level().registryAccess());
+		this.containedBlockEntity.loadCustomOnly(valueInput);
 		this.updateSynchedData();
 	}
 
@@ -172,7 +169,7 @@ public abstract class IEMinecartEntity<T extends BlockEntity> extends AbstractMi
 	{
 		super.onSyncedDataUpdated(p_38527_);
 		if(DATA_ID_BE_DATA.equals(p_38527_))
-			this.containedBlockEntity.loadCustomOnly(this.getEntityData().get(DATA_ID_BE_DATA), level().registryAccess());
+			this.containedBlockEntity.loadCustomOnly(TagValueInput.create(ProblemReporter.DISCARDING, level().registryAccess(), this.getEntityData().get(DATA_ID_BE_DATA)));
 	}
 
 	// This is only used by the super impl of destroy, which does not allow attaching NBT to the drop. So it's actually

@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.nbt.CompoundTag;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraft.network.syncher.EntityDataSerializer;
 import blusunrize.immersiveengineering.api.IEApi;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -32,6 +36,15 @@ public class IEEntityTypes
 	public static final DeferredRegister<EntityType<?>> REGISTER = DeferredRegister.create(
 			BuiltInRegistries.ENTITY_TYPE, Lib.MODID
 	);
+	// 26.1: vanilla no longer has a CompoundTag entity data serializer
+	public static final DeferredRegister<EntityDataSerializer<?>> DATA_SERIALIZERS = DeferredRegister.create(
+			NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, ImmersiveEngineering.MODID
+	);
+	public static final EntityDataSerializer<CompoundTag> COMPOUND_TAG_SERIALIZER = EntityDataSerializer.forValueType(ByteBufCodecs.COMPOUND_TAG);
+	static
+	{
+		DATA_SERIALIZERS.register("compound_tag", () -> COMPOUND_TAG_SERIALIZER);
+	}
 	public static final DeferredHolder<EntityType<?>, EntityType<ChemthrowerShotEntity>> CHEMTHROWER_SHOT = register(
 			"chemthrower_shot",
 			() -> Builder.<ChemthrowerShotEntity>of(ChemthrowerShotEntity::new, MobCategory.MISC)

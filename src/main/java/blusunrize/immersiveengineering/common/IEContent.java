@@ -136,6 +136,7 @@ public class IEContent
 		IEParticles.REGISTER.register(modBus);
 		IEBlockEntities.REGISTER.register(modBus);
 		IEEntityTypes.REGISTER.register(modBus);
+		IEEntityTypes.DATA_SERIALIZERS.register(modBus);
 		IEMenuTypes.REGISTER.register(modBus);
 		IECreativeTabs.REGISTER.register(modBus);
 		IEEntityDataSerializers.REGISTER.register(modBus);
