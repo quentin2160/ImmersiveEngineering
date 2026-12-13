@@ -19,7 +19,7 @@ import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ArmorItem;
+import blusunrize.immersiveengineering.api.ApiUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -123,7 +123,7 @@ public class PowerpackRecipe extends CustomRecipe
 
 	private boolean isValidArmor(ItemStack stack)
 	{
-		if(!(stack.getItem() instanceof ArmorItem armor)||armor.getEquipmentSlot()!=EquipmentSlot.CHEST)
+		if(!ApiUtils.isArmorFor(stack, EquipmentSlot.CHEST))
 			return false;
 		if(stack.getItem()==Misc.POWERPACK.asItem())
 			return false;

@@ -9,6 +9,9 @@
 package blusunrize.immersiveengineering.api;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -103,6 +106,15 @@ public class ApiUtils
 	public static boolean hurt(Entity entity, DamageSource source, float amount)
 	{
 		return entity.level() instanceof ServerLevel serverLevel&&entity.hurtServer(serverLevel, source, amount);
+	}
+
+	/**
+	 * Replacement for "instanceof ArmorItem && getEquipmentSlot()==slot" (ArmorItem was removed in 1.21.5)
+	 */
+	public static boolean isArmorFor(ItemStack stack, EquipmentSlot slot)
+	{
+		Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+		return equippable!=null&&equippable.slot()==slot;
 	}
 
 	public static boolean doBlockDrops(Level level)
