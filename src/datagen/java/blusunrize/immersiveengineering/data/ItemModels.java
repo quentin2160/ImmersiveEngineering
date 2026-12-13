@@ -36,7 +36,7 @@ import blusunrize.immersiveengineering.data.models.*;
 import blusunrize.immersiveengineering.mixin.accessors.ItemModelGeneratorsAccess;
 import blusunrize.immersiveengineering.mixin.accessors.TrimModelDataAccess;
 import com.google.common.base.Preconditions;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
@@ -58,7 +58,7 @@ import java.util.Map.Entry;
 
 import static blusunrize.immersiveengineering.ImmersiveEngineering.rl;
 import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
-import static net.minecraft.client.renderer.RenderType.translucent;
+import static net.minecraft.client.renderer.rendertype.RenderType.translucent;
 
 public class ItemModels extends TRSRItemModelProvider
 {

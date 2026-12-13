@@ -24,7 +24,7 @@ import blusunrize.immersiveengineering.common.register.IEItems.*;
 import com.google.common.base.Preconditions;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ArmorItem;

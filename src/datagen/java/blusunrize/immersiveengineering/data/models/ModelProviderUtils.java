@@ -8,7 +8,7 @@
 
 package blusunrize.immersiveengineering.data.models;
 
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 
 public class ModelProviderUtils
 {

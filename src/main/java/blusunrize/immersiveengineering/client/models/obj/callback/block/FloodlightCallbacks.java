@@ -15,11 +15,11 @@ import blusunrize.immersiveengineering.client.models.obj.callback.block.Floodlig
 import blusunrize.immersiveengineering.common.blocks.metal.FloodlightBlockEntity;
 import com.mojang.math.Transformation;
 import org.joml.Vector3f;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 

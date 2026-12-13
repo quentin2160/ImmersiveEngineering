@@ -10,14 +10,14 @@ package blusunrize.immersiveengineering.client.render.entity;
 
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.common.entities.illager.Commando;
-import net.minecraft.client.model.IllagerModel;
+import net.minecraft.client.model.monster.illager.IllagerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.IllagerRenderer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.monster.AbstractIllager.IllagerArmPose;
+import net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose;
 
 public class CommandoRenderer extends IllagerRenderer<Commando>
 {

@@ -12,8 +12,8 @@ import blusunrize.immersiveengineering.client.utils.ModelUtils;
 import com.google.common.base.Preconditions;
 import com.google.gson.*;
 import com.mojang.math.Transformation;
-import net.minecraft.client.renderer.block.model.ItemTransform;
-import net.minecraft.client.renderer.block.model.ItemTransform.Deserializer;
+import net.minecraft.client.resources.model.cuboid.ItemTransform;
+import net.minecraft.client.resources.model.cuboid.ItemTransform.Deserializer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.common.util.TransformationHelper;
@@ -100,14 +100,14 @@ public class TransformationMap
 				}
 			}
 			else
-				transform = Transformation.identity();
+				transform = Transformation.IDENTITY;
 			transforms.put(perspective, transform);
 		}
 		Transformation baseTransform;
 		if(obj.size() > 0)
 			baseTransform = readMatrix(obj, GSON);
 		else
-			baseTransform = Transformation.identity();
+			baseTransform = Transformation.IDENTITY;
 		for(Entry<ItemDisplayContext, Transformation> e : transforms.entrySet())
 		{
 			Transformation transform = composeForgeLike(e.getValue(), baseTransform);

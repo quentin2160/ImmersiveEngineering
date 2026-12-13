@@ -90,7 +90,7 @@ public class IEProperties
 	{
 		public IEObjState(VisibilityList visibility)
 		{
-			this(visibility, Transformation.identity());
+			this(visibility, Transformation.IDENTITY);
 		}
 	}
 

@@ -444,5 +444,5 @@ if (customGradle.exists()) {
     apply from: customGradle;
 }
 tasks.withType(JavaCompile).configureEach {
-    options.compilerArgs.addAll(['-Xmaxerrs', '100000'])
+    options.compilerArgs.addAll(['-Xmaxerrs', '100000', '-Xlint:-removal'])
 }

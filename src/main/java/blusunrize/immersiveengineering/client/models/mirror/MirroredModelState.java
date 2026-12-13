@@ -10,7 +10,7 @@ package blusunrize.immersiveengineering.client.models.mirror;
 
 import com.mojang.math.Transformation;
 import org.joml.Vector3f;
-import net.minecraft.client.resources.model.ModelState;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 
 import javax.annotation.Nonnull;
 

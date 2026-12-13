@@ -298,7 +298,7 @@ public class ManualElementMultiblock extends SpecialManualElements
 	{
 		Vector3f axis = new Vector3f((float)rY, (float)rX, 0);
 		if(axis.lengthSquared() < 1e-3)
-			return Transformation.identity();
+			return Transformation.IDENTITY;
 		float angle = (float)Math.sqrt(axis.dot(axis));
 		axis.normalize();
 		return new Transformation(null, new Quaternionf().rotateAxis((float)Math.toRadians(angle), axis), null, null);

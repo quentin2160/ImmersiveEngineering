@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import static blusunrize.immersiveengineering.ImmersiveEngineering.rl;
-import static net.minecraft.client.renderer.RenderType.*;
+import static net.minecraft.client.renderer.rendertype.RenderType.*;
 
 public class ConnectorBlockStates extends ExtendedBlockstateProvider
 {

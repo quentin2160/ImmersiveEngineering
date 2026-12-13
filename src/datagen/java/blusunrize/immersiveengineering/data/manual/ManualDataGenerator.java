@@ -10,7 +10,7 @@ package blusunrize.immersiveengineering.data.manual;
 
 import blusunrize.immersiveengineering.common.util.IELogger;
 import blusunrize.immersiveengineering.data.manual.icon.RenderedItemModelDataProvider;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;

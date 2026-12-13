@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(targets = "net.minecraft.data.models.ItemModelGenerators$TrimModelData")
+@Mixin(targets = "net.minecraft.client.data.models.ItemModelGenerators$TrimModelData")
 public interface TrimModelDataAccess
 {
 	@Accessor

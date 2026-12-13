@@ -56,7 +56,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static blusunrize.immersiveengineering.ImmersiveEngineering.rl;
-import static net.minecraft.client.renderer.RenderType.*;
+import static net.minecraft.client.renderer.rendertype.RenderType.*;
 
 public class MultiblockStates extends ExtendedBlockstateProvider
 {

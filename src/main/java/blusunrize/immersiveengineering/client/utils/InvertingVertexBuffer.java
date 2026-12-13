@@ -11,7 +11,7 @@ package blusunrize.immersiveengineering.client.utils;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 
 public class InvertingVertexBuffer extends CollectingVertexBuilder
 {

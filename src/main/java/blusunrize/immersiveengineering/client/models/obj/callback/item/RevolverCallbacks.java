@@ -21,7 +21,7 @@ import blusunrize.immersiveengineering.common.items.RevolverItem.SpecialRevolver
 import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Transformation;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
@@ -278,7 +278,7 @@ public class RevolverCallbacks implements ItemCallback<Key>
 		{
 			case "frame" -> MAT_CLOSE;
 			case "cylinder" -> MAT_CYLINDER;
-			default -> Transformation.identity();
+			default -> Transformation.IDENTITY;
 		};
 	}
 

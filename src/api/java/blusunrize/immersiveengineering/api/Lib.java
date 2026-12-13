@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.state.properties.BlockSetType.PressurePla
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.fml.common.asm.enumextension.EnumProxy;
 import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.common.SimpleTier;
 
 import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
 

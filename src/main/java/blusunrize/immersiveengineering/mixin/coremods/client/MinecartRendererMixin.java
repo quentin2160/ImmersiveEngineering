@@ -11,7 +11,7 @@ package blusunrize.immersiveengineering.mixin.coremods.client;
 import blusunrize.immersiveengineering.client.render.entity.ShaderMinecartRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.MinecartModel;
+import net.minecraft.client.model.object.cart.MinecartModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;

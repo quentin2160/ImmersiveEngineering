@@ -16,7 +16,7 @@ import blusunrize.immersiveengineering.client.models.obj.callback.block.TimerCal
 import blusunrize.immersiveengineering.common.blocks.metal.RedstoneTimerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 

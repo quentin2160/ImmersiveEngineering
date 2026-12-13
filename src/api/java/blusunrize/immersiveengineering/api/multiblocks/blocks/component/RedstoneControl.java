@@ -79,7 +79,7 @@ public class RedstoneControl<S> implements IMultiblockComponent<RSState>, StateW
 			final boolean inverted = !ctx.getState().rsEnablesMachine;
 			ctx.getState().rsEnablesMachine = inverted;
 			player.sendOverlayMessage(
-					Component.translatable(Lib.CHAT_INFO+"rsControl."+(inverted?"invertedOn": "invertedOff")), true
+					Component.translatable(Lib.CHAT_INFO+"rsControl."+(inverted?"invertedOn": "invertedOff"))
 			);
 			ctx.markMasterDirty();
 		}

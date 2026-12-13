@@ -13,12 +13,12 @@ import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockS
 import blusunrize.immersiveengineering.api.multiblocks.blocks.registry.MultiblockBlockEntityMaster;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import blusunrize.immersiveengineering.api.client.compat.LegacyBlockEntityRenderer;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 
 public interface MultiblockRenderer<State extends IMultiblockState>
-		extends BlockEntityRenderer<MultiblockBlockEntityMaster<State>>
+		extends LegacyBlockEntityRenderer<MultiblockBlockEntityMaster<State>>
 {
 	@Override
 	default void render(
