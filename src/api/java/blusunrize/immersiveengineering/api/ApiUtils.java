@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.api;
 
+import javax.annotation.Nullable;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -117,6 +121,26 @@ public class ApiUtils
 		return equippable!=null&&equippable.slot()==slot;
 	}
 
+	/**
+	 * Replacement for AbstractFurnaceBlockEntity#isFuel (fuel values are data driven since 1.21.2)
+	 */
+	public static boolean isFuel(ItemStack stack)
+	{
+		FuelValues fuelValues = getFuelValues();
+		return fuelValues!=null&&fuelValues.isFuel(stack);
+	}
+
+	@Nullable
+	public static FuelValues getFuelValues()
+	{
+		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		if(server!=null)
+			return server.fuelValues();
+		if(FMLEnvironment.getDist().isClient())
+			return ClientTasks.fuelValues();
+		return null;
+	}
+
 	public static boolean doBlockDrops(Level level)
 	{
 		return level instanceof ServerLevel serverLevel&&serverLevel.getGameRules().get(GameRules.BLOCK_DROPS);
@@ -124,6 +148,13 @@ public class ApiUtils
 
 	private static class ClientTasks
 	{
+		@Nullable
+		static FuelValues fuelValues()
+		{
+			var level = net.minecraft.client.Minecraft.getInstance().level;
+			return level!=null?level.fuelValues(): null;
+		}
+
 		static void add(Runnable task, boolean forceFuture)
 		{
 			net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();

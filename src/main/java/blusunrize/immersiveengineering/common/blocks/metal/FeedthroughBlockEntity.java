@@ -96,7 +96,7 @@ public class FeedthroughBlockEntity extends ImmersiveConnectableBlockEntity impl
 		offset = nbt.getIntOr(OFFSET, 0);
 		HolderGetter<Block> lookup = this.level != null ?
 				this.level.holderLookup(Registries.BLOCK) :
-				BuiltInRegistries.BLOCK.asLookup();
+				BuiltInRegistries.BLOCK;
 		stateForMiddle = NbtUtils.readBlockState(lookup, nbt.getCompoundOrEmpty(MIDDLE_STATE));
 	}
 

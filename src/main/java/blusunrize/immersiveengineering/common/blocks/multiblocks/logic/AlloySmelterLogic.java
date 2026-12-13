@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.crafting.AlloyRecipe;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IServerTickableComponent;
@@ -95,7 +96,7 @@ public class AlloySmelterLogic implements IMultiblockLogic<State>, IServerTickab
 			// This inv is not exposed as a capability, so the constraints just specify player interaction
 			inventory = new SlotwiseItemHandler(List.of(
 					IOConstraint.NO_CONSTRAINT, IOConstraint.NO_CONSTRAINT,
-					new IOConstraint(true, FurnaceBlockEntity::isFuel), IOConstraint.OUTPUT
+					new IOConstraint(true, ApiUtils::isFuel), IOConstraint.OUTPUT
 			), ctx.getMarkDirtyRunnable());
 			cachedRecipe = CachedRecipe.cached(
 					AlloyRecipe::findRecipe,
@@ -135,7 +136,7 @@ public class AlloySmelterLogic implements IMultiblockLogic<State>, IServerTickab
 		public int getBurnTimeOf(Level level, ItemStack fuel)
 		{
 			//TODO more specific type?
-			return fuel.getBurnTime(RecipeType.SMELTING);
+			return fuel.getBurnTime(RecipeType.SMELTING, level.fuelValues());
 		}
 
 		public ContainerData getStateView()

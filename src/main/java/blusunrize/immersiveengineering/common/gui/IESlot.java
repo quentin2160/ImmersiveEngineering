@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.crafting.*;
@@ -101,7 +102,7 @@ public abstract class IESlot extends Slot
 		@Override
 		public boolean mayPlace(ItemStack stack)
 		{
-			return AbstractFurnaceBlockEntity.isFuel(stack)||isBucket(stack);
+			return ApiUtils.isFuel(stack)||isBucket(stack);
 		}
 
 		@Override

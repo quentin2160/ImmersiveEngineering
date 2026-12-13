@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import net.minecraft.world.item.ToolMaterial;
+import java.util.Optional;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.crafting.RecipeIds;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -199,15 +203,18 @@ public class Utils
 	public static String getHarvestLevelName(ToolMaterial lvl)
 	{
 		// TODO this is terrible
-		if(lvl instanceof Tiers named)
-			return named.name();
-		else
-			return lvl.toString();
+		if(lvl==ToolMaterial.WOOD) return "WOOD";
+		if(lvl==ToolMaterial.STONE) return "STONE";
+		if(lvl==ToolMaterial.IRON) return "IRON";
+		if(lvl==ToolMaterial.GOLD) return "GOLD";
+		if(lvl==ToolMaterial.DIAMOND) return "DIAMOND";
+		if(lvl==ToolMaterial.NETHERITE) return "NETHERITE";
+		return lvl.toString();
 	}
 
 	public static String getModIdForItemStack(ItemStack stack)
 	{
-		String modId = stack.getItem().getCreatorModId(stack);
+		String modId = stack.getItem().getCreatorModId(ValueIOCompat.registries(null), stack);
 		return modId!=null?modId: BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace();
 	}
 
@@ -534,7 +541,7 @@ public class Utils
 			boolean flag1 = blockstate.canBeReplaced();
 			if(worldIn.isEmptyBlock(posIn)||flag||flag1||blockstate.getBlock() instanceof LiquidBlockContainer&&((LiquidBlockContainer)blockstate.getBlock()).canPlaceLiquid(null, worldIn, posIn, blockstate, fluid))
 			{
-				if(worldIn.dimensionType().ultraWarm()&&fluid.is(FluidTags.WATER))
+				if(worldIn.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, posIn)&&fluid.is(FluidTags.WATER))
 				{
 					int i = posIn.getX();
 					int j = posIn.getY();
@@ -744,9 +751,10 @@ public class Utils
 
 	public static void getDrops(BlockState state, LootContext originalCtx, Consumer<ItemStack> out)
 	{
-		ResourceKey<LootTable> lootKey = state.getBlock().getLootTable();
-		if(lootKey==BuiltInLootTables.EMPTY)
+		Optional<ResourceKey<LootTable>> lootKeyOpt = state.getBlock().getLootTable();
+		if(lootKeyOpt.isEmpty())
 			return;
+		ResourceKey<LootTable> lootKey = lootKeyOpt.get();
 		LootParams lootcontext = new LootParams.Builder(originalCtx.getLevel())
 				.withOptionalParameter(LootContextParams.TOOL, originalCtx.getOptionalParameter(LootContextParams.TOOL))
 				.withOptionalParameter(LootContextParams.ORIGIN, originalCtx.getOptionalParameter(LootContextParams.ORIGIN))
@@ -763,7 +771,7 @@ public class Utils
 			return ItemStack.EMPTY;
 		final RegistryAccess registries = player.level().registryAccess();
 		final LevelReader w = TemplateWorld.createSingleBlock(state, registries);
-		return state.getBlock().getCloneItemStack(state, rtr, w, BlockPos.ZERO, player);
+		return state.getBlock().getCloneItemStack(w, BlockPos.ZERO, state, true, player);
 	}
 
 	public static ItemStack getPickBlock(BlockState state)

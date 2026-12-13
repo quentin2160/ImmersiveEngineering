@@ -86,13 +86,13 @@ public class ConnectorProbeBlockEntity extends ConnectorRedstoneBlockEntity
 		BlockPos pos = this.getBlockPos().relative(getFacing());
 		BlockState state = level.getBlockState(pos);
 		if(state.hasAnalogOutputSignal())
-			return state.getAnalogOutputSignal(level, pos);
+			return state.getAnalogOutputSignal(level, pos, Direction.UP);
 		else if(state.isRedstoneConductor(level, pos))
 		{
 			pos = pos.relative(getFacing());
 			state = level.getBlockState(pos);
 			if(state.hasAnalogOutputSignal())
-				return state.getAnalogOutputSignal(level, pos);
+				return state.getAnalogOutputSignal(level, pos, Direction.UP);
 			else if(state.isAir())
 			{
 				ItemFrame entityitemframe = this.findItemFrame(level, getFacing(), pos);

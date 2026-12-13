@@ -48,7 +48,7 @@ public class IEBaseItem extends Item
 	}
 
 	@Override
-	public int getBurnTime(ItemStack itemStack, RecipeType<?> type)
+	public int getBurnTime(ItemStack itemStack, @javax.annotation.Nullable RecipeType<?> type, net.minecraft.world.level.block.entity.FuelValues fuelValues)
 	{
 		return burnTime;
 	}
