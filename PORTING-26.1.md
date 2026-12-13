@@ -9,7 +9,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 | build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
 | `manual` | **compiles** |
 | `api` | **compiles** |
-| `main` | in progress (~1,060 errors, mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
+| `main` | in progress (~980 errors, mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
 | `datagen`, `test` | not started |
 | optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
 
