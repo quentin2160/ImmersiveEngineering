@@ -291,8 +291,7 @@ public class ExcavatorLogic implements IMultiblockLogic<State>, IServerTickableC
 				tool.enchant(
 						serverLevel.registryAccess()
 								.lookupOrThrow(Registries.ENCHANTMENT)
-								.getHolder(Enchantments.SILK_TOUCH)
-								.orElseThrow(),
+								.getOrThrow(Enchantments.SILK_TOUCH),
 						1
 				);
 				LootParams.Builder dropContext = new LootParams.Builder(serverLevel)

@@ -105,8 +105,7 @@ public class DrillItem extends DieselToolItem
 	{
 		super.finishUpgradeRecalculation(stack, registries);
 		final var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT)
-				.getHolder(Enchantments.FORTUNE)
-				.orElseThrow();
+				.getOrThrow(Enchantments.FORTUNE);
 		final var newEnchantments = new ItemEnchantments.Mutable(
 				stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)
 		);
@@ -209,7 +208,7 @@ public class DrillItem extends DieselToolItem
 	@SubscribeEvent
 	public static void handleUnderwaterDrill(HarvestCheck ev)
 	{
-		ItemStack drill = ev.getEntity().getInventory().getSelected();
+		ItemStack drill = ev.getEntity().getInventory().getSelectedItem();
 		if(!(drill.getItem() instanceof DrillItem drillItem))
 			return;
 		if(ev.getEntity().isEyeInFluidType(NeoForgeMod.WATER_TYPE.value())&&!drillItem.getUpgrades(drill).has(UpgradeEffect.WATERPROOF))
@@ -348,7 +347,7 @@ public class DrillItem extends DieselToolItem
 
 				if(player.getAbilities().instabuild)
 				{
-					if(block.onDestroyedByPlayer(state, world, pos, player, false, state.getFluidState()))
+					if(block.onDestroyedByPlayer(state, world, pos, player, player.getMainHandItem(), false, state.getFluidState()))
 						block.destroy(world, pos, state);
 				}
 				else
@@ -356,7 +355,7 @@ public class DrillItem extends DieselToolItem
 					BlockEntity te = world.getBlockEntity(pos);
 					//implicitly damages head
 					onBlockMined(state, world, pos, stack, entity);
-					if(block.onDestroyedByPlayer(state, world, pos, player, true, state.getFluidState()))
+					if(block.onDestroyedByPlayer(state, world, pos, player, player.getMainHandItem(), true, state.getFluidState()))
 					{
 						block.destroy(world, pos, state);
 						block.playerDestroy(world, player, pos, state, te, stack);

@@ -258,7 +258,7 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 		}
 
 		// on cooldown, can't be used
-		if(player.getCooldowns().isOnCooldown(this))
+		if(player.getCooldowns().isOnCooldown(revolver))
 			return InteractionResult.PASS;
 
 		NonNullList<ItemStack> bullets = getBullets(revolver);
@@ -309,7 +309,7 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 						world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.PLAYERS, 1f, 1f);
 
 		rotateCylinder(revolver, player, true, bullets);
-		player.getCooldowns().addCooldown(this, getMaxShootCooldown(revolver));
+		player.getCooldowns().addCooldown(revolver, getMaxShootCooldown(revolver));
 		return InteractionResult.SUCCESS;
 	}
 
@@ -335,7 +335,7 @@ public boolean useSpeedloader(Level level, Player player, ItemStack revolver, In
 				// set cooldown & animation timer
 				var oldCooldowns = getCooldowns(revolver);
 				revolver.set(REVOLVER_COOLDOWN, new RevolverCooldowns(60, oldCooldowns.fireCooldown));
-				player.getCooldowns().addCooldown(this, 60);
+				player.getCooldowns().addCooldown(revolver, 60);
 				return true;
 			}
 		}

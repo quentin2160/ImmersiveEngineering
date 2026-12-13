@@ -616,14 +616,14 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 			{
 				if(player.getAbilities().instabuild)
 				{
-					if(block.onDestroyedByPlayer(state, world, pos, player, false, state.getFluidState()))
+					if(block.onDestroyedByPlayer(state, world, pos, player, player.getMainHandItem(), false, state.getFluidState()))
 						block.destroy(world, pos, state);
 				}
 				else
 				{
 					BlockEntity te = world.getBlockEntity(pos);
 					consumeDurability(stack, world, state, pos, player);
-					if(block.onDestroyedByPlayer(state, world, pos, player, true, state.getFluidState()))
+					if(block.onDestroyedByPlayer(state, world, pos, player, player.getMainHandItem(), true, state.getFluidState()))
 					{
 						block.destroy(world, pos, state);
 						block.playerDestroy(world, player, pos, state, te, stack);

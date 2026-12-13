@@ -82,6 +82,11 @@ public class ItemCapabilityRegistration
 	{
 		<C, T> void register(ItemCapability<T, C> capability, ICapabilityProvider<ItemStack, C, T> provider);
 
+		default <T> void register(ItemCapability<T, Void> capability, Function<ItemStack, T> provider)
+		{
+			register(capability, (stack, $) -> provider.apply(stack));
+		}
+
 		default <L, N> void register(LegacyCapabilities.Item<L, N> capability, Function<ItemStack, L> provider)
 		{
 			register(capability.capability(), (stack, access) -> capability.adapt().apply(access, provider));

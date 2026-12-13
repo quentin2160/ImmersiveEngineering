@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import javax.annotation.Nullable;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Unit;
+import net.minecraft.core.component.DataComponents;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import net.minecraft.world.InteractionResult;
 import blusunrize.immersiveengineering.api.IETags;
@@ -21,94 +26,46 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ElytraItem;
-import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 
-public class GliderItem extends IEBaseItem implements Equipable
+/**
+ * 26.1: gliding is driven by the GLIDER + EQUIPPABLE components (vanilla handles flight and base durability loss).
+ * The extra damage when flying too fast is applied from inventoryTick.
+ */
+public class GliderItem extends IEBaseItem
 {
 	public GliderItem()
 	{
-		super(RegistryIds.itemProperties().stacksTo(1).durability(216));
-		DispenserBlock.registerBehavior(this, ArmorItem.DISPENSE_ITEM_BEHAVIOR);
-	}
-
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isValidRepairItem(ItemStack stack, ItemStack material)
-	{
-		return material.is(IETags.fabricHemp);
+		super(RegistryIds.itemProperties().stacksTo(1).durability(216)
+				.component(DataComponents.GLIDER, Unit.INSTANCE)
+				.equippable(EquipmentSlot.CHEST)
+				.repairable(IETags.fabricHemp));
 	}
 
 	@Override
-	public InteractionResult use(Level level, Player player, InteractionHand hand)
+	public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot)
 	{
-		ItemStack heldItem = player.getItemInHand(hand);
-		EquipmentSlot slot = player.getEquipmentSlotForItem(heldItem);
-		ItemStack equipped = player.getItemBySlot(slot);
-		if(equipped.isEmpty())
-		{
-			player.setItemSlot(slot, heldItem.copy());
-			if(!level.isClientSide())
-				player.awardStat(Stats.ITEM_USED.get(this));
-			heldItem.setCount(0);
-			return InteractionResult.SUCCESS;
-		}
-		else
-			return InteractionResult.FAIL;
-	}
-
-	@Override
-	public boolean canElytraFly(ItemStack stack, LivingEntity entity)
-	{
-		return ElytraItem.isFlyEnabled(stack);
-	}
-
-	@Override
-	public boolean elytraFlightTick(ItemStack stack, LivingEntity entity, int flightTicks)
-	{
-		if(!entity.level().isClientSide())
-		{
-			int nextFlightTick = flightTicks+1;
-			if(nextFlightTick%10==0)
-			{
-				// if the player goes too fast, the glider takes additional damage
-				double speed = entity.getDeltaMovement().length();
-				int itemDamage = speed > 1.5?3: 1;
-				if(itemDamage > 1&&entity instanceof Player player)
-					player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"glider.too_fast"));
-				// It also makes worrying noises!
-				if(itemDamage>1 && (nextFlightTick+40)%60==0)
-					entity.level().playSound(null, entity, IESounds.glider.value(), SoundSource.PLAYERS, 1, 1);
-
-				if(nextFlightTick%20==0)
-				{
-					stack.hurtAndBreak(itemDamage, entity, EquipmentSlot.CHEST);
-					// Unlike an Elytra, this glider can completely break due to the extra damage at speed
-					if(itemDamage>1 && !ElytraItem.isFlyEnabled(stack))
-						stack.hurtAndBreak(1, entity, EquipmentSlot.CHEST);
-				}
-				entity.gameEvent(GameEvent.ELYTRA_GLIDE);
-			}
-		}
-		return true;
-	}
-
-
-	@Override
-	public EquipmentSlot getEquipmentSlot(ItemStack stack)
-	{
-		return EquipmentSlot.CHEST;
-	}
-
-	@Override
-	@NotNull
-	public EquipmentSlot getEquipmentSlot()
-	{
-		return EquipmentSlot.CHEST;
+		super.inventoryTick(stack, level, owner, slot);
+		if(slot!=EquipmentSlot.CHEST||!(owner instanceof LivingEntity entity)||!entity.isFallFlying())
+			return;
+		int flightTicks = entity.getFallFlyingTicks();
+		if(flightTicks%10!=0)
+			return;
+		// if the player goes too fast, the glider takes additional damage
+		double speed = entity.getDeltaMovement().length();
+		if(speed <= 1.5)
+			return;
+		if(entity instanceof Player player)
+			player.sendOverlayMessage(Component.translatable(Lib.CHAT_INFO+"glider.too_fast"));
+		// It also makes worrying noises!
+		if((flightTicks+40)%60==0)
+			level.playSound(null, entity, IESounds.glider.value(), SoundSource.PLAYERS, 1, 1);
+		if(flightTicks%20==0)
+			// Unlike an Elytra, this glider can completely break due to the extra damage at speed
+			stack.hurtAndBreak(2, entity, EquipmentSlot.CHEST);
 	}
 }

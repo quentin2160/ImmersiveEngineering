@@ -168,7 +168,7 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 	{
 
 		ItemStack stack = player.getItemInHand(hand);
-		if(player.getCooldowns().isOnCooldown(this))
+		if(player.getCooldowns().isOnCooldown(player.getItemInHand(hand)))
 			return InteractionResult.PASS;
 		if(player.isShiftKeyDown())
 		{
