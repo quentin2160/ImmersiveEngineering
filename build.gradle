@@ -14,7 +14,8 @@ def version_replaces = [
 
 def jsonPatterns = ["**/*.json", "**/*.mcmeta"]
 
-archivesBaseName = 'ImmersiveEngineering'
+base.archivesName = 'ImmersiveEngineering'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 version = "${version_minecraft}-${buildVersionString()}"
 group = 'blusunrize.immersiveengineering'
 
@@ -74,14 +75,14 @@ neoForge {
             client()
         }
         data {
-            data()
+            clientData()
             sourceSet = sourceSets.datagen
             programArguments = [
                     '--mod', 'immersiveengineering',
                     '--all',
                     '--output', file('src/generated/resources/').toString(),
                     '--validate',
-                    '--existing', sourceSets.main.resources.srcDirs[0].toString()
+                    '--existing', file('src/main/resources/').toString()
             ]
         }
         server {
@@ -126,19 +127,11 @@ repositories {
 }
 
 dependencies {
-    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${version_jei}"
-    compileOnly "mezz.jei:jei-1.21.1-common-api:${version_jei}"
-    compileOnly "com.blamejared.crafttweaker:CraftTweaker-forge-1.20.1:14.0.34"
-    compileOnly "cc.tweaked:cc-tweaked-1.20.4-forge-api:${version_cctweaked}"
-    compileOnly "curse.maven:the-one-probe-245211:3825695"
-    compileOnly "curse.maven:curios-309927:4780213"
-    compileOnly "curse.maven:jade-324717:6291517"
-    compileOnly "curse.maven:opencomputers2-437654:3630307"
 
     jarJar(implementation("malte0811:BlockModelSplitter")) {
         version {
-            strictly '[2.0.0,3)'
-            prefer '2.0.1'
+            strictly '[3.0.0,4)'
+            prefer '3.0.0'
         }
     }
     jarJar(implementation("malte0811:DualCodecs")) {
@@ -147,8 +140,9 @@ dependencies {
             prefer "${version_dualcodecs}"
         }
     }
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.2")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.12.2")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.12.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("net.neoforged:testframework:${version_neoforge}")
 }
 
@@ -322,16 +316,17 @@ abstract class GenerateUpdateJSON extends DefaultTask {
     }
 }
 
-task updateJson(type: GenerateUpdateJSON) {
+tasks.register('updateJson', GenerateUpdateJSON) {
     markdown = file("changelog.md")
     includedJSON = file("src/main/resources/assets/immersiveengineering/changelog.json")
     onlineJSON = file("changelog.json")
     buildingForVersion = "$version_minecraft"
 }
 
-processResources.dependsOn updateJson
+processResources.dependsOn tasks.named('updateJson')
 
-task datagenJar(type: Jar, dependsOn: datagenClasses) {
+tasks.register('datagenJar', Jar) {
+    dependsOn datagenClasses
     archiveClassifier = 'datagen'
     from sourceSets.datagen.output
     manifest {
@@ -339,13 +334,15 @@ task datagenJar(type: Jar, dependsOn: datagenClasses) {
     }
 }
 
-task apiJar(type: Jar, dependsOn: apiClasses) {
+tasks.register('apiJar', Jar) {
+    dependsOn apiClasses
     archiveClassifier = 'api'
     from sourceSets.api.output
     from sourceSets.manual.output
 }
 
-task sourcesJar(type: Jar, dependsOn: classes) {
+tasks.register('sourcesJar', Jar) {
+    dependsOn classes
     archiveClassifier = 'sources'
     from sourceSets.main.allSource
     from sourceSets.manual.allSource
@@ -358,12 +355,6 @@ jar {
     from(sourceSets.api.output)
 }
 
-artifacts {
-    archives sourcesJar
-    archives jar
-    archives datagenJar
-    archives apiJar
-}
 
 apply plugin: 'maven-publish'
 
@@ -377,7 +368,7 @@ publishing {
         maven(MavenPublication) {
             groupId = project.group
             version = project.version
-            artifactId = project.archivesBaseName
+            artifactId = base.archivesName.get()
 
             artifact sourcesJar
             artifact jar
@@ -385,8 +376,8 @@ publishing {
             artifact apiJar
 
             pom {
-                name = project.archivesBaseName
-                description = project.archivesBaseName
+                name = base.archivesName.get()
+                description = base.archivesName.get()
                 url = 'https://www.curseforge.com/minecraft/mc-mods/immersive-engineering'
                 scm {
                     url = 'https://github.com/BluSunrize/ImmersiveEngineering'
@@ -428,7 +419,7 @@ for (dir in project.sourceSets.main.resources.srcDirs) {
         }
     }
 }
-task optimizePng {
+tasks.register('optimizePng') {
     for (dir in project.sourceSets.main.resources.srcDirs) {
         fileTree(dir: dir, includes: pngPatterns).each { file ->
             def path = getShortenedAssetPath(file);
