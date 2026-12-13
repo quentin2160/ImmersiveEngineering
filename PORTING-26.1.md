@@ -9,7 +9,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 | build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
 | `manual` | **compiles** |
 | `api` | **compiles** |
-| `main` | in progress (~1,290 errors, mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
+| `main` | in progress (~1,250 errors, mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
 | `datagen`, `test` | not started |
 | optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
 
@@ -41,6 +41,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 - Armor: `IEArmorMaterials` are plain `ArmorMaterial` records with equipment assets `immersiveengineering:steel`/`faraday` (**TODO: add `assets/immersiveengineering/equipment/*.json`**). Steel armor and tools are plain `Item`s built with `Item.Properties#humanoidArmor/pickaxe/sword`.
 - `IESaveData` is codec based (`SavedDataType`, file `immersiveengineering/save_data`): **data from 1.21.1 worlds (mineral veins, received shaders) is not migrated**.
 - Gunpowder barrel: `DirectionalMiningExplosion` extends `ServerExplosion` and destroys its own block list.
+- `IngredientFluidStack` JSON format is now `{"ingredient": <SizedFluidIngredient>}` (Neo removed Single/TagFluidIngredient): **recipe data must be regenerated**.
 - Item hooks that became components (`isEnchantable`, `getEnchantmentValue`, `isValidRepairItem`…) are kept but marked TODO: they must move into `Item.Properties`.
 
 ## Registry ids for items/blocks (Properties#setId)
