@@ -28,7 +28,7 @@ public class RefineryRecipeSerializer extends IERecipeSerializer<RefineryRecipe>
 			IEDualCodecs.FLUID_STACK.fieldOf("result"), r -> r.output,
 			IEDualCodecs.SIZED_FLUID_INGREDIENT.fieldOf("input0"), r -> r.input0,
 			IEDualCodecs.SIZED_FLUID_INGREDIENT.optionalFieldOf("input1"), r -> Optional.ofNullable(r.input1),
-			DualCodecs.INGREDIENT.optionalFieldOf("catalyst", Ingredient.EMPTY), r -> r.catalyst,
+			DualCodecs.INGREDIENT.optionalFieldOf("catalyst"), r -> Optional.ofNullable(r.catalyst),
 			DualCodecs.INT.fieldOf("energy"), MultiblockRecipe::getBaseEnergy,
 			RefineryRecipe::new
 	);

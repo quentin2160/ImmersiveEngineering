@@ -23,7 +23,7 @@ import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 
 public class ClocheRecipeSerializer extends IERecipeSerializer<ClocheRecipe>
 {
-	public static FluidIngredient DEFAULT_FLUID = FluidIngredient.single(Fluids.WATER);
+	public static FluidIngredient DEFAULT_FLUID = FluidIngredient.of(Fluids.WATER);
 
 	private static final DualCodec<RegistryFriendlyByteBuf, FluidIngredient> FLUID_CODEC = new DualCodec<>(FluidIngredient.CODEC, FluidIngredient.STREAM_CODEC);
 	public static final DualMapCodec<RegistryFriendlyByteBuf, ClocheRecipe> CODEC = DualCompositeMapCodecs.composite(

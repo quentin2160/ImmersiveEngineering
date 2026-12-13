@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.crafting.serializers;
 
+import java.util.List;
 import blusunrize.immersiveengineering.api.crafting.IERecipeSerializer;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import malte0811.dualcodecs.DualCodecs;
@@ -28,7 +29,7 @@ public class HammerCrushingRecipeSerializer extends IERecipeSerializer<LazyShape
 			TagOutput.CODECS.fieldOf("result"), LazyShapelessRecipe::getResult,
 			DualCodecs.INGREDIENT.fieldOf("input"), r -> r.getIngredientList().get(0),
 			(result, input) -> new LazyShapelessRecipe(
-					"", result, NonNullList.of(Ingredient.EMPTY, input, Ingredient.of(IEItems.Tools.HAMMER)), this
+					"", result, List.of(input, Ingredient.of(IEItems.Tools.HAMMER)), this
 			)
 	);
 

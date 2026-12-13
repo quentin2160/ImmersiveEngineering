@@ -60,7 +60,8 @@ public class ChemthrowerEffects
 					{
 						MobEffect effect = e.getEffect().value();
 						if(effect.isInstantenous())
-							effect.applyInstantenousEffect(projectile, shooter, target, e.getAmplifier(), 1);
+							if(target.level() instanceof ServerLevel serverLevel)
+								effect.applyInstantenousEffect(serverLevel, projectile, shooter, target, e.getAmplifier(), 1);
 						else
 						{
 							MobEffectInstance newEffect = new MobEffectInstance(e.getEffect(), (int)Math.ceil(e.getDuration()*.05), e.getAmplifier());
@@ -154,7 +155,7 @@ public class ChemthrowerEffects
 				if(hit.is(BlockTags.LEAVES))
 					world.removeBlock(brtr.getBlockPos(), false);
 					// turn grass & farmland to dirt
-				else if(hit.getBlock() instanceof SnowyDirtBlock||hit.getBlock()==Blocks.FARMLAND)
+				else if(hit.getBlock() instanceof SnowyBlock||hit.getBlock()==Blocks.FARMLAND)
 				{
 					world.setBlockAndUpdate(brtr.getBlockPos(), Blocks.DIRT.defaultBlockState());
 					BlockPos above = brtr.getBlockPos().above();

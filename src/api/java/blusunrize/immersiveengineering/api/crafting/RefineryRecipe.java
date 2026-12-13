@@ -39,14 +39,16 @@ public class RefineryRecipe extends MultiblockRecipe
 	public final SizedFluidIngredient input0;
 	@Nullable
 	public final SizedFluidIngredient input1;
+	// null means "no catalyst" (ingredients can no longer be empty in 26.1)
+	@Nullable
 	public final Ingredient catalyst;
 
-	public RefineryRecipe(FluidStack output, SizedFluidIngredient input0, Optional<SizedFluidIngredient> input1, Ingredient catalyst, int energy)
+	public RefineryRecipe(FluidStack output, SizedFluidIngredient input0, Optional<SizedFluidIngredient> input1, Optional<Ingredient> catalyst, int energy)
 	{
-		this(output, input0, input1.orElse(null), catalyst, energy);
+		this(output, input0, input1.orElse(null), catalyst.orElse(null), energy);
 	}
 
-	public RefineryRecipe(FluidStack output, SizedFluidIngredient input0, @Nullable SizedFluidIngredient input1, Ingredient catalyst, int energy)
+	public RefineryRecipe(FluidStack output, SizedFluidIngredient input0, @Nullable SizedFluidIngredient input1, @Nullable Ingredient catalyst, int energy)
 	{
 		super(TagOutput.EMPTY, IERecipeTypes.REFINERY, 1, energy, MULTIPLIERS);
 		this.output = output;
@@ -71,7 +73,7 @@ public class RefineryRecipe extends MultiblockRecipe
 		for(RecipeHolder<RefineryRecipe> holder : RECIPES.getRecipes(level))
 		{
 			RefineryRecipe recipe = holder.value();
-			if(!recipe.catalyst.test(catalyst))
+			if(recipe.catalyst==null?!catalyst.isEmpty(): !recipe.catalyst.test(catalyst))
 				continue;
 			if(!input0.isEmpty())
 			{

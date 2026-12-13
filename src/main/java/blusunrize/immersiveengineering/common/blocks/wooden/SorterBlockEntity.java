@@ -614,7 +614,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 			if(slotTag.contains("selectedTag"))
 			{
 				Identifier rl = Identifier.parse(slotTag.getStringOr("selectedTag", ""));
-				return stack.getTags()
+				return stack.typeHolder().tags()
 						.filter(t -> t.location().equals(rl))
 						.findFirst()
 						.map(itemTagKey -> new FilterTag(Either.left(itemTagKey)))
