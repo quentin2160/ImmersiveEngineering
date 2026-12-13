@@ -150,9 +150,9 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				}
 				else
 				{
-					for(int i = 0; i < player.getInventory().items.size(); i++)
+					for(int i = 0; i < player.getInventory().getNonEquipmentItems().size(); i++)
 					{
-						ItemStack s = player.getInventory().items.get(i);
+						ItemStack s = player.getInventory().getNonEquipmentItems().get(i);
 						if(!s.isEmpty()&&s.getItem() instanceof IEShieldItem&&((IEShieldItem)s.getItem()).getUpgrades(s).has(UpgradeEffect.MAGNET))
 							PacketDistributor.sendToServer(new MessageMagnetEquip(i));
 					}

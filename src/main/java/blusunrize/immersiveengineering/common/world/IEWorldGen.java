@@ -162,14 +162,14 @@ public class IEWorldGen
 					if(chunks.size() <= 0)
 						break;
 					ChunkPos loc = chunks.get(indexToRemove);
-					if(serverLevel.hasChunk(loc.x, loc.z))
+					if(serverLevel.hasChunk(loc.x(), loc.z()))
 					{
 						long worldSeed = serverLevel.getSeed();
 						RandomSource fmlRandom = RandomSource.create(worldSeed);
 						long xSeed = (fmlRandom.nextLong()>>3);
 						long zSeed = (fmlRandom.nextLong()>>3);
-						fmlRandom.setSeed(xSeed*loc.x+zSeed*loc.z^worldSeed);
-						generateOres(fmlRandom, loc.x, loc.z, serverLevel);
+						fmlRandom.setSeed(xSeed*loc.x()+zSeed*loc.z()^worldSeed);
+						generateOres(fmlRandom, loc.x(), loc.z(), serverLevel);
 						counter++;
 						chunks.remove(indexToRemove);
 					}

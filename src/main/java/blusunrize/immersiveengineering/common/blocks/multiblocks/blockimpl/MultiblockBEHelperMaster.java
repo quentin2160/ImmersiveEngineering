@@ -112,17 +112,9 @@ public class MultiblockBEHelperMaster<State extends IMultiblockState>
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput valueOutput)
+	public void saveAdditional(CompoundTag tag, Provider provider)
 	{
-		CompoundTag tag = new CompoundTag();
-		HolderLookup.Provider provider = ValueIOCompat.registries(level);
-		try
-		{
 		save(tag, (iMultiblockState, nbt) -> iMultiblockState.writeSaveNBT(nbt, provider));
-		} finally
-		{
-			ValueIOCompat.writeAll(valueOutput, tag);
-		}
 	}
 
 	private void save(CompoundTag out, BiConsumer<IMultiblockState, CompoundTag> saveSingle)
@@ -170,10 +162,8 @@ public class MultiblockBEHelperMaster<State extends IMultiblockState>
 	}
 
 	@Override
-	public void handleUpdateTag(ValueInput valueInput)
+	public void handleUpdateTag(CompoundTag tag, Provider provider)
 	{
-		CompoundTag tag = ValueIOCompat.readAll(valueInput);
-		HolderLookup.Provider provider = valueInput.lookup();
 		load(tag, (iMultiblockState, nbt) -> iMultiblockState.readSyncNBT(nbt, provider));
 	}
 

@@ -175,7 +175,7 @@ public class PowerpackItem extends UpgradeableToolItem
 			// induction charging only happens every 4 ticks
 			if(upgrades.has(UpgradeEffect.INDUCTION)&&player.tickCount%4==0)
 			{
-				NonNullList<ItemStack> allItems = player.getInventory().items;
+				NonNullList<ItemStack> allItems = player.getInventory().getNonEquipmentItems();
 				final int selected = player.getInventory().getSelectedSlot();
 				for(int i = 0; i < allItems.size(); i++)
 				{

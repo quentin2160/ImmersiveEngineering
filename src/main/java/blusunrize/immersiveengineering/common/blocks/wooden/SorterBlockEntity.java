@@ -476,7 +476,7 @@ public class SorterBlockEntity extends IEBaseBlockEntity implements IInteraction
 					slotTag.putByte("Slot", (byte)i);
 					if(this.selectedTags[i]!=null)
 						this.selectedTags[i].writeToNbt(slotTag);
-					list.add(stackInSlot.save(provider, slotTag));
+					list.add(NbtCompat.saveOptional(stackInSlot, provider));
 				}
 			}
 		}

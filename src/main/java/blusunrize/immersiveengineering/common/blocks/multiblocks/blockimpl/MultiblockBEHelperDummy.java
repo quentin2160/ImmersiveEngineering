@@ -75,21 +75,13 @@ public class MultiblockBEHelperDummy<State extends IMultiblockState>
 	public void load(CompoundTag tag, Provider provider)
 	{
 		final String key = tag.contains("posInMultiblock")?"posInMultiblock": "posInMB";
-		this.positionInMB = NbtUtils.readBlockPos(tag, key).orElseThrow();
+		this.positionInMB = tag.read(key, BlockPos.CODEC).orElseThrow();
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput valueOutput)
+	public void saveAdditional(CompoundTag tag, Provider provider)
 	{
-		CompoundTag tag = new CompoundTag();
-		HolderLookup.Provider provider = ValueIOCompat.registries(level);
-		try
-		{
 		tag.store("posInMB", BlockPos.CODEC, this.positionInMB);
-		} finally
-		{
-			ValueIOCompat.writeAll(valueOutput, tag);
-		}
 	}
 
 	@Override
@@ -101,10 +93,8 @@ public class MultiblockBEHelperDummy<State extends IMultiblockState>
 	}
 
 	@Override
-	public void handleUpdateTag(ValueInput valueInput)
+	public void handleUpdateTag(CompoundTag tag, Provider provider)
 	{
-		CompoundTag tag = ValueIOCompat.readAll(valueInput);
-		HolderLookup.Provider provider = valueInput.lookup();
 		load(tag, provider);
 	}
 

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
@@ -204,7 +206,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 			return;
 		final BlockPos neighborPos = getBlockPos().relative(gatherFrom);
 		final FluidState neighborFluidState = level.getFluidState(neighborPos);
-		if(!neighborFluidState.isSource()||!neighborFluidState.canConvertToSource(getLevelNonnull(), neighborPos))
+		if(!neighborFluidState.isSource()||!neighborFluidState.canConvertToSource((ServerLevel)getLevelNonnull(), neighborPos))
 			return;
 		final Fluid fluid = neighborFluidState.getType();
 		final FluidStack gatheredFluid = new FluidStack(fluid, FluidType.BUCKET_VOLUME);
@@ -235,7 +237,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 			if(!checked.add(next))
 				continue;
 			final FluidState fluidState = getLevelNonnull().getFluidState(next);
-			if(fluidState.isEmpty()||fluidState.canConvertToSource(getLevelNonnull(), next))
+			if(fluidState.isEmpty()||fluidState.canConvertToSource((ServerLevel)getLevelNonnull(), next))
 				continue;
 			Fluid fluid = fluidState.getType();
 			if(searchFluid!=null&&fluid!=searchFluid)
@@ -254,7 +256,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 				if(neighborFluidState.isEmpty())
 					continue;
 				Fluid neighborFluid = Utils.getRelatedFluid(level, neighborPos);
-				if(!neighborFluidState.canConvertToSource(getLevelNonnull(), neighborPos)&&neighborFluid==searchFluid)
+				if(!neighborFluidState.canConvertToSource((ServerLevel)getLevelNonnull(), neighborPos)&&neighborFluid==searchFluid)
 					openList.add(neighborPos);
 			}
 		}
@@ -339,7 +341,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 	private IFluidHandler getEntityFluidHandler(Direction direction)
 	{
 		return level.getEntities(null, new AABB(getBlockPos().relative(direction))).stream()
-				.map(entity -> CapabilityUtils.getFluidHandler(entity))
+				.map(entity -> CapabilityUtils.getFluidHandler(entity, null))
 				.filter(Objects::nonNull)
 				.findFirst()
 				.orElse(null);

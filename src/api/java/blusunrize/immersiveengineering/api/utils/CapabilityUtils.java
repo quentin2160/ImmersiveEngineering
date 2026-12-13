@@ -28,6 +28,7 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import javax.annotation.Nullable;
 import java.util.List;
@@ -71,6 +72,12 @@ public class CapabilityUtils
 	public static @Nullable IFluidHandler getFluidHandler(Level level, BlockPos pos, @Nullable Direction side)
 	{
 		return FluidUtil.getFluidHandler(level, pos, side).orElse(null);
+	}
+
+	public static @Nullable IFluidHandler getFluidHandler(Entity entity, @Nullable Direction side)
+	{
+		ResourceHandler<FluidResource> handler = entity.getCapability(Capabilities.Fluid.ENTITY, side);
+		return handler!=null?IFluidHandler.of(handler): null;
 	}
 
 	public static @Nullable IFluidHandlerItem getFluidHandler(ItemStack stack)

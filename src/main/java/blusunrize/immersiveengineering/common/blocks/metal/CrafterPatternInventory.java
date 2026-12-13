@@ -51,7 +51,7 @@ public class CrafterPatternInventory
 			{
 				CompoundTag itemTag = new CompoundTag();
 				itemTag.putByte("Slot", (byte)i);
-				list.add(this.inv.get(i).save(provider, itemTag));
+				list.add(NbtCompat.saveOptional(this.inv.get(i), provider));
 			}
 		return list;
 	}

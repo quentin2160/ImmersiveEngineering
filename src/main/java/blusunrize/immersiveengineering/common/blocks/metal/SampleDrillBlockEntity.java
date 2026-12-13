@@ -178,7 +178,7 @@ public class SampleDrillBlockEntity extends IEBaseBlockEntity implements IEServe
 		nbt.putInt("process", process);
 		nbt.putBoolean("isRunning", isRunning);
 		if(!sample.isEmpty())
-			nbt.put("sample", sample.save(provider, new CompoundTag()));
+			nbt.put("sample", NbtCompat.saveOptional(sample, provider));
 	}
 
 	@Override

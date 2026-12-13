@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.crafting.RecipeIds;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
@@ -135,7 +136,7 @@ public class MetalPressLogic
 			ItemStack displayStack = recipe.value().getDisplayStack(stack);
 			MultiblockProcessInWorld<MetalPressRecipe> process;
 			if(recipe.value() instanceof RecipeDelegate delegate)
-				process = new SpecialMetalPressProcess(recipe.id(), delegate, displayStack);
+				process = new SpecialMetalPressProcess(recipe.id().identifier(), delegate, displayStack);
 			else
 				process = new MultiblockProcessInWorld<>(recipe, displayStack);
 
@@ -289,7 +290,7 @@ public class MetalPressLogic
 		private void writeCommonNBT(Provider provider, CompoundTag nbt)
 		{
 			if(!mold.isEmpty())
-				nbt.put("mold", mold.save(provider, new CompoundTag()));
+				nbt.put("mold", NbtCompat.saveOptional(mold, provider));
 			// TODO write a bit less than this?
 			nbt.put("processor", processor.toNBT(provider));
 		}
@@ -337,7 +338,7 @@ public class MetalPressLogic
 				);
 				if(baseRecipe!=null)
 					return MetalPressPackingRecipes.getRecipeDelegate(
-							new RecipeHolder<>(baseRecipeLocation, baseRecipe), name, level.registryAccess()
+							RecipeIds.holder(baseRecipeLocation, baseRecipe), name, level.registryAccess()
 					).value();
 				else
 					return null;
@@ -347,8 +348,8 @@ public class MetalPressLogic
 
 		public SpecialMetalPressProcess(Identifier id, RecipeDelegate recipe, ItemStack inputItem)
 		{
-			super(new RecipeHolder<>(id, recipe), inputItem);
-			this.baseRecipeLocation = recipe.baseRecipe.id();
+			super(RecipeIds.holder(id, recipe), inputItem);
+			this.baseRecipeLocation = recipe.baseRecipe.id().identifier();
 		}
 
 		@Override
