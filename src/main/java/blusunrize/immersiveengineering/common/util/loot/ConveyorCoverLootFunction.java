@@ -43,7 +43,7 @@ public class ConveyorCoverLootFunction extends LootItemConditionalFunction
 	protected ItemStack run(@Nonnull ItemStack stack, @Nonnull LootContext context)
 	{
 		Block asBlock = Block.byItem(stack.getItem());
-		if(ConveyorHandler.isConveyorBlock(asBlock)&&context.hasParam(LootContextParams.BLOCK_ENTITY))
+		if(ConveyorHandler.isConveyorBlock(asBlock)&&context.hasParameter(LootContextParams.BLOCK_ENTITY))
 		{
 			BlockEntity te = context.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 			if(te instanceof IConveyorBlockEntity<?> conveyorBE)
@@ -57,9 +57,9 @@ public class ConveyorCoverLootFunction extends LootItemConditionalFunction
 	}
 
 	@Override
-	public MapCodec<? extends LootItemFunction> codec()
+	public MapCodec<? extends LootItemConditionalFunction> codec()
 	{
-		return IELootFunctions.CONVEYOR_COVER.value();
+		return CODEC;
 	}
 
 	public static LootItemFunction.Builder builder()

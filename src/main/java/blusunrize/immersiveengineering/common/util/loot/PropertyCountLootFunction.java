@@ -60,9 +60,9 @@ public class PropertyCountLootFunction extends LootItemConditionalFunction
 	}
 
 	@Override
-	public MapCodec<? extends LootItemFunction> codec()
+	public MapCodec<? extends LootItemConditionalFunction> codec()
 	{
-		return IELootFunctions.PROPERTY_COUNT.value();
+		return CODEC;
 	}
 
 	public static class Builder extends LootItemConditionalFunction.Builder<PropertyCountLootFunction.Builder>

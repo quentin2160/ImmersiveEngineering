@@ -39,7 +39,7 @@ public class BEDropLootEntry extends LootPoolSingletonContainer
 	@Override
 	protected void createItemStack(@Nonnull Consumer<ItemStack> output, LootContext context)
 	{
-		if(context.hasParam(LootContextParams.BLOCK_ENTITY))
+		if(context.hasParameter(LootContextParams.BLOCK_ENTITY))
 		{
 			BlockEntity te = context.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 			if(te instanceof IBlockEntityDrop dropBE)
@@ -54,8 +54,8 @@ public class BEDropLootEntry extends LootPoolSingletonContainer
 
 	@Nonnull
 	@Override
-	public MapCodec<? extends LootPoolEntryContainer> codec()
+	public MapCodec<? extends LootPoolSingletonContainer> codec()
 	{
-		return IELootFunctions.TILE_DROP.value();
+		return CODEC;
 	}
 }

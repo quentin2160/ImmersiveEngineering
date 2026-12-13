@@ -79,8 +79,8 @@ public class MultiblockDropsLootContainer extends LootPoolSingletonContainer
 	}
 
 	@Override
-	public MapCodec<? extends LootPoolEntryContainer> codec()
+	public MapCodec<? extends LootPoolSingletonContainer> codec()
 	{
-		return IELootFunctions.MULTIBLOCK_DROPS.value();
+		return CODEC;
 	}
 }

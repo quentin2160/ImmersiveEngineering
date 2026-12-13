@@ -26,7 +26,6 @@ import java.util.function.Predicate;
 public class RockcutterItem extends SawbladeItem
 {
 	private static final Set<ItemAbility> TOOL_ACTIONS = ImmutableSet.of(
-			ItemAbilities.PICKAXE_DIG
 	);
 	public static final Identifier TEXTURE = ImmersiveEngineering.rl("item/rockcutter_blade");
 

@@ -26,8 +26,7 @@ import java.util.function.Predicate;
 
 public class SawbladeItem extends IEBaseItem
 {
-	private static final Set<ItemAbility> TOOL_ACTIONS = ImmutableSet.of(
-			ItemAbilities.AXE_DIG, ItemAbilities.SWORD_DIG, ItemAbilities.SHEARS_CARVE
+	private static final Set<ItemAbility> TOOL_ACTIONS = ImmutableSet.of(, ItemAbilities.SHEARS_CARVE
 	);
 	private final float sawbladeSpeed;
 	private final float sawbladeDamage;

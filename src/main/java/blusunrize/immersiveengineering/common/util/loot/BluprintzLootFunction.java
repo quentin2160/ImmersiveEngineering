@@ -47,9 +47,9 @@ public class BluprintzLootFunction extends LootItemConditionalFunction
 
 	@Nonnull
 	@Override
-	public MapCodec<? extends LootItemFunction> codec()
+	public MapCodec<? extends LootItemConditionalFunction> codec()
 	{
-		return IELootFunctions.BLUPRINTZ.value();
+		return CODEC;
 	}
 
 	public static Builder<?> builder()

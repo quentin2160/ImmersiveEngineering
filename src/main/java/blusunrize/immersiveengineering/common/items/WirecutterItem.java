@@ -159,7 +159,7 @@ public class WirecutterItem extends IEBaseItem
 		}
 		else if(player!=null)
 		{
-			return use(world, player, context.getHand()).getResult();
+			return use(world, player, context.getHand());
 		}
 		return InteractionResult.SUCCESS;
 	}

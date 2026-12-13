@@ -75,11 +75,7 @@ public class DirectionalMiningExplosion extends ServerExplosion
 		return toBlow;
 	}
 
-	@Nullable
-	private Entity getDirectSourceEntity()
-	{
-		return igniter;
-	}
+
 
 	/**
 	 * This method is the entry method for starting the explosion, and does most of the pre-explosion calculation to assess explosion dynamics.
@@ -183,7 +179,7 @@ public class DirectionalMiningExplosion extends ServerExplosion
 						scheduleBlockExplosion(center.offset(x, y, z), MAX_SHOCKWAVE_RESISTANCE, 0f);
 				}
 		// handle entity damage from shockwave
-		List<Entity> damage = new ArrayList<>(world.getEntities(this.getDirectSourceEntity(),
+		List<Entity> damage = new ArrayList<>(world.getEntities(this.igniter,
 				new AABB(center.getX()-shock, center.getY()-shock, center.getZ()-shock,
 						center.getX()+shock, center.getY()+shock, center.getZ()+shock)));
 		damageEntities(damage, shockwave/SIZE);
@@ -242,7 +238,7 @@ public class DirectionalMiningExplosion extends ServerExplosion
 	 */
 	private void damageEntities(List<Entity> list, float intensity)
 	{
-		net.neoforged.neoforge.event.EventHooks.onExplosionDetonate(this.world, this, list, SIZE*2);
+		net.neoforged.neoforge.event.EventHooks.onExplosionDetonate(this.world, this, list, this.toBlow);
 		for(Entity entity : list)
 			if(!entity.ignoreExplosion(this)&&!(entity instanceof ItemEntity))
 			{

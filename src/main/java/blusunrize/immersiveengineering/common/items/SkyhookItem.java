@@ -134,7 +134,7 @@ public class SkyhookItem extends UpgradeableToolItem implements IElectricEquipme
 		if(attacker instanceof LivingEntity livingentity)
 			if(canSmash(livingentity))
 			{
-				float fallDistance = livingentity.fallDistance;
+				float fallDistance = (float)livingentity.fallDistance;
 				float damageBonus;
 				if(fallDistance <= 3)
 					damageBonus = 4f*fallDistance;

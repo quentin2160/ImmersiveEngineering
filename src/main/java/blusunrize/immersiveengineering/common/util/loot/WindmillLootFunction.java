@@ -40,7 +40,7 @@ public class WindmillLootFunction extends LootItemConditionalFunction
 	@Override
 	protected ItemStack run(@Nonnull ItemStack stack, @Nonnull LootContext context)
 	{
-		if(stack.getItem()==WoodenDevices.WINDMILL.asItem()&&context.hasParam(LootContextParams.BLOCK_ENTITY))
+		if(stack.getItem()==WoodenDevices.WINDMILL.asItem()&&context.hasParameter(LootContextParams.BLOCK_ENTITY))
 		{
 			BlockEntity bEntity = context.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 			if(bEntity instanceof WindmillBlockEntity windmill&&windmill.sails > 0)
@@ -50,9 +50,9 @@ public class WindmillLootFunction extends LootItemConditionalFunction
 	}
 
 	@Override
-	public MapCodec<? extends LootItemFunction> codec()
+	public MapCodec<? extends LootItemConditionalFunction> codec()
 	{
-		return IELootFunctions.WINDMILL.value();
+		return CODEC;
 	}
 
 	public static LootItemFunction.Builder builder()

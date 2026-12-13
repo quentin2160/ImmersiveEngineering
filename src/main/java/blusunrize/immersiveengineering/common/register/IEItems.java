@@ -241,7 +241,7 @@ public final class IEItems
 
 		private static void init()
 		{
-			for(Identifier bulletType : BulletHandler.keySet())
+			for(Identifier bulletType : BulletHandler.getAllKeys())
 			{
 				IBullet<?> bullet = BulletHandler.getBullet(bulletType);
 				if(bullet.isProperCartridge())

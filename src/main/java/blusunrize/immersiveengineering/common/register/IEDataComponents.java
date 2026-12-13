@@ -137,7 +137,7 @@ public class IEDataComponents
 	public static void init(IEventBus bus)
 	{
 		REGISTER.register(bus);
-		for(Identifier name : BulletHandler.keySet())
+		for(Identifier name : BulletHandler.getAllKeys())
 		{
 			var bullet = BulletHandler.getBullet(name);
 			var codecs = bullet.getCodec();

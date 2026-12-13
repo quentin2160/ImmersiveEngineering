@@ -44,9 +44,9 @@ public class RevolverperkLootFunction extends LootItemConditionalFunction
 
 	@Nonnull
 	@Override
-	public MapCodec<? extends LootItemFunction> codec()
+	public MapCodec<? extends LootItemConditionalFunction> codec()
 	{
-		return IELootFunctions.REVOLVERPERK.value();
+		return CODEC;
 	}
 
 	public static Builder<?> builder()

@@ -36,15 +36,15 @@ public class AddDropModifier extends LootModifier
 			"add_drop", () -> RecordCodecBuilder.mapCodec(
 					inst -> codecStart(inst)
 							.and(ItemStack.CODEC.fieldOf("item").forGetter(m -> m.item.get()))
-							.apply(inst, (lootItemConditions, itemStack) -> new AddDropModifier(lootItemConditions, itemStack::copy))
+							.apply(inst, (lootItemConditions, priority, itemStack) -> new AddDropModifier(lootItemConditions, priority, itemStack::copy))
 			)
 	);
 
 	private final Supplier<ItemStack> item;
 
-	protected AddDropModifier(LootItemCondition[] conditionsIn, Supplier<ItemStack> item)
+	protected AddDropModifier(LootItemCondition[] conditionsIn, int priority, Supplier<ItemStack> item)
 	{
-		super(conditionsIn);
+		super(conditionsIn, priority);
 		this.item = item;
 	}
 
