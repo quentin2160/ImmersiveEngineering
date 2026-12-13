@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common;
 
+import net.minecraft.world.entity.EntitySpawnReason;
+import blusunrize.immersiveengineering.common.items.DrillheadItem;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
@@ -230,8 +232,8 @@ public class EventHandler
 	{
 		if(!event.isCanceled())
 		{
-			boolean isBoss = event.getEntity().getType().is(EntityTypes.BOSSES);
-			if(!isBoss||event.getEntity().getType().is(IETags.shaderbagBlacklist))
+			boolean isBoss = event.getEntity().getType().builtInRegistryHolder().is(EntityTypes.BOSSES);
+			if(!isBoss||event.getEntity().getType().builtInRegistryHolder().is(IETags.shaderbagBlacklist))
 				return;
 			ItemStack bag = new ItemStack(Misc.SHADER_BAG.get(Rarity.EPIC));
 			event.getDrops().add(new ItemEntity(event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), bag));
@@ -283,7 +285,7 @@ public class EventHandler
 			event.setNewDamage(event.getNewDamage()*mod);
 		}
 
-		boolean isBoss = event.getEntity().getType().is(EntityTypes.BOSSES);
+		boolean isBoss = event.getEntity().getType().builtInRegistryHolder().is(EntityTypes.BOSSES);
 		if(isBoss&&event.getNewDamage() >= event.getEntity().getHealth()&&event.getSource().getEntity() instanceof Player&&((Player)event.getSource().getEntity()).getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof DrillItem)
 			Utils.unlockIEAdvancement((Player)event.getSource().getEntity(), "tools/secret_drillbreak");
 	}
@@ -344,7 +346,7 @@ public class EventHandler
 	{
 		if(!event.getLeft().isEmpty()&&event.getLeft().getItem() instanceof IDrillHead&&((IDrillHead)event.getLeft().getItem()).getHeadDamage(event.getLeft()) > 0)
 		{
-			if(!event.getRight().isEmpty()&&event.getLeft().getItem().isValidRepairItem(event.getLeft(), event.getRight()))
+			if(!event.getRight().isEmpty()&&event.getLeft().getItem() instanceof DrillheadItem drillhead&&drillhead.isValidRepairItem(event.getLeft(), event.getRight()))
 			{
 				event.setOutput(event.getLeft().copy());
 				int repair = Math.min(
@@ -354,7 +356,7 @@ public class EventHandler
 				for(; repair > 0&&cost < event.getRight().getCount(); ++cost)
 				{
 					((IDrillHead)event.getOutput().getItem()).damageHead(event.getOutput(), -repair);
-					event.setCost(Math.max(1, repair/200));
+					event.setXpCost(Math.max(1, repair/200));
 					repair = Math.min(
 							((IDrillHead)event.getOutput().getItem()).getHeadDamage(event.getOutput()),
 							((IDrillHead)event.getOutput().getItem()).getMaximumHeadDamage(event.getOutput())/4);
@@ -365,15 +367,15 @@ public class EventHandler
 				{
 					if(event.getLeft().has(DataComponents.CUSTOM_NAME))
 					{
-						event.setCost(event.getCost()+5);
+						event.setXpCost(event.getXpCost()+5);
 						event.getOutput().remove(DataComponents.CUSTOM_NAME);
 					}
 				}
 				else if(!event.getName().equals(event.getLeft().getHoverName().getString()))
 				{
-					event.setCost(event.getCost()+5);
+					event.setXpCost(event.getXpCost()+5);
 					if(event.getLeft().has(DataComponents.CUSTOM_NAME))
-						event.setCost(event.getCost()+2);
+						event.setXpCost(event.getXpCost()+2);
 					event.getOutput().set(DataComponents.CUSTOM_NAME, Component.literal(event.getName()));
 				}
 			}
@@ -516,22 +518,22 @@ public class EventHandler
 						int wave = raider.getWave();
 						BlockPos pos = raider.blockPosition();
 						// configure new Illager
-						Raider replacement = upgrade.replacement.create(level);
+						Raider replacement = upgrade.replacement.create(level, EntitySpawnReason.EVENT);
 						if(raider.isPatrolLeader()&&replacement.canBeLeader())
 						{
 							replacement.setPatrolLeader(true);
 							raid.setLeader(wave, replacement);
 						}
-						raid.joinRaid(wave, replacement, pos, false);
+						raid.joinRaid(level, wave, replacement, pos, false);
 						// prevent original spawn
-						raid.removeFromRaid(raider, true);
+						raid.removeFromRaid(level, raider, true);
 						event.setCanceled(true);
 					}
 		}
 	}
 
 	private static final Function<Raid, Predicate<ServerPlayer>> canTriggerEngineerRaid = raid -> serverPlayer -> {
-		ServerLevel level = serverPlayer.serverLevel();
+		ServerLevel level = serverPlayer.level();
 		ServerAdvancementManager manager = level.getServer().getAdvancements();
 		AdvancementHolder advancement = manager.get(IEApi.ieLoc("main/kill_illager"));
 		return level.getRaidAt(serverPlayer.blockPosition())==raid&&advancement!=null&&serverPlayer.getAdvancements().getOrStartProgress(advancement).isDone();

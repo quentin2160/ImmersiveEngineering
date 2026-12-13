@@ -96,7 +96,7 @@ public class SirenBlockEntity extends ImmersiveConnectableBlockEntity
 					// hear the bell
 					entity.getBrain().setMemory(MemoryModuleType.HEARD_BELL_TIME, getLevelNonnull().getGameTime());
 					// make raiders glow
-					if(entity.getType().is(EntityTypeTags.RAIDERS))
+					if(entity.getType().builtInRegistryHolder().is(EntityTypeTags.RAIDERS))
 						entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80));
 				});
 			}
