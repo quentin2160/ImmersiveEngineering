@@ -9,7 +9,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 | build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
 | `manual` | **compiles** |
 | `api` | **compiles** |
-| `main` | in progress (~2,200 errors in javac's first phase; more will appear in later phases) |
+| `main` | in progress (~1,500 errors in javac's first phase; more will appear in later phases) |
 | `datagen`, `test` | not started |
 | optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
 
@@ -29,6 +29,15 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 - **Multiblocks**: `Block#onRemove` is gone, and disassembly moved to `preRemoveSideEffects` on the master and dummy BEs. `neighborChanged` no longer receives the neighbor position (`fromPos` = own pos, marked TODO).
 - **Wire network**: no longer extends `SavedData` (level attachment only). The pre-1.20.4 migration and the `DataStorageAccess` mixin are removed.
 - `ItemCallback.USE_IEOBJ_RENDER`/BEWLR removed: dynamic IEOBJ items need a special item model.
+
+## Added in the second session
+
+- `api/utils/transfer/LegacyCapabilities`: keys pairing a transfer capability with IE's legacy handler type. They are accepted by `BECapabilityRegistrar`, `ItemCapabilityRegistrar`, the multiblock `CapabilityRegistrar`, `IEBlockCapabilityCaches` and `ICommonMultiblockContext#getCapabilityAt`. Item capabilities go through `ItemAccessAdapters`, which run the legacy handler on a copy of the stack and commit through `ItemAccess#exchange` (transactional).
+- All IE BERs go through `IEBlockEntityRenderer`, which implements `LegacyBlockEntityRenderer`.
+- `CodecRecipeSerializer` (main) replaces `implements RecipeSerializer` in IE's serializer classes. Registration goes through `RecipeSerializers.registerCodec`.
+- `ValueIOCompat.save/saveInto/load/loadAndReturn/loadAllItems/saveAllItems` bridge `ValueIOSerializable` (FluidTank, ItemStackHandler, EnergyStorage, `SlotwiseItemHandler`) and `ContainerHelper`.
+- `TooltipCompat.forward`: `appendHoverText` now uses the new `(…, TooltipDisplay, Consumer<Component>, …)` signature.
+- Item hooks that became components (`isEnchantable`, `getEnchantmentValue`, `isValidRepairItem`…) are kept but marked TODO: they must move into `Item.Properties`.
 
 ## Remaining work in `main` (by size)
 
