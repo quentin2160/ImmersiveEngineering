@@ -11,8 +11,6 @@ package blusunrize.immersiveengineering.client.gui.elements;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import com.google.common.base.Preconditions;
-import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
-import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;

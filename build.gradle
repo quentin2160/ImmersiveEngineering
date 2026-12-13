@@ -46,6 +46,14 @@ sourceSets {
         runtimeClasspath += manual.output
     }
     main {
+        java {
+            // 26.1 port: optional compat is excluded until the respective mods/APIs exist for 26.1
+            exclude 'blusunrize/immersiveengineering/common/util/compat/jei/**'
+            exclude 'blusunrize/immersiveengineering/common/util/compat/jade/**'
+            exclude 'blusunrize/immersiveengineering/common/util/compat/top/**'
+            exclude 'blusunrize/immersiveengineering/common/util/compat/computers/cctweaked/**'
+            exclude 'blusunrize/immersiveengineering/common/util/compat/OneProbeCompatModule.java'
+        }
         resources {
             srcDir "$rootDir/src/generated/resources"
             srcDir generateModMetadata

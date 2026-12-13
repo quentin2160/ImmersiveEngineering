@@ -23,7 +23,6 @@ import net.neoforged.neoforge.fluids.IFluidTank;
 import org.jetbrains.annotations.Nullable;
 import snownee.jade.api.Accessor;
 import snownee.jade.api.fluid.JadeFluidObject;
-import snownee.jade.api.view.*;
 
 import java.util.Arrays;
 import java.util.List;

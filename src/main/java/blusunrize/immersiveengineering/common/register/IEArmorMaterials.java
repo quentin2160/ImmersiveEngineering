@@ -27,7 +27,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.List;
 import java.util.Map;
 
-import static net.minecraft.world.item.ArmorItem.Type.*;
 
 public class IEArmorMaterials
 {

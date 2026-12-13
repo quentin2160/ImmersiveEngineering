@@ -41,6 +41,8 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nonnull;
 
+import net.minecraft.server.level.ServerLevel;
+
 public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 {
 	public static final float TUBE_LENGTH = 1.5F;
@@ -147,9 +149,9 @@ public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 	}
 
 	@Override
-	public boolean hurt(DamageSource source, float amount)
+	public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount)
 	{
-		if(isAlive()&&!level().isClientSide())
+		if(isAlive())
 		{
 			ItemStack tube = new ItemStack(Misc.FLUORESCENT_TUBE);
 			FluorescentTubeItem.setRGB(tube, rgb);
@@ -157,7 +159,7 @@ public class FluorescentTubeEntity extends Entity implements ITeslaEntity
 			level().addFreshEntity(ent);
 			discard();
 		}
-		return ApiUtils.hurt(super, source, amount);
+		return super.hurtServer(serverLevel, source, amount);
 	}
 
 	@Override

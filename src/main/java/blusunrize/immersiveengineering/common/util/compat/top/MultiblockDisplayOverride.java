@@ -10,7 +10,6 @@ package blusunrize.immersiveengineering.common.util.compat.top;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockBE;
 import mcjty.theoneprobe.Tools;
-import mcjty.theoneprobe.api.*;
 import mcjty.theoneprobe.config.Config;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
