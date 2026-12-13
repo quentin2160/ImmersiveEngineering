@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.energy.GeneratorFuel;
@@ -231,7 +232,7 @@ public class DieselGeneratorLogic
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("tank0", tank.writeToNBT(provider, new CompoundTag()));
+			nbt.put("tank0", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 			nbt.putBoolean("active", active);
 			nbt.putInt("consumeTick", consumeTick);
 		}
@@ -239,7 +240,7 @@ public class DieselGeneratorLogic
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank0"));
+			ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank0"));
 			active = nbt.getBooleanOr("active", false);
 			consumeTick = nbt.getIntOr("consumeTick", 0);
 		}

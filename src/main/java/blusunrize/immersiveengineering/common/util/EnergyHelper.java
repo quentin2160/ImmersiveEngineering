@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.HolderLookup.Provider;
@@ -44,12 +45,12 @@ public class EnergyHelper
 			subtag = mainTag.get(ENERGY_KEY);
 		else
 			subtag = IntTag.valueOf(0);
-		storage.deserializeNBT(provider, subtag);
+		ValueIOCompat.load(storage, provider, subtag);
 	}
 
 	public static void serializeTo(EnergyStorage storage, CompoundTag mainTag, Provider provider)
 	{
-		mainTag.put(ENERGY_KEY, storage.serializeNBT(provider));
+		mainTag.put(ENERGY_KEY, ValueIOCompat.save(storage, provider));
 	}
 
 	public static int forceExtractFlux(ItemStack stack, int energy, boolean simulate)

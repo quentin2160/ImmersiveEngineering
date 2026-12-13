@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -259,14 +260,14 @@ public class MetalPressLogic
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			writeCommonNBT(provider, nbt);
-			energy.deserializeNBT(provider, nbt.get("energy"));
+			ValueIOCompat.load(energy, provider, nbt.get("energy"));
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			readCommonNBT(provider, nbt);
-			nbt.put("energy", energy.serializeNBT(provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
 		}
 
 		@Override

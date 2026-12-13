@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.ComparatorManager;
@@ -392,15 +393,15 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 		{
 			ListTag tanks = new ListTag();
 			for(FluidTank tank : this.tanks)
-				tanks.add(tank.writeToNBT(provider, new CompoundTag()));
+				tanks.add(ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 			ListTag patterns = new ListTag();
 			for(CrafterPatternInventory pattern : this.patterns)
 				patterns.add(pattern.writeToNBT(provider));
 			nbt.put("tanks", tanks);
 			nbt.put("patterns", patterns);
 			nbt.putBoolean("recursiveIngredients", recursiveIngredients);
-			nbt.put("inventory", inventory.serializeNBT(provider));
-			nbt.put("energy", energy.serializeNBT(provider));
+			nbt.put("inventory", ValueIOCompat.save(inventory, provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
 		}
 
 		@Override
@@ -413,8 +414,8 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 			for(int i = 0; i < NUM_PATTERNS; ++i)
 				this.patterns[i].readFromNBT(patterns.getList(i), provider);
 			recursiveIngredients = nbt.getBooleanOr("recursiveIngredients", false);
-			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
-			energy.deserializeNBT(provider, nbt.get("energy"));
+			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
+			ValueIOCompat.load(energy, provider, nbt.get("energy"));
 		}
 
 		@Override

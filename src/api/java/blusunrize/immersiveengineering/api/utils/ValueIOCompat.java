@@ -18,6 +18,15 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.Tag;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
+
 import javax.annotation.Nullable;
 
 /**
@@ -51,5 +60,50 @@ public final class ValueIOCompat
 		if(server!=null)
 			return server.registryAccess();
 		return RegistryAccess.EMPTY;
+	}
+
+	// Bridges for objects that moved to ValueIOSerializable (FluidTank, ItemStackHandler, EnergyStorage, ...)
+
+	public static CompoundTag save(ValueIOSerializable object, HolderLookup.Provider provider)
+	{
+		TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
+		object.serialize(output);
+		return output.buildResult();
+	}
+
+	public static CompoundTag saveInto(ValueIOSerializable object, HolderLookup.Provider provider, CompoundTag target)
+	{
+		target.merge(save(object, provider));
+		return target;
+	}
+
+	public static void load(ValueIOSerializable object, HolderLookup.Provider provider, Tag tag)
+	{
+		CompoundTag compound = tag instanceof CompoundTag c?c: new CompoundTag();
+		object.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, provider, compound));
+	}
+
+	public static <T extends ValueIOSerializable> T loadAndReturn(T object, HolderLookup.Provider provider, Tag tag)
+	{
+		load(object, provider, tag);
+		return object;
+	}
+
+	public static void loadAllItems(CompoundTag tag, NonNullList<ItemStack> items, HolderLookup.Provider provider)
+	{
+		ValueIOCompat.loadAllItems(TagValueInput.create(ProblemReporter.DISCARDING, provider, tag), items);
+	}
+
+	public static CompoundTag saveAllItems(CompoundTag tag, NonNullList<ItemStack> items, HolderLookup.Provider provider)
+	{
+		return saveAllItems(tag, items, true, provider);
+	}
+
+	public static CompoundTag saveAllItems(CompoundTag tag, NonNullList<ItemStack> items, boolean alsoWhenEmpty, HolderLookup.Provider provider)
+	{
+		TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
+		ValueIOCompat.saveAllItems(output, items, alsoWhenEmpty);
+		tag.merge(output.buildResult());
+		return tag;
 	}
 }

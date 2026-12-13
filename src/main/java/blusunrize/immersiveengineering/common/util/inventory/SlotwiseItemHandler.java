@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util.inventory;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.common.util.Utils;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
@@ -117,12 +118,12 @@ public class SlotwiseItemHandler implements IItemHandlerModifiable, Iterable<Ite
 
 	public Tag serializeNBT(Provider provider)
 	{
-		return rawHandler.serializeNBT(provider);
+		return ValueIOCompat.save(rawHandler, provider);
 	}
 
 	public void deserializeNBT(Provider provider, CompoundTag nbt)
 	{
-		rawHandler.deserializeNBT(provider, nbt);
+		ValueIOCompat.load(rawHandler, provider, nbt);
 	}
 
 	public ItemStackHandler getRawHandler()

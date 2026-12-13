@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.process;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockLevel;
@@ -58,7 +59,7 @@ public class MultiblockProcessInWorld<R extends MultiblockRecipe>
 	{
 		super(getRecipe, data);
 		this.inputItems = NonNullList.withSize(data.getIntOr("numInputs", 0), ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(data, this.inputItems, provider);
+		ValueIOCompat.loadAllItems(data, this.inputItems, provider);
 		this.transformationPoint = data.getFloatOr("process_transformationPoint", 0);
 	}
 
@@ -82,7 +83,7 @@ public class MultiblockProcessInWorld<R extends MultiblockRecipe>
 	@Override
 	public void writeExtraDataToNBT(CompoundTag nbt, Provider provider)
 	{
-		ContainerHelper.saveAllItems(nbt, inputItems, provider);
+		ValueIOCompat.saveAllItems(nbt, inputItems, provider);
 		nbt.putInt("numInputs", inputItems.size());
 		nbt.putFloat("process_transformationPoint", transformationPoint);
 	}

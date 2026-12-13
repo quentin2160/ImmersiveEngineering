@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.mixer;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
@@ -301,7 +302,7 @@ public class MixerLogic
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			nbt.put("tank", tank.writeToNBT(new CompoundTag(), provider));
-			nbt.put("inventory", inventory.serializeNBT(provider));
+			nbt.put("inventory", ValueIOCompat.save(inventory, provider));
 			nbt.putBoolean("outputAll", outputAll);
 			nbt.put("processor", processor.toNBT(provider));
 		}
@@ -310,7 +311,7 @@ public class MixerLogic
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			tank.readFromNBT(nbt.getCompoundOrEmpty("tank"), provider);
-			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
 			outputAll = nbt.getBooleanOr("outputAll", false);
 			processor.fromNBT(nbt.get("processor"), (getRecipe, data, p) -> new MixingProcess(getRecipe, data, tank), provider);
 		}

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.crafting.RefineryRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
@@ -245,23 +246,23 @@ public class RefineryLogic
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("energy", energy.serializeNBT(provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
 			nbt.put("tanks", tanks.toNBT(provider));
 			nbt.put("processor", processor.toNBT(provider));
-			nbt.put("inventory", inventory.serializeNBT(provider));
+			nbt.put("inventory", ValueIOCompat.save(inventory, provider));
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			energy.deserializeNBT(provider, nbt.get("energy"));
+			ValueIOCompat.load(energy, provider, nbt.get("energy"));
 			tanks.readNBT(provider, nbt.getCompoundOrEmpty("tanks"));
 			processor.fromNBT(
 					nbt.get("processor"),
 					(getRecipe, data, p) -> new MultiblockProcessInMachine<>(getRecipe, data),
 					provider
 			);
-			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
 		}
 
 		@Override
@@ -307,17 +308,17 @@ public class RefineryLogic
 		public Tag toNBT(Provider provider)
 		{
 			CompoundTag tag = new CompoundTag();
-			tag.put("leftIn", leftInput.writeToNBT(provider, new CompoundTag()));
-			tag.put("rightIn", rightInput.writeToNBT(provider, new CompoundTag()));
-			tag.put("out", output.writeToNBT(provider, new CompoundTag()));
+			tag.put("leftIn", ValueIOCompat.saveInto(leftInput, provider, new CompoundTag()));
+			tag.put("rightIn", ValueIOCompat.saveInto(rightInput, provider, new CompoundTag()));
+			tag.put("out", ValueIOCompat.saveInto(output, provider, new CompoundTag()));
 			return tag;
 		}
 
 		public void readNBT(Provider provider, CompoundTag tag)
 		{
-			leftInput.readFromNBT(provider, tag.getCompoundOrEmpty("leftIn"));
-			rightInput.readFromNBT(provider, tag.getCompoundOrEmpty("rightIn"));
-			output.readFromNBT(provider, tag.getCompoundOrEmpty("out"));
+			ValueIOCompat.loadAndReturn(leftInput, provider, tag.getCompoundOrEmpty("leftIn"));
+			ValueIOCompat.loadAndReturn(rightInput, provider, tag.getCompoundOrEmpty("rightIn"));
+			ValueIOCompat.loadAndReturn(output, provider, tag.getCompoundOrEmpty("out"));
 		}
 	}
 }

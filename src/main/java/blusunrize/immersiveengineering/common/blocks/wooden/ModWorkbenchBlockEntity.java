@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.client.IModelOffsetProvider;
 import blusunrize.immersiveengineering.api.tool.IConfigurableTool;
@@ -58,13 +59,13 @@ public class ModWorkbenchBlockEntity extends IEBaseBlockEntity implements IIEInv
 	@Override
 	public void readCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		ContainerHelper.loadAllItems(nbt, inventory, provider);
+		ValueIOCompat.loadAllItems(nbt, inventory, provider);
 	}
 
 	@Override
 	public void writeCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
-		ContainerHelper.saveAllItems(nbt, inventory, provider);
+		ValueIOCompat.saveAllItems(nbt, inventory, provider);
 	}
 
 	public AABB renderAABB;

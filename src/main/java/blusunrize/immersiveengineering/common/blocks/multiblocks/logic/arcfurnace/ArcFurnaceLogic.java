@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.arcfurnace;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
@@ -405,16 +406,16 @@ public class ArcFurnaceLogic
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("energy", energy.serializeNBT(provider));
-			nbt.put("inventory", inventory.serializeNBT(provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
+			nbt.put("inventory", ValueIOCompat.save(inventory, provider));
 			nbt.put("processor", processor.toNBT(provider));
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			energy.deserializeNBT(provider, nbt.get("energy"));
-			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			ValueIOCompat.load(energy, provider, nbt.get("energy"));
+			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
 			processor.fromNBT(nbt.get("processor"), (getRecipe, data, p) -> new ArcFurnaceProcess(getRecipe, data), provider);
 		}
 

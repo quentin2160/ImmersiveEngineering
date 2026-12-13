@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IClientTickableComponent;
@@ -224,7 +225,7 @@ public class RadioTowerLogic
 		{
 			nbt.putInt("frequency", frequency);
 			nbt.putIntArray("savedFrequencies", savedFrequencies);
-			nbt.put("energy", energy.serializeNBT(provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
 		}
 
 		@Override
@@ -232,7 +233,7 @@ public class RadioTowerLogic
 		{
 			frequency = nbt.getIntOr("frequency", 0);
 			savedFrequencies = nbt.getIntArray("savedFrequencies").orElse(new int[0]);
-			energy.deserializeNBT(provider, nbt.getCompoundOrEmpty("energy"));
+			ValueIOCompat.load(energy, provider, nbt.getCompoundOrEmpty("energy"));
 		}
 
 		@Override

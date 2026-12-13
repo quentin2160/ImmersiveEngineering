@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
@@ -353,7 +354,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 			sideConfig.put(d, IOSideConfig.VALUES[sideConfigArray[d.ordinal()]]);
 		if(nbt.contains("placeCobble"))
 			placeCobble = nbt.getBooleanOr("placeCobble", false);
-		tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+		ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 		EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
 		redstoneControlInverted = nbt.getBooleanOr("redstoneInverted", false);
 		if(descPacket)
@@ -368,7 +369,7 @@ public class FluidPumpBlockEntity extends IEBaseBlockEntity implements IEServerT
 			sideConfigArray[d.ordinal()] = sideConfig.get(d).ordinal();
 		nbt.putIntArray("sideConfig", sideConfigArray);
 		nbt.putBoolean("placeCobble", placeCobble);
-		nbt.put("tank", tank.writeToNBT(provider, new CompoundTag()));
+		nbt.put("tank", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 		EnergyHelper.serializeTo(energyStorage, nbt, provider);
 		nbt.putBoolean("redstoneInverted", redstoneControlInverted);
 	}

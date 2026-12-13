@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -232,19 +233,19 @@ public class AutoWorkbenchLogic
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("inventory", inventory.serializeNBT(provider));
+			nbt.put("inventory", ValueIOCompat.save(inventory, provider));
 			nbt.putInt("selectedRecipe", selectedRecipe);
 			nbt.put("processor", processor.toNBT(provider));
-			nbt.put("energy", energy.serializeNBT(provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
 			selectedRecipe = nbt.getIntOr("selectedRecipe", 0);
 			processor.fromNBT(nbt.get("processor"), MultiblockProcessInWorld::new, provider);
-			energy.deserializeNBT(provider, nbt.get("energy"));
+			ValueIOCompat.load(energy, provider, nbt.get("energy"));
 		}
 
 		@Override

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.CokeOvenRecipe;
@@ -245,19 +246,19 @@ public class CokeOvenLogic implements IMultiblockLogic<State>, IServerTickableCo
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("tank", tank.writeToNBT(provider, new CompoundTag()));
+			nbt.put("tank", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 			nbt.putInt("process", process);
 			nbt.putInt("processMax", processMax);
-			nbt.put("inventory", inventory.serializeNBT(provider));
+			nbt.put("inventory", ValueIOCompat.save(inventory, provider));
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 			process = nbt.getIntOr("process", 0);
 			processMax = nbt.getIntOr("processMax", 0);
-			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
 		}
 
 		@Override

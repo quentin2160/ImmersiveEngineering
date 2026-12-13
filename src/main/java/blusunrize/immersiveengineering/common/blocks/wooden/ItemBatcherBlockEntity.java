@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.utils.ItemUtils;
@@ -155,7 +156,7 @@ public class ItemBatcherBlockEntity extends IEBaseBlockEntity implements IEServe
 		if(!descPacket)
 		{
 			NonNullList<ItemStack> merged = NonNullList.withSize(2*NUM_SLOTS, ItemStack.EMPTY);
-			ContainerHelper.loadAllItems(nbt, merged, provider);
+			ValueIOCompat.loadAllItems(nbt, merged, provider);
 			for(int i = 0; i < NUM_SLOTS; ++i)
 			{
 				this.buffers.set(i, merged.get(i+NUM_SLOTS));
@@ -180,7 +181,7 @@ public class ItemBatcherBlockEntity extends IEBaseBlockEntity implements IEServe
 				merged.set(i+NUM_SLOTS, this.buffers.get(i));
 				merged.set(i, this.filters.get(i));
 			}
-			ContainerHelper.saveAllItems(nbt, merged, provider);
+			ValueIOCompat.saveAllItems(nbt, merged, provider);
 		}
 		nbt.putByte("batchMode", (byte)this.batchMode.ordinal());
 		int[] redstoneConfig = new int[NUM_SLOTS];

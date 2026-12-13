@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
 import blusunrize.immersiveengineering.api.Lib;
@@ -205,7 +206,7 @@ public class FluidPlacerBlockEntity extends IEBaseBlockEntity implements IEServe
 		CompoundTag sideConfigNBT = nbt.getCompoundOrEmpty("sideConfig");
 		for(Direction d : DirectionUtils.VALUES)
 			sideConfig.put(d, IOSideConfig.VALUES[sideConfigNBT.getIntOr(d.getSerializedName(), 0)]);
-		tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+		ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 		redstoneControlInverted = nbt.getBooleanOr("redstoneInverted", false);
 		if(descPacket)
 			this.markContainingBlockForUpdate(null);
@@ -219,7 +220,7 @@ public class FluidPlacerBlockEntity extends IEBaseBlockEntity implements IEServe
 			sideConfigNBT.putInt(d.getSerializedName(), sideConfig.get(d).ordinal());
 		nbt.put("sideConfig", sideConfigNBT);
 		nbt.putBoolean("redstoneInverted", redstoneControlInverted);
-		nbt.put("tank", tank.writeToNBT(provider, new CompoundTag()));
+		nbt.put("tank", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 	}
 
 	@Override

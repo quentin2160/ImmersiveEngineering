@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
@@ -409,13 +410,13 @@ public class ExcavatorLogic implements IMultiblockLogic<State>, IServerTickableC
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("energy", energy.serializeNBT(provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			energy.deserializeNBT(provider, nbt.get("energy"));
+			ValueIOCompat.load(energy, provider, nbt.get("energy"));
 		}
 
 		@Override

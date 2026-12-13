@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.fluid.FluidUtils;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.component.IServerTickableComponent;
@@ -174,14 +175,14 @@ public class SheetmetalTankLogic implements IServerTickableComponent<State>, MBO
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("tank", tank.writeToNBT(provider, new CompoundTag()));
+			nbt.put("tank", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 			structureMemo.writeSaveNBT(nbt, provider);
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 			structureMemo.readSaveNBT(nbt, provider);
 		}
 

@@ -94,7 +94,7 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 		else
 			this.enchantments = ItemEnchantments.EMPTY;
 		if(!tryLoadLootTable(nbt))
-			ContainerHelper.loadAllItems(nbt, inventory, provider);
+			ValueIOCompat.loadAllItems(nbt, inventory, provider);
 		this.sealingProgress = nbt.getIntOr("sealingProgress", 0);
 	}
 
@@ -108,7 +108,7 @@ public class WoodenCrateBlockEntity extends RandomizableContainerBlockEntity
 		super.saveAdditional(valueOutput);
 		nbt.put("enchantments", IECodecs.toNbtOrThrow(ItemEnchantments.CODEC, enchantments));
 		if(!trySaveLootTable(nbt))
-			ContainerHelper.saveAllItems(nbt, inventory, provider);
+			ValueIOCompat.saveAllItems(nbt, inventory, provider);
 		nbt.putInt("sealingProgress", this.sealingProgress);
 		} finally
 		{

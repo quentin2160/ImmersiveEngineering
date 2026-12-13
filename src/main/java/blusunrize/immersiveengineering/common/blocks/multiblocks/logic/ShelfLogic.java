@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IInitialMultiblockContext;
@@ -248,13 +249,13 @@ public class ShelfLogic implements IMultiblockLogic<State>, MBOverlayText<State>
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			ContainerHelper.saveAllItems(nbt, crates, provider);
+			ValueIOCompat.saveAllItems(nbt, crates, provider);
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			ContainerHelper.loadAllItems(nbt, crates, provider);
+			ValueIOCompat.loadAllItems(nbt, crates, provider);
 		}
 
 		@Override

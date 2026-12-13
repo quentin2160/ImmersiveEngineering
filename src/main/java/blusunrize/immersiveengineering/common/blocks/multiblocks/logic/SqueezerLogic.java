@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.crafting.SqueezerRecipe;
 import blusunrize.immersiveengineering.api.energy.AveragingEnergyStorage;
@@ -249,18 +250,18 @@ public class SqueezerLogic
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("energy", energy.serializeNBT(provider));
-			nbt.put("tank", tank.writeToNBT(provider, new CompoundTag()));
-			nbt.put("inventory", inventory.serializeNBT(provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
+			nbt.put("tank", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
+			nbt.put("inventory", ValueIOCompat.save(inventory, provider));
 			nbt.put("processor", processor.toNBT(provider));
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			energy.deserializeNBT(provider, nbt.get("energy"));
-			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
-			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
+			ValueIOCompat.load(energy, provider, nbt.get("energy"));
+			ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
+			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
 			processor.fromNBT(
 					nbt.get("processor"),
 					(getRecipe, data, p) -> new MultiblockProcessInMachine<>(getRecipe, data),

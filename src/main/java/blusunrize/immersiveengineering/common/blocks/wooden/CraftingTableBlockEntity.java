@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.common.blocks.BlockCapabilityRegistration.BECapabilityRegistrar;
@@ -57,7 +58,7 @@ public class CraftingTableBlockEntity extends IEBaseBlockEntity
 		if(!descPacket)
 		{
 			NonNullList<ItemStack> totalInv = NonNullList.withSize(inventory.size()+craftingInv.size(), ItemStack.EMPTY);
-			ContainerHelper.loadAllItems(nbt, totalInv, provider);
+			ValueIOCompat.loadAllItems(nbt, totalInv, provider);
 			for(int i = 0; i < inventory.size(); ++i)
 				inventory.set(i, totalInv.get(i));
 			for(int i = 0; i < craftingInv.size(); ++i)
@@ -75,7 +76,7 @@ public class CraftingTableBlockEntity extends IEBaseBlockEntity
 				totalInv.set(i, inventory.get(i));
 			for(int i = 0; i < craftingInv.size(); ++i)
 				totalInv.set(inventory.size()+i, craftingInv.get(i));
-			ContainerHelper.saveAllItems(nbt, totalInv, provider);
+			ValueIOCompat.saveAllItems(nbt, totalInv, provider);
 		}
 	}
 

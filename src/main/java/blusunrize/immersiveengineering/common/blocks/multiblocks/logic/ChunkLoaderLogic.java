@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib;
@@ -195,16 +196,16 @@ public class ChunkLoaderLogic
 		@Override
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			nbt.put("inventory", inventory.serializeNBT(provider));
-			nbt.put("energy", energy.serializeNBT(provider));
+			nbt.put("inventory", ValueIOCompat.save(inventory, provider));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
 			nbt.putInt("refreshTimer", refreshTimer);
 		}
 
 		@Override
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
-			inventory.deserializeNBT(provider, nbt.getCompoundOrEmpty("inventory"));
-			energy.deserializeNBT(provider, nbt.getCompoundOrEmpty("energy"));
+			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
+			ValueIOCompat.load(energy, provider, nbt.getCompoundOrEmpty("energy"));
 			refreshTimer = nbt.getIntOr("refreshTimer", 0);
 		}
 

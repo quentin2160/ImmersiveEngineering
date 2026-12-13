@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties;
@@ -307,10 +308,10 @@ public class ClocheBlockEntity extends IEBaseBlockEntity implements IEServerTick
 		dummy = nbt.getIntOr("dummy", 0);
 		// loadAllItems skips empty items, so if a slot was emptied it won't be properly synced without the fill call
 		Collections.fill(inventory, ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(nbt, inventory, provider);
+		ValueIOCompat.loadAllItems(nbt, inventory, provider);
 		fertilizerAmount = nbt.getIntOr("fertilizerAmount", 0);
 		fertilizerMod = nbt.getFloatOr("fertilizerMod", 0);
-		tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+		ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 		if(!descPacket)
 		{
 			EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
@@ -325,10 +326,10 @@ public class ClocheBlockEntity extends IEBaseBlockEntity implements IEServerTick
 	public void writeCustomNBT(CompoundTag nbt, boolean descPacket, Provider provider)
 	{
 		nbt.putInt("dummy", dummy);
-		ContainerHelper.saveAllItems(nbt, inventory, provider);
+		ValueIOCompat.saveAllItems(nbt, inventory, provider);
 		nbt.putInt("fertilizerAmount", fertilizerAmount);
 		nbt.putFloat("fertilizerMod", fertilizerMod);
-		CompoundTag tankTag = tank.writeToNBT(provider, new CompoundTag());
+		CompoundTag tankTag = ValueIOCompat.saveInto(tank, provider, new CompoundTag());
 		nbt.put("tank", tankTag);
 		if(!descPacket)
 		{

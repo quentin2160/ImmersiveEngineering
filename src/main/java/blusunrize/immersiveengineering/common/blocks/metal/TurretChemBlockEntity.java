@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.tool.ChemthrowerHandler;
@@ -133,7 +134,7 @@ public class TurretChemBlockEntity extends TurretBlockEntity<TurretChemBlockEnti
 		super.readCustomNBT(nbt, descPacket, provider);
 		if(!descPacket)
 		{
-			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 			ignite = nbt.getBooleanOr("ignite", false);
 		}
 	}
@@ -144,7 +145,7 @@ public class TurretChemBlockEntity extends TurretBlockEntity<TurretChemBlockEnti
 		super.writeCustomNBT(nbt, descPacket, provider);
 		if(!descPacket)
 		{
-			nbt.put("tank", tank.writeToNBT(provider, new CompoundTag()));
+			nbt.put("tank", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 			nbt.putBoolean("ignite", ignite);
 		}
 	}

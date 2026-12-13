@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEProperties;
@@ -72,7 +73,7 @@ public class ToolboxBlockEntity extends IEBaseBlockEntity implements IStateBased
 			this.name = Component.Serializer.fromJson(nbt.getStringOr("name", ""), provider);
 		this.enchantments = IECodecs.fromNbtOrThrow(ItemEnchantments.CODEC, nbt.get("enchantments"));
 		if(!descPacket)
-			ContainerHelper.loadAllItems(nbt, inventory, provider);
+			ValueIOCompat.loadAllItems(nbt, inventory, provider);
 	}
 
 	@Override
@@ -82,7 +83,7 @@ public class ToolboxBlockEntity extends IEBaseBlockEntity implements IStateBased
 			nbt.putString("name", Component.Serializer.toJson(this.name, provider));
 		nbt.put("enchantments", IECodecs.toNbtOrThrow(ItemEnchantments.CODEC, this.enchantments));
 		if(!descPacket)
-			ContainerHelper.saveAllItems(nbt, inventory, provider);
+			ValueIOCompat.saveAllItems(nbt, inventory, provider);
 	}
 
 	@Override

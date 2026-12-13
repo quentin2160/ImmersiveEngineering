@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
 import blusunrize.immersiveengineering.api.Lib;
@@ -154,7 +155,7 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 
 	public void readTank(Provider provider, CompoundTag nbt)
 	{
-		tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+		ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 	}
 
 	@Override
@@ -170,7 +171,7 @@ public class WoodenBarrelBlockEntity extends IEBaseBlockEntity implements IEServ
 	public void writeTank(Provider provider, CompoundTag nbt, boolean toItem)
 	{
 		boolean write = tank.getFluidAmount() > 0;
-		CompoundTag tankTag = tank.writeToNBT(provider, new CompoundTag());
+		CompoundTag tankTag = ValueIOCompat.saveInto(tank, provider, new CompoundTag());
 		if(!toItem||write)
 			nbt.put("tank", tankTag);
 	}

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
@@ -205,7 +206,7 @@ public class TurretGunBlockEntity extends TurretBlockEntity<TurretGunBlockEntity
 		if(!descPacket)
 		{
 			expelCasings = nbt.getBooleanOr("expelCasings", false);
-			ContainerHelper.loadAllItems(nbt, inventory, provider);
+			ValueIOCompat.loadAllItems(nbt, inventory, provider);
 		}
 	}
 
@@ -216,7 +217,7 @@ public class TurretGunBlockEntity extends TurretBlockEntity<TurretGunBlockEntity
 		if(!descPacket)
 		{
 			nbt.putBoolean("expelCasings", expelCasings);
-			ContainerHelper.saveAllItems(nbt, inventory, provider);
+			ValueIOCompat.saveAllItems(nbt, inventory, provider);
 		}
 	}
 

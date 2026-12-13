@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.bottling_machine;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IETags;
@@ -276,8 +277,8 @@ public class BottlingMachineLogic
 		public void writeSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			nbt.put("processor", processor.toNBT(provider));
-			nbt.put("energy", energy.serializeNBT(provider));
-			nbt.put("tank", tank.writeToNBT(provider, new CompoundTag()));
+			nbt.put("energy", ValueIOCompat.save(energy, provider));
+			nbt.put("tank", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 			nbt.putBoolean("allowPartialFill", allowPartialFill);
 		}
 
@@ -285,8 +286,8 @@ public class BottlingMachineLogic
 		public void readSaveNBT(CompoundTag nbt, Provider provider)
 		{
 			processor.fromNBT(nbt.get("processor"), BottlingProcess.loader(this), provider);
-			energy.deserializeNBT(provider, nbt.get("energy"));
-			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			ValueIOCompat.load(energy, provider, nbt.get("energy"));
+			ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 			allowPartialFill = nbt.getBooleanOr("allowPartialFill", false);
 		}
 
@@ -294,7 +295,7 @@ public class BottlingMachineLogic
 		public void writeSyncNBT(CompoundTag nbt, Provider provider)
 		{
 			nbt.put("processor", processor.toNBT(provider));
-			nbt.put("tank", tank.writeToNBT(provider, new CompoundTag()));
+			nbt.put("tank", ValueIOCompat.saveInto(tank, provider, new CompoundTag()));
 			nbt.putBoolean("active", active);
 		}
 
@@ -302,7 +303,7 @@ public class BottlingMachineLogic
 		public void readSyncNBT(CompoundTag nbt, Provider provider)
 		{
 			processor.fromNBT(nbt.get("processor"), BottlingProcess.loader(this), provider);
-			tank.readFromNBT(provider, nbt.getCompoundOrEmpty("tank"));
+			ValueIOCompat.loadAndReturn(tank, provider, nbt.getCompoundOrEmpty("tank"));
 			active = nbt.getBooleanOr("active", false);
 		}
 

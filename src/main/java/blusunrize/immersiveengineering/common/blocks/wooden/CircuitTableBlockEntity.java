@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.wooden;
 
+import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.client.IModelOffsetProvider;
@@ -69,7 +70,7 @@ public class CircuitTableBlockEntity extends IEBaseBlockEntity implements IIEInv
 	{
 		EnergyHelper.deserializeFrom(energyStorage, nbt, provider);
 		if(!descPacket)
-			ContainerHelper.loadAllItems(nbt, inventory, provider);
+			ValueIOCompat.loadAllItems(nbt, inventory, provider);
 	}
 
 	@Override
@@ -77,7 +78,7 @@ public class CircuitTableBlockEntity extends IEBaseBlockEntity implements IIEInv
 	{
 		EnergyHelper.serializeTo(energyStorage, nbt, provider);
 		if(!descPacket)
-			ContainerHelper.saveAllItems(nbt, inventory, provider);
+			ValueIOCompat.saveAllItems(nbt, inventory, provider);
 	}
 
 	public static int getEditSlot()
