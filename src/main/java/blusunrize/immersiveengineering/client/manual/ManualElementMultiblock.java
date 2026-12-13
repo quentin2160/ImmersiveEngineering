@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.manual;
 
+import org.joml.Matrix3x2fStack;
 import blusunrize.immersiveengineering.api.multiblocks.ClientMultiblocks;
 import blusunrize.immersiveengineering.api.multiblocks.ClientMultiblocks.MultiblockManualData;
 import blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.IMultiblock;
@@ -23,7 +24,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Transformation;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
@@ -183,11 +184,11 @@ public class ManualElementMultiblock extends SpecialManualElements
 	}
 
 	@Override
-	public void render(GuiGraphics graphics, ManualScreen gui, int x, int y, int mouseX, int mouseY)
+	public void render(GuiGraphicsExtractor graphics, ManualScreen gui, int x, int y, int mouseX, int mouseY)
 	{
 		if(multiblock.getStructure(level)!=null)
 		{
-			PoseStack transform = graphics.pose();
+			Matrix3x2fStack transform = graphics.pose();
 			PoseStack.Pose lastEntryBeforeTry = transform.last();
 			try
 			{
@@ -204,22 +205,22 @@ public class ManualElementMultiblock extends SpecialManualElements
 				int structureWidth = renderInfo.structureWidth;
 				int structureHeight = renderInfo.structureHeight;
 
-				transform.pushPose();
+				transform.pushMatrix();
 
 				final BlockRenderDispatcher blockRender = Minecraft.getInstance().getBlockRenderer();
 
-				transform.translate(transX, transY, Math.max(structureHeight, Math.max(structureWidth, structureLength)));
-				transform.scale(scale, -scale, 1);
+				transform.translate(transX, transY);
+				transform.scale(scale, -scale);
 				transform.pushTransformation(additionalTransform);
 				transform.mulPose(new Quaternionf().rotateXYZ(0, Mth.HALF_PI, 0));
 
-				transform.translate(structureLength/-2f, structureHeight/-2f, structureWidth/-2f);
+				transform.translate(structureLength/-2f, structureHeight/-2f);
 
 				if(showCompleted&&renderProperties.canRenderFormedStructure())
 				{
-					transform.pushPose();
+					transform.pushMatrix();
 					renderProperties.renderFormedStructure(transform, graphics.bufferSource());
-					transform.popPose();
+					transform.popMatrix();
 				}
 				else
 				{
@@ -234,8 +235,8 @@ public class ManualElementMultiblock extends SpecialManualElements
 								BlockState state = structureWorld.getBlockState(pos);
 								if(!state.isAir())
 								{
-									transform.pushPose();
-									transform.translate(l, h, w);
+									transform.pushMatrix();
+									transform.translate(l, h);
 									int overlay;
 									if(pos.equals(multiblock.getTriggerOffset()))
 										overlay = OverlayTexture.pack(0, true);
@@ -253,12 +254,12 @@ public class ManualElementMultiblock extends SpecialManualElements
 											translucentFullbright, false, structureWorld.random, state.getSeed(pos),
 											overlay, modelData, null
 									);
-									transform.popPose();
+									transform.popMatrix();
 								}
 							}
 				}
-				transform.popPose();
-				transform.popPose();
+				transform.popMatrix();
+				transform.popMatrix();
 			} catch(Exception e)
 			{
 				final long now = System.currentTimeMillis();
@@ -268,14 +269,14 @@ public class ManualElementMultiblock extends SpecialManualElements
 					lastPrintedErrorTimeMs = now;
 				}
 				while(lastEntryBeforeTry!=transform.last())
-					transform.popPose();
+					transform.popMatrix();
 			}
 
 			if(componentTooltip!=null)
 			{
-				graphics.drawString(manual.fontRenderer(), "?", 116, yOffTotal/2-4, manual.getTextColour());
+				graphics.text(manual.fontRenderer(), "?", 116, yOffTotal/2-4, manual.getTextColour());
 				if(mouseX >= 116&&mouseX < 122&&mouseY >= yOffTotal/2-4&&mouseY < yOffTotal/2+4)
-					graphics.renderTooltip(manual.fontRenderer(), Language.getInstance().getVisualOrder(
+					graphics.setTooltipForNextFrame(manual.fontRenderer(), Language.getInstance().getVisualOrder(
 							Collections.unmodifiableList(componentTooltip)
 					), mouseX, mouseY);
 			}

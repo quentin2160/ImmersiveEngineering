@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import javax.annotation.Nullable;
@@ -33,7 +32,7 @@ import javax.annotation.Nullable;
 /**
  * @author BluSunrize - 03.10.2016
  */
-@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID, bus = Bus.MOD)
+@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID)
 public class IEDefaultColourHandlers implements ItemColor, BlockColor
 {
 	public static IEDefaultColourHandlers INSTANCE = new IEDefaultColourHandlers();

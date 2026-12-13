@@ -12,7 +12,7 @@ import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.ButtonTexture;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.IIEPressable;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
 import java.util.function.Supplier;
@@ -29,9 +29,9 @@ public class GuiButtonCheckbox extends GuiButtonBoolean
 	}
 
 	@Override
-	public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 	{
-		super.renderWidget(graphics, mouseX, mouseY, partialTicks);
+		super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
 		if(this.visible&&getState())
 		{
 			int color;
@@ -41,7 +41,7 @@ public class GuiButtonCheckbox extends GuiButtonBoolean
 				color = Lib.COLOUR_I_ImmersiveOrange;
 			else
 				color = 0xE0E0E0;
-			graphics.drawCenteredString(Minecraft.getInstance().font, "\u2714", getX()+width/2, getY()-2, color);
+			graphics.centeredText(Minecraft.getInstance().font, "\u2714", getX()+width/2, getY()-2, color);
 		}
 	}
 }

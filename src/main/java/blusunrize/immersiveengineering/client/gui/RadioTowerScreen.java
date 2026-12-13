@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.ButtonTexture;
@@ -24,7 +27,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
@@ -32,7 +35,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.DyeColor;
@@ -48,11 +51,11 @@ import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
 
 public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 {
-	private static final ResourceLocation TEXTURE = makeTextureLocation("radio_tower");
+	private static final Identifier TEXTURE = makeTextureLocation("radio_tower");
 	private static final ButtonTexture SAVE = new ButtonTexture(
 			ieLoc("radio_tower/save"), ieLoc("radio_tower/save_hovered")
 	);
-	private static final ResourceLocation SAVE_COLOR = ieLoc("radio_tower/save_color");
+	private static final Identifier SAVE_COLOR = ieLoc("radio_tower/save_color");
 
 	public RadioTowerScreen(RadioTowerMenu container, Inventory inventoryPlayer, Component title)
 	{
@@ -86,12 +89,12 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 	}
 
 	@Override
-	protected void drawContainerBackgroundPre(@Nonnull GuiGraphics graphics, float f, int mx, int my)
+	protected void drawContainerBackgroundPre(@Nonnull GuiGraphicsExtractor graphics, float f, int mx, int my)
 	{
 		Font font = getMinecraft().font;
 
 		// display range string
-		graphics.drawCenteredString(
+		graphics.centeredText(
 				font, I18n.get(Lib.GUI_CONFIG+"radio_tower.range_m", Utils.formatDouble(menu.range.get()*16, "##,###")),
 				getGuiLeft()+202, getGuiTop()+130, 0xffffff
 		);
@@ -109,17 +112,20 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 	}
 
 	@Override
-	protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY)
+	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
-		graphics.drawString(font, I18n.get(Lib.GUI_CONFIG+"radio_tower.saved_frequencies"), 14, 61, 0x2d1a00, false);
+		graphics.text(font, I18n.get(Lib.GUI_CONFIG+"radio_tower.saved_frequencies"), 14, 61, 0x2d1a00, false);
 	}
 
 	@Override
-	public boolean mouseDragged(double mouseX, double mouseY, int button, double distX, double distY)
+	public boolean mouseDragged(MouseButtonEvent event, double distX, double distY)
 	{
+			double mouseX = event.x();
+			double mouseY = event.y();
+			int button = event.button();
 		if(this.getFocused()!=null&&this.isDragging()&&button==0)
 			return this.getFocused().mouseDragged(mouseX, mouseY, button, distX, distY);
-		return super.mouseDragged(mouseX, mouseY, button, distX, distY);
+		return super.mouseDragged(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), distX, distY);
 	}
 
 	@Override
@@ -223,47 +229,48 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 		private static final DecimalFormat FRQ_FORMAT = new DecimalFormat("###");
 
 		@Override
-		protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+		protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 		{
 			Minecraft minecraft = Minecraft.getInstance();
 			graphics.setColor(1.0F, 1.0F, 1.0F, this.alpha);
-			RenderSystem.enableBlend();
-			RenderSystem.defaultBlendFunc();
-			RenderSystem.enableDepthTest();
 
 			// render background
-			graphics.blit(RadioTowerScreen.TEXTURE, getX(), getY(), 0, 150, width, height);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getX(), getY(), 0, 150, width, height, 256, 256);
 			if(this.isHoveredOrFocused())
-				graphics.blit(RadioTowerScreen.TEXTURE, getX(), getY(), 0, 150+height, width, 32);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getX(), getY(), 0, 150+height, width, 32, 256, 256);
 
 			// render cursor
 			int cursorU = isHoveredOrFocused()?243: 240;
-			graphics.blit(RadioTowerScreen.TEXTURE, getInnerX()+valueToOffset(value.get())-1, getY()+19, cursorU, 0, 3, 6);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getInnerX()+valueToOffset(value.get())-1, getY()+19, cursorU, 0, 3, 6, 256, 256);
 			graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
 			for(int step = minValue; step <= maxValue; step += 64)
 			{
 				int offset = valueToOffset(step);
-				graphics.drawCenteredString(
+				graphics.centeredText(
 						minecraft.font, FRQ_FORMAT.format(step),
 						getInnerX()+offset, getY()+4, 0xffffff
 				);
 				graphics.fill(getInnerX()+offset, getY()+minecraft.font.lineHeight+4, getInnerX()+offset+1, getY()+minecraft.font.lineHeight+8, 0xffffffff);
 			}
-			graphics.drawCenteredString(
+			graphics.centeredText(
 					minecraft.font, I18n.get(Lib.GUI_CONFIG+"radio_tower.khz", value.get()),
 					getX()+100, getY()+34, 0xffffff
 			);
 		}
 
 		@Override
-		protected void onDrag(double mouseX, double mouseY, double p_93593_, double p_93594_)
+		protected void onDrag(MouseButtonEvent event, double p_93593_, double p_93594_)
 		{
+				double mouseX = event.x();
+				double mouseY = event.y();
 			setValue(mouseToValue(mouseX));
 		}
 
 		@Override
-		public void onClick(double mouseX, double mouseY, int button)
+		public void onClick(MouseButtonEvent event, boolean doubleClick)
 		{
+				double mouseX = event.x();
+				double mouseY = event.y();
 			setValue(mouseToValue(mouseX));
 		}
 
@@ -297,12 +304,12 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 		}
 
 		@Override
-		public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+		protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 		{
-			super.renderWidget(graphics, mouseX, mouseY, partialTicks);
+			super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
 			var rgb = Utils.vec4fFromDye(this.color);
 			graphics.setColor(rgb.x, rgb.y, rgb.z, 1);
-			graphics.blitSprite(SAVE_COLOR, getX(), getY(), width, height);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SAVE_COLOR, getX(), getY(), width, height);
 			graphics.setColor(1, 1, 1, 1);
 		}
 

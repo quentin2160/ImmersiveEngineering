@@ -8,11 +8,13 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.IIEPressable;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -26,9 +28,9 @@ public class GuiSelectingList extends GuiReactiveList<String>
 	}
 
 	@Override
-	public void renderWidget(GuiGraphics graphics, int mx, int my, float partialTicks)
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mx, int my, float partialTicks)
 	{
-		super.renderWidget(graphics, mx, my, partialTicks);
+		super.extractWidgetRenderState(graphics, mx, my, partialTicks);
 		if(selectedOption >= offset&&selectedOption-offset < perPage)
 		{
 			Font fr = ClientUtils.mc().font;
@@ -55,10 +57,13 @@ public class GuiSelectingList extends GuiReactiveList<String>
 	}
 
 	@Override
-	public boolean mouseClicked(double mx, double my, int key)
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
 	{
+			double mx = event.x();
+			double my = event.y();
+			int key = event.button();
 		int curSel = selectedOption;
-		boolean ret = super.mouseClicked(mx, my, key);
+		boolean ret = super.mouseClicked(new MouseButtonEvent(mx, my, event.buttonInfo()), doubleClick);
 		// Keep selected option selected if clicked outside of list
 		if(!ret)
 			this.selectedOption = curSel;

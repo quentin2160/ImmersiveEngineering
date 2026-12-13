@@ -16,18 +16,17 @@ import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@EventBusSubscriber(modid = ImmersiveEngineering.MODID, bus = Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = ImmersiveEngineering.MODID, value = Dist.CLIENT)
 public class DynamicModel
 {
 	private static final List<ModelResourceLocation> MODELS = new ArrayList<>();
@@ -65,7 +64,7 @@ public class DynamicModel
 		return get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, data, null);
 	}
 
-	public ResourceLocation getName()
+	public Identifier getName()
 	{
 		return name.id();
 	}

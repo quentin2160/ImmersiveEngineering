@@ -47,7 +47,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -65,7 +65,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.entity.raid.Raider;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.LecternBlock;
@@ -159,7 +159,7 @@ public class EventHandler
 		ItemStack stack = event.getItemEntity().getItem();
 		if(!stack.isEmpty()&&stack.getItem() instanceof IShaderItem)
 		{
-			ResourceLocation shader = ((IShaderItem)stack.getItem()).getShaderName();
+			Identifier shader = ((IShaderItem)stack.getItem()).getShaderName();
 			ShaderRegistry.markShaderReceived(player.getUUID(), shader);
 		}
 	}

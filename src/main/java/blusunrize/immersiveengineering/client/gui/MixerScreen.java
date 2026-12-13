@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonBoolean;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.ButtonTexture;
@@ -18,11 +19,11 @@ import blusunrize.immersiveengineering.client.gui.info.TooltipArea;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.mixer.MixerLogic;
 import blusunrize.immersiveengineering.common.gui.MixerMenu;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 import javax.annotation.Nonnull;
@@ -32,10 +33,10 @@ import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
 
 public class MixerScreen extends IEContainerScreen<MixerMenu>
 {
-	private static final ResourceLocation TEXTURE = makeTextureLocation("mixer");
+	private static final Identifier TEXTURE = makeTextureLocation("mixer");
 	private static final ButtonTexture OUTPUT_BOTTOM = new ButtonTexture(ieLoc("mixer/output_bottom"));
 	private static final ButtonTexture OUTPUT_ALL = new ButtonTexture(ieLoc("mixer/output_all"));
-	private static final ResourceLocation PROGRESS = ieLoc("mixer/progress");
+	private static final Identifier PROGRESS = ieLoc("mixer/progress");
 
 	public MixerScreen(MixerMenu container, Inventory inventoryPlayer, Component title)
 	{
@@ -75,17 +76,15 @@ public class MixerScreen extends IEContainerScreen<MixerMenu>
 	}
 
 	@Override
-	protected void drawContainerBackgroundPre(@Nonnull GuiGraphics graphics, float f, int mx, int my)
+	protected void drawContainerBackgroundPre(@Nonnull GuiGraphicsExtractor graphics, float f, int mx, int my)
 	{
-		graphics.pose().pushPose();
+		graphics.pose().pushMatrix();
 		for(final var slotProgress : menu.progress.get())
 		{
 			final int slot = slotProgress.slot();
 			final int h = (int)Math.max(1, slotProgress.progress()*16);
-			graphics.blitSprite(
-					PROGRESS, 3, 16, 0, 16-h, leftPos+24+slot%2*21, topPos+7+slot/2*18+(16-h), 2, h
-			);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS, 3, 16, 0, 16-h, leftPos+24+slot%2*21, topPos+7+slot/2*18+(16-h), 2, h);
 		}
-		graphics.pose().popPose();
+		graphics.pose().popMatrix();
 	}
 }

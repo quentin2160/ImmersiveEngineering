@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.client.ClientUtils;
@@ -20,7 +22,7 @@ import blusunrize.immersiveengineering.common.util.Utils;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -64,9 +66,12 @@ public class FluidSorterScreen extends IEContainerScreen<FluidSorterMenu>
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int mouseButton)
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
 	{
-		super.mouseClicked(mouseX, mouseY, mouseButton);
+			double mouseX = event.x();
+			double mouseY = event.y();
+			int mouseButton = event.button();
+		super.mouseClicked(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), doubleClick);
 		final RegistryAccess registries = Minecraft.getInstance().level.registryAccess();
 		for(int side = 0; side < 6; side++)
 			for(int i = 0; i < 8; i++)
@@ -81,7 +86,7 @@ public class FluidSorterScreen extends IEContainerScreen<FluidSorterMenu>
 	}
 
 	@Override
-	protected void drawContainerBackgroundPre(@Nonnull GuiGraphics graphics, float f, int mx, int my)
+	protected void drawContainerBackgroundPre(@Nonnull GuiGraphicsExtractor graphics, float f, int mx, int my)
 	{
 		MultiBufferSource.BufferSource buffers = graphics.bufferSource();
 		VertexConsumer builder = buffers.getBuffer(IERenderTypes.getGui(InventoryMenu.BLOCK_ATLAS));
@@ -108,7 +113,7 @@ public class FluidSorterScreen extends IEContainerScreen<FluidSorterMenu>
 			int x = leftPos+30+(side/2)*58;
 			int y = topPos+44+(side%2)*76;
 			String s = I18n.get("desc.immersiveengineering.info.blockSide."+Direction.from3DDataValue(side)).substring(0, 1);
-			graphics.drawString(
+			graphics.text(
 					ClientUtils.font(), s, x-(ClientUtils.font().width(s)/2), y, 0xaacccccc, true
 			);
 		}

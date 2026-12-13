@@ -8,13 +8,15 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.client.input.CharacterEvent;
+
 import blusunrize.immersiveengineering.api.tool.LogicCircuitHandler.LogicCircuitRegister;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.ButtonTexture;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.IIEPressable;
 import blusunrize.immersiveengineering.client.utils.GuiHelper;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ListMultimap;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
@@ -66,9 +68,9 @@ public class GuiButtonLogicCircuitRegister extends GuiButtonState<LogicCircuitRe
 	}
 
 	@Override
-	public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 	{
-		super.renderWidget(graphics, mouseX, mouseY, partialTicks);
+		super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
 		LogicCircuitRegister state = getState();
 		if(state.ordinal() < 16)
 			GuiHelper.drawColouredRect(graphics, getX()+3, getY()+3, 12, 12, DyeColor.byId(state.ordinal()));
@@ -91,8 +93,10 @@ public class GuiButtonLogicCircuitRegister extends GuiButtonState<LogicCircuitRe
 	}
 
 	@Override
-	public boolean charTyped(char codePoint, int modifiers)
+	public boolean charTyped(CharacterEvent event)
 	{
+			char codePoint = (char)event.codepoint();
+			int modifiers = 0;
 		codePoint = Character.toLowerCase(codePoint);
 		if(Character.isDigit(codePoint))
 		{

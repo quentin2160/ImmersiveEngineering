@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.CharacterEvent;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonCheckbox;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE;
@@ -18,11 +22,11 @@ import blusunrize.immersiveengineering.client.gui.info.InfoArea;
 import blusunrize.immersiveengineering.common.gui.TurretMenu;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import org.lwjgl.glfw.GLFW;
 
@@ -33,7 +37,7 @@ import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
 
 public abstract class TurretScreen<C extends TurretMenu> extends IEContainerScreen<C>
 {
-	protected static final ResourceLocation TEXTURE = makeTextureLocation("turret");
+	protected static final Identifier TEXTURE = makeTextureLocation("turret");
 	private static final ButtonTexture BUTTON_ADD = new ButtonTexture(ieLoc("turret/button_add"));
 
 	private EditBox nameField;
@@ -126,15 +130,18 @@ public abstract class TurretScreen<C extends TurretMenu> extends IEContainerScre
 	}
 
 	@Override
-	public void render(@Nonnull GuiGraphics graphics, int mx, int my, float partial)
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mx, int my, float partial)
 	{
-		super.render(graphics, mx, my, partial);
-		this.nameField.render(graphics, mx, my, partial);
+		super.extractRenderState(graphics, mx, my, partial);
+		this.nameField.extractRenderState(graphics, mx, my, partial);
 	}
 
 	@Override
-	public boolean keyPressed(int key, int scancode, int p_keyPressed_3_)
+	public boolean keyPressed(KeyEvent event)
 	{
+			int key = event.key();
+			int scancode = event.scancode();
+			int p_keyPressed_3_ = event.modifiers();
 		if(this.nameField.isFocused())
 		{
 			if(key==GLFW.GLFW_KEY_ENTER)
@@ -142,7 +149,7 @@ public abstract class TurretScreen<C extends TurretMenu> extends IEContainerScre
 				addName();
 				return true;
 			}
-			else if(this.nameField.keyPressed(key, scancode, p_keyPressed_3_))
+			else if(this.nameField.keyPressed(event))
 				return true;
 			InputConstants.Key keyData = InputConstants.getKey(key, scancode);
 			// Hack: Stop AbstractContainerScreen.keyPressed from closing the screen when the inventory key ('E') is
@@ -151,7 +158,7 @@ public abstract class TurretScreen<C extends TurretMenu> extends IEContainerScre
 				return true;
 		}
 
-		return super.keyPressed(key, scancode, p_keyPressed_3_);
+		return super.keyPressed(event);
 	}
 
 	private void addName()
@@ -169,16 +176,21 @@ public abstract class TurretScreen<C extends TurretMenu> extends IEContainerScre
 	}
 
 	@Override
-	public boolean charTyped(char p_charTyped_1_, int p_charTyped_2_)
+	public boolean charTyped(CharacterEvent event)
 	{
-		return this.nameField.charTyped(p_charTyped_1_, p_charTyped_2_);
+			char p_charTyped_1_ = (char)event.codepoint();
+			int p_charTyped_2_ = 0;
+		return this.nameField.charTyped(event);
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int mouseButton)
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
 	{
-		boolean ret = super.mouseClicked(mouseX, mouseY, mouseButton);
-		if (this.nameField.mouseClicked(mouseX, mouseY, mouseButton)) {
+			double mouseX = event.x();
+			double mouseY = event.y();
+			int mouseButton = event.button();
+		boolean ret = super.mouseClicked(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), doubleClick);
+		if (this.nameField.mouseClicked(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), doubleClick)) {
 			this.nameField.setFocused(true);
 			ret = true;
 		}

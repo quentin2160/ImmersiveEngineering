@@ -8,11 +8,14 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.KeyEvent;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.gui.CrateEntityContainer;
 import blusunrize.immersiveengineering.common.gui.CrateMenu;
 import blusunrize.immersiveengineering.common.network.MessageContainerUpdate;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -54,32 +57,38 @@ public abstract class CrateScreen<C extends CrateMenu> extends IEContainerScreen
 	}
 
 	@Override
-	public void render(@Nonnull GuiGraphics graphics, int mx, int my, float partial)
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mx, int my, float partial)
 	{
-		super.render(graphics, mx, my, partial);
-		this.nameField.render(graphics, mx, my, partial);
+		super.extractRenderState(graphics, mx, my, partial);
+		this.nameField.extractRenderState(graphics, mx, my, partial);
 	}
 
 	@Override
-	protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY)
+	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
-		graphics.drawString(this.font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, Lib.COLOUR_I_ImmersiveOrange, true);
+		graphics.text(this.font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, Lib.COLOUR_I_ImmersiveOrange, true);
 	}
 
 	@Override
-	public boolean keyPressed(int key, int scancode, int p_keyPressed_3_)
+	public boolean keyPressed(KeyEvent event)
 	{
+			int key = event.key();
+			int scancode = event.scancode();
+			int p_keyPressed_3_ = event.modifiers();
 		if(this.nameField.isFocused()&&key!=GLFW.GLFW_KEY_ESCAPE)
-			if(this.nameField.keyPressed(key, scancode, p_keyPressed_3_)||this.nameField.canConsumeInput())
+			if(this.nameField.keyPressed(event)||this.nameField.canConsumeInput())
 				return true;
-		return super.keyPressed(key, scancode, p_keyPressed_3_);
+		return super.keyPressed(event);
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int mouseButton)
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
 	{
-		boolean ret = super.mouseClicked(mouseX, mouseY, mouseButton);
-		if(this.nameField.mouseClicked(mouseX, mouseY, mouseButton))
+			double mouseX = event.x();
+			double mouseY = event.y();
+			int mouseButton = event.button();
+		boolean ret = super.mouseClicked(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), doubleClick);
+		if(this.nameField.mouseClicked(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), doubleClick))
 		{
 			this.nameField.setFocused(true);
 			ret = true;

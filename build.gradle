@@ -448,3 +448,6 @@ def customGradle = rootProject.file('custom.gradle');
 if (customGradle.exists()) {
     apply from: customGradle;
 }
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(['-Xmaxerrs', '100000'])
+}

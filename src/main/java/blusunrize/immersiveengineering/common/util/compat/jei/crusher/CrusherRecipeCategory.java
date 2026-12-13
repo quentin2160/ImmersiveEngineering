@@ -21,7 +21,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -56,7 +56,7 @@ public class CrusherRecipeCategory extends IERecipeCategory<CrusherRecipe>
 	}
 
 	@Override
-	public void draw(CrusherRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY)
+	public void draw(CrusherRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY)
 	{
 		List<StackWithChance> validSecondaries = getValidSecondaryOutputs(recipe);
 		int yBase = validSecondaries.isEmpty()?36: validSecondaries.size() < 2?27: 18;
@@ -64,7 +64,7 @@ public class CrusherRecipeCategory extends IERecipeCategory<CrusherRecipe>
 		{
 			int x = 77+i/2*44;
 			int y = yBase+i%2*18;
-			graphics.drawString(
+			graphics.text(
 					ClientUtils.font(),
 					Utils.formatDouble(validSecondaries.get(i).chance()*100, "0.##")+"%",
 					x+21,
@@ -73,10 +73,10 @@ public class CrusherRecipeCategory extends IERecipeCategory<CrusherRecipe>
 					false
 			);
 		}
-		graphics.pose().pushPose();
-		graphics.pose().scale(3f, 3f, 1);
+		graphics.pose().pushMatrix();
+		graphics.pose().scale(3f, 3f);
 		this.getIcon().draw(graphics, 8, 0);
-		graphics.pose().popPose();
+		graphics.pose().popMatrix();
 	}
 
 	private List<StackWithChance> getValidSecondaryOutputs(CrusherRecipe recipe)

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client;
 
+import org.joml.Matrix3x2fStack;
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.ManualHelper;
@@ -53,7 +55,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.AdvancementToast;
 import net.minecraft.client.model.HeadedModel;
 import net.minecraft.client.model.PlayerModel;
@@ -77,7 +79,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -276,19 +278,19 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 					if(blueprint!=null)
 					{
 						PoseStack transform = event.getPoseStack();
-						transform.pushPose();
+						transform.pushMatrix();
 						MultiBufferSource buffer = event.getMultiBufferSource();
 						transform.mulPose(new Quaternionf().rotateXYZ(0, 0, -i*Mth.PI/4));
-						transform.translate(-.5, .5, -.001);
+						transform.translate(-.5, .5);
 						VertexConsumer builder = buffer.getBuffer(RenderType.entityCutout(rl("textures/models/blueprint_frame.png")));
 						GuiHelper.drawTexturedColoredRect(builder, transform, .125f, -.875f, .75f, .75f, 1, 1, 1, 1, 1, 0, 1, 0);
-						transform.translate(.796875, -.25, -.002);
+						transform.translate(.796875, -.25);
 						float scale = .0375f/(blueprint.getTextureScale()/16f);
-						transform.scale(-scale, -scale, scale);
+						transform.scale(-scale, -scale);
 
 						blueprint.draw(transform, buffer, event.getPackedLight());
 
-						transform.popPose();
+						transform.popMatrix();
 						event.setCanceled(true);
 					}
 				}
@@ -345,9 +347,9 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 		// cancel default crosshair
 		event.setCanceled(true);
 
-		GuiGraphics graphics = event.getGuiGraphics();
-		PoseStack transform = graphics.pose();
-		transform.pushPose();
+		GuiGraphicsExtractor graphics = event.getGuiGraphics();
+		Matrix3x2fStack transform = graphics.pose();
+		transform.pushMatrix();
 		int width = ClientUtils.mc().getWindow().getGuiScaledWidth();
 		int height = ClientUtils.mc().getWindow().getGuiScaledHeight();
 		int resMin = Math.min(width, height);
@@ -364,21 +366,18 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 			graphics.fill(0, 0, (int)offsetX+1, height, 0xff000000);
 			graphics.fill((int)offsetX+resMin, 0, (int)(offsetX+resMin+offsetX+1), height, 0xff000000);
 		}
-		transform.translate(offsetX, offsetY, 0);
+		transform.translate(offsetX, offsetY);
 
-		RenderSystem.enableBlend();
-		graphics.blitSprite(ieLoc("hud/scope"), 0, 0, resMin, resMin);
-		RenderSystem.disableBlend();
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/scope"), 0, 0, resMin, resMin);
 
 		// draw gauge on the right side
-		transform.translate(218/256f*resMin, 64/256f*resMin, 0);
-		graphics.blitSprite(ieLoc("hud/gauge_vertical"), 0, 0, Math.round(24/256f*resMin), Math.round(128/256f*resMin));
+		transform.translate(218/256f*resMin, 64/256f*resMin);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_vertical"), 0, 0, Math.round(24/256f*resMin), Math.round(128/256f*resMin));
 
 		float stepLength = 118/(float)zoomSteps.length;
 		float stepOffset = (stepLength-7)/2f;
 		// move inside the gauge
-		RenderSystem.enableBlend();
-		transform.translate(5/256f*resMin, (5+stepOffset)/256f*resMin, 0);
+		transform.translate(5/256f*resMin, (5+stepOffset)/256f*resMin);
 
 		// draw markers for the possible steps
 		int curStep = -1;
@@ -388,23 +387,22 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 
 		for(int i = 0; i < zoomSteps.length; i++)
 		{
-			graphics.blitSprite(ieLoc("hud/gauge_vertical_step"), 0, 0, innerWidth, innerHeight);
-			transform.translate(0, stepLength/256*resMin, 0);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_vertical_step"), 0, 0, innerWidth, innerHeight);
+			transform.translate(0, stepLength/256*resMin);
 			if(curStep==-1||Math.abs(zoomSteps[i]-ZoomHandler.fovZoom) < dist)
 			{
 				curStep = i;
 				dist = Math.abs(zoomSteps[i]-ZoomHandler.fovZoom);
 			}
 		}
-		transform.translate(0, -118/256f*resMin, 0);
+		transform.translate(0, -118/256f*resMin);
 
 		// draw the pointer and text for current level
-		transform.translate(0, curStep*stepLength/256*resMin, 0);
-		graphics.blitSprite(ieLoc("hud/gauge_vertical_pointer"), 0, 0, innerWidth, innerHeight);
-		transform.translate(16/256f*resMin, 1/256f*resMin, 0);
-		graphics.drawString(ClientUtils.font(), (1/zoomSteps[curStep])+"x", 0, 0, 0xffffff, false);
-		RenderSystem.disableBlend();
-		transform.popPose();
+		transform.translate(0, curStep*stepLength/256*resMin);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_vertical_pointer"), 0, 0, innerWidth, innerHeight);
+		transform.translate(16/256f*resMin, 1/256f*resMin);
+		graphics.text(ClientUtils.font(), (1/zoomSteps[curStep])+"x", 0, 0, 0xffffff, false);
+		transform.popMatrix();
 	}
 
 	@SubscribeEvent
@@ -548,9 +546,9 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 			Level world = living.level();
 			BlockState targetBlock = world.getBlockState(rtr.getBlockPos());
 			Vec3 renderView = event.getCamera().getPosition();
-			transform.pushPose();
-			transform.translate(-renderView.x, -renderView.y, -renderView.z);
-			transform.translate(pos.getX(), pos.getY(), pos.getZ());
+			transform.pushMatrix();
+			transform.translate(-renderView.x, -renderView.y);
+			transform.translate(pos.getX(), pos.getY());
 			BlockEntity tile = living.level().getBlockEntity(rtr.getBlockPos());
 			ItemStack stack = living.getItemInHand(InteractionHand.MAIN_HAND);
 
@@ -560,8 +558,8 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				Direction facing = turntableTile.getFacing();
 				if(side.getAxis()!=facing.getAxis())
 				{
-					transform.pushPose();
-					transform.translate(0.5, 0.5, 0.5);
+					transform.pushMatrix();
+					transform.translate(0.5, 0.5);
 					transform.pushTransformation(ClientUtils.toModelRotation(side).getRotation());
 					transform.mulPose(new Quaternionf().rotateXYZ(-Mth.HALF_PI, 0, 0));
 					Rotation rotation = turntableTile.getRotationFromSide(side);
@@ -574,8 +572,8 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 					double stepDistance = (cw180?2: 4)*Math.PI;
 					angle = -(angle-Math.sin(angle*stepDistance)/stepDistance)*Math.PI;
 					BlockOverlayUtils.drawCircularRotationArrows(buffer, transform, (float)angle, rotation==Rotation.COUNTERCLOCKWISE_90, cw180);
-					transform.popPose();
-					transform.popPose();
+					transform.popMatrix();
+					transform.popMatrix();
 				}
 			}
 
@@ -603,7 +601,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 			}
 
 
-			transform.popPose();
+			transform.popMatrix();
 			// fix lines overlaying on translucent blocks
 			if(targetBlock.getBlock() instanceof WindowBlock)
 			{

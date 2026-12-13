@@ -9,17 +9,20 @@
 package blusunrize.lib.manual;
 
 import blusunrize.lib.manual.gui.ManualScreen;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.storage.TagValueInput;
+import org.joml.Vector3f;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.common.util.Lazy;
 import org.joml.Quaternionf;
 
@@ -36,51 +39,31 @@ public class ManualElementEntity extends SpecialManualElements
 	}
 
 	@Override
-	public void render(GuiGraphics graphics, ManualScreen gui, int x, int y, int mx, int my)
+	public void render(GuiGraphicsExtractor graphics, ManualScreen gui, int x, int y, int mx, int my)
 	{
-		// Entity rendering code was largely borrowed from JustEnoughResources by way2muchnoise
-
 		Entity entity = renderData.get().entity;
-		float yOff = renderData.get().ySize-4;
+		int ySize = renderData.get().ySize;
 		float scale = renderData.get().scale;
-
-		var modelViewStack = RenderSystem.getModelViewStack();
-		modelViewStack.pushMatrix();
-		modelViewStack.mul(graphics.pose().last().pose());
-		modelViewStack.translate(x+60, y+yOff, 50);
-		modelViewStack.scale(-scale, scale, scale);
-
-		PoseStack mobPoseStack = new PoseStack();
-		mobPoseStack.mulPose(new Quaternionf().rotateAxis(Mth.PI, 0, 0, 1));
-
-		float pitch = (yOff/2)-my;
+		float pitch = (ySize/2f)-my;
 		float yaw = 60-mx;
-
-        mobPoseStack.mulPose(new Quaternionf().rotateAxis((float)Math.atan(pitch/40f), -1, 0, 0));
-		entity.yo = (float)Math.atan(yaw/40f)*20f;
-		float yRot = (float)Math.atan(yaw/40f)*40f;
-		float xRot = -((float)Math.atan(pitch/40f))*20f;
-		entity.setYRot(yRot);
-		entity.setYRot(yRot);
-		entity.setXRot(xRot);
-		if(entity instanceof LivingEntity)
+		float xAngle = (float)Math.atan(yaw/40f);
+		float yAngle = (float)Math.atan(pitch/40f);
+		Quaternionf rotation = new Quaternionf().rotateZ(Mth.PI);
+		Quaternionf xRotation = new Quaternionf().rotateX(yAngle*20f*Mth.DEG_TO_RAD);
+		rotation.mul(xRotation);
+		EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
+		EntityRenderer<? super Entity, ?> renderer = dispatcher.getRenderer(entity);
+		EntityRenderState state = renderer.createRenderState(entity, 1f);
+		state.shadowPieces.clear();
+		state.outlineColor = 0;
+		if(state instanceof LivingEntityRenderState living)
 		{
-			((LivingEntity)entity).yHeadRot = yRot;
-			((LivingEntity)entity).yHeadRotO = yRot;
-			((LivingEntity)entity).yBodyRot = yRot;
+			living.bodyRot = 180f+xAngle*20f;
+			living.yRot = xAngle*20f;
+			living.xRot = -yAngle*20f;
 		}
-
-		RenderSystem.applyModelViewMatrix();
-		EntityRenderDispatcher entityRenderDispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-		entityRenderDispatcher.setRenderShadow(false);
-		MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-		RenderSystem.runAsFancy(() -> {
-			entityRenderDispatcher.render(entity, 0, 0, 0, 0, 1, mobPoseStack, bufferSource, 15728880);
-		});
-		bufferSource.endBatch();
-		entityRenderDispatcher.setRenderShadow(true);
-		modelViewStack.popMatrix();
-		RenderSystem.applyModelViewMatrix();
+		Vector3f translation = new Vector3f(0, state.boundingBoxHeight/2f, 0);
+		graphics.entity(state, scale, translation, rotation, xRotation, x, y, x+120, y+ySize);
 	}
 
 	@Override
@@ -104,9 +87,9 @@ public class ManualElementEntity extends SpecialManualElements
 
 		RenderData(EntityType<?> entityType, CompoundTag entityData)
 		{
-			this.entity = entityType.create(Minecraft.getInstance().level);
+			this.entity = entityType.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
 			if(entityData!=null)
-				this.entity.load(entityData);
+				this.entity.load(TagValueInput.create(ProblemReporter.DISCARDING, Minecraft.getInstance().level.registryAccess(), entityData));
 			this.entitySize = Math.max(entity.getBbWidth(), entity.getBbHeight());
 			this.scale = entitySize <= 1?36: entitySize <= 3?28: 26f-entitySize;
 			this.ySize = entitySize <= 2?60: 90;

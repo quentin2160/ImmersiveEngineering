@@ -8,11 +8,18 @@
 
 package blusunrize.lib.manual;
 
+import blusunrize.lib.manual.utils.ClientRecipeCache;
+import net.minecraft.util.context.ContextMap;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
+import java.util.List;
 import blusunrize.lib.manual.gui.GuiButtonManualNavigation;
 import blusunrize.lib.manual.gui.ManualScreen;
 import blusunrize.lib.manual.utils.ManualRecipeRef;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -70,20 +77,25 @@ public class ManualElementCrafting extends SpecialManualElements
 
 	private void addRecipe(Recipe<?> rec, int recipeIndex)
 	{
-		NonNullList<Ingredient> ingredientsPre = rec.getIngredients();
+		List<SlotDisplay> ingredientsPre;
 		int recipeWidth;
 		int recipeHeight;
-		if(rec instanceof ShapedRecipe shaped)
+		RecipeDisplay display = rec.display().isEmpty()?null: rec.display().getFirst();
+		if(display instanceof ShapedCraftingRecipeDisplay shaped)
 		{
-			recipeWidth = shaped.getWidth();
-			recipeHeight = shaped.getHeight();
+			ingredientsPre = shaped.ingredients();
+			recipeWidth = shaped.width();
+			recipeHeight = shaped.height();
 		}
-		else
+		else if(display instanceof ShapelessCraftingRecipeDisplay shapeless)
 		{
+			ingredientsPre = shapeless.ingredients();
 			recipeWidth = Mth.clamp(ingredientsPre.size(), 1, 3);
 			recipeHeight = (ingredientsPre.size()-1)/3+1;
 		}
-
+		else
+			return;
+		final ContextMap displayCtx = ClientRecipeCache.displayContext();
 		int yOffset = (this.heightPixels[recipeIndex]-18*recipeHeight)/2;
 		if(yOffset < 0)
 			yOffset = 0;
@@ -94,12 +106,12 @@ public class ManualElementCrafting extends SpecialManualElements
 			{
 				int index = heightPos*recipeWidth+widthPos;
 				if(index < ingredientsPre.size())
-					pIngredients[index] = new PositionedItemStack(ingredientsPre.get(index),
+					pIngredients[index] = new PositionedItemStack(ingredientsPre.get(index).resolveForStacks(displayCtx),
 							xBase+widthPos*18, heightPos*18+yOffset);
 			}
-		final RegistryAccess regAccess = Minecraft.getInstance().level.registryAccess();
+		final ItemStack result = display.result().resolveForFirstStack(displayCtx);
 		pIngredients[pIngredients.length-1] = new PositionedItemStack(
-				rec.getResultItem(regAccess), xBase+recipeWidth*18+18, recipeHeight*9-8+yOffset
+				result, xBase+recipeWidth*18+18, recipeHeight*9-8+yOffset
 		);
 		if(this.heightPixels[recipeIndex] < recipeHeight*18)
 		{
@@ -109,7 +121,7 @@ public class ManualElementCrafting extends SpecialManualElements
 					moveBy(oldStacks, yOffset);
 		}
 		this.recipeLayout[recipeIndex].add(pIngredients);
-		addProvidedItem(rec.getResultItem(regAccess));
+		addProvidedItem(result);
 	}
 
 	private void addFixedRecipe(int index, PositionedItemStack[] recipe)
@@ -168,7 +180,7 @@ public class ManualElementCrafting extends SpecialManualElements
 	}
 
 	@Override
-	public void render(GuiGraphics graphics, ManualScreen gui, int x, int y, int mx, int my)
+	public void render(GuiGraphicsExtractor graphics, ManualScreen gui, int x, int y, int mx, int my)
 	{
 		int totalYOff = 0;
 		highlighted = ItemStack.EMPTY;

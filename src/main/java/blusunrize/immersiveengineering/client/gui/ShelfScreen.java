@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE;
@@ -16,10 +17,10 @@ import blusunrize.immersiveengineering.client.utils.GuiHelper;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.ShelfLogic;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.ShelfLogic.CrateVariant;
 import blusunrize.immersiveengineering.common.gui.ShelfMenu;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -33,7 +34,7 @@ import static blusunrize.immersiveengineering.common.gui.ShelfMenu.*;
 
 public class ShelfScreen extends IEContainerScreen<ShelfMenu>
 {
-	private static final ResourceLocation TEXTURE = makeTextureLocation("shelf");
+	private static final Identifier TEXTURE = makeTextureLocation("shelf");
 	private static final ButtonTexture BUTTON = new ButtonTexture(ieLoc("shelf/swap"));
 	private static final Component TEXT_SWAP = Component.translatable(Lib.GUI_CONFIG+"shelf.swap");
 	private int playerInvX = 0;
@@ -78,7 +79,7 @@ public class ShelfScreen extends IEContainerScreen<ShelfMenu>
 
 
 	@Override
-	protected void drawBackgroundTexture(GuiGraphics graphics)
+	protected void drawBackgroundTexture(GuiGraphicsExtractor graphics)
 	{
 		// Crates
 		List<ItemStack> crates = this.menu.backside.get()?this.menu.cratesBack.get(): this.menu.cratesFront.get();
@@ -99,17 +100,14 @@ public class ShelfScreen extends IEContainerScreen<ShelfMenu>
 					);
 				}
 				else
-					graphics.blit(
-							background, leftPos+x, topPos+y,
-							0, INV_SEGMENT+variant.screenVOffset(), COLUMN_WIDTH, CRATE_SEGMENT
-					);
+					graphics.blit(RenderPipelines.GUI_TEXTURED, background, leftPos+x, topPos+y, 0, INV_SEGMENT+variant.screenVOffset(), COLUMN_WIDTH, CRATE_SEGMENT, 256, 256);
 			}
 		// Player Inventory
-		graphics.blit(background, leftPos+playerInvX, topPos+playerInvY, 0, 0, COLUMN_WIDTH, INV_SEGMENT);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, background, leftPos+playerInvX, topPos+playerInvY, 0, 0, COLUMN_WIDTH, INV_SEGMENT, 256, 256);
 	}
 
 	@Override
-	protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY)
+	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
 		List<ItemStack> crates = this.menu.backside.get()?this.menu.cratesBack.get(): this.menu.cratesFront.get();
 		for(int i = 0; i < crates.size(); i++)
@@ -117,13 +115,13 @@ public class ShelfScreen extends IEContainerScreen<ShelfMenu>
 			{
 				int x = i%2*COLUMN_WIDTH;
 				int y = i/2*CRATE_SEGMENT;
-				graphics.drawString(
+				graphics.text(
 						this.font, crates.get(i).getHoverName(),
 						x+titleLabelX, y+titleLabelY,
 						Lib.COLOUR_I_ImmersiveOrange, false
 				);
 			}
-		graphics.drawString(
+		graphics.text(
 				this.font, playerInventoryTitle,
 				playerInvX+inventoryLabelX, inventoryLabelY,
 				Lib.COLOUR_I_ImmersiveOrange, false

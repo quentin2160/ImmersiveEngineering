@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.input.KeyEvent;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonBoolean;
@@ -17,7 +19,7 @@ import blusunrize.immersiveengineering.common.blocks.metal.SirenBlockEntity.Sire
 import blusunrize.immersiveengineering.common.network.MessageBlockEntitySync;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
@@ -72,7 +74,7 @@ public class SirenScreen extends ClientBlockEntityScreen<SirenBlockEntity>
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+	protected void drawGuiContainerForegroundLayer(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
 	{
 		ArrayList<Component> tooltip = new ArrayList<>();
 
@@ -87,18 +89,21 @@ public class SirenScreen extends ClientBlockEntityScreen<SirenBlockEntity>
 			}
 
 		if(!tooltip.isEmpty())
-			graphics.renderTooltip(font, tooltip, Optional.empty(), mouseX, mouseY);
+			graphics.setTooltipForNextFrame(font, tooltip, Optional.empty(), mouseX, mouseY);
 	}
 
 	@Override
-	public boolean keyPressed(int keyCode, int scanCode, int modifiers)
+	public boolean keyPressed(KeyEvent event)
 	{
+			int keyCode = event.key();
+			int scanCode = event.scancode();
+			int modifiers = event.modifiers();
 		InputConstants.Key mouseKey = InputConstants.getKey(keyCode, scanCode);
 		if(mc().options.keyInventory.isActiveAndMatches(mouseKey))
 		{
 			this.onClose();
 			return true;
 		}
-		return super.keyPressed(keyCode, scanCode, modifiers);
+		return super.keyPressed(event);
 	}
 }

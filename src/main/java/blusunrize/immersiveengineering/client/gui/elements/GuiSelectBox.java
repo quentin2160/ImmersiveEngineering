@@ -8,15 +8,18 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.ButtonTexture;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.IIEPressable;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Arrays;
 import java.util.function.Function;
@@ -28,8 +31,8 @@ import static blusunrize.immersiveengineering.client.ClientUtils.mc;
 
 public class GuiSelectBox<E> extends GuiButtonState<E>
 {
-	private static final ResourceLocation TEXTURE = ieLoc("machine_interface/select_box");
-	private static final ResourceLocation BUTTON = ieLoc("machine_interface/select_button");
+	private static final Identifier TEXTURE = ieLoc("machine_interface/select_box");
+	private static final Identifier BUTTON = ieLoc("machine_interface/select_button");
 
 	private static final int WIDTH_LEFT = 8;
 	private static final int WIDTH_MIDDLE = 4;
@@ -93,8 +96,10 @@ public class GuiSelectBox<E> extends GuiButtonState<E>
 	}
 
 	@Override
-	public void onClick(double mouseX, double mouseY)
+	public void onClick(MouseButtonEvent event, boolean doubleClick)
 	{
+			double mouseX = event.x();
+			double mouseY = event.y();
 		if(!opened)
 		{
 			this.opened = true;
@@ -123,36 +128,33 @@ public class GuiSelectBox<E> extends GuiButtonState<E>
 
 
 	@Override
-	public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 	{
 		Minecraft mc = Minecraft.getInstance();
 		if(this.visible)
 		{
 			Font fontrenderer = mc.font;
 			this.isHovered = mouseX >= this.getX()&&mouseY >= this.getY()&&mouseX < this.getX()+this.width&&mouseY < this.getY()+this.height;
-			RenderSystem.enableBlend();
-			RenderSystem.blendFuncSeparate(770, 771, 1, 0);
-			RenderSystem.blendFunc(770, 771);
 
-			graphics.blitSprite(BUTTON, getX()+width-WIDTH_BUTTON, getY(), WIDTH_BUTTON, HEIGHT_BASE);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BUTTON, getX()+width-WIDTH_BUTTON, getY(), WIDTH_BUTTON, HEIGHT_BASE);
 			if(!this.opened)
 			{
 				// basic field
-				graphics.blitSprite(TEXTURE, getX(), getY(), width-WIDTH_BUTTON, height);
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, getX(), getY(), width-WIDTH_BUTTON, height);
 
 				// text
 				Component text = getMessage();
 				int textX = getX()+TEXT_INDENT;
 				int textY = getY()+HEIGHT_BASE/2-fontrenderer.lineHeight/2;
-				graphics.drawString(fontrenderer, text, textX, textY, getTextColor(this.isHovered), false);
+				graphics.text(fontrenderer, text, textX, textY, getTextColor(this.isHovered), false);
 			}
 			else
 			{
-				graphics.pose().pushPose();
-				graphics.pose().translate(0, 0, 2);
+				graphics.pose().pushMatrix();
+				graphics.pose().translate(0, 0);
 				// background
 
-				graphics.blitSprite(TEXTURE, getX(), getY(), width-WIDTH_BUTTON, openedHeight+OPEN_OFFSET+2);
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, getX(), getY(), width-WIDTH_BUTTON, openedHeight+OPEN_OFFSET+2);
 
 				// text
 				for(int j = 0; j < states.length; j++)
@@ -161,9 +163,9 @@ public class GuiSelectBox<E> extends GuiButtonState<E>
 					int textX = getX()+TEXT_INDENT;
 					int textY = getY()+OPEN_OFFSET+j*fontrenderer.lineHeight;
 					boolean highlighted = isHovered&&getHighlightedIndex(mouseX, mouseY)==j;
-					graphics.drawString(fontrenderer, text, textX, textY, getTextColor(highlighted), false);
+					graphics.text(fontrenderer, text, textX, textY, getTextColor(highlighted), false);
 				}
-				graphics.pose().popPose();
+				graphics.pose().popMatrix();
 			}
 
 		}

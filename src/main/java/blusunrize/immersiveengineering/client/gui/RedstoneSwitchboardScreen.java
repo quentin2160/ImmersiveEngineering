@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
+
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonBoolean;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE;
@@ -17,14 +20,14 @@ import blusunrize.immersiveengineering.common.blocks.metal.RedstoneSwitchboardBl
 import blusunrize.immersiveengineering.common.network.MessageBlockEntitySync;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -40,11 +43,11 @@ import static blusunrize.immersiveengineering.client.gui.IEContainerScreen.makeT
 
 public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneSwitchboardBlockEntity>
 {
-	private static final ResourceLocation TEXTURE = makeTextureLocation("switchboard");
+	private static final Identifier TEXTURE = makeTextureLocation("switchboard");
 	public static final ButtonTexture IDENT = new ButtonTexture(ieLoc("switchboard/ident"));
 	public static final ButtonTexture INVERT = new ButtonTexture(ieLoc("switchboard/invert"));
 	public static final ButtonTexture EMPTY = new ButtonTexture(ieLoc("switchboard/empty"));
-	public static final ResourceLocation PLUG = ieLoc("switchboard/plug");
+	public static final Identifier PLUG = ieLoc("switchboard/plug");
 
 	public RedstoneSwitchboardScreen(RedstoneSwitchboardBlockEntity tileEntity, Component title)
 	{
@@ -161,23 +164,26 @@ public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneS
 
 
 	@Override
-	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 	{
-		super.renderBackground(graphics, mouseX, mouseY, partialTicks);
-		graphics.blit(TEXTURE, guiLeft, guiTop, 0, 0, xSize, ySize);
+		super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, guiLeft, guiTop, 0, 0, xSize, ySize, 256, 256);
 
 		if(this.clickedInput!=null)
 		{
 			// input plug
-			graphics.blitSprite(PLUG, guiLeft+7+clickedInput.getId()*14, guiTop+31, 16, 16);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PLUG, guiLeft+7+clickedInput.getId()*14, guiTop+31, 16, 16);
 			CableQuad.build(this, clickedInput, new Vec2(mouseX, mouseY)).draw(graphics);
 		}
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int modifier)
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
 	{
-		boolean ret = super.mouseClicked(mouseX, mouseY, modifier);
+			double mouseX = event.x();
+			double mouseY = event.y();
+			int modifier = event.button();
+		boolean ret = super.mouseClicked(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), doubleClick);
 		if(!ret&&this.clickedInput!=null)
 		{
 			this.clickedInput = null;
@@ -187,10 +193,10 @@ public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneS
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+	protected void drawGuiContainerForegroundLayer(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
 	{
-		graphics.drawString(this.font, Component.translatable(Lib.DESC_INFO+"blockSide.io.input"), guiLeft+8, guiTop+4, DyeColor.GRAY.getTextColor());
-		graphics.drawString(this.font, Component.translatable(Lib.DESC_INFO+"blockSide.io.output"), guiLeft+8, guiTop+74, DyeColor.GRAY.getTextColor());
+		graphics.text(this.font, Component.translatable(Lib.DESC_INFO+"blockSide.io.input"), guiLeft+8, guiTop+4, DyeColor.GRAY.getTextColor());
+		graphics.text(this.font, Component.translatable(Lib.DESC_INFO+"blockSide.io.output"), guiLeft+8, guiTop+74, DyeColor.GRAY.getTextColor());
 
 		ArrayList<Component> tooltip = new ArrayList<>();
 		if(mouseX > guiLeft+8&&mouseX < guiLeft+232&&((mouseY > guiTop+14&&mouseY < guiTop+48)||(mouseY > guiTop+84&&mouseY < guiTop+132)))
@@ -207,7 +213,7 @@ public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneS
 		}
 
 		if(!tooltip.isEmpty())
-			graphics.renderTooltip(font, tooltip, Optional.empty(), mouseX, mouseY);
+			graphics.setTooltipForNextFrame(font, tooltip, Optional.empty(), mouseX, mouseY);
 	}
 
 
@@ -240,7 +246,7 @@ public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneS
 			return build(screen, input, new Vec2(screen.guiLeft+17.5f+output.getId()*14, screen.guiTop+100));
 		}
 
-		public void draw(GuiGraphics graphics)
+		public void draw(GuiGraphicsExtractor graphics)
 		{
 			Matrix4f matrix4f = graphics.pose().last().pose();
 			// Quad
@@ -272,12 +278,12 @@ public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneS
 		}
 
 		@Override
-		protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+		protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 		{
 			// input plug
-			graphics.blitSprite(PLUG, getX()+7+setting.input().getId()*14, getY()+31, 16, 16);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PLUG, getX()+7+setting.input().getId()*14, getY()+31, 16, 16);
 			// output plug
-			graphics.blitSprite(PLUG, getX()+7+setting.output().getId()*14, getY()+87, 16, 16);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PLUG, getX()+7+setting.output().getId()*14, getY()+87, 16, 16);
 			// cable
 			this.quad.draw(graphics);
 		}

@@ -25,7 +25,6 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import net.neoforged.neoforge.common.util.Lazy;
@@ -36,7 +35,7 @@ import java.util.*;
 import java.util.Map.Entry;
 import java.util.function.Supplier;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID, bus = Bus.GAME)
+@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID)
 public class VertexBufferHolder implements IVertexBufferHolder
 {
 	private static final Lazy<Boolean> HAS_OPTIFINE = Lazy.of(() -> {

@@ -10,7 +10,7 @@ package blusunrize.lib.manual;
 
 import blusunrize.lib.manual.gui.ManualScreen;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.NonNullList;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -67,14 +67,14 @@ public class ManualElementItem extends SpecialManualElements
 	}
 
 	@Override
-	public void render(GuiGraphics graphics, ManualScreen gui, int x, int y, int mx, int my)
+	public void render(GuiGraphicsExtractor graphics, ManualScreen gui, int x, int y, int mx, int my)
 	{
 		highlighted = ItemStack.EMPTY;
 		int length = stacks.size();
 		if(length > 0)
 		{
-			graphics.pose().pushPose();
-			graphics.pose().scale(scale, scale, scale);
+			graphics.pose().pushMatrix();
+			graphics.pose().scale(scale, scale);
 			for(int line = 0; line < lines; line++)
 			{
 				int perLine = line==lines-1?itemsLastLine: line%2==0?longLineLen: shortLineLen;
@@ -94,9 +94,8 @@ public class ManualElementItem extends SpecialManualElements
 						highlighted = stacks.get(item);
 				}
 			}
-			graphics.pose().popPose();
+			graphics.pose().popMatrix();
 		}
-		RenderSystem.enableBlend();
 
 		this.renderHighlightedTooltip(graphics, mx, my);
 	}

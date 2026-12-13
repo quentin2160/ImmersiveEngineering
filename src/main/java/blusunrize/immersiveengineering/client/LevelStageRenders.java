@@ -29,7 +29,7 @@ import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ColumnPos;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
@@ -37,7 +37,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
@@ -51,7 +50,7 @@ import java.util.function.Consumer;
 
 import static blusunrize.immersiveengineering.client.ClientUtils.mc;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID, bus = Bus.GAME)
+@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID)
 public class LevelStageRenders
 {
 	public static final Map<Connection, Pair<Collection<BlockPos>, MutableInt>> FAILED_CONNECTIONS = new HashMap<>();
@@ -113,8 +112,8 @@ public class LevelStageRenders
 		final Pair<PoseStack, BufferSource> context = prepare(event);
 		final PoseStack transform = context.getFirst();
 		ResourceKey<Level> dimension = mc().player.getCommandSenderWorld().dimension();
-		List<ResourceLocation> keyList = new ArrayList<>(MineralMix.RECIPES.getRecipeNames(mc().level));
-		keyList.sort(Comparator.comparing(ResourceLocation::toString));
+		List<Identifier> keyList = new ArrayList<>(MineralMix.RECIPES.getRecipeNames(mc().level));
+		keyList.sort(Comparator.comparing(Identifier::toString));
 		BlockPos feetPos = mc().player.blockPosition();
 		final ColumnPos playerCol = new ColumnPos(feetPos.getX(), feetPos.getZ());
 		// 24: very roughly 16 * sqrt(2)

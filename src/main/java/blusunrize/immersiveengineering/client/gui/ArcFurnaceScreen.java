@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.ButtonTexture;
@@ -16,10 +17,10 @@ import blusunrize.immersiveengineering.client.gui.info.InfoArea;
 import blusunrize.immersiveengineering.common.gui.ArcFurnaceMenu;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
@@ -33,11 +34,11 @@ import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
 
 public class ArcFurnaceScreen extends IEContainerScreen<ArcFurnaceMenu>
 {
-	private static final ResourceLocation TEXTURE = makeTextureLocation("arc_furnace");
+	private static final Identifier TEXTURE = makeTextureLocation("arc_furnace");
 	private static final ButtonTexture DISTRIBUTE = new ButtonTexture(
 			ieLoc("arc_furnace/distribute"), ieLoc("arc_furnace/distribute_hover")
 	);
-	private static final ResourceLocation PROGRESS = ieLoc("arc_furnace/progress");
+	private static final Identifier PROGRESS = ieLoc("arc_furnace/progress");
 	private GuiButtonIE distributeButton;
 
 	public ArcFurnaceScreen(ArcFurnaceMenu container, Inventory inventoryPlayer, Component title)
@@ -63,15 +64,13 @@ public class ArcFurnaceScreen extends IEContainerScreen<ArcFurnaceMenu>
 	}
 
 	@Override
-	protected void drawContainerBackgroundPre(@Nonnull GuiGraphics graphics, float f, int mx, int my)
+	protected void drawContainerBackgroundPre(@Nonnull GuiGraphicsExtractor graphics, float f, int mx, int my)
 	{
 		for(var process : menu.processes.get())
 		{
 			int slot = process.slot();
 			int h = process.processStep();
-			graphics.blitSprite(
-					PROGRESS, 3, 16, 0, 16-h, leftPos+27+slot%3*21, topPos+34+slot/3*18+(16-h), 2, h
-			);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS, 3, 16, 0, 16-h, leftPos+27+slot%3*21, topPos+34+slot/3*18+(16-h), 2, h);
 		}
 	}
 

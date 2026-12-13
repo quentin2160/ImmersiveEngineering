@@ -11,7 +11,9 @@ package blusunrize.lib.manual.utils;
 import blusunrize.lib.manual.ManualUtils;
 import blusunrize.lib.manual.PositionedItemStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 
@@ -22,7 +24,7 @@ public class ManualRecipeRef
 {
 	private final ItemStack output;
 	private final PositionedItemStack[] layout;
-	private final ResourceLocation recipeName;
+	private final Identifier recipeName;
 
 	public ManualRecipeRef(ItemStack output)
 	{
@@ -38,7 +40,7 @@ public class ManualRecipeRef
 		this.recipeName = null;
 	}
 
-	public ManualRecipeRef(ResourceLocation recipeName)
+	public ManualRecipeRef(Identifier recipeName)
 	{
 		this.output = null;
 		this.layout = null;
@@ -70,7 +72,7 @@ public class ManualRecipeRef
 		return recipeName!=null;
 	}
 
-	public ResourceLocation getRecipeName()
+	public Identifier getRecipeName()
 	{
 		return Objects.requireNonNull(recipeName);
 	}
@@ -78,15 +80,16 @@ public class ManualRecipeRef
 	public <C extends RecipeInput, R extends Recipe<C>>
 	void forEachMatchingRecipe(RecipeType<R> type, Consumer<R> out)
 	{
-		RecipeManager recipeManager = Minecraft.getInstance().level.getRecipeManager();
+		RecipeMap recipeMap = ClientRecipeCache.get();
 		if(isRecipeName())
-			recipeManager.byKey(getRecipeName())
-					.ifPresent(recipeHolder -> out.accept((R)recipeHolder.value()));
+		{
+			RecipeHolder<?> holder = recipeMap.byKey(ResourceKey.create(Registries.RECIPE, getRecipeName()));
+			if(holder!=null&&holder.value().getType()==type)
+				out.accept((R)holder.value());
+		}
 		else
-			for(RecipeHolder<R> recipe : recipeManager.getAllRecipesFor(type))
-				if(ManualUtils.stackMatchesObject(
-						recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess()), getResult()
-				))
+			for(RecipeHolder<R> recipe : recipeMap.byType(type))
+				if(ManualUtils.stackMatchesObject(ClientRecipeCache.getResult(recipe.value()), getResult()))
 					out.accept(recipe.value());
 	}
 }

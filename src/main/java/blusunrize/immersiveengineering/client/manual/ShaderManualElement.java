@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.manual;
 
+import org.joml.Matrix3x2fStack;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
@@ -26,7 +27,7 @@ import blusunrize.lib.manual.gui.ManualScreen;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -167,21 +168,21 @@ public class ShaderManualElement extends SpecialManualElements
 	}
 
 	@Override
-	public void render(GuiGraphics graphics, ManualScreen gui, int x, int y, int mouseX, int mouseY)
+	public void render(GuiGraphicsExtractor graphics, ManualScreen gui, int x, int y, int mouseX, int mouseY)
 	{
 		Lighting.setupFor3DItems();
 		float scale = 2;
-		PoseStack transform = graphics.pose();
-		transform.pushPose();
-		transform.translate(x, y, 0);
-		transform.scale(scale, scale, scale);
+		Matrix3x2fStack transform = graphics.pose();
+		transform.pushMatrix();
+		transform.translate(x, y);
+		transform.scale(scale, scale);
 		boolean examples = exampleItems!=null&&exampleItems.length > 0;
 
 		ManualUtils.renderItemStack(graphics, shaderItem, (int)((10+(examples?0: 34))/scale), (int)((-8)/scale), false);
 		if(examples&&example >= 0&&example < exampleItems.length)
 			ManualUtils.renderItemStack(graphics, exampleItems[example], (int)((63)/scale), (int)((-8)/scale), false);
 
-		transform.scale(1/scale, 1/scale, 1/scale);
+		transform.scale(1/scale, 1/scale);
 		if(unlocked)
 			ManualUtils.renderItemStack(graphics, replicationCost.getRandomizedExampleStack(mc().player.tickCount), 102, 118, false);
 
@@ -192,16 +193,16 @@ public class ShaderManualElement extends SpecialManualElements
 		if(this.text!=null&&!this.text.getString().isEmpty())
 			drawWrappedWithTransform(graphics, this.text, 0, 38);
 
-		transform.popPose();
+		transform.popMatrix();
 	}
 
 	private void drawWrappedWithTransform(
-			GuiGraphics graphics, FormattedText text, int x, int y
+			GuiGraphicsExtractor graphics, FormattedText text, int x, int y
 	)
 	{
 		for(FormattedCharSequence line : manual.fontRenderer().split(text, 120))
 		{
-			graphics.drawString(manual.fontRenderer(), line, (float)x, (float)y, manual.getTextColour(), false);
+			graphics.text(manual.fontRenderer(), line, (float)x, (float)y, manual.getTextColour(), false);
 			y += manual.fontRenderer().lineHeight;
 		}
 	}

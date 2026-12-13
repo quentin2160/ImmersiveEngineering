@@ -9,15 +9,15 @@
 package blusunrize.immersiveengineering.client.gui;
 
 import blusunrize.immersiveengineering.common.gui.LogicUnitMenu;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.DyeColor;
 
 public class LogicUnitScreen extends IEContainerScreen<LogicUnitMenu>
 {
-	private static final ResourceLocation TEXTURE = IEContainerScreen.makeTextureLocation("logic_unit");
+	private static final Identifier TEXTURE = IEContainerScreen.makeTextureLocation("logic_unit");
 
 	public LogicUnitScreen(LogicUnitMenu container, Inventory inventoryPlayer, Component title)
 	{
@@ -25,9 +25,9 @@ public class LogicUnitScreen extends IEContainerScreen<LogicUnitMenu>
 	}
 
 	@Override
-	protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY)
+	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
 		for(int i = 0; i < 10; i++)
-			graphics.drawCenteredString(this.font, ""+(i+1), 52+(i%5)*18, 23+(i/5)*18, DyeColor.GRAY.getTextColor());
+			graphics.centeredText(this.font, ""+(i+1), 52+(i%5)*18, 23+(i/5)*18, DyeColor.GRAY.getTextColor());
 	}
 }

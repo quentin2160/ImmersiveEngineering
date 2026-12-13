@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
@@ -15,10 +16,10 @@ import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class GuiButtonIE extends Button
 {
@@ -36,15 +37,12 @@ public class GuiButtonIE extends Button
 	}
 
 	@Override
-	public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 	{
 		Minecraft mc = Minecraft.getInstance();
 		Font fontrenderer = mc.font;
 		this.isHovered = isPressable(mouseX, mouseY);
-		RenderSystem.enableBlend();
-		RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
-		RenderSystem.blendFunc(770, 771);
-		graphics.blitSprite(texture.get(this.isHovered), getX(), getY(), width, height);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture.get(this.isHovered), getX(), getY(), width, height);
 		if(!getMessage().getString().isEmpty())
 		{
 			int txtCol = 0xE0E0E0;
@@ -52,7 +50,7 @@ public class GuiButtonIE extends Button
 				txtCol = 0xA0A0A0;
 			else if(this.isHovered)
 				txtCol = Lib.COLOUR_I_ImmersiveOrange;
-			graphics.drawCenteredString(fontrenderer, getMessage(), this.getX()+this.width/2, this.getY()+(this.height-8)/2, txtCol);
+			graphics.centeredText(fontrenderer, getMessage(), this.getX()+this.width/2, this.getY()+(this.height-8)/2, txtCol);
 		}
 	}
 
@@ -73,7 +71,7 @@ public class GuiButtonIE extends Button
 		}
 	}
 
-	public record ButtonTexture(ResourceLocation texture, ResourceLocation hovered)
+	public record ButtonTexture(Identifier texture, Identifier hovered)
 	{
 		public ButtonTexture
 		{
@@ -81,12 +79,12 @@ public class GuiButtonIE extends Button
 			Preconditions.checkArgument(hovered!=null);
 		}
 
-		public ButtonTexture(ResourceLocation texture)
+		public ButtonTexture(Identifier texture)
 		{
 			this(texture, texture);
 		}
 
-		public ResourceLocation get(boolean hovered)
+		public Identifier get(boolean hovered)
 		{
 			return hovered?this.hovered: texture;
 		}

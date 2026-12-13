@@ -8,6 +8,12 @@
 
 package blusunrize.lib.manual.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.CharacterEvent;
+
+import org.joml.Matrix3x2fStack;
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.lib.manual.ManualEntry;
 import blusunrize.lib.manual.ManualInstance;
 import blusunrize.lib.manual.ManualInstance.ManualLink;
@@ -19,24 +25,23 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import javax.annotation.Nonnull;
 import java.util.*;
 import java.util.function.Consumer;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = "immersiveengineering", bus = Bus.GAME)
+@EventBusSubscriber(value = Dist.CLIENT, modid = "immersiveengineering")
 public class ManualScreen extends Screen
 {
 	private Minecraft mc = Minecraft.getInstance();
@@ -48,13 +53,13 @@ public class ManualScreen extends Screen
 	private List<Button> pageButtons = new ArrayList<>();
 
 	@Nonnull
-	public AbstractNode<ResourceLocation, ManualEntry> currentNode;
+	public AbstractNode<Identifier, ManualEntry> currentNode;
 	public Stack<ManualLink> previousSelectedEntry = new Stack<>();
 	public int page;
 	public static ManualScreen lastActiveManual;
 
 	ManualInstance manual;
-	ResourceLocation texture;
+	Identifier texture;
 	private double[] lastClick;
 	private double[] lastDrag;
 	private EditBox searchField;
@@ -63,12 +68,12 @@ public class ManualScreen extends Screen
 
 	private final boolean setLastActive;
 
-	public ManualScreen(ManualInstance manual, ResourceLocation texture)
+	public ManualScreen(ManualInstance manual, Identifier texture)
 	{
 		this(manual, texture, true);
 	}
 
-	public ManualScreen(ManualInstance manual, ResourceLocation texture, boolean setLastActive)
+	public ManualScreen(ManualInstance manual, Identifier texture, boolean setLastActive)
 	{
 		super(Component.literal("manual"));
 		this.manual = manual;
@@ -83,7 +88,7 @@ public class ManualScreen extends Screen
 		return currentNode.getLeafData();
 	}
 
-	public void setCurrentNode(@Nonnull AbstractNode<ResourceLocation, ManualEntry> entry)
+	public void setCurrentNode(@Nonnull AbstractNode<Identifier, ManualEntry> entry)
 	{
 		currentNode = entry;
 		if(currentNode.isLeaf())
@@ -99,10 +104,10 @@ public class ManualScreen extends Screen
 	public void init()
 	{
 		Window res = mc.getWindow();
-		double oldGuiScale = res.calculateScale(mc.options.guiScale().get(), mc.isEnforceUnicode());
+		int oldGuiScale = res.calculateScale(mc.options.guiScale().get(), mc.isEnforceUnicode());
 
 		int guiScaleInt = Math.min(manual.getGuiRescale(), getMinecraft().getWindow().calculateScale(0, true));
-		double newGuiScale = res.calculateScale(guiScaleInt, true);
+		int newGuiScale = res.calculateScale(guiScaleInt, true);
 
 		if(guiScaleInt > 0&&newGuiScale!=oldGuiScale)
 		{
@@ -130,11 +135,11 @@ public class ManualScreen extends Screen
 		}
 		else
 		{
-			List<AbstractNode<ResourceLocation, ManualEntry>> children = new ArrayList<>();
-			for(AbstractNode<ResourceLocation, ManualEntry> node : currentNode.getChildren())
+			List<AbstractNode<Identifier, ManualEntry>> children = new ArrayList<>();
+			for(AbstractNode<Identifier, ManualEntry> node : currentNode.getChildren())
 				if(manual.showNodeInList(node))
 					children.add(node);
-			Consumer<AbstractNode<ResourceLocation, ManualEntry>> openEntry = sel -> {
+			Consumer<AbstractNode<Identifier, ManualEntry>> openEntry = sel -> {
 				if(sel!=null)
 				{
 					previousSelectedEntry.clear();
@@ -181,21 +186,21 @@ public class ManualScreen extends Screen
 
 	public void fullInit()
 	{
-		super.init(minecraft, width, height);
+		super.init(width, height);
 	}
 
 	@Override
-	public void render(GuiGraphics graphics, int mouseX, int mouseY, float deltaTime)
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTime)
 	{
-		final PoseStack transform = graphics.pose();
-		transform.pushPose();
+		final Matrix3x2fStack transform = graphics.pose();
+		transform.pushMatrix();
 		if(scaleFactor!=1)
 		{
-			transform.scale(scaleFactor, scaleFactor, scaleFactor);
+			transform.scale(scaleFactor, scaleFactor);
 			mouseX /= scaleFactor;
 			mouseY /= scaleFactor;
 		}
-		super.render(graphics, mouseX, mouseY, deltaTime);
+		super.extractRenderState(graphics, mouseX, mouseY, deltaTime);
 
 		manual.entryRenderPre();
 
@@ -207,11 +212,10 @@ public class ManualScreen extends Screen
 			boolean b0 = mouseX > 32&&mouseX < 32+17&&mouseY > 179&&mouseY < 179+10;
 			boolean b1 = mouseX > 135&&mouseX < 135+17&&mouseY > 179&&mouseY < 179+10;
 
-			RenderSystem.enableBlend();
 			if(page > 0)
-				graphics.blit(texture, guiLeft+32, guiTop+179, 0, 216+(b0?20: 0), 16, 10);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+32, guiTop+179, 0, 216+(b0?20: 0), 16, 10, 256, 256);
 			if(page < selectedEntry.getPageCount()-1)
-				graphics.blit(texture, guiLeft+136, guiTop+179, 0, 226+(b1?20: 0), 16, 10);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+136, guiTop+179, 0, 226+(b1?20: 0), 16, 10, 256, 256);
 
 			manual.titleRenderPre();
 			//Title
@@ -236,49 +240,48 @@ public class ManualScreen extends Screen
 		}
 		if(this.searchField!=null)
 		{
-			this.searchField.render(graphics, mouseX, mouseY, deltaTime);
+			this.searchField.extractRenderState(graphics, mouseX, mouseY, deltaTime);
 			if(suggestionList.visible)
 				//TODO translation
-				graphics.drawString(manual.fontRenderer(), "It looks like you meant:", guiLeft+180, guiTop+128, manual.getTextColour());
+				graphics.text(manual.fontRenderer(), "It looks like you meant:", guiLeft+180, guiTop+128, manual.getTextColour());
 		}
 		for(Button btn : pageButtons)
-			btn.render(graphics, mouseX, mouseY, deltaTime);
-		RenderSystem.enableBlend();
+			btn.extractRenderState(graphics, mouseX, mouseY, deltaTime);
 		manual.entryRenderPost();
-		transform.popPose();
+		transform.popMatrix();
 	}
 
 	@Override
-	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float deltaTime)
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTime)
 	{
 		// TODO do we want this or not?
-		//  super.renderBackground(graphics, mouseX, mouseY, deltaTime);
-		graphics.blit(texture, guiLeft, guiTop, 0, 0, xSize, ySize);
+		//  super.extractBackground(graphics, mouseX, mouseY, deltaTime);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft, guiTop, 0, 0, xSize, ySize, 256, 256);
 		if(this.searchField!=null)
 		{
 			int l = searchField.getValue().length()*6;
 			if(l > 20)
-				graphics.blit(texture, guiLeft+166, guiTop+74, 136+(120-l), 238, l, 18);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+166, guiTop+74, 136+(120-l), 238, l, 18, 256, 256);
 			if(suggestionList.visible)
 			{
-				graphics.blit(texture, guiLeft+174, guiTop+100, 214, 212, 16, 26);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+174, guiTop+100, 214, 212, 16, 26, 256, 256);
 				int h = suggestionList.getHeight();
 				int w = 76;
-				graphics.blit(texture, guiLeft+174, guiTop+116, 230, 212, 16, 16);//Top Left
-				graphics.blit(texture, guiLeft+174, guiTop+132+h, 230, 228, 16, 10);//Bottom Left
-				graphics.blit(texture, guiLeft+190+w, guiTop+116, 246, 212, 10, 16);//Top Right
-				graphics.blit(texture, guiLeft+190+w, guiTop+132+h, 246, 228, 10, 10);//Bottom Right
+				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+174, guiTop+116, 230, 212, 16, 16, 256, 256);//Top Left
+				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+174, guiTop+132+h, 230, 228, 16, 10, 256, 256);//Bottom Left
+				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+190+w, guiTop+116, 246, 212, 10, 16, 256, 256);//Top Right
+				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+190+w, guiTop+132+h, 246, 228, 10, 10, 256, 256);//Bottom Right
 				for(int hh = 0; hh < h; hh++)
 				{
-					graphics.blit(texture, guiLeft+174, guiTop+132+hh, 230, 228, 16, 1);
+					graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+174, guiTop+132+hh, 230, 228, 16, 1, 256, 256);
 					for(int ww = 0; ww < w; ww++)
-						graphics.blit(texture, guiLeft+190+ww, guiTop+132+hh, 246, 228, 1, 1);
-					graphics.blit(texture, guiLeft+190+w, guiTop+132+hh, 246, 228, 10, 1);
+						graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+190+ww, guiTop+132+hh, 246, 228, 1, 1, 256, 256);
+					graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+190+w, guiTop+132+hh, 246, 228, 10, 1, 256, 256);
 				}
 				for(int ww = 0; ww < w; ww++)
 				{
-					graphics.blit(texture, guiLeft+190+ww, guiTop+116, 246, 212, 1, 16);
-					graphics.blit(texture, guiLeft+190+ww, guiTop+132+h, 246, 228, 1, 10);
+					graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+190+ww, guiTop+116, 246, 212, 1, 16, 256, 256);
+					graphics.blit(RenderPipelines.GUI_TEXTURED, texture, guiLeft+190+ww, guiTop+132+h, 246, 228, 1, 10, 256, 256);
 
 				}
 			}
@@ -292,11 +295,11 @@ public class ManualScreen extends Screen
 		super.removed();
 	}
 
-	private void drawCenteredStringScaled(GuiGraphics graphics, Font fr, String s, int x, int y, int colour, boolean shadow)
+	private void drawCenteredStringScaled(GuiGraphicsExtractor graphics, Font fr, String s, int x, int y, int colour, boolean shadow)
 	{
 		int xx = (int)Math.floor(x-(fr.width(s)/2.));
 		int yy = (int)Math.floor(y-(fr.lineHeight/2.));
-		graphics.drawString(fr, s, xx, yy, colour, shadow);
+		graphics.text(fr, s, xx, yy, colour, shadow);
 	}
 
 	@SubscribeEvent
@@ -338,8 +341,11 @@ public class ManualScreen extends Screen
 	}
 
 	@Override
-	public boolean mouseClicked(double mx, double my, int button)
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
 	{
+			double mx = event.x();
+			double my = event.y();
+			int button = event.button();
 		mx /= scaleFactor;
 		my /= scaleFactor;
 		if(button==0&&currentNode.isLeaf())
@@ -386,24 +392,30 @@ public class ManualScreen extends Screen
 			return true;
 		}
 		lastClick = new double[]{mx-guiLeft, my-guiTop};
-		if(super.mouseClicked(mx, my, button))
+		if(super.mouseClicked(new MouseButtonEvent(mx, my, event.buttonInfo()), doubleClick))
 			return true;
 		if(this.searchField!=null)
-			this.searchField.mouseClicked(mx, my, button);
+			this.searchField.mouseClicked(new MouseButtonEvent(mx, my, event.buttonInfo()), doubleClick);
 		return false;
 	}
 
 	@Override
-	public boolean mouseReleased(double mx, double my, int action)
+	public boolean mouseReleased(MouseButtonEvent event)
 	{
+			double mx = event.x();
+			double my = event.y();
+			int action = event.button();
 		lastClick = null;
 		lastDrag = null;
-		return super.mouseReleased(mx, my, action);
+		return super.mouseReleased(new MouseButtonEvent(mx, my, event.buttonInfo()));
 	}
 
 	@Override
-	public boolean mouseDragged(double mx, double my, int button, double deltaX, double deltaY)
+	public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY)
 	{
+			double mx = event.x();
+			double my = event.y();
+			int button = event.button();
 		mx /= scaleFactor;
 		my /= scaleFactor;
 		if(lastClick!=null&&currentNode.isLeaf())
@@ -419,27 +431,32 @@ public class ManualScreen extends Screen
 	}
 
 	@Override
-	public boolean charTyped(char p_charTyped_1_, int p_charTyped_2_)
+	public boolean charTyped(CharacterEvent event)
 	{
-		if(this.searchField!=null&&this.searchField.charTyped(p_charTyped_1_, p_charTyped_2_))
+			char p_charTyped_1_ = (char)event.codepoint();
+			int p_charTyped_2_ = 0;
+		if(this.searchField!=null&&this.searchField.charTyped(event))
 		{
 			updateSearch();
 			return true;
 		}
 		else
-			return super.charTyped(p_charTyped_1_, p_charTyped_2_);
+			return super.charTyped(event);
 	}
 
 	@Override
-	public boolean keyPressed(int p_keyPressed_1_, int p_keyPressed_2_, int p_keyPressed_3_)
+	public boolean keyPressed(KeyEvent event)
 	{
-		if(this.searchField!=null&&this.searchField.keyPressed(p_keyPressed_1_, p_keyPressed_2_, p_keyPressed_3_))
+			int p_keyPressed_1_ = event.key();
+			int p_keyPressed_2_ = event.scancode();
+			int p_keyPressed_3_ = event.modifiers();
+		if(this.searchField!=null&&this.searchField.keyPressed(event))
 		{
 			updateSearch();
 			return true;
 		}
 		else
-			return super.keyPressed(p_keyPressed_1_, p_keyPressed_2_, p_keyPressed_3_);
+			return super.keyPressed(event);
 	}
 
 	private void updateSearch()
@@ -453,8 +470,8 @@ public class ManualScreen extends Screen
 		else
 		{
 			search = search.toLowerCase(Locale.ENGLISH);
-			ArrayList<AbstractNode<ResourceLocation, ManualEntry>> lHeaders = new ArrayList<>();
-			Set<AbstractNode<ResourceLocation, ManualEntry>> lSpellcheck = new HashSet<>();
+			ArrayList<AbstractNode<Identifier, ManualEntry>> lHeaders = new ArrayList<>();
+			Set<AbstractNode<Identifier, ManualEntry>> lSpellcheck = new HashSet<>();
 			final String searchFinal = search;
 			manual.getAllEntriesAndCategories().forEach((node) ->
 			{
@@ -467,10 +484,10 @@ public class ManualScreen extends Screen
 						lSpellcheck.add(node);
 				}
 			});
-			List<AbstractNode<ResourceLocation, ManualEntry>> lCorrections =
+			List<AbstractNode<Identifier, ManualEntry>> lCorrections =
 					ManualUtils.getPrimitiveSpellingCorrections(search, lSpellcheck, 4,
 							(e) -> ManualUtils.getTitleForNode(e, manual));
-			for(AbstractNode<ResourceLocation, ManualEntry> node : lSpellcheck)
+			for(AbstractNode<Identifier, ManualEntry> node : lSpellcheck)
 				if(!lCorrections.contains(node))
 				{
 					if(node.isLeaf()&&node.getLeafData().listForSearch(search))

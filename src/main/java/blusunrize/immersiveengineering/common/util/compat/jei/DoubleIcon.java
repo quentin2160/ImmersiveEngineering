@@ -8,10 +8,11 @@
 
 package blusunrize.immersiveengineering.common.util.compat.jei;
 
+import org.joml.Matrix3x2fStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mezz.jei.api.gui.drawable.IDrawable;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /**
  * Heavily inspired by Create, which is published under MIT license.
@@ -32,22 +33,21 @@ public record DoubleIcon(IDrawable main, IDrawable secondary, float scale) imple
 	}
 
 	@Override
-	public void draw(GuiGraphics graphics, int xOffset, int yOffset)
+	public void draw(GuiGraphicsExtractor graphics, int xOffset, int yOffset)
 	{
-		PoseStack matrixStack = graphics.pose();
+		Matrix3x2fStack matrixStack = graphics.pose();
 
-		RenderSystem.enableDepthTest();
-		matrixStack.pushPose();
-		matrixStack.translate(xOffset, yOffset, 0);
+		matrixStack.pushMatrix();
+		matrixStack.translate(xOffset, yOffset);
 		main.draw(graphics, 1, 1);
 
-		matrixStack.pushPose();
-		matrixStack.translate(18-scale*secondary.getWidth(), 18-scale*secondary.getHeight(), 100);
-		matrixStack.scale(scale, scale, scale);
+		matrixStack.pushMatrix();
+		matrixStack.translate(18-scale*secondary.getWidth(), 18-scale*secondary.getHeight());
+		matrixStack.scale(scale, scale);
 		secondary.draw(graphics, 0, 0);
-		matrixStack.popPose();
+		matrixStack.popMatrix();
 
-		matrixStack.popPose();
+		matrixStack.popMatrix();
 	}
 
 }

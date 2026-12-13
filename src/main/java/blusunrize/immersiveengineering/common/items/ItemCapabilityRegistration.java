@@ -21,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.capabilities.ItemCapability;
@@ -31,7 +30,7 @@ import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-@EventBusSubscriber(bus = Bus.MOD, modid = Lib.MODID)
+@EventBusSubscriber(modid = Lib.MODID)
 public class ItemCapabilityRegistration
 {
 	@SubscribeEvent

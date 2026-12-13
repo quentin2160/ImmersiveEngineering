@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.CharacterEvent;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.api.tool.LogicCircuitHandler.LogicCircuitInstruction;
@@ -27,13 +31,13 @@ import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import blusunrize.immersiveengineering.common.register.IEItems;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
@@ -50,7 +54,7 @@ import static blusunrize.immersiveengineering.common.blocks.wooden.CircuitTableB
 
 public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 {
-	private static final ResourceLocation TEXTURE = IEContainerScreen.makeTextureLocation("circuit_table");
+	private static final Identifier TEXTURE = IEContainerScreen.makeTextureLocation("circuit_table");
 
 	// Buttons
 	private EditBox name;
@@ -228,11 +232,11 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 	}
 
 	@Override
-	protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY)
+	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
-		graphics.drawCenteredString(this.font, Component.translatable(Lib.GUI_CONFIG+"circuit_table.operator"), 76, 4, DyeColor.LIGHT_GRAY.getTextColor());
-		graphics.drawCenteredString(this.font, Component.translatable(Lib.GUI_CONFIG+"circuit_table.inputs"), 130, 8, DyeColor.LIGHT_GRAY.getTextColor());
-		graphics.drawCenteredString(this.font, Component.translatable(Lib.GUI_CONFIG+"circuit_table.outputs"), 130, 42, DyeColor.LIGHT_GRAY.getTextColor());
+		graphics.centeredText(this.font, Component.translatable(Lib.GUI_CONFIG+"circuit_table.operator"), 76, 4, DyeColor.LIGHT_GRAY.getTextColor());
+		graphics.centeredText(this.font, Component.translatable(Lib.GUI_CONFIG+"circuit_table.inputs"), 130, 8, DyeColor.LIGHT_GRAY.getTextColor());
+		graphics.centeredText(this.font, Component.translatable(Lib.GUI_CONFIG+"circuit_table.outputs"), 130, 42, DyeColor.LIGHT_GRAY.getTextColor());
 
 		for(int i = 0; i < SLOT_TYPES.length; i++)
 		{
@@ -246,33 +250,41 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 				else
 					col = DyeColor.RED;
 			}
-			graphics.drawString(this.font, "x "+amount, 30, 18+20*i, col.getTextColor());
+			graphics.text(this.font, "x "+amount, 30, 18+20*i, col.getTextColor());
 		}
 	}
 
 	@Override
-	public boolean keyPressed(int key, int scancode, int modifiers)
+	public boolean keyPressed(KeyEvent event)
 	{
+			int key = event.key();
+			int scancode = event.scancode();
+			int modifiers = event.modifiers();
 		if(this.name.isFocused()&&key!=GLFW.GLFW_KEY_ESCAPE)
-			if(this.name.keyPressed(key, scancode, modifiers)||this.name.canConsumeInput())
+			if(this.name.keyPressed(event)||this.name.canConsumeInput())
 				return true;
-		return super.keyPressed(key, scancode, modifiers);
+		return super.keyPressed(event);
 	}
 
 	@Override
-	public boolean charTyped(char codePoint, int modifiers)
+	public boolean charTyped(CharacterEvent event)
 	{
+			char codePoint = (char)event.codepoint();
+			int modifiers = 0;
 		for(GuiButtonState<?> input : this.inputButtons)
 			if(input.isHoveredOrFocused())
-				return input.charTyped(codePoint, modifiers);
+				return input.charTyped(event);
 		if(this.outputButton.isHoveredOrFocused())
-			return this.outputButton.charTyped(codePoint, modifiers);
-		return super.charTyped(codePoint, modifiers);
+			return this.outputButton.charTyped(event);
+		return super.charTyped(event);
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int button)
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
 	{
+			double mouseX = event.x();
+			double mouseY = event.y();
+			int button = event.button();
 		if(isMouseIn((int)mouseX, (int)mouseY, 52, 7, 100, 70)&&this.menu.getCarried().getItem() instanceof LogicCircuitBoardItem)
 		{
 			LogicCircuitInstruction instr = this.menu.getCarried().get(IEDataComponents.CIRCUIT_INSTRUCTION);
@@ -287,6 +299,6 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 				return true;
 			}
 		}
-		return super.mouseClicked(mouseX, mouseY, button);
+		return super.mouseClicked(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), doubleClick);
 	}
 }

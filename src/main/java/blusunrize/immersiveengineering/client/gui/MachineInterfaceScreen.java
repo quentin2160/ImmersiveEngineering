@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.CheckOption;
 import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.IMachineInterfaceConnection;
@@ -18,13 +19,13 @@ import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.IIEPressa
 import blusunrize.immersiveengineering.common.blocks.wooden.MachineInterfaceBlockEntity;
 import blusunrize.immersiveengineering.common.blocks.wooden.MachineInterfaceBlockEntity.MachineInterfaceConfig;
 import blusunrize.immersiveengineering.common.network.MessageBlockEntitySync;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -40,7 +41,7 @@ import static blusunrize.immersiveengineering.client.gui.IEContainerScreen.makeT
 
 public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInterfaceBlockEntity>
 {
-	public static final ResourceLocation TEXTURE = makeTextureLocation("machine_interface");
+	public static final Identifier TEXTURE = makeTextureLocation("machine_interface");
 	private static final ButtonTexture COLOR_BUTTON = new ButtonTexture(ieLoc("machine_interface/color_button"));
 	private static final ButtonTexture ADD_BUTTON = new ButtonTexture(ieLoc("machine_interface/add_button"));
 	private static final ButtonTexture UP = new ButtonTexture(ieLoc("machine_interface/up"), ieLoc("machine_interface/up_hovered"));
@@ -229,22 +230,22 @@ public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInter
 	}
 
 	@Override
-	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
 	{
 		if(availableChecks==null)
-			graphics.blit(TEXTURE, guiLeft, guiTop+(ySize-74)/2, 112, 80, xSize, 106);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, guiLeft, guiTop+(ySize-74)/2, 112, 80, xSize, 106, 256, 256);
 		else
 		{
-			graphics.blit(TEXTURE, guiLeft, guiTop, 0, 0, GUI_WIDTH_LEFT, ySize);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, guiLeft, guiTop, 0, 0, GUI_WIDTH_LEFT, ySize, 256, 256);
 			int offset = GUI_WIDTH_LEFT;
 			for(int i = 0; i < middleSegmentCount; i++, offset += GUI_WIDTH_MIDDLE)
-				graphics.blit(TEXTURE, guiLeft+offset, guiTop, GUI_WIDTH_LEFT+2, 0, GUI_WIDTH_MIDDLE, ySize);
-			graphics.blit(TEXTURE, guiLeft+offset, guiTop, GUI_WIDTH_LEFT+GUI_WIDTH_MIDDLE+4, 0, GUI_WIDTH_RIGHT, ySize);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, guiLeft+offset, guiTop, GUI_WIDTH_LEFT+2, 0, GUI_WIDTH_MIDDLE, ySize, 256, 256);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, guiLeft+offset, guiTop, GUI_WIDTH_LEFT+GUI_WIDTH_MIDDLE+4, 0, GUI_WIDTH_RIGHT, ySize, 256, 256);
 		}
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+	protected void drawGuiContainerForegroundLayer(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
 	{
 		if(availableChecks==null)
 		{
@@ -252,7 +253,7 @@ public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInter
 			List<FormattedCharSequence> text = font.split(c, 122);
 			int yPos = guiTop+(ySize-74)/2+14;
 			for(int i = 0; i < text.size(); i++)
-				graphics.drawString(font, text.get(i),
+				graphics.text(font, text.get(i),
 						guiLeft+12, yPos+i*font.lineHeight, 0x555555, false
 				);
 		}
@@ -260,7 +261,7 @@ public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInter
 		{
 			Component text = Component.translatable(Lib.GUI_CONFIG+"machine_interface.input_color");
 			int textWidth = font.width(text);
-			graphics.drawString(font, text,
+			graphics.text(font, text,
 					guiLeft+xSize-48-textWidth, guiTop+167, 0xE0E0E0, false
 			);
 		}
@@ -271,7 +272,7 @@ public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInter
 				ttw.gatherTooltip(mouseX, mouseY, tooltip);
 
 		if(!tooltip.isEmpty())
-			graphics.renderTooltip(font, tooltip, Optional.empty(), mouseX, mouseY);
+			graphics.setTooltipForNextFrame(font, tooltip, Optional.empty(), mouseX, mouseY);
 	}
 
 	private static class GuiButtonDelete extends GuiButtonIE implements ITooltipWidget

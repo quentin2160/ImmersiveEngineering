@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client;
 
+import org.joml.Matrix3x2fStack;
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.Lib.GuiLayers;
@@ -33,7 +35,7 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -50,7 +52,6 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -67,7 +68,7 @@ import java.util.function.Predicate;
 import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
 import static blusunrize.immersiveengineering.api.Lib.getRedstoneColorComponent;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID, bus = Bus.MOD)
+@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID)
 public class ItemOverlayUtils
 {
 	private static final List<SubtitleOffset> SUBTITLE_OFFSETS = List.of(
@@ -78,7 +79,7 @@ public class ItemOverlayUtils
 			new SubtitleOffset(s -> s.getItem() instanceof RailgunItem, 90f)
 	);
 
-	public static void handleTooltipOffset(GuiGraphics guiGraphics, boolean pre)
+	public static void handleTooltipOffset(GuiGraphicsExtractor guiGraphics, boolean pre)
 	{
 		Player player = ClientUtils.mc().player;
 		if(player==null)
@@ -86,7 +87,7 @@ public class ItemOverlayUtils
 		ItemStack rightHandItem = HumanoidArm.RIGHT==player.getMainArm()?player.getMainHandItem(): player.getOffhandItem();
 		SUBTITLE_OFFSETS.forEach(c -> {
 			if(c.cond.test(rightHandItem))
-				guiGraphics.pose().translate(pre?-c.offset: c.offset, 0, 0);
+				guiGraphics.pose().translate(pre?-c.offset: c.offset, 0);
 		});
 	}
 
@@ -100,7 +101,7 @@ public class ItemOverlayUtils
 		);
 	}
 
-	public static void renderItemOverlays(GuiGraphics graphics, DeltaTracker delta)
+	public static void renderItemOverlays(GuiGraphicsExtractor graphics, DeltaTracker delta)
 	{
 		Player player = ClientUtils.mc().player;
 		if(player==null)
@@ -134,7 +135,7 @@ public class ItemOverlayUtils
 	}
 
 	private static void renderWireCoilOverlay(
-			GuiGraphics graphics, ItemStack equipped, Player player, int scaledWidth, int scaledHeight
+			GuiGraphicsExtractor graphics, ItemStack equipped, Player player, int scaledWidth, int scaledHeight
 	)
 	{
 		if(!equipped.has(IEApiDataComponents.WIRE_LINK))
@@ -156,21 +157,21 @@ public class ItemOverlayUtils
 			if(d > max*max)
 				col = 0xdd3333;
 		}
-		graphics.drawCenteredString(ClientUtils.font(), s, scaledWidth/2, scaledHeight-20-leftHeight(), col);
+		graphics.centeredText(ClientUtils.font(), s, scaledWidth/2, scaledHeight-20-leftHeight(), col);
 	}
 
 	private static void renderFluorescentTubeOverlay(
-			GuiGraphics graphics, ItemStack equipped, int scaledWidth, int scaledHeight
+			GuiGraphicsExtractor graphics, ItemStack equipped, int scaledWidth, int scaledHeight
 	)
 	{
 		int color = FluorescentTubeItem.getRGBInt(equipped, 1);
 		String s = I18n.get(Lib.DESC_INFO+"colour")+"#"+FontUtils.hexColorString(color);
-		graphics.drawCenteredString(
+		graphics.centeredText(
 				ClientUtils.font(), s, scaledWidth/2, scaledHeight-20-leftHeight(), FluorescentTubeItem.getRGBInt(equipped, 1)
 		);
 	}
 
-	public static void renderRevolverOverlay(GuiGraphics graphics, int scaledWidth, int scaledHeight,
+	public static void renderRevolverOverlay(GuiGraphicsExtractor graphics, int scaledWidth, int scaledHeight,
 											 Player player, InteractionHand hand, ItemStack equipped)
 	{
 		NonNullList<ItemStack> bullets = ((IBulletContainer)equipped.getItem()).getBullets(equipped);
@@ -180,16 +181,16 @@ public class ItemOverlayUtils
 			boolean boundLeft = ItemUtils.getLivingHand(player, hand)==HumanoidArm.LEFT;
 			float dx = boundLeft?48: scaledWidth-32-48;
 			float dy = scaledHeight-64;
-			PoseStack transform = graphics.pose();
-			transform.pushPose();
-			transform.translate(dx, dy, 0);
-			transform.scale(.5f, .5f, 1);
+			Matrix3x2fStack transform = graphics.pose();
+			transform.pushMatrix();
+			transform.translate(dx, dy);
+			transform.scale(.5f, .5f);
 			RevolverScreen.drawExternalGUI(bullets, bulletAmount, graphics);
-			transform.popPose();
+			transform.popMatrix();
 		}
 	}
 
-	public static void renderRailgunOverlay(GuiGraphics graphics, int scaledWidth, int scaledHeight,
+	public static void renderRailgunOverlay(GuiGraphicsExtractor graphics, int scaledWidth, int scaledHeight,
 											Player player, InteractionHand hand, ItemStack equipped)
 	{
 		int duration = 72000-(player.isUsingItem()&&player.getUsedItemHand()==hand?player.getUseItemRemainingTicks(): 0);
@@ -201,35 +202,35 @@ public class ItemOverlayUtils
 		int dx = boundLeft?24: (scaledWidth-24-64);
 		int dy = scaledHeight-16;
 		var transform = graphics.pose();
-		transform.pushPose();
-		transform.translate(dx, dy, 0);
-		graphics.blitSprite(ieLoc("hud/railgun_base"), 0, -32, 64, 32);
+		transform.pushMatrix();
+		transform.translate(dx, dy);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/railgun_base"), 0, -32, 64, 32);
 
 		ItemStack ammo = RailgunItem.findAmmo(equipped, player);
 		if(!ammo.isEmpty())
 			GuiHelper.renderItemWithOverlayIntoGUI(graphics, ammo, 6, -22, player.level());
 
-		transform.translate(30, -27.5, 0);
-		transform.scale(scale, scale, 1);
+		transform.translate(30, -27.5);
+		transform.scale(scale, scale);
 		String chargeTxt = chargeLevel < 10?"0 "+chargeLevel: chargeLevel/10+" "+chargeLevel%10;
-		graphics.drawString(
+		graphics.text(
 				ClientUtils.font(), chargeTxt, 0, 0, Lib.COLOUR_I_ImmersiveOrange, true
 		);
-		transform.popPose();
+		transform.popMatrix();
 	}
 
-	public static void renderFluidTankOverlay(GuiGraphics graphics, int xStart, int scaledHeight,
+	public static void renderFluidTankOverlay(GuiGraphicsExtractor graphics, int xStart, int scaledHeight,
 											  Player player, InteractionHand hand, ItemStack equipped, boolean renderFluidUse,
-											  BiConsumer<GuiGraphics, IFluidHandlerItem> additionalRender)
+											  BiConsumer<GuiGraphicsExtractor, IFluidHandlerItem> additionalRender)
 	{
 		var transform = graphics.pose();
 		float dx = xStart;
 		float dy = scaledHeight;
-		transform.pushPose();
-		transform.translate(dx, dy, 0);
-		graphics.blitSprite(ieLoc("hud/gauge_full_empty"), -24, -68, 31, 62);
+		transform.pushMatrix();
+		transform.translate(dx, dy);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_full_empty"), -24, -68, 31, 62);
 
-		transform.translate(-23, -37, 0);
+		transform.translate(-23, -37);
 		IFluidHandlerItem handler = equipped.getCapability(FluidHandler.ITEM);
 		if(handler!=null)
 		{
@@ -247,66 +248,66 @@ public class ItemOverlayUtils
 				}
 				float cap = (float)capacity;
 				float angle = 83-(166*amount/cap);
-				transform.pushPose();
+				transform.pushMatrix();
 				transform.mulPose(new Quaternionf().rotateZ(angle*Mth.DEG_TO_RAD));
-				graphics.blitSprite(ieLoc("hud/gauge_pointer"), 6, -2, 24, 4);
-				transform.popPose();
-				transform.translate(23, 37, 0);
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_pointer"), 6, -2, 24, 4);
+				transform.popMatrix();
+				transform.translate(23, 37);
 
 				additionalRender.accept(graphics, handler);
 			}
 		}
-		transform.popPose();
+		transform.popMatrix();
 	}
 
 
-	public static void renderDrillOverlay(GuiGraphics graphics, int scaledWidth, int scaledHeight,
+	public static void renderDrillOverlay(GuiGraphicsExtractor graphics, int scaledWidth, int scaledHeight,
 										  Player player, InteractionHand hand, ItemStack equipped)
 	{
 		boolean boundLeft = ItemUtils.getLivingHand(player, hand)==HumanoidArm.LEFT;
 		int xStart = boundLeft?60: scaledWidth-16;
 		renderFluidTankOverlay(graphics, xStart, scaledHeight, player, hand, equipped, false, (builder, handler) -> {
-			builder.blitSprite(ieLoc("hud/gauge_with_item"), -54, -73, 66, 72);
+			builder.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_with_item"), -54, -73, 66, 72);
 			ItemStack head = ((DrillItem)equipped.getItem()).getHead(equipped);
 			if(!head.isEmpty())
 				GuiHelper.renderItemWithOverlayIntoGUI(graphics, head, -51, -45, player.level());
 		});
 	}
 
-	public static void renderBuzzsawOverlay(GuiGraphics graphics, int scaledWidth, int scaledHeight,
+	public static void renderBuzzsawOverlay(GuiGraphicsExtractor graphics, int scaledWidth, int scaledHeight,
 											Player player, InteractionHand hand, ItemStack equipped)
 	{
 		boolean boundLeft = ItemUtils.getLivingHand(player, hand)==HumanoidArm.LEFT;
 		int xStart = boundLeft?60: scaledWidth-16;
 		renderFluidTankOverlay(graphics, xStart, scaledHeight, player, hand, equipped, false, (builder, handler) -> {
-			builder.blitSprite(ieLoc("hud/gauge_with_item"), -54, -73, 66, 72);
+			builder.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_with_item"), -54, -73, 66, 72);
 			ItemStack blade = ((BuzzsawItem)equipped.getItem()).getHead(equipped);
 			if(!blade.isEmpty())
 				GuiHelper.renderItemWithOverlayIntoGUI(graphics, blade, -51, -45, player.level());
 		});
 	}
 
-	public static void renderChemthrowerOverlay(GuiGraphics graphics, int scaledWidth, int scaledHeight,
+	public static void renderChemthrowerOverlay(GuiGraphicsExtractor graphics, int scaledWidth, int scaledHeight,
 												Player player, InteractionHand hand, ItemStack equipped)
 	{
 		boolean boundLeft = ItemUtils.getLivingHand(player, hand)==HumanoidArm.LEFT;
 		int xStart = boundLeft?54: scaledWidth-16;
 		renderFluidTankOverlay(graphics, xStart, scaledHeight, player, hand, equipped, true, (builder, handler) -> {
-			builder.blitSprite(ieLoc("hud/gauge_no_item"), -41, -73, 53, 72);
+			builder.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_no_item"), -41, -73, 53, 72);
 			boolean ignite = ChemthrowerItem.isIgniteEnable(equipped);
-			builder.blitSprite(ieLoc(ignite?"hud/with_flame": "hud/no_flame"), -32, -43, 12, 12);
-			builder.blitSprite(ieLoc("hud/text_label"), -52, -93, 64, 16);
+			builder.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc(ignite?"hud/with_flame": "hud/no_flame"), -32, -43, 12, 12);
+			builder.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/text_label"), -52, -93, 64, 16);
 			FluidStack fuel = handler.getFluidInTank(0);
 			if(!fuel.isEmpty())
 			{
 				String name = ClientUtils.font().substrByWidth(fuel.getHoverName(), 50).getString().trim();
 				int width = ClientUtils.font().width(name);
-				graphics.drawString(ClientUtils.font(), name, -20-width/2, -88, 0x333333, false);
+				graphics.text(ClientUtils.font(), name, -20-width/2, -88, 0x333333, false);
 			}
 		});
 	}
 
-	public static void renderShieldOverlay(GuiGraphics graphics, int scaledWidth, int scaledHeight,
+	public static void renderShieldOverlay(GuiGraphicsExtractor graphics, int scaledWidth, int scaledHeight,
 										   Player player, InteractionHand hand, ItemStack equipped)
 	{
 		var upgrades = ((IEShieldItem)equipped.getItem()).getUpgrades(equipped);
@@ -316,38 +317,34 @@ public class ItemOverlayUtils
 		float dx = boundLeft?16: (scaledWidth-16-64);
 		float dy = scaledHeight-16;
 		var transform = graphics.pose();
-		transform.pushPose();
-		transform.translate(dx, dy, 0);
-		graphics.blitSprite(ieLoc("hud/shield_upgrades_base"), 0, -22, 64, 22);
+		transform.pushMatrix();
+		transform.translate(dx, dy);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/shield_upgrades_base"), 0, -22, 64, 22);
 
 		if(upgrades.has(UpgradeEffect.FLASH))
 		{
-			graphics.blitSprite(ieLoc("hud/shield_upgrade_flash"), 11, -38, 16, 16);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/shield_upgrade_flash"), 11, -38, 16, 16);
 			final var cooldown = upgrades.get(UpgradeEffect.FLASH);
 			if(cooldown.isOnCooldown())
 			{
 				int h = (int)(cooldown.remainingCooldown()/40f*16);
-				graphics.blitSprite(
-						ieLoc("hud/shield_flash_cooldown"), 16, 16, 0, 16-h, 11, -22-h, 16, h
-				);
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/shield_flash_cooldown"), 16, 16, 0, 16-h, 11, -22-h, 16, h);
 			}
 		}
 		if(upgrades.has(UpgradeEffect.SHOCK))
 		{
-			graphics.blitSprite(ieLoc("hud/shield_upgrade_shock"), 40, -38, 12, 16);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/shield_upgrade_shock"), 40, -38, 12, 16);
 			final var cooldown = upgrades.get(UpgradeEffect.SHOCK);
 			if(cooldown.isOnCooldown())
 			{
 				int h = (int)(cooldown.remainingCooldown()/40f*16);
-				graphics.blitSprite(
-						ieLoc("hud/shield_shock_cooldown"), 12, 16, 0, 16-h, 40, -22-h, 12, h
-				);
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/shield_shock_cooldown"), 12, 16, 0, 16-h, 40, -22-h, 12, h);
 			}
 		}
-		transform.popPose();
+		transform.popMatrix();
 	}
 
-	private static void renderVoltmeterOverlay(GuiGraphics graphics, Player player, int scaledWidth, int scaledHeight)
+	private static void renderVoltmeterOverlay(GuiGraphicsExtractor graphics, Player player, int scaledWidth, int scaledHeight)
 	{
 		HitResult rrt = ClientUtils.mc().hitResult;
 		Either<BlockPos, Integer> pos = null;

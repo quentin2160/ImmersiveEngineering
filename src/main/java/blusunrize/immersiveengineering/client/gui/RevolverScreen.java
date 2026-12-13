@@ -8,14 +8,15 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.common.gui.RevolverContainer;
 import blusunrize.immersiveengineering.common.items.IEItemInterfaces.IBulletContainer;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -24,10 +25,10 @@ import javax.annotation.Nonnull;
 
 public class RevolverScreen extends IEContainerScreen<RevolverContainer>
 {
-	private static final ResourceLocation TEXTURE = makeTextureLocation("revolver");
-	private static final ResourceLocation DRUM_MAIN = IEApi.ieLoc("revolver/drum_single");
-	private static final ResourceLocation EXTENDED_MAG = IEApi.ieLoc("revolver/drum_extend");
-	private static final ResourceLocation SECOND_DRUM = IEApi.ieLoc("revolver/drum_second");
+	private static final Identifier TEXTURE = makeTextureLocation("revolver");
+	private static final Identifier DRUM_MAIN = IEApi.ieLoc("revolver/drum_single");
+	private static final Identifier EXTENDED_MAG = IEApi.ieLoc("revolver/drum_extend");
+	private static final Identifier SECOND_DRUM = IEApi.ieLoc("revolver/drum_second");
 
 	private final int[] bullets = new int[2];
 	private final boolean otherRevolver;
@@ -52,34 +53,34 @@ public class RevolverScreen extends IEContainerScreen<RevolverContainer>
 	}
 
 	@Override
-	protected void drawContainerBackgroundPre(@Nonnull GuiGraphics graphics, float par1, int par2, int par3)
+	protected void drawContainerBackgroundPre(@Nonnull GuiGraphicsExtractor graphics, float par1, int par2, int par3)
 	{
 		int off = (offset < 0?-offset: 0);
 		for(int hand = 0; hand < (otherRevolver?2: 1); hand++)
 		{
 			int side = !otherRevolver?0: (hand==0)==(ImmersiveEngineering.proxy.getClientPlayer().getMainArm()==HumanoidArm.RIGHT)?1: 0;
-			graphics.blitSprite(DRUM_MAIN, leftPos+off, topPos+1, 74, 74);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DRUM_MAIN, leftPos+off, topPos+1, 74, 74);
 			if(bullets[side] >= 18)
-				graphics.blitSprite(SECOND_DRUM, leftPos+off+47, topPos+1, 74, 103);
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SECOND_DRUM, leftPos+off+47, topPos+1, 74, 103);
 			else if(bullets[side] > 8)
-				graphics.blitSprite(EXTENDED_MAG, leftPos+off+57, topPos+1, 79, 39);
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXTENDED_MAG, leftPos+off+57, topPos+1, 79, 39);
 			off += (bullets[side] >= 18?150: bullets[side] > 8?136: 74)+4;
 		}
 	}
 
 	@Override
-	protected void drawBackgroundTexture(GuiGraphics graphics)
+	protected void drawBackgroundTexture(GuiGraphicsExtractor graphics)
 	{
-		graphics.blit(TEXTURE, leftPos+Math.max(offset, 0), topPos+77, 0, 125, 176, 89);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos+Math.max(offset, 0), topPos+77, 0, 125, 176, 89, 256, 256);
 	}
 
-	public static void drawExternalGUI(NonNullList<ItemStack> bullets, int bulletAmount, GuiGraphics graphics)
+	public static void drawExternalGUI(NonNullList<ItemStack> bullets, int bulletAmount, GuiGraphicsExtractor graphics)
 	{
-		graphics.blitSprite(DRUM_MAIN, 0, 1, 74, 74);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DRUM_MAIN, 0, 1, 74, 74);
 		if(bulletAmount >= 18)
-			graphics.blitSprite(SECOND_DRUM, 47, 1, 74, 103);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SECOND_DRUM, 47, 1, 74, 103);
 		else if(bulletAmount > 8)
-			graphics.blitSprite(EXTENDED_MAG, 57, 1, 79, 39);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXTENDED_MAG, 57, 1, 79, 39);
 
 		int[][] slots = RevolverContainer.slotPositions[bulletAmount >= 18?2: bulletAmount > 8?1: 0];
 		for(int i = 0; i < bulletAmount; i++)
@@ -105,7 +106,7 @@ public class RevolverScreen extends IEContainerScreen<RevolverContainer>
 					x = ii==0?48: ii==1?29: ii==3?2: 10;
 					y = ii==1?57: ii==3?30: ii==4?11: 49;
 				}
-				graphics.renderItem(b, x, y);
+				graphics.item(b, x, y);
 			}
 		}
 	}
