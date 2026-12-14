@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
@@ -25,9 +26,9 @@ public class InvertingVertexBuffer extends CollectingVertexBuilder
 	}
 
 	@Override
-	public void putBulkData(PoseStack.Pose pose, BakedQuad quad, float[] brightness, float red, float green, float blue, float alpha, int[] lightmap, int packedOverlay, boolean p_331268_)
+	public void putBakedQuad(PoseStack.Pose pose, BakedQuad quad, QuadInstance instance)
 	{
-		super.putBulkData(pose, quad, brightness, red, green, blue, alpha, lightmap, packedOverlay, p_331268_);
+		super.putBakedQuad(pose, quad, instance);
 		this.endVertex();
 	}
 

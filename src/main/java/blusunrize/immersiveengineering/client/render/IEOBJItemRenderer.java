@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render;
 
+import blusunrize.immersiveengineering.api.client.utils.QuadRenderCompat;
 import blusunrize.immersiveengineering.api.client.ieobj.DefaultCallback;
 import blusunrize.immersiveengineering.api.client.ieobj.IEOBJCallback;
 import blusunrize.immersiveengineering.api.client.ieobj.ItemCallback;
@@ -126,7 +127,7 @@ public class IEOBJItemRenderer extends BlockEntityWithoutLevelRenderer
 			VertexConsumer builder = buffer.getBuffer(actualType);
 			boolean hasColor = color.r()!=1 || color.b()!=1 || color.g()!=1 || color.a()!=1;
 			for(BakedQuad quad : quadsForLayer.quadsInLayer())
-				builder.putBulkData(matrix.last(), quad, color.r(), color.g(), color.b(), color.a(), light, overlay, !hasColor);
+				QuadRenderCompat.putQuad(builder, matrix.last(), quad, color.r(), color.g(), color.b(), color.a(), light, overlay, !hasColor);
 			matrix.scale(1.0005F, 1.0005F, 1.0005F);
 		}
 		matrix.popPose();

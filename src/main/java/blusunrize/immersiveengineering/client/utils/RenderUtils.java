@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import blusunrize.immersiveengineering.api.client.utils.QuadRenderCompat;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.config.IEClientConfig;
@@ -200,7 +201,7 @@ public class RenderUtils
 			blue = (color&255)/255F;
 		}
 		for(BakedQuad quad : quads)
-			renderer.putBulkData(transform.last(), quad, red, green, blue, 1, light, overlay);
+			QuadRenderCompat.putQuad(renderer, transform.last(), quad, red, green, blue, 1, light, overlay);
 	}
 
 	//Cheers boni =P

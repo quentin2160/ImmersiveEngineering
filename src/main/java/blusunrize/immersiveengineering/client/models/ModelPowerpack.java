@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import blusunrize.immersiveengineering.api.client.utils.QuadRenderCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
 import blusunrize.immersiveengineering.api.tool.upgrade.UpgradeEffect;
@@ -173,9 +174,8 @@ public class ModelPowerpack
 				{
 					VertexConsumer consumer = layer.getConsumer.apply(buffers);
 					for(BakedQuad quad : layer.bakedQuads())
-						consumer.putBulkData(
-								matrixStackIn.last(), quad, layer.red(), layer.green(), layer.blue(), 1,
-								packedLightIn, OverlayTexture.NO_OVERLAY, false
+						QuadRenderCompat.putQuad(consumer, matrixStackIn.last(), quad, layer.red(), layer.green(), layer.blue(), 1,
+								packedLightIn, OverlayTexture.NO_OVERLAY
 						);
 				}
 			}
