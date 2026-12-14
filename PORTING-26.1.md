@@ -9,7 +9,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 | build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
 | `manual` | **compiles** |
 | `api` | **compiles** |
-| `main` | in progress (~620 errors (code commun terminé, reste le client), mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
+| `main` | in progress (~570 errors, client only (javac now reaches later phases), mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
 | `datagen`, `test` | not started |
 | optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
 
@@ -75,3 +75,12 @@ Scripts used for the mechanical passes are not part of the repo; every mechanica
 - `IERenderTypes` : pipelines vanilla ; shaders GLSL IE (fullbright, points, VBO) pas encore portés ; stencil et lightmap blanche désactivés.
 - Les lignes demandent maintenant `setLineWidth` par vertex (appelants à adapter).
 - Catégorie de touches : `key.category.immersiveengineering.main` (lang à ajouter).
+
+### Notes (lot client 2 : modèles et rendu)
+- Modèles IE (OBJ, convoyeurs, côtés configurables, carottes, split, miroir, traversées) : loaders `UnbakedModelLoader` via `GeometryModelLoader`, géométrie `IEDynamicGeometry`, modèle cuit `BakedIEModel` (DynamicBlockStateModel). Le mixin `SingleVariantMixin` transforme les variantes de blockstate pointant vers ces modèles en modèles dynamiques : les JSON de blockstates n'ont pas besoin de changer.
+- Les quads portent leur couche (ChunkSectionLayer) ; `shouldRenderGroup` des callbacks OBJ reçoit un `ChunkSectionLayer`.
+- `DynamicModel` = modèle standalone (`ModelEvent.RegisterStandalone`).
+- BlockModelSplitter remis en 2.x (l'API 3.x a changé).
+- BER/entités anciens : adaptateurs `LegacyBlockEntityRenderer` / `LegacyEntityRenderer` (enregistrement des vertex puis soumission) ; items rendus via `RenderUtils.renderItem` (soumission différée).
+- Couche IE des bipèdes : l'entité est stockée dans l'état de rendu (`RegisterRenderStateModifiersEvent`).
+- Dégradés/TODO : bannière du powerpack, police unicode du manuel, textures des blueprints (seulement la particule), stencil, transforms d'items des convoyeurs/carottes à passer en JSON, modèles d'items (`items/*.json`) à générer, seau de potion via teinte `minecraft:potion`.
