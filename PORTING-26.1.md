@@ -9,7 +9,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 | build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
 | `manual` | **compiles** |
 | `api` | **compiles** |
-| `main` | in progress (~800 errors (code commun terminé, reste le client), mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
+| `main` | in progress (~620 errors (code commun terminé, reste le client), mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
 | `datagen`, `test` | not started |
 | optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
 
@@ -67,3 +67,11 @@ Scripts used for the mechanical passes are not part of the repo; every mechanica
 - Shaders : `func_modifyRender` ignoré (plus de callbacks setup/clear sur RenderType).
 - Slot shader : sprite déplacé vers `gui/sprites/container/slot/shader.png`.
 - Outils (marteau, coupe-fil, scie, jerrycan) : `getCraftingRemainder(ItemInstance)` via `ItemInstanceCompat`.
+
+### Notes (lot client 1)
+- Fluides : textures/teintes via `RegisterFluidModelsEvent` + `FluidRenderUtils` (remplace IClientFluidTypeExtensions).
+- Couleurs : `BlockTintSource` (4 indices) ; items via la source de teinte `immersiveengineering:coloured_item` à référencer dans les modèles d'items (datagen à faire).
+- Particules portées sur `SingleQuadParticle` ; les fractales sont rendues hors du moteur de particules.
+- `IERenderTypes` : pipelines vanilla ; shaders GLSL IE (fullbright, points, VBO) pas encore portés ; stencil et lightmap blanche désactivés.
+- Les lignes demandent maintenant `setLineWidth` par vertex (appelants à adapter).
+- Catégorie de touches : `key.category.immersiveengineering.main` (lang à ajouter).
