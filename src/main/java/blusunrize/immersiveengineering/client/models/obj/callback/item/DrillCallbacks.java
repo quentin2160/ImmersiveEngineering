@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.item;
 
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.ItemCallback;
 import blusunrize.immersiveengineering.api.tool.IDrillHead;
 import blusunrize.immersiveengineering.api.tool.upgrade.UpgradeEffect;
@@ -67,7 +68,7 @@ public class DrillCallbacks implements ItemCallback<Key>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Key key, String group, RenderType layer)
+	public boolean shouldRenderGroup(Key key, String group, @Nullable ChunkSectionLayer layer)
 	{
 		if(group.equals("drill_frame")||group.equals("drill_grip"))
 			return true;

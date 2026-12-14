@@ -9,60 +9,55 @@
 package blusunrize.immersiveengineering.client.models.obj;
 
 import blusunrize.immersiveengineering.api.client.ieobj.IEOBJCallback;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
+import blusunrize.immersiveengineering.client.models.IEDynamicGeometry;
 import malte0811.modelsplitter.model.MaterialLibrary.OBJMaterial;
 import malte0811.modelsplitter.model.OBJModel;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.client.resources.model.ModelBaker;
+import malte0811.modelsplitter.model.Polygon;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ModelDebugName;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.NeoForgeRenderTypes;
-import net.neoforged.neoforge.client.RenderTypeGroup;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
+import net.minecraft.util.context.ContextMap;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.function.Function;
+import java.util.Map;
 
 public record IEOBJModel(
-		OBJModel<OBJMaterial> base, boolean dynamic, IEOBJCallback<?> callback, @Nullable List<Identifier> layers
-) implements IUnbakedGeometry<IEOBJModel>
+		OBJModel<OBJMaterial> base, boolean dynamic, IEOBJCallback<?> callback, @Nullable List<ChunkSectionLayer> layers
+) implements IEDynamicGeometry
 {
-
 	@Override
-	public BakedModel bake(
-			IGeometryBakingContext context,
-			ModelBaker bakery,
-			Function<Material, TextureAtlasSprite> spriteGetter,
-			ModelState modelState,
-			ItemOverrides overrides
+	public BakedIEModel bakeDynamic(
+			TextureSlots textures, ModelBaker baker, ModelState state, ModelDebugName name, ContextMap properties,
+			ItemTransforms transforms
 	)
 	{
-		List<RenderType> blockTypes = new ArrayList<>();
-		List<RenderType> itemTypes = new ArrayList<>();
-		List<RenderType> fabulousItemTypes = new ArrayList<>();
-		if(layers!=null)
-			for(final Identifier name : layers)
+		// Resolve all textures referenced by the OBJ materials up front
+		Map<String, TextureAtlasSprite> sprites = new HashMap<>();
+		for(var group : base.getFacesByGroup().values())
+			for(Polygon<OBJMaterial> face : group.getFaces())
 			{
-				final RenderTypeGroup types = context.getRenderType(name);
-				blockTypes.add(types.block());
-				itemTypes.add(types.entity());
-				fabulousItemTypes.add(types.entityFabulous());
+				OBJMaterial mat = face.getTexture();
+				if(mat!=null&&mat.map_Kd()!=null)
+					sprites.computeIfAbsent(mat.map_Kd(), texture -> resolveTexture(texture, textures, baker, name));
 			}
+		TextureAtlasSprite particle = baker.materials().resolveSlot(textures, "particle", name).sprite();
+		return new GeneralIEOBJModel<>(callback, base, sprites, particle, state, dynamic, layers, transforms);
+	}
+
+	private static TextureAtlasSprite resolveTexture(String texture, TextureSlots textures, ModelBaker baker, ModelDebugName name)
+	{
+		if(texture.startsWith("#"))
+			return baker.materials().resolveSlot(textures, texture, name).sprite();
 		else
-		{
-			blockTypes = List.of(RenderType.solid());
-			itemTypes = fabulousItemTypes = List.of(NeoForgeRenderTypes.ITEM_LAYERED_SOLID.get());
-		}
-		return new GeneralIEOBJModel<>(
-				callback, base, context, spriteGetter, modelState, dynamic,
-				ChunkRenderTypeSet.of(blockTypes), itemTypes, fabulousItemTypes
-		);
+			return baker.materials().get(new Material(Identifier.parse(texture)), name).sprite();
 	}
 }

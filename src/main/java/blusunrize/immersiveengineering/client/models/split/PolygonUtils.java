@@ -12,75 +12,56 @@ package blusunrize.immersiveengineering.client.models.split;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.client.utils.BakedQuadBuilder;
 import com.google.common.base.Preconditions;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormatElement;
 import com.mojang.math.Transformation;
 import malte0811.modelsplitter.math.Vec3d;
 import malte0811.modelsplitter.model.Polygon;
 import malte0811.modelsplitter.model.UVCoords;
 import malte0811.modelsplitter.model.Vertex;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.model.quad.BakedNormals;
+import net.neoforged.neoforge.client.model.quad.MutableQuad;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PolygonUtils
 {
-	private static int getOffset(VertexFormatElement element)
-	{
-		int offset = 0;
-		for(VertexFormatElement e : DefaultVertexFormat.BLOCK.getElements())
-			if(e==element)
-				return offset/4;
-			else
-				offset += e.byteSize();
-		throw new IllegalStateException("Did not find element with usage "+element.usage().name()+" and type "+element.type().name());
-	}
-
 	public static Polygon<ExtraQuadData> toPolygon(BakedQuad quad)
 	{
 		List<Vertex> vertices = new ArrayList<>(4);
-		final int posOffset = getOffset(VertexFormatElement.POSITION);
-		final int uvOffset = getOffset(VertexFormatElement.UV);
-		final int normalOffset = getOffset(VertexFormatElement.NORMAL);
-		final int colorOffset = getOffset(VertexFormatElement.COLOR);
-		final int color = quad.getVertices()[colorOffset];
+		MutableQuad mutable = new MutableQuad().setFrom(quad);
+		final int color = mutable.color(0);
+		Vector3f faceNormal = quad.direction().getUnitVec3f().get(new Vector3f());
 		for(int v = 0; v < 4; ++v)
 		{
-			final int baseOffset = v*DefaultVertexFormat.BLOCK.getVertexSize()/4;
-			int packedNormal = quad.getVertices()[normalOffset+baseOffset];
-			final Vec3d normalVec = new Vec3d(
-					(byte)(packedNormal),
-					(byte)(packedNormal >> 8),
-					(byte)(packedNormal >> 16)
-			).normalize();
-			final UVCoords uv = new UVCoords(
-					Float.intBitsToFloat(quad.getVertices()[uvOffset+baseOffset]),
-					Float.intBitsToFloat(quad.getVertices()[uvOffset+baseOffset+1])
-			);
-			final Vec3d pos = new Vec3d(
-					Float.intBitsToFloat(quad.getVertices()[baseOffset+posOffset]),
-					Float.intBitsToFloat(quad.getVertices()[baseOffset+posOffset+1]),
-					Float.intBitsToFloat(quad.getVertices()[baseOffset+posOffset+2])
-			);
+			int packedNormal = mutable.packedNormal(v);
+			Vector3f normal = BakedNormals.isUnspecified(packedNormal)?faceNormal: BakedNormals.unpack(packedNormal, null);
+			final Vec3d normalVec = new Vec3d(normal.x(), normal.y(), normal.z()).normalize();
+			final UVCoords uv = new UVCoords(mutable.u(v), mutable.v(v));
+			final Vec3d pos = new Vec3d(mutable.x(v), mutable.y(v), mutable.z(v));
 			vertices.add(new Vertex(pos, normalVec, uv));
-			Preconditions.checkState(quad.getVertices()[baseOffset+colorOffset]==color, "All vertices in a quad must have the same color, otherwise we need changes in BMS");
+			Preconditions.checkState(mutable.color(v)==color, "All vertices in a quad must have the same color, otherwise we need changes in BMS");
 		}
 		return new Polygon<>(vertices, new ExtraQuadData(
-				quad.getSprite(),
-				new Color4((color&255)/255f, ((color>>8)&255)/255f, ((color>>16)&255)/255f, (color>>24)/255f))
-		);
+				quad.materialInfo().sprite(),
+				new Color4(ARGB.redFloat(color), ARGB.greenFloat(color), ARGB.blueFloat(color), ARGB.alphaFloat(color)),
+				quad.materialInfo().layer(), quad.materialInfo().itemRenderType()
+		));
 	}
 
 	public static BakedQuad toBakedQuad(Polygon<ExtraQuadData> poly, ModelState transform)
 	{
-		return toBakedQuad(poly.getPoints(), poly.getTexture(), transform.getRotation().blockCenterToCorner(), true, true);
+		return toBakedQuad(poly.getPoints(), poly.getTexture(), transform.transformation().blockCenterToCorner(), true, true);
 	}
 
 	public static BakedQuad toBakedQuad(List<Vertex> points, ExtraQuadData data, Transformation rotation, boolean absoluteUV, boolean shade)
@@ -95,7 +76,7 @@ public class PolygonUtils
 			normal.set(toArray(v.normal(), 3));
 			rotation.transformPosition(pos);
 			rotation.transformNormal(normal);
-			pos.mul(1 / pos.w);
+			pos.mul(1/pos.w);
 			final double epsilon = 1e-5;
 			for(int i = 0; i < 2; ++i)
 			{
@@ -112,7 +93,10 @@ public class PolygonUtils
 					1
 			);
 		}
-		return quadBuilder.bake(-1, Direction.getApproximateNearest(normal.x(), normal.y(), normal.z()), data.sprite(), shade);
+		return quadBuilder.bake(
+				-1, Direction.getApproximateNearest(normal.x(), normal.y(), normal.z()), data.sprite(), shade,
+				data.layer(), data.itemRenderType()
+		);
 	}
 
 	private static float[] toArray(Vec3d vec, int length)
@@ -125,7 +109,18 @@ public class PolygonUtils
 		return ret;
 	}
 
-	public record ExtraQuadData(TextureAtlasSprite sprite, Color4 color)
+	/**
+	 * @param layer          the chunk layer to use for the quad, null to derive it from the sprite and color
+	 * @param itemRenderType the item render type to use for the quad, null to derive it from the sprite and color
+	 */
+	public record ExtraQuadData(
+			TextureAtlasSprite sprite, Color4 color,
+			@Nullable ChunkSectionLayer layer, @Nullable RenderType itemRenderType
+	)
 	{
+		public ExtraQuadData(TextureAtlasSprite sprite, Color4 color)
+		{
+			this(sprite, color, null, null);
+		}
 	}
 }

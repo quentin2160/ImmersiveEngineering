@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.item;
 
+import javax.annotation.Nullable;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.ItemCallback;
 import blusunrize.immersiveengineering.api.tool.upgrade.UpgradeEffect;
 import blusunrize.immersiveengineering.client.ClientUtils;
@@ -67,7 +69,7 @@ public class BuzzsawCallbacks implements ItemCallback<Key>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Key key, String group, RenderType layer)
+	public boolean shouldRenderGroup(Key key, String group, @Nullable ChunkSectionLayer layer)
 	{
 		if("body".equals(group))
 			return true;

@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
+import javax.annotation.Nullable;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.client.models.obj.callback.block.RazorWireCallbacks.Key;
 import blusunrize.immersiveengineering.common.blocks.metal.RazorWireBlockEntity;
@@ -42,7 +44,7 @@ public class RazorWireCallbacks implements BlockCallback<Key>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Key object, String group, RenderType layer)
+	public boolean shouldRenderGroup(Key object, String group, @Nullable ChunkSectionLayer layer)
 	{
 		if(group==null)
 			return false;

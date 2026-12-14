@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
+import javax.annotation.Nullable;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.client.models.obj.callback.block.FloodlightCallbacks.Key;
@@ -53,12 +55,12 @@ public class FloodlightCallbacks implements BlockCallback<Key>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Key object, String group, RenderType layer)
+	public boolean shouldRenderGroup(Key object, String group, @Nullable ChunkSectionLayer layer)
 	{
 		if("glass".equals(group))
-			return layer==RenderType.translucent();
+			return layer==ChunkSectionLayer.TRANSLUCENT;
 		else
-			return layer==RenderType.solid();
+			return layer==ChunkSectionLayer.SOLID;
 	}
 
 	@Override

@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
+import javax.annotation.Nullable;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import com.mojang.datafixers.util.Unit;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -42,8 +44,8 @@ public class BottlingMachineCallbacks implements BlockCallback<Unit>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Unit object, String group, RenderType layer)
+	public boolean shouldRenderGroup(Unit object, String group, @Nullable ChunkSectionLayer layer)
 	{
-		return "glass".equals(group)==(RenderType.translucent()==layer);
+		return "glass".equals(group)==(ChunkSectionLayer.TRANSLUCENT==layer);
 	}
 }

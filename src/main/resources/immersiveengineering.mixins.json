@@ -50,6 +50,7 @@
     "accessors.client.WorldRendererAccess",
     "coremods.client.BipedModelMixin",
     "coremods.client.MinecartRendererMixin",
+    "coremods.client.SingleVariantMixin",
     "coremods.client.SoundEngineMixin"
   ],
   "injectors": {

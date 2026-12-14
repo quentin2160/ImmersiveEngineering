@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
+import javax.annotation.Nullable;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.api.shader.ShaderCase;
 import blusunrize.immersiveengineering.api.utils.Color4;
@@ -49,11 +51,11 @@ public class ProbeConnectorCallbacks implements BlockCallback<Key>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Key key, String group, RenderType layer)
+	public boolean shouldRenderGroup(Key key, String group, @Nullable ChunkSectionLayer layer)
 	{
 		if("glass".equals(group))
-			return layer==RenderType.translucent();
-		return layer==RenderType.cutout();
+			return layer==ChunkSectionLayer.TRANSLUCENT;
+		return layer==ChunkSectionLayer.CUTOUT;
 	}
 
 	@Override

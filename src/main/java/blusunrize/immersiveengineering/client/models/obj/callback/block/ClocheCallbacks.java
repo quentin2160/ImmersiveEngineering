@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.ComparableItemStack;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
@@ -80,9 +81,9 @@ public class ClocheCallbacks implements BlockCallback<Key>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Key object, String group, RenderType layer)
+	public boolean shouldRenderGroup(Key object, String group, @Nullable ChunkSectionLayer layer)
 	{
-		return "glass".equals(group)==(layer==RenderType.translucent());
+		return "glass".equals(group)==(layer==ChunkSectionLayer.TRANSLUCENT);
 	}
 
 	@Nullable

@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.item;
 
+import javax.annotation.Nullable;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.ItemCallback;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler;
 import blusunrize.immersiveengineering.api.tool.upgrade.UpgradeEffect;
@@ -34,7 +36,7 @@ public class RailgunCallbacks implements ItemCallback<Key>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Key stack, String group, RenderType layer)
+	public boolean shouldRenderGroup(Key stack, String group, @Nullable ChunkSectionLayer layer)
 	{
 		if(group.equals("upgrade_scope"))
 			return stack.scope();

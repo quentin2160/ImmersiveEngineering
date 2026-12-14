@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.api.client.ieobj;
 
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.IEProperties.IEObjState;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
 import blusunrize.immersiveengineering.api.shader.ShaderCase;
@@ -38,7 +39,7 @@ public interface IEOBJCallback<Key>
 		return true;
 	}
 
-	default boolean shouldRenderGroup(Key object, String group, RenderType layer)
+	default boolean shouldRenderGroup(Key object, String group, @Nullable ChunkSectionLayer layer)
 	{
 		return true;
 	}

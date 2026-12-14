@@ -9,6 +9,8 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
+import javax.annotation.Nullable;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.api.shader.ShaderCase;
@@ -44,7 +46,7 @@ public class RSConnectorCallbacks implements BlockCallback<Key>
 	}
 
 	@Override
-	public boolean shouldRenderGroup(Key key, String group, RenderType layer)
+	public boolean shouldRenderGroup(Key key, String group, @Nullable ChunkSectionLayer layer)
 	{
 		if("io_out".equals(group))
 			return key.ioMode()==IOSideConfig.OUTPUT;

@@ -8,19 +8,27 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.model.quad.MutableQuad;
 
+import javax.annotation.Nullable;
+
+/**
+ * 26.1: builds quads through NeoForge's {@link MutableQuad} instead of raw vertex data
+ */
 public class BakedQuadBuilder
 {
-	public static final VertexFormat FORMAT = DefaultVertexFormat.BLOCK;
-
+	private final MutableQuad quad = new MutableQuad();
 	private int nextVertex = 0;
-	private int[] data = new int[FORMAT.getVertexSize()];
+	private boolean hasTranslucentColor = false;
 
 	public void putVertexData(
 			Vec3 pos, Vec3 faceNormal, double u, double v, TextureAtlasSprite sprite, float[] colour, float alpha
@@ -32,32 +40,43 @@ public class BakedQuadBuilder
 
 	public void putVertexData(Vec3 pos, Vec3 faceNormal, double u, double v, float[] colour, float alpha)
 	{
-		int next = nextVertex*FORMAT.getVertexSize()/4;
-
-		data[next++] = Float.floatToIntBits((float)pos.x);
-		data[next++] = Float.floatToIntBits((float)pos.y);
-		data[next++] = Float.floatToIntBits((float)pos.z);
-
-		data[next++] = (int)(colour[0]*255)|
-				((int)(colour[1]*255)<<8)|
-				((int)(colour[2]*255)<<16)|
-				((int)(colour[3]*alpha*255)<<24);
-
-		data[next++] = Float.floatToIntBits((float)u);
-		data[next++] = Float.floatToIntBits((float)v);
-
-		data[next++] = 0;
-
-		data[next] |= (int)(faceNormal.x*127)&255;
-		data[next] |= ((int)(faceNormal.y*127)&255)<<8;
-		data[next] |= ((int)(faceNormal.z*127)&255)<<16;
-		++next;
-
-		++nextVertex;
+		int vertex = nextVertex++;
+		quad.setPosition(vertex, (float)pos.x, (float)pos.y, (float)pos.z);
+		quad.setUv(vertex, (float)u, (float)v);
+		quad.setNormal(vertex, (float)faceNormal.x, (float)faceNormal.y, (float)faceNormal.z);
+		float a = colour[3]*alpha;
+		if(a < 1)
+			hasTranslucentColor = true;
+		quad.setColor(vertex, ARGB.colorFromFloat(a, colour[0], colour[1], colour[2]));
 	}
 
 	public BakedQuad bake(int tint, Direction side, TextureAtlasSprite texture, boolean shade)
 	{
-		return new BakedQuad(data, tint, side, texture, shade);
+		return bake(tint, side, texture, shade, null, null);
+	}
+
+	public BakedQuad bake(
+			int tint, Direction side, TextureAtlasSprite texture, boolean shade,
+			@Nullable ChunkSectionLayer layer, @Nullable RenderType itemType
+	)
+	{
+		boolean translucent = hasTranslucentColor||texture.transparency().hasTranslucent();
+		if(layer==null)
+			layer = hasTranslucentColor?ChunkSectionLayer.TRANSLUCENT: ChunkSectionLayer.byTransparency(texture.transparency());
+		if(itemType==null)
+			itemType = defaultItemType(texture, translucent);
+		quad.setTintIndex(tint);
+		quad.setDirection(side);
+		quad.setShade(shade);
+		quad.setSprite(texture, layer, itemType);
+		return quad.toBakedQuad();
+	}
+
+	public static RenderType defaultItemType(TextureAtlasSprite texture, boolean translucent)
+	{
+		if(texture.atlasLocation().equals(TextureAtlas.LOCATION_BLOCKS))
+			return translucent?Sheets.translucentBlockItemSheet(): Sheets.cutoutBlockItemSheet();
+		else
+			return translucent?Sheets.translucentItemSheet(): Sheets.cutoutItemSheet();
 	}
 }

@@ -9,8 +9,6 @@
 
 package blusunrize.immersiveengineering.client.models.obj;
 
-import blusunrize.immersiveengineering.api.ApiUtils;
-import blusunrize.immersiveengineering.api.client.ICacheKeyProvider;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.api.client.ieobj.IEOBJCallback;
 import blusunrize.immersiveengineering.api.client.ieobj.IEOBJCallbacks;
@@ -18,141 +16,104 @@ import blusunrize.immersiveengineering.api.client.ieobj.ItemCallback;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader.ShaderWrapper;
 import blusunrize.immersiveengineering.api.shader.ShaderCase;
-import blusunrize.immersiveengineering.client.models.obj.GeneralIEOBJModel.ModelKey;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import blusunrize.immersiveengineering.client.models.obj.SpecificIEOBJModel.ShadedQuads;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.ImmutableList;
 import malte0811.modelsplitter.model.Group;
 import malte0811.modelsplitter.model.MaterialLibrary.OBJMaterial;
 import malte0811.modelsplitter.model.OBJModel;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 
-public class GeneralIEOBJModel<T> implements ICacheKeyProvider<ModelKey<T>>
+public class GeneralIEOBJModel<T> extends BakedIEModel
 {
 	private final Cache<GroupKey<T>, List<ShadedQuads>> groupCache = CacheBuilder.newBuilder()
 			.maximumSize(100)
 			.build();
 	private final LoadingCache<ModelKey<T>, SpecificIEOBJModel<T>> modelCache = CacheBuilder.newBuilder()
 			.maximumSize(100)
-			.build(CacheLoader.from(p -> new SpecificIEOBJModel<>(this, p.callbackKey(), p.shader(), p.renderTypeIfRelevant())));
+			.build(CacheLoader.from(p -> new SpecificIEOBJModel<>(this, p.callbackKey(), p.shader())));
 	private final IEOBJCallback<T> callback;
 	private final OBJModel<OBJMaterial> baseModel;
-	private final ChunkRenderTypeSet blockLayers;
-	private final List<RenderType> itemTypes;
-	private final List<RenderType> fabulousItemTypes;
+	private final Map<String, TextureAtlasSprite> sprites;
 	private final TextureAtlasSprite particles;
-	private final IGeometryBakingContext owner;
-	private final Function<Material, TextureAtlasSprite> spriteGetter;
 	private final ModelState sprite;
 	private final boolean isDynamic;
-	private final ItemOverrides overrides;
+	@Nullable
+	private final List<ChunkSectionLayer> layers;
+	private final ItemTransforms transforms;
 	private final ModelProperty<T> keyProperty;
 
+	@SuppressWarnings("unchecked")
 	public GeneralIEOBJModel(
-			IEOBJCallback<T> callback,
+			IEOBJCallback<?> callback,
 			OBJModel<OBJMaterial> baseModel,
-			IGeometryBakingContext owner,
-			Function<Material, TextureAtlasSprite> spriteGetter,
+			Map<String, TextureAtlasSprite> sprites,
+			TextureAtlasSprite particles,
 			ModelState sprite,
 			boolean isDynamic,
-			ChunkRenderTypeSet blockLayers,
-			List<RenderType> itemTypes,
-			List<RenderType> fabulousItemTypes
+			@Nullable List<ChunkSectionLayer> layers,
+			ItemTransforms transforms
 	)
 	{
-		this.callback = callback;
+		this.callback = (IEOBJCallback<T>)callback;
 		this.baseModel = baseModel;
-		this.blockLayers = blockLayers;
-		this.itemTypes = itemTypes;
-		this.fabulousItemTypes = fabulousItemTypes;
-		this.particles = spriteGetter.apply(owner.getMaterial("particle"));
-		this.owner = owner;
-		this.spriteGetter = spriteGetter;
+		this.sprites = sprites;
+		this.particles = particles;
 		this.sprite = sprite;
 		this.isDynamic = isDynamic;
-		if(callback instanceof ItemCallback<T> itemCB)
-			this.overrides = new Overrides(itemCB);
-		else
-			this.overrides = new ItemOverrides()
-			{
-				@Override
-				public BakedModel resolve(
-						@Nonnull BakedModel p_173465_, @Nonnull ItemStack p_173466_, @Nullable ClientLevel p_173467_, @Nullable LivingEntity p_173468_, int p_173469_
-				)
-				{
-					return Minecraft.getInstance().getModelManager().getMissingModel();
-				}
-			};
-		this.keyProperty = IEOBJCallbacks.getModelProperty(callback);
+		this.layers = layers;
+		this.transforms = transforms;
+		this.keyProperty = IEOBJCallbacks.getModelProperty(this.callback);
 	}
 
 	@Override
-	public List<BakedQuad> getQuads(ModelKey<T> key)
-	{
-		if(key==null)
-			return ImmutableList.of();
-		return modelCache.getUnchecked(key).getQuads(
-				null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null
-		);
-	}
-
-	@Nullable
-	@Override
-	public ModelKey<T> getKey(
-			@Nullable BlockState state,
-			@Nullable Direction side,
-			@Nonnull RandomSource rand,
-			@Nonnull ModelData extraData,
-			@Nullable RenderType layer
+	public List<BakedQuad> getQuads(
+			@Nullable BlockState state, @Nullable Direction side, @Nonnull RandomSource rand, @Nonnull ModelData extraData
 	)
 	{
 		if(side!=null)
-			return null;
+			return List.of();
 		T key;
 		if(extraData.has(keyProperty))
 			key = extraData.get(keyProperty);
 		else
 			key = callback.getDefaultKey();
-		boolean includeLayer = BlockCallback.castOrDefault(callback).dependsOnLayer();
+		if(key==null)
+			return List.of();
 		ShaderCase shader = extraData.get(CapabilityShader.MODEL_PROPERTY);
-		return new ModelKey<>(key, shader, includeLayer?layer: null);
+		return getSpecificModel(key, shader).getQuads();
 	}
 
-	@Nonnull
+	public SpecificIEOBJModel<T> getSpecificModel(T key, @Nullable ShaderCase shader)
+	{
+		return modelCache.getUnchecked(new ModelKey<>(key, shader));
+	}
+
 	@Override
-	public ModelData getModelData(
-			@Nonnull BlockAndTintGetter level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull ModelData tileData
-	)
+	public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData tileData)
 	{
 		BlockCallback<T> blockCB = BlockCallback.castOrDefault(callback);
 		BlockEntity blockEntity = level.getBlockEntity(pos);
@@ -170,65 +131,44 @@ public class GeneralIEOBJModel<T> implements ICacheKeyProvider<ModelKey<T>>
 		return modelData.build();
 	}
 
-	@Nonnull
-	@Override
-	public ChunkRenderTypeSet getRenderTypes(
-			@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data
-	)
+	public SpecificIEOBJModel<T> getItemModel(ItemStack stack, @Nullable LivingEntity holder)
 	{
-		return blockLayers;
-	}
-
-	@Nonnull
-	@Override
-	public List<RenderType> getRenderTypes(@Nonnull ItemStack itemStack, boolean fabulous)
-	{
-		return fabulous?fabulousItemTypes: itemTypes;
+		GlobalTempData.setActiveHolder(holder);
+		T key = ItemCallback.castOrDefault(callback).extractKey(stack, holder);
+		CapabilityShader.ShaderWrapper wrapper = stack.getCapability(CapabilityShader.ITEM);
+		ShaderCase shader = wrapper==null?null: wrapper.getCase();
+		return getSpecificModel(key, shader);
 	}
 
 	@Override
-	public boolean useAmbientOcclusion()
+	public List<BakedQuad> getItemQuads(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity holder)
 	{
-		return true;
+		return getItemModel(stack, holder).getQuads();
 	}
 
-	@Override
-	public boolean isGui3d()
-	{
-		return true;
-	}
-
-	@Override
-	public boolean usesBlockLight()
-	{
-		return true;
-	}
-
-	@Override
-	public boolean isCustomRenderer()
-	{
-		return isDynamic;
-	}
-
-	@Nonnull
 	@Override
 	public TextureAtlasSprite getParticleIcon()
-	{
-		return getParticleIcon(ModelData.EMPTY);
-	}
-
-	@Nonnull
-	@Override
-	public TextureAtlasSprite getParticleIcon(@Nonnull ModelData data)
 	{
 		return particles;
 	}
 
-	@Nonnull
-	@Override
-	public ItemOverrides getOverrides()
+	/**
+	 * @return true if items using this model need IE's custom item renderer (animated groups etc.)
+	 */
+	public boolean isDynamic()
 	{
-		return overrides;
+		return isDynamic;
+	}
+
+	@Nullable
+	public List<ChunkSectionLayer> getLayers()
+	{
+		return layers;
+	}
+
+	public ItemTransforms getTransforms()
+	{
+		return transforms;
 	}
 
 	public Cache<GroupKey<T>, List<ShadedQuads>> getGroupCache()
@@ -251,14 +191,9 @@ public class GeneralIEOBJModel<T> implements ICacheKeyProvider<ModelKey<T>>
 		return sprite;
 	}
 
-	public Function<Material, TextureAtlasSprite> getSpriteGetter()
+	public Map<String, TextureAtlasSprite> getSprites()
 	{
-		return spriteGetter;
-	}
-
-	public IGeometryBakingContext getOwner()
-	{
-		return owner;
+		return sprites;
 	}
 
 	public IEOBJCallback<T> getCallback()
@@ -266,37 +201,12 @@ public class GeneralIEOBJModel<T> implements ICacheKeyProvider<ModelKey<T>>
 		return callback;
 	}
 
-	private class Overrides extends ItemOverrides
-	{
-		private final ItemCallback<T> callback;
-
-		private Overrides(IEOBJCallback<T> callback)
-		{
-			this.callback = ItemCallback.castOrDefault(callback);
-		}
-
-		@Nullable
-		@Override
-		public BakedModel resolve(
-				@Nonnull BakedModel baseModel, @Nonnull ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity holder, int p_173469_
-		)
-		{
-			GlobalTempData.setActiveHolder(holder);
-			T key = callback.extractKey(stack, holder);
-			ShaderWrapper wrapper = stack.getCapability(CapabilityShader.ITEM);
-			ShaderCase shader = wrapper==null?null: wrapper.getCase();
-			return modelCache.getUnchecked(new ModelKey<>(key, shader, null));
-		}
-	}
-
-	public record ModelKey<T>(
-			T callbackKey, ShaderCase shader, @Nullable RenderType renderTypeIfRelevant
-	)
+	public record ModelKey<T>(T callbackKey, @Nullable ShaderCase shader)
 	{
 	}
 
 	public record GroupKey<T>(
-			T callbackKey, ShaderCase shader, @Nullable RenderType renderTypeIfRelevant, String group
+			T callbackKey, @Nullable ShaderCase shader, @Nullable ChunkSectionLayer layer, String group
 	)
 	{
 	}
