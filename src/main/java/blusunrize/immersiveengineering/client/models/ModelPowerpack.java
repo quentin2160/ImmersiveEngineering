@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import java.util.NoSuchElementException;
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import blusunrize.immersiveengineering.api.client.utils.QuadRenderCompat;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
@@ -86,54 +90,38 @@ public class ModelPowerpack
 
 	public static Map<UUID, Connection> PLAYER_ATTACHED_TO = new HashMap<>();
 
-	private final static Cache<BannerKey, List<BannerLayer>> bannerCache = CacheBuilder.newBuilder()
-			.maximumSize(100)
-			.build();
 
 	public static void render(
 			LivingEntity toRender, ItemStack powerpack,
-			EntityModel<?> baseModel, PoseStack matrixStackIn, MultiBufferSource buffers,
-			int packedLightIn,
-			float limbSwing, float limbSwingAmount, float ageInTicks, float partialTicks, float netHeadYaw, float headPitch
+			EntityModel<?> baseModel, boolean isCrouching, boolean isBaby, PoseStack matrixStackIn, MultiBufferSource buffers,
+			int packedLightIn
 	)
 	{
 		matrixStackIn.pushPose();
-//		ArmorModel model = MODEL.get();
-//		model.setupAnim(toRender, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-		boolean isCrouching = false;
 		ModelPart leftArm = null;
 		ModelPart rightArm = null;
-		if(baseModel instanceof HumanoidModel humanoidModel)
+		if(baseModel instanceof HumanoidModel<?> humanoidModel)
 		{
-			isCrouching = humanoidModel.crouching;
 			leftArm = humanoidModel.leftArm;
 			rightArm = humanoidModel.rightArm;
 		}
-		else if(baseModel instanceof HierarchicalModel hierarchicalModel)
+		else
 		{
 			// Attempt to find limbs for illagers or similar
 			try
 			{
-				leftArm = hierarchicalModel.root().getChild("left_arm");
-				rightArm = hierarchicalModel.root().getChild("right_arm");
+				leftArm = baseModel.root().getChild("left_arm");
+				rightArm = baseModel.root().getChild("right_arm");
 			} catch(NoSuchElementException ignored)
 			{
 			}
 		}
-		if(baseModel instanceof AgeableListModel ageable&&baseModel.young)
+		if(isBaby)
 		{
 			matrixStackIn.scale(.5f, .5f, .5f);
 			matrixStackIn.translate(0, 1.5f, 0);
 		}
 
-		if(powerpack!=null)
-		{
-			float max = EnergyHelper.getMaxEnergyStored(powerpack);
-			float storage = Math.max(0, EnergyHelper.getEnergyStored(powerpack)/max);
-			//model.meterNeedle.zRot = 0.5235987f-(1.047197f*storage);
-		}
-
-		ItemRenderer renderer = Minecraft.getInstance().getItemRenderer();
 		matrixStackIn.pushPose();
 		matrixStackIn.mulPose(new Quaternionf().rotateXYZ((float)Math.PI, 0, 0));
 		if(isCrouching)
@@ -142,53 +130,11 @@ public class ModelPowerpack
 			matrixStackIn.mulPose(new Quaternionf().rotateXYZ(0.5f, 0, 0));
 		}
 		matrixStackIn.translate(0, -.37, -.187);
-
-		ItemStack banner = PowerpackItem.getBannerStatic(powerpack);
-		if(!banner.isEmpty())
-		{
-			matrixStackIn.pushPose();
-
-			Identifier shaderTexture = banner.getItem() instanceof IShaderItem shaderItem?
-					ShaderBannerRenderer.getShaderResourceLocation(shaderItem.getShaderName(), ieLoc("banner")):
-					null;
-			if(shaderTexture!=null)
-			{
-				// set up to render the large-texture banner
-				PowerpackCallbacks.THIRD_PERSON_PASS = 3;
-				BakedModel bakedModel = renderer.getModel(powerpack, toRender.level(), toRender, 0);
-				bakedModel = ClientHooks.handleCameraTransforms(matrixStackIn, bakedModel, ItemDisplayContext.FIXED, false);
-				matrixStackIn.translate(-0.5D, -0.5D, -0.5D);
-				VertexConsumer consumer = buffers.getBuffer(RenderType.entitySolid(shaderTexture));
-				Minecraft.getInstance().getItemRenderer().renderModelLists(
-						bakedModel, powerpack, packedLightIn, OverlayTexture.NO_OVERLAY, matrixStackIn, consumer
-				);
-			}
-			else
-			{
-				// set up to render the small-texture banner
-				PowerpackCallbacks.THIRD_PERSON_PASS = 2;
-				BakedModel bakedModel = renderer.getModel(powerpack, toRender.level(), toRender, 0);
-				bakedModel = ClientHooks.handleCameraTransforms(matrixStackIn, bakedModel, ItemDisplayContext.FIXED, false);
-				matrixStackIn.translate(-0.5D, -0.5D, -0.5D);
-				for(BannerLayer layer : getBannerLayers(banner, bakedModel))
-				{
-					VertexConsumer consumer = layer.getConsumer.apply(buffers);
-					for(BakedQuad quad : layer.bakedQuads())
-						QuadRenderCompat.putQuad(consumer, matrixStackIn.last(), quad, layer.red(), layer.green(), layer.blue(), 1,
-								packedLightIn, OverlayTexture.NO_OVERLAY
-						);
-				}
-			}
-			matrixStackIn.popPose();
-			PowerpackCallbacks.THIRD_PERSON_PASS = 1;
-		}
-		Minecraft.getInstance().getItemRenderer().render(
-				powerpack, ItemDisplayContext.FIXED, false,
-				matrixStackIn, buffers,
-				packedLightIn, OverlayTexture.NO_OVERLAY,
-				renderer.getModel(powerpack, toRender.level(), toRender, 0)
+		// TODO 26.1: banners on the powerpack (needs a special item model renderer)
+		RenderUtils.renderItem(
+				powerpack, ItemDisplayContext.FIXED, packedLightIn, OverlayTexture.NO_OVERLAY, matrixStackIn, buffers,
+				toRender.level(), 0
 		);
-		PowerpackCallbacks.THIRD_PERSON_PASS = 0;
 		matrixStackIn.popPose();
 
 		for(InteractionHand hand : InteractionHand.values())
@@ -208,7 +154,7 @@ public class ModelPowerpack
 				matrixStackIn.pushPose();
 				matrixStackIn.scale(1, -1, 1);
 				TransformingVertexBuilder builder = new TransformingVertexBuilder(
-						buffers, RenderType.entitySolid(InventoryMenu.BLOCK_ATLAS), matrixStackIn
+						buffers, RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS), matrixStackIn
 				);
 				ConnectionRenderer.renderConnection(
 						builder,
@@ -244,50 +190,12 @@ public class ModelPowerpack
 			matrixStackIn.scale(-1.0F, 1.0F, 1.0F);
 			CatenaryData renderCat = Connection.makeCatenaryData(antennaBase, antennaTip, 1.0+distFromWire*0.005);
 			ConnectionRenderer.renderConnection(
-					new TransformingVertexBuilder(buffers, RenderType.entitySolid(InventoryMenu.BLOCK_ATLAS), matrixStackIn),
+					new TransformingVertexBuilder(buffers, RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS), matrixStackIn),
 					renderCat, -.03125, 0xa4afb0, packedLightIn
 			);
 			matrixStackIn.popPose();
 		}
 		matrixStackIn.popPose();
-	}
-
-	private record BannerKey(DyeColor base, String patternText)
-	{
-	}
-
-	private record BannerLayer(Function<MultiBufferSource, VertexConsumer> getConsumer,
-							   float red, float green, float blue, List<BakedQuad> bakedQuads)
-	{
-	}
-
-	private static List<BannerLayer> getBannerLayers(ItemStack banner, BakedModel bakedModel)
-	{
-		DyeColor baseCol = DyeColor.WHITE;
-		if(banner.getItem() instanceof BlockItem&&((BlockItem)banner.getItem()).getBlock() instanceof AbstractBannerBlock bannerBlock)
-			baseCol = bannerBlock.getColor();
-		List<Layer> patternList = banner.get(DataComponents.BANNER_PATTERNS).layers();
-		BannerKey key = new BannerKey(baseCol, patternList!=null?patternList.toString(): "");
-		List<BannerLayer> cached = bannerCache.getIfPresent(key);
-		if(cached!=null)
-			return cached;
-
-		List<BakedQuad> quads = bakedModel.getQuads(null, null, ApiUtils.RANDOM_SOURCE);
-		cached = new ArrayList<>(quads.size()*patternList.size());
-		for(int i = 0; i < 17&&i < patternList.size(); ++i)
-		{
-			Layer layer = patternList.get(i);
-			Holder<BannerPattern> bannerpattern = layer.pattern();
-			Material material = Sheets.getShieldMaterial(bannerpattern);
-			var colour = Utils.vec4fFromDye(layer.color());
-			cached.add(new BannerLayer(
-					mbs -> material.buffer(mbs, RenderType::entityCutoutNoCullZOffset),
-					colour.x, colour.y, colour.z,
-					quads
-			));
-		}
-		bannerCache.put(key, cached);
-		return cached;
 	}
 
 	private record CatenaryKey(ModelPart arm, boolean crouched, boolean right, int hash)
@@ -326,7 +234,7 @@ public class ModelPowerpack
 
 		public ArmorModel(ModelPart part)
 		{
-			super(part, RenderType::entityTranslucent);
+			super(part, RenderTypes::entityTranslucent);
 			//this.meterNeedle = part.getChild("body").getChild("meterNeedle");
 		}
 	}

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.client.utils.IERenderTypes;
 import blusunrize.immersiveengineering.common.entities.RevolvershotEntity;
@@ -23,7 +24,7 @@ import org.joml.Quaternionf;
 
 import javax.annotation.Nonnull;
 
-public class RevolvershotRenderer extends EntityRenderer<RevolvershotEntity>
+public class RevolvershotRenderer extends LegacyEntityRenderer<RevolvershotEntity>
 {
 	public RevolvershotRenderer(Context renderManager)
 	{
@@ -62,7 +63,7 @@ public class RevolvershotRenderer extends EntityRenderer<RevolvershotEntity>
 		matrixStackIn.popPose();
 	}
 
-	@Override
+	
 	@Nonnull
 	public Identifier getTextureLocation(@Nonnull RevolvershotEntity entity)
 	{

@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.minecraft.world.entity.player.PlayerModelType;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import com.google.common.reflect.TypeToken;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
@@ -277,26 +281,38 @@ public class ClientProxy extends CommonProxy
 	@SubscribeEvent
 	public static void registerLayers(EntityRenderersEvent.AddLayers ev)
 	{
-		for(var entityType : BuiltInRegistries.ENTITY_TYPE)
+		for(var entityType : ev.getEntityTypes())
 		{
 			var render = ev.getRenderer(entityType);
-			if(render instanceof HumanoidMobRenderer<?, ?> hmr)
+			if(render instanceof HumanoidMobRenderer<?, ?, ?> hmr)
 				addIELayer(hmr, ev.getEntityModels());
 			else if(render instanceof ArmorStandRenderer asr)
 				addIELayer(asr, ev.getEntityModels());
 		}
-		for(Model skin : ev.getSkins())
+		for(PlayerModelType skin : ev.getSkins())
 		{
-			EntityRenderer<? extends Player> render = ev.getSkin(skin);
-			if(render instanceof LivingEntityRenderer<?, ?> livingRenderer)
-				addIELayer(livingRenderer, ev.getEntityModels());
+			LivingEntityRenderer<?, ?, ?> render = ev.getPlayerRenderer(skin);
+			if(render!=null)
+				addIELayer(render, ev.getEntityModels());
 		}
 	}
 
-	private static <T extends LivingEntity, M extends EntityModel<T>>
-	void addIELayer(LivingEntityRenderer<T, M> render, EntityModelSet models)
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	private static void addIELayer(LivingEntityRenderer render, EntityModelSet models)
 	{
 		render.addLayer(new IEBipedLayerRenderer<>(render, models));
+	}
+
+	@SubscribeEvent
+	public static void registerRenderStateModifiers(RegisterRenderStateModifiersEvent ev)
+	{
+		// IEBipedLayerRenderer needs access to the entity
+		ev.registerEntityModifier(
+				new TypeToken<LivingEntityRenderer<LivingEntity, LivingEntityRenderState, ?>>()
+				{
+				},
+				(entity, state) -> state.setRenderData(IEBipedLayerRenderer.ENTITY, entity)
+		);
 	}
 
 	@Override

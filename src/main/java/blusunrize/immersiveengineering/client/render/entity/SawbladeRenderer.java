@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
 import blusunrize.immersiveengineering.api.utils.client.ModelDataUtils;
@@ -21,9 +22,9 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -34,19 +35,17 @@ import org.joml.Quaternionf;
 import javax.annotation.Nonnull;
 import java.util.List;
 
-public class SawbladeRenderer extends EntityRenderer<SawbladeEntity>
+public class SawbladeRenderer extends LegacyEntityRenderer<SawbladeEntity>
 {
 	public static final String NAME = "sawblade_entity";
 	public static DynamicModel MODEL;
 
 	public static final Identifier SAWBLADE = IEApi.ieLoc("item/sawblade_blade");
 	private static final VisibilityList DYNAMIC_GROUPS = VisibilityList.show("blade");
-	private final ItemRenderer itemRenderer;
 
 	public SawbladeRenderer(Context renderManager)
 	{
 		super(renderManager);
-		itemRenderer = renderManager.getItemRenderer();
 	}
 
 	@Override
@@ -54,7 +53,7 @@ public class SawbladeRenderer extends EntityRenderer<SawbladeEntity>
 	{
 		BlockPos blockPos = entity.blockPosition();
 		BlockState state = entity.level().getBlockState(blockPos);
-		BakedModel model = MODEL.get();
+		BakedIEModel model = MODEL.get();
 
 		matrixStackIn.pushPose();
 		matrixStackIn.scale(.75f, .75f, .75f);
@@ -74,13 +73,13 @@ public class SawbladeRenderer extends EntityRenderer<SawbladeEntity>
 		}
 
 		RenderType renderType = Sheets.cutoutBlockSheet();
-		List<BakedQuad> quads = model.getQuads(state, null, RandomSource.create(), ModelDataUtils.single(DynamicSubmodelCallbacks.getProperty(), DYNAMIC_GROUPS), renderType);
-		this.itemRenderer.renderQuadList(matrixStackIn, bufferIn.getBuffer(renderType), quads, entity.getAmmo(), packedLightIn, OverlayTexture.NO_OVERLAY);
+		List<BakedQuad> quads = model.getQuads(state, null, RandomSource.create(), ModelDataUtils.single(DynamicSubmodelCallbacks.getProperty(), DYNAMIC_GROUPS));
+		RenderUtils.renderQuadList(matrixStackIn, bufferIn.getBuffer(renderType), quads, packedLightIn, OverlayTexture.NO_OVERLAY);
 
 		matrixStackIn.popPose();
 	}
 
-	@Override
+	
 	public Identifier getTextureLocation(@Nonnull SawbladeEntity entity)
 	{
 		return SAWBLADE;

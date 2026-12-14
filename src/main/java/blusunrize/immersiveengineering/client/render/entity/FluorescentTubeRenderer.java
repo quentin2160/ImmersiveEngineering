@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.client.utils.RenderUtils;
@@ -21,7 +22,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
@@ -32,7 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.joml.Quaternionf;
 
-public class FluorescentTubeRenderer extends EntityRenderer<FluorescentTubeEntity>
+public class FluorescentTubeRenderer extends LegacyEntityRenderer<FluorescentTubeEntity>
 {
 	private TextureAtlasSprite tex;
 
@@ -43,7 +43,7 @@ public class FluorescentTubeRenderer extends EntityRenderer<FluorescentTubeEntit
 		shadowRadius = 0;
 	}
 
-	@Override
+	
 	public Identifier getTextureLocation(FluorescentTubeEntity entity)
 	{
 		return null;
@@ -102,7 +102,6 @@ public class FluorescentTubeRenderer extends EntityRenderer<FluorescentTubeEntit
 		matrixStack.translate(0, 0.75, 0);
 		ItemStack renderStack = active?tubeActive: tube;
 		FluorescentTubeItem.setRGB(renderStack, rgb);
-		ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
 		RenderUtils.renderItem(renderStack, ItemDisplayContext.NONE, light, overlay, matrixStack, buffer, level, 0);
 	}
 }

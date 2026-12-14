@@ -20,7 +20,7 @@ import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose;
 
-public class FusilierRenderer extends IllagerRenderer<Fusilier>
+public class FusilierRenderer extends IllagerRenderer<Fusilier, IEIllagerRenderState>
 {
 	private static final Identifier TEXTURE = IEApi.ieLoc("textures/entity/illager/fusilier.png");
 
@@ -28,22 +28,37 @@ public class FusilierRenderer extends IllagerRenderer<Fusilier>
 	{
 		super(p_174354_, new IllagerModel<>(p_174354_.bakeLayer(ModelLayers.PILLAGER)){
 			@Override
-			public void setupAnim(Fusilier entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+			public void setupAnim(IEIllagerRenderState entity)
 			{
-				super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-				if(entity.getArmPose() == IllagerArmPose.NEUTRAL) {
+				super.setupAnim(entity);
+				if(entity.armPose==IllagerArmPose.NEUTRAL) {
 					ModelPart rightArm = this.root().getChild("right_arm");
 					rightArm.xRot = -.87266f;
 				}
 			}
 		}, 0.5F);
 		this.model.getHat().visible = true;
-		this.addLayer(new ItemInHandLayer<>(this, p_174354_.getItemInHandRenderer()));
+		this.addLayer(new ItemInHandLayer<>(this));
 		this.addLayer(new IEBipedLayerRenderer<>(this, p_174354_.getModelSet()));
 	}
 
 	@Override
-	public Identifier getTextureLocation(Fusilier entity)
+	public IEIllagerRenderState createRenderState()
+	{
+		return new IEIllagerRenderState();
+	}
+
+	@Override
+	public void extractRenderState(Fusilier entity, IEIllagerRenderState state, float partialTicks)
+	{
+		super.extractRenderState(entity, state, partialTicks);
+		state.blocking = entity.isBlocking();
+		state.leftHanded = entity.isLeftHanded();
+		state.aiming = entity.isAimingRailgun();
+	}
+
+	@Override
+	public Identifier getTextureLocation(IEIllagerRenderState state)
 	{
 		return TEXTURE;
 	}

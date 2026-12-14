@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.neoforged.neoforge.model.data.ModelData;
@@ -51,6 +53,26 @@ public class RenderUtils
 	private static final Direction[] DIRECTIONS_AND_NULL = {
 			Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, null
 	};
+
+	/**
+	 * 26.1 replacement for BlockRenderDispatcher#renderSingleBlock
+	 */
+	public static void renderBlock(BlockState state, PoseStack transform, MultiBufferSource buffers, int light, int overlay)
+	{
+		RandomSource random = RandomSource.create(42);
+		for(Direction side : DIRECTIONS_AND_NULL)
+			for(BakedQuad quad : ModelUtils.applyTint(ModelUtils.getBlockQuads(state, side, random), i -> ModelUtils.getBlockTint(state, null, null, i)))
+			{
+				RenderType type = quad.materialInfo().layer()==ChunkSectionLayer.TRANSLUCENT?Sheets.translucentBlockSheet(): Sheets.cutoutBlockSheet();
+				QuadRenderCompat.putQuad(buffers.getBuffer(type), transform.last(), quad, 1, 1, 1, 1, light, overlay);
+			}
+	}
+
+	public static void renderQuadList(PoseStack transform, VertexConsumer out, List<BakedQuad> quads, int light, int overlay)
+	{
+		for(BakedQuad quad : quads)
+			QuadRenderCompat.putQuad(out, transform.last(), quad, 1, 1, 1, 1, light, overlay);
+	}
 
 	/**
 	 * 26.1 replacement for ModelBlockRenderer#renderModel with IE's dynamic models

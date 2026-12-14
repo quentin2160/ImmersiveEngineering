@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.entity.IllagerRenderer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.Identifier;
 
-public class BulwarkRenderer extends IllagerRenderer<Bulwark>
+public class BulwarkRenderer extends IllagerRenderer<Bulwark, IEIllagerRenderState>
 {
 	private static final Identifier TEXTURE = IEApi.ieLoc("textures/entity/illager/bulwark.png");
 
@@ -28,14 +28,14 @@ public class BulwarkRenderer extends IllagerRenderer<Bulwark>
 		super(p_174354_, new IllagerModel<>(createBodyLayer().bakeRoot())
 		{
 			@Override
-			public void setupAnim(Bulwark entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+			public void setupAnim(IEIllagerRenderState entity)
 			{
-				super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-				boolean isLefthanded = entity.isLeftHanded();
+				super.setupAnim(entity);
+				boolean isLefthanded = entity.leftHanded;
 				ModelPart rightArm = this.root().getChild("right_arm");
 				ModelPart leftArm = this.root().getChild("left_arm");
 				ModelPart head = this.root().getChild("head");
-				if(entity.isBlocking())
+				if(entity.blocking)
 					if(isLefthanded)
 					{
 						rightArm.xRot = rightArm.xRot*0.5F-1.11701F;
@@ -53,7 +53,7 @@ public class BulwarkRenderer extends IllagerRenderer<Bulwark>
 			}
 		}, 0.5F);
 		this.model.getHat().visible = true;
-		this.addLayer(new ItemInHandLayer<>(this, p_174354_.getItemInHandRenderer()));
+		this.addLayer(new ItemInHandLayer<>(this));
 	}
 
 
@@ -95,7 +95,22 @@ public class BulwarkRenderer extends IllagerRenderer<Bulwark>
 	}
 
 	@Override
-	public Identifier getTextureLocation(Bulwark entity)
+	public IEIllagerRenderState createRenderState()
+	{
+		return new IEIllagerRenderState();
+	}
+
+	@Override
+	public void extractRenderState(Bulwark entity, IEIllagerRenderState state, float partialTicks)
+	{
+		super.extractRenderState(entity, state, partialTicks);
+		state.blocking = entity.isBlocking();
+		state.leftHanded = entity.isLeftHanded();
+		state.aiming = entity.isAiming();
+	}
+
+	@Override
+	public Identifier getTextureLocation(IEIllagerRenderState state)
 	{
 		return TEXTURE;
 	}

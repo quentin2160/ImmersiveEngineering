@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler;
 import blusunrize.immersiveengineering.api.tool.RailgunHandler.RailgunRenderColors;
@@ -25,7 +26,7 @@ import org.joml.Quaternionf;
 
 import javax.annotation.Nonnull;
 
-public class RailgunShotRenderer extends EntityRenderer<RailgunShotEntity>
+public class RailgunShotRenderer extends LegacyEntityRenderer<RailgunShotEntity>
 {
 	private static final RailgunRenderColors DEFAULT_RENDER_COLORS = new RailgunRenderColors(
 			0x686868, 0xa4a4a4, 0xa4a4a4, 0xa4a4a4, 0x686868
@@ -128,7 +129,7 @@ public class RailgunShotRenderer extends EntityRenderer<RailgunShotEntity>
 		matrixStackIn.popPose();
 	}
 
-	@Override
+	
 	public Identifier getTextureLocation(@Nonnull RailgunShotEntity entity)
 	{
 		return IEApi.ieLoc("textures/models/white.png");

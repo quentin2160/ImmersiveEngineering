@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.client.utils.TransformingVertexBuilder;
@@ -28,7 +29,7 @@ import org.joml.Quaternionf;
 
 import javax.annotation.Nonnull;
 
-public class ChemthrowerShotRenderer extends EntityRenderer<ChemthrowerShotEntity>
+public class ChemthrowerShotRenderer extends LegacyEntityRenderer<ChemthrowerShotEntity>
 {
 	public ChemthrowerShotRenderer(EntityRendererProvider.Context renderManager)
 	{
@@ -82,7 +83,7 @@ public class ChemthrowerShotRenderer extends EntityRenderer<ChemthrowerShotEntit
 		matrixStackIn.popPose();
 	}
 
-	@Override
+	
 	@Nonnull
 	public Identifier getTextureLocation(@Nonnull ChemthrowerShotEntity chemthrowerShotEntity)
 	{

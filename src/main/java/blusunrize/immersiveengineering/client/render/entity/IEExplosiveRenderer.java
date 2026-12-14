@@ -8,12 +8,13 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import blusunrize.immersiveengineering.common.entities.GunpowderBarrelEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import org.joml.Quaternionf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -21,7 +22,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
 
-public class IEExplosiveRenderer extends EntityRenderer<GunpowderBarrelEntity>
+public class IEExplosiveRenderer extends LegacyEntityRenderer<GunpowderBarrelEntity>
 {
 	public IEExplosiveRenderer(Context renderManager)
 	{
@@ -34,7 +35,6 @@ public class IEExplosiveRenderer extends EntityRenderer<GunpowderBarrelEntity>
 	{
 		if(entity.block==null)
 			return;
-		BlockRenderDispatcher blockrendererdispatcher = Minecraft.getInstance().getBlockRenderer();
 		matrixStackIn.pushPose();
 		matrixStackIn.translate(0, 0.5F, 0);
 		if(entity.getFuse()-partialTicks+1 < 10)
@@ -55,13 +55,12 @@ public class IEExplosiveRenderer extends EntityRenderer<GunpowderBarrelEntity>
 			overlay = OverlayTexture.pack(OverlayTexture.u(1.0F), 10);
 		else
 			overlay = OverlayTexture.NO_OVERLAY;
-		blockrendererdispatcher.renderSingleBlock(entity.block, matrixStackIn, bufferIn, packedLightIn, overlay);
+		RenderUtils.renderBlock(entity.block, matrixStackIn, bufferIn, packedLightIn, overlay);
 
 		matrixStackIn.popPose();
-		super.render(entity, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
 	}
 
-	@Override
+	
 	public Identifier getTextureLocation(GunpowderBarrelEntity entity)
 	{
 		return InventoryMenu.BLOCK_ATLAS;

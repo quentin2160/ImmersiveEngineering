@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose;
 
-public class CommandoRenderer extends IllagerRenderer<Commando>
+public class CommandoRenderer extends IllagerRenderer<Commando, IEIllagerRenderState>
 {
 	private static final Identifier TEXTURE = IEApi.ieLoc("textures/entity/illager/commando.png");
 
@@ -28,14 +28,14 @@ public class CommandoRenderer extends IllagerRenderer<Commando>
 		super(p_174354_, new IllagerModel<>(p_174354_.bakeLayer(ModelLayers.PILLAGER))
 		{
 			@Override
-			public void setupAnim(Commando entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+			public void setupAnim(IEIllagerRenderState entity)
 			{
-				super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-				boolean isLefthanded = entity.isLeftHanded();
+				super.setupAnim(entity);
+				boolean isLefthanded = entity.leftHanded;
 				ModelPart rightArm = this.root().getChild("right_arm");
 				ModelPart leftArm = this.root().getChild("left_arm");
 				ModelPart head = this.root().getChild("head");
-				if(entity.isBlocking())
+				if(entity.blocking)
 					if(isLefthanded)
 					{
 						rightArm.xRot = rightArm.xRot*0.5F-0.9424779F;
@@ -46,7 +46,7 @@ public class CommandoRenderer extends IllagerRenderer<Commando>
 						leftArm.xRot = leftArm.xRot*0.5F-0.9424779F;
 						leftArm.yRot = ((float)Math.PI/6F);
 					}
-				if(entity.getArmPose()==IllagerArmPose.NEUTRAL&&entity.isAiming())
+				if(entity.armPose==IllagerArmPose.NEUTRAL&&entity.aiming)
 					if(isLefthanded)
 					{
 						leftArm.xRot = -1.39626f+head.xRot;
@@ -60,11 +60,26 @@ public class CommandoRenderer extends IllagerRenderer<Commando>
 			}
 		}, 0.5F);
 		this.model.getHat().visible = true;
-		this.addLayer(new ItemInHandLayer<>(this, p_174354_.getItemInHandRenderer()));
+		this.addLayer(new ItemInHandLayer<>(this));
 	}
 
 	@Override
-	public Identifier getTextureLocation(Commando entity)
+	public IEIllagerRenderState createRenderState()
+	{
+		return new IEIllagerRenderState();
+	}
+
+	@Override
+	public void extractRenderState(Commando entity, IEIllagerRenderState state, float partialTicks)
+	{
+		super.extractRenderState(entity, state, partialTicks);
+		state.blocking = entity.isBlocking();
+		state.leftHanded = entity.isLeftHanded();
+		state.aiming = entity.isAiming();
+	}
+
+	@Override
+	public Identifier getTextureLocation(IEIllagerRenderState state)
 	{
 		return TEXTURE;
 	}
