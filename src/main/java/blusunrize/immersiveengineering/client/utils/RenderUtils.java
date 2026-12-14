@@ -18,7 +18,7 @@ import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
@@ -138,7 +138,7 @@ public class RenderUtils
 							rgba,
 							Float.intBitsToFloat(vData[VERTEX_SIZE*i+UV_OFFSET]), Float.intBitsToFloat(vData[VERTEX_SIZE*i+UV_OFFSET+1]),
 							OverlayTexture.NO_OVERLAY,
-							LightTexture.pack(l1>>4, l2>>4),
+							LightCoordsUtil.pack(l1>>4, l2>>4),
 							normal.x(), normal.y(), normal.z()
 					);
 				}
@@ -271,7 +271,7 @@ public class RenderUtils
 		float maxU = tex.getU(x1);
 		float minV = tex.getV(yForV?y1: z0);
 		float maxV = tex.getV(yForV?y0: z1);
-		renderTexturedBox(wr, stack, x0, y0, z0, x1, y1, z1, minU, minV, maxU, maxV, LightTexture.FULL_BRIGHT);
+		renderTexturedBox(wr, stack, x0, y0, z0, x1, y1, z1, minU, minV, maxU, maxV, LightCoordsUtil.FULL_BRIGHT);
 	}
 
 	public static void renderTexturedBox(

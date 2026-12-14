@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.*;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -70,7 +70,7 @@ public class GuiHelper
 	{
 		TransformingVertexBuilder innerBuilder = new TransformingVertexBuilder(builder, transform);
 		innerBuilder.defaultColor(r, g, b, alpha);
-		innerBuilder.setDefaultLight(LightTexture.FULL_BRIGHT);
+		innerBuilder.setDefaultLight(LightCoordsUtil.FULL_BRIGHT);
 		innerBuilder.setDefaultOverlay(OverlayTexture.NO_OVERLAY);
 		innerBuilder.setDefaultNormal(1, 1, 1);
 		innerBuilder.addVertex(x, y+h, 0).setUv(u0, v1);

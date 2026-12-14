@@ -20,7 +20,7 @@ import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -108,7 +108,7 @@ public class BasicClientProperties implements MultiblockManualData
 		}
 		List<BakedQuad> nullQuads = model.get().getNullQuads();
 		VertexConsumer buffer = bufferSource.getBuffer(IERenderTypes.TRANSLUCENT_FULLBRIGHT);
-		nullQuads.forEach(quad -> QuadRenderCompat.putQuad(buffer, transform.last(), quad, 1, 1, 1, 1, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY
+		nullQuads.forEach(quad -> QuadRenderCompat.putQuad(buffer, transform.last(), quad, 1, 1, 1, 1, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY
 		));
 		transform.popPose();
 	}

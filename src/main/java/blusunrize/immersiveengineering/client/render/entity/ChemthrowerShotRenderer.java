@@ -13,7 +13,7 @@ import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.client.utils.TransformingVertexBuilder;
 import blusunrize.immersiveengineering.common.entities.ChemthrowerShotEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -60,9 +60,9 @@ public class ChemthrowerShotRenderer extends EntityRenderer<ChemthrowerShotEntit
 		float g = (colour>>8&255)/255f;
 		float b = (colour&255)/255f;
 		int lightAll = entity.getBrightnessForRender();
-		int blockLight = Math.max(LightTexture.block(lightAll), LightTexture.block(packedLightIn));
-		int skyLight = Math.max(LightTexture.sky(lightAll), LightTexture.sky(packedLightIn));
-		packedLightIn = LightTexture.pack(blockLight, skyLight);
+		int blockLight = Math.max(LightCoordsUtil.block(lightAll), LightCoordsUtil.block(packedLightIn));
+		int skyLight = Math.max(LightCoordsUtil.sky(lightAll), LightCoordsUtil.sky(packedLightIn));
+		packedLightIn = LightCoordsUtil.pack(blockLight, skyLight);
 		matrixStackIn.scale(.25f, .25f, .25f);
 		TransformingVertexBuilder builder = new TransformingVertexBuilder(
 				bufferIn, RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS), matrixStackIn
