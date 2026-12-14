@@ -22,7 +22,11 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.fluid.FluidTintSource;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -33,6 +37,40 @@ import static blusunrize.immersiveengineering.common.fluids.PotionFluid.PotionFl
 @EventBusSubscriber(value = Dist.CLIENT, modid = ImmersiveEngineering.MODID)
 public class ClientExtensions
 {
+	@SubscribeEvent
+	public static void registerFluidModels(RegisterFluidModelsEvent ev)
+	{
+		// 26.1: fluid textures and tints are defined through fluid models instead of IClientFluidTypeExtensions
+		ev.register(
+				new FluidModel.Unbaked(
+						new Material(TEXTURE_STILL), new Material(TEXTURE_FLOW), null,
+						new FluidTintSource()
+						{
+							@Override
+							public int color(FluidState state)
+							{
+								return 0xff0000ff;
+							}
+
+							@Override
+							public int colorAsStack(FluidStack stack)
+							{
+								var potionData = stack.get(DataComponents.POTION_CONTENTS);
+								if(potionData==null)
+									return 0xff0000ff;
+								return 0xff000000|potionData.getColor();
+							}
+						}
+				),
+				IEFluids.POTION
+		);
+		for(var fluid : IEFluids.ALL_ENTRIES)
+			ev.register(
+					new FluidModel.Unbaked(new Material(fluid.stillTexture()), new Material(fluid.flowingTexture()), null, (FluidTintSource)null),
+					fluid::getStill, fluid::getFlowing
+			);
+	}
+
 	@SubscribeEvent
 	public static void registerClientExtensions(RegisterClientExtensionsEvent ev)
 	{
@@ -67,49 +105,5 @@ public class ClientExtensions
 					iePotion
 			);
 		}
-		ev.registerFluidType(
-				new IClientFluidTypeExtensions()
-				{
-					@Override
-					public Identifier getStillTexture()
-					{
-						return TEXTURE_STILL;
-					}
-
-					@Override
-					public Identifier getFlowingTexture()
-					{
-						return TEXTURE_FLOW;
-					}
-
-					@Override
-					public int getTintColor(FluidStack stack)
-					{
-						var potionData = stack.get(DataComponents.POTION_CONTENTS);
-						if(potionData==null)
-							return 0xff0000ff;
-						return 0xff000000|potionData.getColor();
-					}
-				},
-				IEFluids.POTION_TYPE.value()
-		);
-		for(var fluid : IEFluids.ALL_ENTRIES)
-			ev.registerFluidType(
-					new IClientFluidTypeExtensions()
-					{
-						@Override
-						public Identifier getStillTexture()
-						{
-							return fluid.stillTexture();
-						}
-
-						@Override
-						public Identifier getFlowingTexture()
-						{
-							return fluid.flowingTexture();
-						}
-					},
-					fluid.type().value()
-			);
 	}
 }

@@ -27,7 +27,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import blusunrize.immersiveengineering.client.utils.FluidRenderUtils;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Matrix4f;
 
@@ -94,9 +94,8 @@ public class GuiHelper
 
 	public static void drawRepeatedFluidSprite(VertexConsumer builder, PoseStack transform, FluidStack fluid, float x, float y, float w, float h)
 	{
-		IClientFluidTypeExtensions props = IClientFluidTypeExtensions.of(fluid.getFluid());
-		TextureAtlasSprite sprite = getSprite(props.getStillTexture(fluid));
-		int col = props.getTintColor(fluid);
+		TextureAtlasSprite sprite = FluidRenderUtils.getStillSprite(fluid);
+		int col = FluidRenderUtils.getTint(fluid);
 		int iW = sprite.contents().width();
 		int iH = sprite.contents().height();
 		if(iW > 0&&iH > 0)

@@ -27,7 +27,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.RenderTypeGroup;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import blusunrize.immersiveengineering.client.utils.FluidRenderUtils;
 import net.neoforged.neoforge.client.model.CompositeModel;
 import net.neoforged.neoforge.client.model.CompositeModel.Baked.Builder;
 import net.neoforged.neoforge.client.model.item.DynamicFluidContainerModel;
@@ -75,7 +75,7 @@ public final class PotionBucketModel implements IUnbakedGeometry<PotionBucketMod
 				new OverrideHandler(baseModel.getOverrides(), bakery, context, spriteGetter),
 				context.getTransforms()
 		);
-		Identifier fluidMaskLocation = IClientFluidTypeExtensions.of(IEFluids.POTION.get()).getStillTexture();
+		Identifier fluidMaskLocation = FluidRenderUtils.getStillSprite(IEFluids.POTION.get()).contents().name();
 		for(var layerModel : baseModel.getRenderPasses(ItemStack.EMPTY, false))
 		{
 			var layerGroup = layerModel instanceof SimpleBakedModel simple?ModelUtils.copyTypes(simple): RenderTypeGroup.EMPTY;
@@ -143,7 +143,7 @@ public final class PotionBucketModel implements IUnbakedGeometry<PotionBucketMod
 			final FluidStack fluid = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
 			if(fluid.isEmpty())
 				return nested.resolve(model, stack, world, livingEntity, unused);
-			int color = IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid);
+			int color = FluidRenderUtils.getTint(fluid);
 			// flip to AGBR, because Mojang I guess
 			color = (color&0xFF00FF00) // alpha and green same spot
 					|((color>>16)&0x000000FF) // red moves to blue

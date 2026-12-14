@@ -28,7 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import blusunrize.immersiveengineering.client.utils.FluidRenderUtils;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 import javax.annotation.Nonnull;
@@ -103,7 +103,7 @@ public class ClocheCallbacks implements BlockCallback<Key>
 		}
 		if(rl==null&&!soil.isEmpty()&&Utils.isFluidRelatedItemStack(soil))
 			rl = FluidUtil.getFluidContained(soil)
-					.map(fs -> IClientFluidTypeExtensions.of(fs.getFluid()).getStillTexture(fs))
+					.map(fs -> FluidRenderUtils.getStillSprite(fs).contents().name())
 					.orElse(null);
 		return rl;
 	}
@@ -115,7 +115,7 @@ public class ClocheCallbacks implements BlockCallback<Key>
 		if(!soil.isEmpty()&&"farmland".equals(material)&&Utils.isFluidRelatedItemStack(soil))
 			return Color4.fromARGB(
 					FluidUtil.getFluidContained(soil)
-							.map(fs -> IClientFluidTypeExtensions.of(fs.getFluid()).getTintColor(fs))
+							.map(FluidRenderUtils::getTint)
 							.orElse(0xffffffff)
 			);
 		return original;

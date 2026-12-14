@@ -37,6 +37,10 @@ import java.util.function.Consumer;
  */
 public class FractalParticle extends Particle
 {
+	/**
+	 * All live fractal particles, rendered by LevelStageRenders (26.1: particles can only provide a single render
+	 * group, so these are rendered "manually" and the particle itself is in the NO_RENDER group)
+	 */
 	public static final Deque<FractalParticle> PARTICLE_FRACTAL_DEQUE = new ArrayDeque<>();
 
 	private final Vector3f[] pointsList;
@@ -72,20 +76,20 @@ public class FractalParticle extends Particle
 			Vec3 pointDouble = sub.add(offX, offY, offZ);
 			this.pointsList[i] = new Vector3f((float)pointDouble.x, (float)pointDouble.y, (float)pointDouble.z);
 		}
-	}
-
-	@Override
-	public void render(VertexConsumer buffer, Camera renderInfo, float partialTicks)
-	{
-		// Use a custom render queue to allow the particles to use multiple render types (by default particles can only
-		// use one)
 		PARTICLE_FRACTAL_DEQUE.add(this);
 	}
 
 	@Override
-	public ParticleRenderType getRenderType()
+	public void remove()
 	{
-		return ParticleRenderType.CUSTOM;
+		super.remove();
+		PARTICLE_FRACTAL_DEQUE.remove(this);
+	}
+
+	@Override
+	public ParticleRenderType getGroup()
+	{
+		return ParticleRenderType.NO_RENDER;
 	}
 
 	public List<Pair<RenderType, Consumer<VertexConsumer>>> render(float partialTicks, PoseStack matrixStack)
@@ -196,7 +200,7 @@ public class FractalParticle extends Particle
 
 		@Nullable
 		@Override
-		public Particle createParticle(FractalOptions typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed)
+		public Particle createParticle(FractalOptions typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, net.minecraft.util.RandomSource random)
 		{
 			return new FractalParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, typeIn.direction(), typeIn.scale(),
 					typeIn.maxAge(), typeIn.points(), typeIn.colourOut(), typeIn.colourIn());

@@ -11,14 +11,15 @@ package blusunrize.immersiveengineering.client.fx;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.particle.SingleQuadParticle;
+import net.minecraft.client.particle.Particle;
+import net.minecraft.util.RandomSource;
+import blusunrize.immersiveengineering.client.utils.FluidRenderUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 
@@ -28,12 +29,12 @@ import javax.annotation.Nullable;
 /**
  * @author BluSunrize - 21.02.2017
  */
-public class FluidSplashParticle extends TextureSheetParticle
+public class FluidSplashParticle extends SingleQuadParticle
 {
 	public FluidSplashParticle(Fluid fluid, ClientLevel worldIn, double xCoordIn, double yCoordIn, double zCoordIn,
 							   double xSpeedIn, double ySpeedIn, double zSpeedIn)
 	{
-		super(worldIn, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn);
+		super(worldIn, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn, FluidRenderUtils.getStillSprite(fluid));
 
 		this.xd *= 0.3D;
 		this.yd = Math.random()*0.2D+0.1D;
@@ -89,9 +90,8 @@ public class FluidSplashParticle extends TextureSheetParticle
 
 	public void setFluidTexture(FluidStack fluid)
 	{
-		IClientFluidTypeExtensions fluidProperties = IClientFluidTypeExtensions.of(fluid.getFluid());
-		setSprite(ClientUtils.getSprite(fluidProperties.getStillTexture(fluid)));
-		int argb = fluidProperties.getTintColor(fluid);
+		setSprite(FluidRenderUtils.getStillSprite(fluid));
+		int argb = FluidRenderUtils.getTint(fluid);
 		this.alpha = ((argb>>24)&255)/255f;
 		this.rCol = ((argb>>16)&255)/255f;
 		this.gCol = ((argb>>8&255))/255f;
@@ -100,16 +100,16 @@ public class FluidSplashParticle extends TextureSheetParticle
 
 	@Nonnull
 	@Override
-	public ParticleRenderType getRenderType()
+	protected Layer getLayer()
 	{
-		return ParticleRenderType.TERRAIN_SHEET;
+		return Layer.bySprite(sprite);
 	}
 
-	public static class Factory implements ParticleProvider.Sprite<FluidSplashOptions>
+	public static class Factory implements ParticleProvider<FluidSplashOptions>
 	{
 		@Nullable
 		@Override
-		public TextureSheetParticle createParticle(FluidSplashOptions typeIn, @Nonnull ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed)
+		public Particle createParticle(FluidSplashOptions typeIn, @Nonnull ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random)
 		{
 			return new FluidSplashParticle(typeIn.fluid(), worldIn, x, y, z, xSpeed, ySpeed, zSpeed);
 		}

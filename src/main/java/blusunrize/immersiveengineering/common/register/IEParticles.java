@@ -46,7 +46,7 @@ public class IEParticles
 		@SubscribeEvent
 		public static void registerParticleFactories(RegisterParticleProvidersEvent event)
 		{
-			event.registerSprite(IEParticles.FLUID_SPLASH.get(), new FluidSplashParticle.Factory());
+			event.registerSpecial(IEParticles.FLUID_SPLASH.get(), new FluidSplashParticle.Factory());
 			event.registerSpecial(IEParticles.FRACTAL.get(), new FractalParticle.Factory());
 			event.registerSpriteSet(IEParticles.SPARKS.get(), SparksParticle.Factory::new);
 			event.registerSpriteSet(IEParticles.IE_BUBBLE.get(), IEBubbleParticle.Factory::new);

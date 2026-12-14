@@ -94,7 +94,6 @@ public class LevelStageRenders
 				render.accept(bb);
 		}
 		finish(context);
-		FractalParticle.PARTICLE_FRACTAL_DEQUE.clear();
 	}
 
 	private static void renderMineralVeinDebug(RenderLevelStageEvent event)

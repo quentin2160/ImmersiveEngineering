@@ -35,7 +35,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import blusunrize.immersiveengineering.client.utils.FluidRenderUtils;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import javax.annotation.Nonnull;
@@ -97,10 +97,9 @@ public class FluidSorterScreen extends IEContainerScreen<FluidSorterMenu>
 				FluidStack filter = menu.getFilter(side, i);
 				if(!filter.isEmpty())
 				{
-					IClientFluidTypeExtensions props = IClientFluidTypeExtensions.of(filter.getFluid());
-					TextureAtlasSprite sprite = ClientUtils.getSprite(props.getStillTexture(filter));
+					TextureAtlasSprite sprite = FluidRenderUtils.getStillSprite(filter);
 					Rect2i slotArea = getSlotArea(side, i);
-					int col = props.getTintColor(filter);
+					int col = FluidRenderUtils.getTint(filter);
 					graphics.blit(
 							slotArea.getX(), slotArea.getY(),
 							0, slotArea.getWidth(), slotArea.getHeight(),

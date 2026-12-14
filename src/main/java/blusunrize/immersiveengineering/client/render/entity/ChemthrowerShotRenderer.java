@@ -22,7 +22,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.InventoryMenu;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import blusunrize.immersiveengineering.client.utils.FluidRenderUtils;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Quaternionf;
 
@@ -53,11 +53,8 @@ public class ChemthrowerShotRenderer extends EntityRenderer<ChemthrowerShotEntit
 				.rotateXYZ((float) Math.toRadians(-this.entityRenderDispatcher.camera.getXRot()), 0, 0)
 		);
 
-		IClientFluidTypeExtensions props = IClientFluidTypeExtensions.of(f.getFluid());
-		TextureAtlasSprite sprite = ClientUtils.mc().getModelManager()
-				.getAtlas(InventoryMenu.BLOCK_ATLAS)
-				.getSprite(props.getStillTexture(f));
-		int colour = props.getTintColor(f);
+		TextureAtlasSprite sprite = FluidRenderUtils.getStillSprite(f);
+		int colour = FluidRenderUtils.getTint(f);
 		float a = (colour>>24&255)/255f;
 		float r = (colour>>16&255)/255f;
 		float g = (colour>>8&255)/255f;
