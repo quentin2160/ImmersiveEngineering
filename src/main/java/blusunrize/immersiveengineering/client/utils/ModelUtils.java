@@ -24,7 +24,6 @@ import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
-import blusunrize.immersiveengineering.mixin.accessors.client.SimpleModelAccess;
 import net.minecraft.util.Mth;
 import org.joml.Quaternionf;
 import com.mojang.math.Transformation;

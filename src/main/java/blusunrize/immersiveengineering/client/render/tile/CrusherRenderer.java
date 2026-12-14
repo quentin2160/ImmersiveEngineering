@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.MultiblockOrientation;
@@ -72,7 +73,7 @@ public class CrusherRenderer extends IEMultiblockRenderer<CrusherLogic.State>
 		matrix.translate(-.5, -.5, -.5);
 		List<BakedQuad> quads = barrel.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null);
 		rotateForFacing(matrix, facing);
-		RenderUtils.renderModelTESRFast(quads, buffer.getBuffer(RenderType.solid()), matrix, light, overlay);
+		RenderUtils.renderModelTESRFast(quads, buffer.getBuffer(Sheets.cutoutBlockSheet()), matrix, light, overlay);
 		matrix.popPose();
 	}
 

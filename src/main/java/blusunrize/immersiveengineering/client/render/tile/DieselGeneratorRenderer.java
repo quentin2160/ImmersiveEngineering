@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.DieselGeneratorLogic;
@@ -46,7 +47,7 @@ public class DieselGeneratorRenderer extends IEMultiblockRenderer<DieselGenerato
 		List<BakedQuad> quads = FAN.getNullQuads();
 		rotateForFacing(matrixStack, facing);
 		RenderUtils.renderModelTESRFast(
-				quads, bufferIn.getBuffer(RenderType.solid()), matrixStack, combinedLightIn, combinedOverlayIn
+				quads, bufferIn.getBuffer(Sheets.cutoutBlockSheet()), matrixStack, combinedLightIn, combinedOverlayIn
 		);
 
 		matrixStack.popPose();

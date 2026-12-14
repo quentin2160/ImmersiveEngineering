@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.MultiblockOrientation;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.SqueezerLogic.State;
@@ -35,7 +37,7 @@ public class SqueezerRenderer extends IEMultiblockRenderer<State>
 		matrixStack.pushPose();
 		matrixStack.translate(.5, .5, .5);
 		bufferIn = BERenderUtils.mirror(orientation, matrixStack, bufferIn);
-		VertexConsumer buffer = bufferIn.getBuffer(RenderType.solid());
+		VertexConsumer buffer = bufferIn.getBuffer(Sheets.cutoutBlockSheet());
 
 		float piston = ctx.getState().animation_piston;
 		//Smoothstep! TODO partial ticks?
@@ -48,7 +50,7 @@ public class SqueezerRenderer extends IEMultiblockRenderer<State>
 		blockRenderer.getModelRenderer().renderModel(
 				matrixStack.last(), buffer, null, model,
 				1, 1, 1,
-				combinedLightIn, combinedOverlayIn, ModelData.EMPTY, RenderType.solid()
+				combinedLightIn, combinedOverlayIn, ModelData.EMPTY, Sheets.cutoutBlockSheet()
 		);
 
 		matrixStack.popPose();

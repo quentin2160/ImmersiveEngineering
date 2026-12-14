@@ -8,6 +8,13 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import com.mojang.blaze3d.vertex.QuadInstance;
+import net.minecraft.util.RandomSource;
+import javax.annotation.Nullable;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import blusunrize.immersiveengineering.api.client.compat.RecordingBufferSource;
 import blusunrize.immersiveengineering.api.client.utils.QuadRenderCompat;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
 import blusunrize.immersiveengineering.client.ClientUtils;
@@ -20,7 +27,6 @@ import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -38,6 +44,28 @@ import java.util.List;
 
 public class RenderUtils
 {
+	private static final Direction[] DIRECTIONS_AND_NULL = {
+			Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, null
+	};
+
+	/**
+	 * 26.1 replacement for ItemRenderer#renderStatic. Items can only be rendered through the submit pipeline, so this
+	 * only works for buffers recorded by a legacy block entity/entity renderer.
+	 */
+	public static void renderItem(
+			ItemStack stack, ItemDisplayContext context, int light, int overlay, PoseStack transform,
+			MultiBufferSource buffers, @Nullable Level level, int seed
+	)
+	{
+		if(stack.isEmpty())
+			return;
+		ItemStackRenderState state = new ItemStackRenderState();
+		Minecraft.getInstance().getItemModelResolver().updateForTopItem(state, stack, context, level, null, seed);
+		if(buffers instanceof RecordingBufferSource recording)
+			recording.addTask(transform.last(), (pose, collector) -> state.submit(pose, collector, light, overlay, 0));
+		// TODO 26.1: there is no immediate mode item rendering anymore, other callers need to use the submit pipeline
+	}
+
 	// The coordinates for each vertex of a quad
 	private static final Vector4f[] quadCoords = Util.make(new Vector4f[4], a -> {
 		for(int i = 0; i < a.length; ++i)
@@ -211,7 +239,6 @@ public class RenderUtils
 		int progress = (int)(((PlayerControllerAccess)controller).getDestroyProgress()*10f)-1; // 0-10
 		if(progress < 0||progress >= ModelBakery.DESTROY_TYPES.size())
 			return;
-		BlockRenderDispatcher blockrendererdispatcher = Minecraft.getInstance().getBlockRenderer();
 		for(BlockPos blockpos : blocks)
 		{
 			matrix.pushPose();
@@ -225,7 +252,13 @@ public class RenderUtils
 			{
 				BlockState iblockstate = world.getBlockState(blockpos);
 				if(!iblockstate.isAir())
-					blockrendererdispatcher.renderBreakingTexture(iblockstate, blockpos, world, matrix, worldRendererIn);
+				{
+					RandomSource random = RandomSource.create(iblockstate.getSeed(blockpos));
+					QuadInstance instance = new QuadInstance();
+					for(Direction side : DIRECTIONS_AND_NULL)
+						for(BakedQuad quad : ModelUtils.getBlockQuads(iblockstate, side, random))
+							worldRendererIn.putBakedQuad(matrix.last(), quad, instance);
+				}
 			}
 			matrix.popPose();
 		}

@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
 
 /**
  * Records vertices emitted by "immediate mode" (pre 1.21.9) rendering code and replays them into the 1.21.9+ submit
@@ -27,6 +28,16 @@ import java.util.Map;
 public class RecordingBufferSource implements MultiBufferSource
 {
 	private final Map<RenderType, Recorder> recorders = new LinkedHashMap<>();
+	private final List<SubmitTask> tasks = new ArrayList<>();
+
+	/**
+	 * Records an arbitrary submit (e.g. an item render state) that is executed on replay with the given pose
+	 * (relative to the replay pose)
+	 */
+	public void addTask(PoseStack.Pose pose, BiConsumer<PoseStack, SubmitNodeCollector> task)
+	{
+		tasks.add(new SubmitTask(pose.copy(), task));
+	}
 
 	@Override
 	public VertexConsumer getBuffer(RenderType renderType)
@@ -36,7 +47,7 @@ public class RecordingBufferSource implements MultiBufferSource
 
 	public boolean isEmpty()
 	{
-		return recorders.values().stream().allMatch(r -> r.vertices.isEmpty());
+		return tasks.isEmpty()&&recorders.values().stream().allMatch(r -> r.vertices.isEmpty());
 	}
 
 	public void submitTo(PoseStack poseStack, SubmitNodeCollector collector)
@@ -57,10 +68,24 @@ public class RecordingBufferSource implements MultiBufferSource
 					out.setUv2(v.light&0xffff, (v.light >> 16)&0xffff);
 					pose.transformNormal(v.nx, v.ny, v.nz, normal);
 					out.setNormal(normal.x(), normal.y(), normal.z());
+					out.setLineWidth(v.lineWidth);
 				}
 			});
 		}
 		recorders.clear();
+		for(SubmitTask task : tasks)
+		{
+			poseStack.pushPose();
+			poseStack.last().pose().mul(task.pose().pose());
+			poseStack.last().normal().mul(task.pose().normal());
+			task.task().accept(poseStack, collector);
+			poseStack.popPose();
+		}
+		tasks.clear();
+	}
+
+	private record SubmitTask(PoseStack.Pose pose, BiConsumer<PoseStack, SubmitNodeCollector> task)
+	{
 	}
 
 	private static final class Vertex
@@ -70,6 +95,7 @@ public class RecordingBufferSource implements MultiBufferSource
 		float u, v;
 		int overlay, light;
 		float nx, ny = 1, nz;
+		float lineWidth = 1;
 	}
 
 	private static final class Recorder implements VertexConsumer
@@ -142,6 +168,7 @@ public class RecordingBufferSource implements MultiBufferSource
 		@Override
 		public VertexConsumer setLineWidth(float width)
 		{
+			current.lineWidth = width;
 			return this;
 		}
 	}

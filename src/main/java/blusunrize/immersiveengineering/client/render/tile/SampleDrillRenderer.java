@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.common.blocks.metal.SampleDrillBlockEntity;
 import blusunrize.immersiveengineering.common.config.IEServerConfig;
@@ -59,7 +60,7 @@ public class SampleDrillRenderer extends IEBlockEntityRenderer<SampleDrillBlockE
 		matrixStack.translate(-0.5, -0.5, -0.5);
 		List<BakedQuad> quads = DRILL.getNullQuads();
 		RenderUtils.renderModelTESRFast(
-				quads, bufferIn.getBuffer(RenderType.solid()), matrixStack, combinedLightIn, combinedOverlayIn
+				quads, bufferIn.getBuffer(Sheets.cutoutBlockSheet()), matrixStack, combinedLightIn, combinedOverlayIn
 		);
 		matrixStack.popPose();
 	}

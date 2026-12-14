@@ -9,7 +9,6 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
-import javax.annotation.Nullable;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockBE;

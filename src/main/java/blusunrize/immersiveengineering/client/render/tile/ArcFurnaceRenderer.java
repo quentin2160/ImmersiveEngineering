@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
@@ -66,11 +67,11 @@ public class ArcFurnaceRenderer extends IEMultiblockRenderer<State>
 		matrixStack.pushPose();
 		List<BakedQuad> quads = ELECTRODES.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelDataUtils.single(
 				DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(renderedParts)
-		), RenderType.cutout());
+		), Sheets.cutoutBlockSheet());
 		matrixStack.pushPose();
 		rotateForFacing(matrixStack, facing);
 		RenderUtils.renderModelTESRFast(
-				quads, bufferIn.getBuffer(RenderType.solid()), matrixStack, combinedLightIn, combinedOverlayIn
+				quads, bufferIn.getBuffer(Sheets.cutoutBlockSheet()), matrixStack, combinedLightIn, combinedOverlayIn
 		);
 		matrixStack.popPose();
 		matrixStack.translate(.5, .5, .5);

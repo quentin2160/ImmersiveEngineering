@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
 import blusunrize.immersiveengineering.api.client.IVertexBufferHolder;
@@ -46,7 +47,7 @@ public class WindmillRenderer extends IEBlockEntityRenderer<WindmillBlockEntity>
 				for(int i = 1; i <= sails; i++)
 					parts.add("sail_"+i);
 				ModelData data = ModelDataUtils.single(DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(parts));
-				return model.getQuads(null, null, ApiUtils.RANDOM_SOURCE, data, RenderType.cutout());
+				return model.getQuads(null, null, ApiUtils.RANDOM_SOURCE, data, Sheets.cutoutBlockSheet());
 			});
 		return BUFFERS[sails];
 	}
@@ -70,7 +71,7 @@ public class WindmillRenderer extends IEBlockEntityRenderer<WindmillBlockEntity>
 
 		transform.translate(-.5, -.5, -.5);
 		getBufferHolder(tile.sails)
-				.render(RenderType.cutout(), combinedLightIn, combinedOverlayIn, bufferIn, transform);
+				.render(Sheets.cutoutBlockSheet(), combinedLightIn, combinedOverlayIn, bufferIn, transform);
 		transform.popPose();
 	}
 

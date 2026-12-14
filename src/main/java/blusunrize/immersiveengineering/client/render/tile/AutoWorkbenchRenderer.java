@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
@@ -222,7 +224,7 @@ public class AutoWorkbenchRenderer extends IEMultiblockRenderer<State>
 						matrixStack.translate(itemDisplays[i][1], itemDisplays[i][2], itemDisplays[i][3]);
 						matrixStack.mulPose(new Quaternionf().rotateXYZ(itemDisplays[i][4], 0, 0));
 						matrixStack.scale(scale, scale, .5f);
-						ClientUtils.mc().getItemRenderer().renderStatic(
+						RenderUtils.renderItem(
 								dList.get(0), ItemDisplayContext.FIXED,
 								combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 								level, 0
@@ -263,7 +265,7 @@ public class AutoWorkbenchRenderer extends IEMultiblockRenderer<State>
 							matrixStack.translate(localItemX, localItemY, localItemZ);
 							matrixStack.mulPose(new Quaternionf().rotateXYZ((float)Math.toRadians(localAngle), 0, 0));
 							matrixStack.scale(scale, scale, .5f);
-							ClientUtils.mc().getItemRenderer().renderStatic(
+							RenderUtils.renderItem(
 									dList.get(d), ItemDisplayContext.FIXED,
 									combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 									level, 0
@@ -308,9 +310,9 @@ public class AutoWorkbenchRenderer extends IEMultiblockRenderer<State>
 		ModelData data = ModelDataUtils.single(DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(parts));
 
 		blockRenderer.getModelRenderer().renderModel(
-				matrix.last(), buffers.getBuffer(RenderType.solid()), null, model,
+				matrix.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
 				1, 1, 1,
-				light, overlay, data, RenderType.solid()
+				light, overlay, data, Sheets.cutoutBlockSheet()
 		);
 		matrix.popPose();
 	}

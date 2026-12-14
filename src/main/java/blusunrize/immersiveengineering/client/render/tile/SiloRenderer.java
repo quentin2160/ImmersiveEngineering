@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.SiloLogic.State;
@@ -50,7 +51,7 @@ public class SiloRenderer extends IEMultiblockRenderer<State>
 			matrixStack.last().pose().scale(itemScale/baseScale, itemScale/baseScale, flatScale)
 			;
 			matrixStack.translate(0, -0.75, 0);
-			ClientUtils.mc().getItemRenderer().renderStatic(
+			RenderUtils.renderItem(
 					state.identStack, ItemDisplayContext.GUI,
 					combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 					context.getLevel().getRawLevel(), 0

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.stone.CoresampleBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -32,7 +33,7 @@ public class CoresampleRenderer extends IEBlockEntityRenderer<CoresampleBlockEnt
 		));
 		matrixStack.mulPose(new Quaternionf().rotateX(-Mth.HALF_PI/2));
 		matrixStack.translate(0, .04864, .02903);
-		ClientUtils.mc().getItemRenderer().renderStatic(
+		RenderUtils.renderItem(
 				tile.makeSampleStack(), ItemDisplayContext.FIXED,
 				combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 				tile.getLevel(), 0

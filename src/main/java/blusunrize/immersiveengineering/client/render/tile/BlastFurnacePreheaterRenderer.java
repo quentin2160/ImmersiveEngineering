@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.common.blocks.metal.BlastFurnacePreheaterBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -37,7 +38,7 @@ public class BlastFurnacePreheaterRenderer extends IEBlockEntityRenderer<BlastFu
 		transform.mulPose(new Quaternionf().rotateAxis(angle, axis));
 		transform.translate(-0.5, -0.5, -0.5);
 		RenderUtils.renderModelTESRFast(
-				MODEL.getNullQuads(), buffers.getBuffer(RenderType.solid()), transform, light, overlay
+				MODEL.getNullQuads(), buffers.getBuffer(Sheets.cutoutBlockSheet()), transform, light, overlay
 		);
 		transform.popPose();
 	}

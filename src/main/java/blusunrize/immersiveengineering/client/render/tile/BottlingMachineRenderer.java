@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.MultiblockOrientation;
@@ -68,7 +69,7 @@ public class BottlingMachineRenderer extends IEMultiblockRenderer<State>
 		float lift = 0;
 
 		Level level = ctx.getLevel().getRawLevel();
-		VertexConsumer solidBuilder = bufferIn.getBuffer(RenderType.solid());
+		VertexConsumer solidBuilder = bufferIn.getBuffer(Sheets.cutoutBlockSheet());
 		for(int i = 0; i < state.processor.getQueueSize(); i++)
 		{
 			BottlingProcess process = (BottlingProcess)state.processor.getQueue().get(i);
@@ -138,7 +139,7 @@ public class BottlingMachineRenderer extends IEMultiblockRenderer<State>
 			matrixStack.translate(tankWidth/2, 0, -tankWidth/2);
 			float h = fluidLevel*9;
 			// TODO does not work on fabulous
-			VertexConsumer builder = originalBuffer.getBuffer(RenderType.translucent());
+			VertexConsumer builder = originalBuffer.getBuffer(Sheets.translucentBlockSheet());
 			for(int i = 0; i < 4; ++i)
 			{
 				matrixStack.pushPose();
@@ -170,7 +171,7 @@ public class BottlingMachineRenderer extends IEMultiblockRenderer<State>
 			if(!ClientUtils.mc().getMainRenderTarget().isStencilEnabled())
 			{
 				for(ItemStack displayS : display)
-					ClientUtils.mc().getItemRenderer().renderStatic(
+					RenderUtils.renderItem(
 							displayS, ItemDisplayContext.FIXED,
 							combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 							level, 0
@@ -226,7 +227,7 @@ public class BottlingMachineRenderer extends IEMultiblockRenderer<State>
 				ref
 		);
 		BatchingRenderTypeBuffer batchBuffer = new BatchingRenderTypeBuffer();
-		ClientUtils.mc().getItemRenderer().renderStatic(
+		RenderUtils.renderItem(
 				item, ItemDisplayContext.FIXED, combinedLightIn, combinedOverlayIn, matrix, batchBuffer, level, 0
 		);
 		batchBuffer.pipe(stencilWrapper);

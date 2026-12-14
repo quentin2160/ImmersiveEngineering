@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
+import blusunrize.immersiveengineering.client.utils.ModelUtils;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties.IEObjState;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
@@ -25,7 +26,6 @@ import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.DyeColor;
@@ -324,13 +324,9 @@ public class PipeCallbacks implements BlockCallback<Key>
 		if(key.cover()!=null)
 		{
 			BlockState state = key.cover().defaultBlockState();
-			BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getBlockModel(state);
-			for(RenderType layer : RenderType.chunkBufferLayers())
-			{
-				for(Direction direction : Direction.values())
-					quads.addAll(model.getQuads(state, direction, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, layer));
-				quads.addAll(model.getQuads(state, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, layer));
-			}
+			for(Direction direction : Direction.values())
+				quads.addAll(ModelUtils.getBlockQuads(state, direction, ApiUtils.RANDOM_SOURCE));
+			quads.addAll(ModelUtils.getBlockQuads(state, null, ApiUtils.RANDOM_SOURCE));
 		}
 		return quads;
 	}

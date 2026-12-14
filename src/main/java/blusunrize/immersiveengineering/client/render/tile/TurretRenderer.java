@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
 import blusunrize.immersiveengineering.api.utils.client.ModelDataUtils;
@@ -97,13 +98,13 @@ public class TurretRenderer extends IEBlockEntityRenderer<TurretBlockEntity<?>>
 	{
 		pos = pos.above();
 
-		VertexConsumer solidBuilder = buffer.getBuffer(RenderType.solid());
+		VertexConsumer solidBuilder = buffer.getBuffer(Sheets.cutoutBlockSheet());
 		matrix.pushPose();
 		matrix.translate(-.5, 0, -.5);
 		List<BakedQuad> quads = model.getQuads(
 				state, null, ApiUtils.RANDOM_SOURCE,
 				ModelDataUtils.single(DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(parts)),
-				RenderType.solid()
+				Sheets.cutoutBlockSheet()
 		);
 		RenderUtils.renderModelTESRFancy(quads, solidBuilder, matrix, world, pos, !isFirst, -1, light);
 		matrix.popPose();

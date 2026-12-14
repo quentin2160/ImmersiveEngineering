@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockLevel;
 import blusunrize.immersiveengineering.client.ClientUtils;
@@ -43,7 +44,7 @@ public class SawmillRenderer extends IEMultiblockRenderer<State>
 		bufferIn = BERenderUtils.mirror(level.getOrientation(), matrixStack, bufferIn);
 
 
-		VertexConsumer solidBuilder = bufferIn.getBuffer(RenderType.solid());
+		VertexConsumer solidBuilder = bufferIn.getBuffer(Sheets.cutoutBlockSheet());
 
 		Direction facing = level.getOrientation().front();
 		float dir = facing==Direction.SOUTH?Mth.PI: facing==Direction.NORTH?0: facing==Direction.EAST?-Mth.HALF_PI: Mth.HALF_PI;
@@ -84,7 +85,7 @@ public class SawmillRenderer extends IEMultiblockRenderer<State>
 		matrixStack.pushPose();
 		matrixStack.translate(xOffset, .375, 0);
 		matrixStack.mulPose(new Quaternionf().rotateZ(Mth.HALF_PI));
-		ClientUtils.mc().getItemRenderer().renderStatic(
+		RenderUtils.renderItem(
 				stack, ItemDisplayContext.FIXED,
 				combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 				level, 0

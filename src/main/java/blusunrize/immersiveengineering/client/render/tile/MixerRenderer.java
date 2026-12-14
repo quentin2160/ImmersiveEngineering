@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.MultiblockOrientation;
 import blusunrize.immersiveengineering.client.utils.GuiHelper;
@@ -47,9 +49,9 @@ public class MixerRenderer extends IEMultiblockRenderer<State>
 
 		matrixStack.translate(-0.5, -0.5, -0.5);
 		blockRenderer.getModelRenderer().renderModel(
-				matrixStack.last(), bufferIn.getBuffer(RenderType.solid()), null, AGITATOR.get(),
+				matrixStack.last(), bufferIn.getBuffer(Sheets.cutoutBlockSheet()), null, AGITATOR.get(),
 				1, 1, 1,
-				combinedLightIn, combinedOverlayIn, ModelData.EMPTY, RenderType.solid()
+				combinedLightIn, combinedOverlayIn, ModelData.EMPTY, Sheets.cutoutBlockSheet()
 		);
 
 		matrixStack.popPose();
@@ -66,7 +68,7 @@ public class MixerRenderer extends IEMultiblockRenderer<State>
 				float yy = fs.getAmount()/(float)state.tank.getCapacity()*1.0625f;
 				matrixStack.translate(0, 0, -yy);
 				float w = (i < state.tank.getFluidTypes()-1||yy >= .125)?26: 16+yy/.0125f;
-				GuiHelper.drawRepeatedFluidSprite(bufferIn.getBuffer(RenderType.translucent()), matrixStack, fs,
+				GuiHelper.drawRepeatedFluidSprite(bufferIn.getBuffer(Sheets.translucentBlockSheet()), matrixStack, fs,
 						-w/2, -w/2, w, w);
 			}
 		}

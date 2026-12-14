@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.MultiblockOrientation;
@@ -84,9 +86,9 @@ public class MetalPressRenderer extends IEMultiblockRenderer<State>
 		final BlockRenderDispatcher blockRenderer = Minecraft.getInstance().getBlockRenderer();
 		BakedModel pistonModel = PISTON.get();
 		blockRenderer.getModelRenderer().renderModel(
-				matrixStack.last(), bufferIn.getBuffer(RenderType.solid()), null, pistonModel,
+				matrixStack.last(), bufferIn.getBuffer(Sheets.cutoutBlockSheet()), null, pistonModel,
 				1, 1, 1,
-				combinedLightIn, combinedOverlayIn, ModelData.EMPTY, RenderType.solid()
+				combinedLightIn, combinedOverlayIn, ModelData.EMPTY, Sheets.cutoutBlockSheet()
 		);
 		matrixStack.popPose();
 
@@ -96,7 +98,7 @@ public class MetalPressRenderer extends IEMultiblockRenderer<State>
 			matrixStack.mulPose(new Quaternionf().rotateX(-Mth.HALF_PI));
 			float scale = .75f;
 			matrixStack.scale(scale, scale, 1);
-			ClientUtils.mc().getItemRenderer().renderStatic(
+			RenderUtils.renderItem(
 					state.mold, ItemDisplayContext.FIXED,
 					combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 					level, 0
@@ -120,7 +122,7 @@ public class MetalPressRenderer extends IEMultiblockRenderer<State>
 			matrixStack.mulPose(new Quaternionf().rotateX(-Mth.HALF_PI));
 			float scale = .625f;
 			matrixStack.scale(scale, scale, 1);
-			ClientUtils.mc().getItemRenderer().renderStatic(
+			RenderUtils.renderItem(
 					displays.get(0), ItemDisplayContext.FIXED,
 					combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 					level, 0);

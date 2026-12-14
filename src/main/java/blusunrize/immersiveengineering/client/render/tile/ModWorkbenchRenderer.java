@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.client.IVertexBufferHolder;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
@@ -81,7 +82,7 @@ public class ModWorkbenchRenderer extends IEBlockEntityRenderer<ModWorkbenchBloc
 				transform.mulPose(new Quaternionf().rotateY(Mth.PI).rotateX(Mth.HALF_PI));
 				transform.translate(-.875, 0, 0);
 				transform.scale(.75f, .75f, .75f);
-				ClientUtils.mc().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED,
+				RenderUtils.renderItem(stack, ItemDisplayContext.FIXED,
 						combinedLightIn, combinedOverlayIn, transform, bufferIn, te.getLevel(), 0);
 				transform.popPose();
 			}
@@ -112,7 +113,7 @@ public class ModWorkbenchRenderer extends IEBlockEntityRenderer<ModWorkbenchBloc
 					{
 						try
 						{
-							ClientUtils.mc().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED,
+							RenderUtils.renderItem(stack, ItemDisplayContext.FIXED,
 									combinedLightIn, combinedOverlayIn, transform, bufferIn, te.getLevel(), 0);
 						} catch(Exception e)
 						{

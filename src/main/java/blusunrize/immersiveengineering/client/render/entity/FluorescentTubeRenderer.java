@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.common.entities.FluorescentTubeEntity;
@@ -65,7 +66,7 @@ public class FluorescentTubeRenderer extends EntityRenderer<FluorescentTubeEntit
 			tex = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
 					.apply(Identifier.withDefaultNamespace("block/iron_block"));
 
-		VertexConsumer builder = bufferIn.getBuffer(RenderType.solid());
+		VertexConsumer builder = bufferIn.getBuffer(Sheets.cutoutBlockSheet());
 		RenderUtils.renderTexturedBox(builder, matrixStackIn,
 				0, 0, 0,
 				.0625F, 1, .0625F,
@@ -102,6 +103,6 @@ public class FluorescentTubeRenderer extends EntityRenderer<FluorescentTubeEntit
 		ItemStack renderStack = active?tubeActive: tube;
 		FluorescentTubeItem.setRGB(renderStack, rgb);
 		ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
-		itemRenderer.renderStatic(renderStack, ItemDisplayContext.NONE, light, overlay, matrixStack, buffer, level, 0);
+		RenderUtils.renderItem(renderStack, ItemDisplayContext.NONE, light, overlay, matrixStack, buffer, level, 0);
 	}
 }

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.client.IVertexBufferHolder;
 import blusunrize.immersiveengineering.api.client.ieobj.IEOBJCallbacks;
@@ -63,8 +65,8 @@ public class BucketWheelRenderer extends IEMultiblockRenderer<State>
 			ModelData extraData = ModelDataUtils.single(IEOBJCallbacks.getModelProperty(BucketWheelCallbacks.INSTANCE), key);
 
 			CACHED_BUFFERS.get(key, () -> IVertexBufferHolder.create(
-					() -> WHEEL.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, extraData, RenderType.solid())
-			)).render(RenderType.solid(), combinedLightIn, combinedOverlayIn, bufferIn, matrixStack, state.reverseRotation);
+					() -> WHEEL.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, extraData, Sheets.cutoutBlockSheet())
+			)).render(Sheets.cutoutBlockSheet(), combinedLightIn, combinedOverlayIn, bufferIn, matrixStack, state.reverseRotation);
 		} catch(ExecutionException ex)
 		{
 			throw new RuntimeException(ex);

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.blocks.metal.ChargingStationBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -45,7 +46,7 @@ public class ChargingStationRenderer extends IEBlockEntityRenderer<ChargingStati
 				matrixStack.pushPose();
 				float scale = .625f;
 				matrixStack.scale(scale, scale, 1);
-				ClientUtils.mc().getItemRenderer().renderStatic(
+				RenderUtils.renderItem(
 						te.inventory.get(0), ItemDisplayContext.FIXED,
 						combinedLightIn, combinedOverlayIn, matrixStack, bufferIn,
 						te.getLevel(), 0

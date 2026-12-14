@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.client.utils.GuiHelper;
 import blusunrize.immersiveengineering.client.utils.IERenderTypes;
@@ -56,7 +57,7 @@ public class SheetmetalTankRenderer extends IEMultiblockRenderer<State>
 			{
 				float h = fs.getAmount()/(float)state.tank.getCapacity();
 				matrixStack.translate(0, 0, .004f);
-				GuiHelper.drawRepeatedFluidSprite(bufferIn.getBuffer(RenderType.solid()), matrixStack, fs,
+				GuiHelper.drawRepeatedFluidSprite(bufferIn.getBuffer(Sheets.cutoutBlockSheet()), matrixStack, fs,
 						0, 0+(1-h)*16, 16, h*16);
 			}
 			matrixStack.popPose();

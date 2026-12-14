@@ -12,8 +12,6 @@ import net.minecraft.data.AtlasIds;
 import com.mojang.math.Quadrant;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.common.util.sound.IEBlockEntitySound;
-import blusunrize.immersiveengineering.mixin.accessors.client.FontResourceManagerAccess;
-import blusunrize.immersiveengineering.mixin.accessors.client.MinecraftAccess;
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexFormat;

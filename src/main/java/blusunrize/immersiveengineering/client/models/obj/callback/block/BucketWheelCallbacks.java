@@ -9,7 +9,7 @@
 
 package blusunrize.immersiveengineering.client.models.obj.callback.block;
 
-import javax.annotation.Nullable;
+import blusunrize.immersiveengineering.client.utils.ModelUtils;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.registry.MultiblockBlockEntityMaster;
@@ -18,7 +18,6 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.BucketWhe
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -57,8 +56,7 @@ public class BucketWheelCallbacks implements BlockCallback<Key>
 			{
 				Block b = Block.byItem(stackAtIndex.getItem());
 				BlockState digState = b!=Blocks.AIR?b.defaultBlockState(): Blocks.COBBLESTONE.defaultBlockState();
-				BakedModel digModel = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getBlockModel(digState);
-				texMap.put("dig"+i, digModel.getParticleIcon(ModelData.EMPTY));
+				texMap.put("dig"+i, ModelUtils.getParticleSprite(digState));
 			}
 		}
 		return new BucketWheelCallbacks.Key(texMap);

@@ -25,19 +25,19 @@ import org.jetbrains.annotations.Nullable;
  * + submit pipeline. New renderers should implement {@link BlockEntityRenderer} directly instead.
  */
 public interface LegacyBlockEntityRenderer<T extends BlockEntity>
-		extends BlockEntityRenderer<T, LegacyBlockEntityRenderer.State<T>>
+		extends BlockEntityRenderer<T, LegacyBlockEntityRenderer.LegacyState<T>>
 {
 	void render(T blockEntity, float partialTicks, PoseStack matrixStack, MultiBufferSource buffers, int light, int overlay);
 
 	@Override
-	default State<T> createRenderState()
+	default LegacyState<T> createRenderState()
 	{
-		return new State<>();
+		return new LegacyState<>();
 	}
 
 	@Override
 	default void extractRenderState(
-			T blockEntity, State<T> state, float partialTicks, Vec3 cameraPosition,
+			T blockEntity, LegacyState<T> state, float partialTicks, Vec3 cameraPosition,
 			ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress
 	)
 	{
@@ -47,7 +47,7 @@ public interface LegacyBlockEntityRenderer<T extends BlockEntity>
 	}
 
 	@Override
-	default void submit(State<T> state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera)
+	default void submit(LegacyState<T> state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera)
 	{
 		if(state.blockEntity==null)
 			return;
@@ -56,7 +56,7 @@ public interface LegacyBlockEntityRenderer<T extends BlockEntity>
 		buffers.submitTo(poseStack, collector);
 	}
 
-	class State<T extends BlockEntity> extends BlockEntityRenderState
+	class LegacyState<T extends BlockEntity> extends BlockEntityRenderState
 	{
 		@Nullable
 		public T blockEntity;
