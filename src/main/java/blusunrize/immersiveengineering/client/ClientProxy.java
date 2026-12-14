@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.Lib;
@@ -24,8 +25,6 @@ import blusunrize.immersiveengineering.client.models.ModelConveyor.ConveyorLoade
 import blusunrize.immersiveengineering.client.models.ModelCoresample;
 import blusunrize.immersiveengineering.client.models.ModelCoresample.CoresampleLoader;
 import blusunrize.immersiveengineering.client.models.ModelPowerpack;
-import blusunrize.immersiveengineering.client.models.PotionBucketModel;
-import blusunrize.immersiveengineering.client.models.PotionBucketModel.Loader;
 import blusunrize.immersiveengineering.client.models.connection.FeedthroughLoader;
 import blusunrize.immersiveengineering.client.models.connection.FeedthroughModel;
 import blusunrize.immersiveengineering.client.models.mirror.MirroredModelLoader;
@@ -169,7 +168,7 @@ public class ClientProxy extends CommonProxy
 	}
 
 	@SubscribeEvent
-	public static void registerModelLoaders(ModelEvent.RegisterGeometryLoaders ev)
+	public static void registerModelLoaders(ModelEvent.RegisterLoaders ev)
 	{
 		ev.register(IEOBJLoader.LOADER_NAME, IEOBJLoader.instance);
 		ev.register(ModelConfigurableSides.Loader.NAME, new ModelConfigurableSides.Loader());
@@ -177,7 +176,6 @@ public class ClientProxy extends CommonProxy
 		ev.register(CoresampleLoader.LOCATION, new CoresampleLoader());
 		ev.register(FeedthroughLoader.LOCATION, new FeedthroughLoader());
 		ev.register(SplitModelLoader.LOCATION, new SplitModelLoader());
-		ev.register(Loader.LOADER_NAME, new PotionBucketModel.Loader());
 		ev.register(MirroredModelLoader.ID, new MirroredModelLoader());
 
 		ArcFurnaceRenderer.ELECTRODES = new DynamicModel(ArcFurnaceRenderer.NAME);
@@ -204,8 +202,7 @@ public class ClientProxy extends CommonProxy
 	@SubscribeEvent
 	public static void clientSetup(FMLClientSetupEvent ev)
 	{
-		if(IEClientConfig.stencilBufferEnabled.get())
-			ev.enqueueWork(() -> Minecraft.getInstance().getMainRenderTarget().enableStencil());
+		// 26.1: TODO stencil buffer (was used for the IE manual & shader previews)
 
 		IEManual.addIEManualEntries();
 		// TODO probably data driven now?
@@ -228,7 +225,7 @@ public class ClientProxy extends CommonProxy
 	@SubscribeEvent
 	public static void textureStichPost(TextureAtlasStitchedEvent event)
 	{
-		if(!event.getAtlas().location().equals(InventoryMenu.BLOCK_ATLAS))
+		if(!event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS))
 			return;
 		ImmersiveEngineering.proxy.clearRenderCaches();
 		RevolverCallbacks.retrieveRevolverTextures(event.getAtlas());

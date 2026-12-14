@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
@@ -17,15 +18,15 @@ public class ModelGlider extends ModelIEArmorBase
 {
 	public ModelGlider(ModelPart part)
 	{
-		super(part, RenderType::entityTranslucentCull);
+		super(part, RenderTypes::entityTranslucent);
 	}
 
 	public static LayerDefinition createLayers()
 	{
 		MeshDefinition data = new MeshDefinition();
 		PartDefinition root = data.getRoot();
-		root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
-		root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
+		root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO)
+				.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
 		root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.ZERO);
 		root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.ZERO);
 		root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.ZERO);

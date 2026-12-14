@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -20,7 +21,7 @@ public class ModelEarmuffs extends ModelIEArmorBase
 {
 	public ModelEarmuffs(ModelPart part)
 	{
-		super(part, RenderType::entityCutout);
+		super(part, RenderTypes::entityCutout);
 
 		hat.visible = false;
 		body.visible = false;
@@ -33,7 +34,7 @@ public class ModelEarmuffs extends ModelIEArmorBase
 		MeshDefinition data = new MeshDefinition();
 		PartDefinition root = data.getRoot();
 		PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
-		root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
+		head.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
 		root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
 		root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.ZERO);
 		root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.ZERO);
