@@ -8,6 +8,22 @@
 
 package blusunrize.immersiveengineering.common.util.fakeworld;
 
+import net.minecraft.world.level.storage.LevelData;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.core.particles.ExplosionParticleInfo;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.world.level.ExplosionDamageCalculator;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.block.entity.FuelValues;
+import net.minecraft.world.clock.ClockManager;
+import net.minecraft.world.item.crafting.RecipeAccess;
+import net.neoforged.neoforge.entity.PartEntity;
+import java.util.Collection;
+import java.util.Optional;
+import net.minecraft.world.attribute.EnvironmentAttributeSystem;
+import net.minecraft.world.attribute.EnvironmentAttributeMap;
+import net.minecraft.world.level.CardinalLighting;
+import net.minecraft.core.HolderSet;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.core.BlockPos;
@@ -56,9 +72,11 @@ import java.util.function.Predicate;
 public class TemplateWorld extends Level
 {
 	private static final DimensionType DIMENSION_TYPE = new DimensionType(
-			OptionalLong.empty(), false, false, false, false, 1, false, false, 0, 256, 256,
-			BlockTags.INFINIBURN_OVERWORLD, Identifier.withDefaultNamespace("missingno"), 0,
-			new DimensionType.MonsterSettings(true, false, ConstantInt.ZERO, 0)
+			false, false, false, false, 1, 0, 256, 256,
+			BlockTags.INFINIBURN_OVERWORLD, 0,
+			new DimensionType.MonsterSettings(ConstantInt.ZERO, 0),
+			DimensionType.Skybox.NONE, CardinalLighting.Type.DEFAULT, EnvironmentAttributeMap.EMPTY,
+			HolderSet.empty(), Optional.empty()
 	);
 	private static final Identifier DIMENSION_TYPE_ID = ImmersiveEngineering.rl("multiblock_preview");
 
@@ -68,7 +86,6 @@ public class TemplateWorld extends Level
 
 	private final Map<MapId, MapItemSavedData> maps = new HashMap<>();
 	private final Scoreboard scoreboard = new Scoreboard();
-	private final RecipeManager recipeManager;
 	private final TemplateChunkProvider chunkProvider;
 	private final TickRateManager tickRateManager = new TickRateManager();
 
@@ -83,10 +100,9 @@ public class TemplateWorld extends Level
 	{
 		super(
 				new FakeSpawnInfo(), Level.OVERWORLD, regAccess, STRUCTURE_DIMENSION,
-				() -> InactiveProfiler.INSTANCE, true, false, 0, 0
+				true, false, 0, 0
 		);
 		this.chunkProvider = new TemplateChunkProvider(blocks, this, shouldShow);
-		this.recipeManager = new RecipeManager(regAccess);
 	}
 
 	@Override
@@ -95,12 +111,12 @@ public class TemplateWorld extends Level
 	}
 
 	@Override
-	public void playSeededSound(@Nullable Player p_262953_, double p_263004_, double p_263398_, double p_263376_, Holder<SoundEvent> p_263359_, SoundSource p_263020_, float p_263055_, float p_262914_, long p_262991_)
+	public void playSeededSound(@Nullable Entity p_262953_, double p_263004_, double p_263398_, double p_263376_, Holder<SoundEvent> p_263359_, SoundSource p_263020_, float p_263055_, float p_262914_, long p_262991_)
 	{
 	}
 
 	@Override
-	public void playSeededSound(@Nullable Player p_220372_, Entity p_220373_, Holder<SoundEvent> p_263500_, SoundSource p_220375_, float p_220376_, float p_220377_, long p_220378_)
+	public void playSeededSound(@Nullable Entity p_220372_, Entity p_220373_, Holder<SoundEvent> p_263500_, SoundSource p_220375_, float p_220376_, float p_220377_, long p_220378_)
 	{
 	}
 
@@ -131,20 +147,7 @@ public class TemplateWorld extends Level
 		return maps.get(p_324234_);
 	}
 
-	@Override
-	public void setMapData(MapId p_324009_, MapItemSavedData p_151534_)
-	{
-		maps.put(p_324009_, p_151534_);
-	}
 
-	@Override
-	public MapId getFreeMapId()
-	{
-		int i = 0;
-		while(maps.containsKey(new MapId(i)))
-			++i;
-		return new MapId(i);
-	}
 
 	@Override
 	public void destroyBlockProgress(int breakerId, @Nonnull BlockPos pos, int progress)
@@ -160,9 +163,60 @@ public class TemplateWorld extends Level
 
 	@Nonnull
 	@Override
-	public RecipeManager getRecipeManager()
+	public RecipeAccess recipeAccess()
 	{
-		return recipeManager;
+		return clientWorld().recipeAccess();
+	}
+
+	@Override
+	public ClockManager clockManager()
+	{
+		return clientWorld().clockManager();
+	}
+
+	@Override
+	public EnvironmentAttributeSystem environmentAttributes()
+	{
+		return clientWorld().environmentAttributes();
+	}
+
+	@Override
+	public FuelValues fuelValues()
+	{
+		return clientWorld().fuelValues();
+	}
+
+	@Override
+	public Collection<? extends PartEntity<?>> dragonParts()
+	{
+		return List.of();
+	}
+
+	@Override
+	public void explode(
+			@Nullable Entity source, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator damageCalculator,
+			double x, double y, double z, float r, boolean fire, ExplosionInteraction interactionType,
+			ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles,
+			WeightedList<ExplosionParticleInfo> blockParticles, Holder<SoundEvent> explosionSound
+	)
+	{
+	}
+
+	@Override
+	public void setRespawnData(LevelData.RespawnData respawnData)
+	{
+		((FakeSpawnInfo)getLevelData()).setSpawn(respawnData);
+	}
+
+	@Override
+	public LevelData.RespawnData getRespawnData()
+	{
+		return getLevelData().getRespawnData();
+	}
+
+	private static Level clientWorld()
+	{
+		return Objects.requireNonNull(ImmersiveEngineering.proxy.getClientWorld());
 	}
 
 	@Nonnull
@@ -194,7 +248,7 @@ public class TemplateWorld extends Level
 	}
 
 	@Override
-	public void levelEvent(@Nullable Player player, int type, @Nonnull BlockPos pos, int data)
+	public void levelEvent(@Nullable Entity player, int type, @Nonnull BlockPos pos, int data)
 	{
 	}
 
@@ -218,27 +272,9 @@ public class TemplateWorld extends Level
 		return null;
 	}
 
-	@Override
-	public void setDayTimeFraction(float dayTimeFraction)
-	{
-	}
 
-	@Override
-	public float getDayTimeFraction()
-	{
-		return 1;
-	}
 
-	@Override
-	public float getDayTimePerTick()
-	{
-		return 1;
-	}
 
-	@Override
-	public void setDayTimePerTick(float dayTimePerTick)
-	{
-	}
 
 	@Override
 	public FeatureFlagSet enabledFeatures()
@@ -246,11 +282,6 @@ public class TemplateWorld extends Level
 		return ImmersiveEngineering.proxy.getClientWorld().enabledFeatures();
 	}
 
-	@Override
-	public float getShade(@Nonnull Direction p_230487_1_, boolean p_230487_2_)
-	{
-		return 1;
-	}
 
 	@Nonnull
 	@Override
@@ -263,12 +294,7 @@ public class TemplateWorld extends Level
 	@Override
 	public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z)
 	{
-		return Holder.direct(registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS));
+		return registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
 	}
 
-	@Override
-	public int getBrightness(@Nonnull LightLayer lightType, @Nonnull BlockPos pos)
-	{
-		return 15;
-	}
 }

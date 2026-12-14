@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.world;
 
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import blusunrize.immersiveengineering.common.register.IEDataAttachments;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.config.IEServerConfig;
@@ -110,12 +112,11 @@ public class IEWorldGen
 	}
 
 	@SubscribeEvent
-	public static void chunkDataSave(ChunkDataEvent.Save event)
+	public static void chunkLoad(ChunkEvent.Load event)
 	{
-		CompoundTag levelTag = event.getData().getCompoundOrEmpty("Level");
-		CompoundTag nbt = new CompoundTag();
-		levelTag.put("ImmersiveEngineering", nbt);
-		nbt.putBoolean(IEServerConfig.ORES.retrogen_key.get(), true);
+		// New chunks don't need retrogen
+		if(event.isNewChunk())
+			event.getChunk().setData(IEDataAttachments.RETROGEN_MARKER, IEServerConfig.ORES.retrogen_key.get());
 	}
 
 	@SubscribeEvent
@@ -126,8 +127,10 @@ public class IEWorldGen
 		LevelAccessor world = event.getLevel();
 		if(event.getChunk().getPersistedStatus()!=ChunkStatus.FULL||!(world instanceof Level))
 			return;
-		if(event.getData().getCompoundOrEmpty("ImmersiveEngineering").contains(IEServerConfig.ORES.retrogen_key.get()))
+		String retrogenKey = IEServerConfig.ORES.retrogen_key.get();
+		if(retrogenKey.equals(event.getChunk().getData(IEDataAttachments.RETROGEN_MARKER)))
 			return;
+		event.getChunk().setData(IEDataAttachments.RETROGEN_MARKER, retrogenKey);
 		if(IEServerConfig.ORES.retrogen_log_flagChunk.get())
 			IELogger.info("Chunk "+event.getChunk().getPos()+" has been flagged for Ore RetroGeneration by IE.");
 		ResourceKey<Level> dimension = ((Level)world).dimension();

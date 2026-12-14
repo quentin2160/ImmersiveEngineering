@@ -50,7 +50,7 @@ public class AddDropModifier extends LootModifier
 
 	public AddDropModifier(Supplier<ItemStack> item, LootItemCondition.Builder... conditionsIn)
 	{
-		this(Arrays.stream(conditionsIn).map(Builder::build).toArray(LootItemCondition[]::new), item);
+		this(Arrays.stream(conditionsIn).map(Builder::build).toArray(LootItemCondition[]::new), 0, item);
 	}
 
 	public static void init(IEventBus modBus)

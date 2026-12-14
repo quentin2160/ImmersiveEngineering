@@ -124,6 +124,12 @@ public record RGBColourationRecipe(Ingredient target) implements CraftingRecipe
 	}
 
 	@Override
+	public String group()
+	{
+		return "";
+	}
+
+	@Override
 	public PlacementInfo placementInfo()
 	{
 		return PlacementInfo.NOT_PLACEABLE;

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util.fakeworld;
 
+import net.minecraft.world.level.chunk.PalettedContainerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.world.level.ChunkPos;
@@ -25,9 +26,9 @@ public class TemplateChunkSection extends LevelChunkSection
 	private final Predicate<BlockPos> shouldShow;
 	private final ChunkPos chunkPos;
 
-	public TemplateChunkSection(int sectionY, Registry<Biome> biomeRegistry, Predicate<BlockPos> shouldShow, ChunkPos chunkPos)
+	public TemplateChunkSection(int sectionY, PalettedContainerFactory containerFactory, Predicate<BlockPos> shouldShow, ChunkPos chunkPos)
 	{
-		super(biomeRegistry);
+		super(containerFactory);
 		this.sectionY = sectionY;
 		this.shouldShow = shouldShow;
 		this.chunkPos = chunkPos;

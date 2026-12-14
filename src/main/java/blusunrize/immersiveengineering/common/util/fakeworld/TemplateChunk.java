@@ -37,7 +37,7 @@ public class TemplateChunk extends LevelChunk
 		super(worldIn, chunkPos);
 		Registry<Biome> biomeRegistry = worldIn.registryAccess().lookupOrThrow(Registries.BIOME);
 		for(int i = 0; i < getSections().length; ++i)
-			getSections()[i] = new TemplateChunkSection(i, biomeRegistry, shouldShow, chunkPos);
+			getSections()[i] = new TemplateChunkSection(i, worldIn.palettedContainerFactory(), shouldShow, chunkPos);
 		this.shouldShow = shouldShow;
 		this.biome = worldIn.getUncachedNoiseBiome(0, 0, 0);
 		for(StructureBlockInfo info : blocksInChunk)
@@ -76,7 +76,7 @@ public class TemplateChunk extends LevelChunk
 
 	@Nullable
 	@Override
-	public BlockState setBlockState(@Nonnull BlockPos pos, @Nonnull BlockState state, boolean isMoving)
+	public BlockState setBlockState(@Nonnull BlockPos pos, @Nonnull BlockState state, int flags)
 	{
 		return null;
 	}

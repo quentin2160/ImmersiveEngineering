@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.world;
 
+import net.minecraft.world.item.trading.TradeSet;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.world.item.ItemStack;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.*;
@@ -107,7 +109,7 @@ public class Villages
 				addToPool(
 						Identifier.withDefaultNamespace("village/"+biome+"/houses"),
 						rl("village/houses/"+biome+"_"+type),
-						ev.getRegistryAccess()
+						ev.getRegistries()
 				);
 	}
 
@@ -124,7 +126,8 @@ public class Villages
 	private static void addToPool(Identifier poolId, Identifier toAdd, RegistryAccess regAccess)
 	{
 		Registry<StructureTemplatePool> registry = regAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
-		StructureTemplatePool pool = Objects.requireNonNull(registry.get(poolId), poolId.getPath());
+		StructureTemplatePool pool = registry.getValue(poolId);
+		Objects.requireNonNull(pool, poolId.getPath());
 		TemplatePoolAccess poolAccess = (TemplatePoolAccess)pool;
 		if(!(poolAccess.getRawTemplates() instanceof ArrayList))
 			poolAccess.setRawTemplates(new ArrayList<>(poolAccess.getRawTemplates()));
@@ -184,13 +187,18 @@ public class Villages
 		)
 		{
 			ResourceKey<PoiType> poiName = poi.unwrapKey().orElseThrow();
+			// 26.1: trades are data driven, each level points to a trade set (TODO: generate the trade_set JSONs)
+			Int2ObjectMap<ResourceKey<TradeSet>> tradeSets = new Int2ObjectOpenHashMap<>();
+			for(int level = 1; level <= 5; ++level)
+				tradeSets.put(level, ResourceKey.create(Registries.TRADE_SET, name.withSuffix("/level_"+level)));
 			return new VillagerProfession(
-					name.toString(),
+					Component.translatable("entity."+name.getNamespace()+".villager."+name.getPath()),
 					holder -> holder.is(poiName),
 					holder -> holder.is(poiName),
 					ImmutableSet.of(),
 					ImmutableSet.of(),
-					sound
+					sound,
+					tradeSets
 			);
 		}
 

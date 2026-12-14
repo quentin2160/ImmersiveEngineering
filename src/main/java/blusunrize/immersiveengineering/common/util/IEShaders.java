@@ -230,28 +230,9 @@ public class IEShaders
 		@Override
 		public RenderType getRenderType(RenderType base)
 		{
-			if(func_modifyRender==null)
-				return base;
-			else
-				return new RenderType(
-						//TODO better name?
-						"shader_"+base.toString()+func_modifyRender,
-						base.format(),
-						base.mode(),
-						256,
-						base.affectsCrumbling(),
-						true,
-						() -> {
-							base.setupRenderState();
-							func_modifyRender.accept(true);
-						},
-						() -> {
-							func_modifyRender.accept(false);
-							base.clearRenderState();
-						}
-				)
-				{
-				};
+			// TODO 26.1: render types can no longer run arbitrary setup/clear callbacks, func_modifyRender needs
+			//  to be expressed as a RenderSetup/pipeline instead
+			return base;
 		}
 
 		@Override

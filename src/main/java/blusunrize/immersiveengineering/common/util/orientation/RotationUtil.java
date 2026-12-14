@@ -57,7 +57,7 @@ public class RotationUtil
 			{
 				final BlockPos otherPos = pos.relative(d);
 				final BlockState otherState = world.getBlockState(otherPos);
-				final BlockState nextState = newState.updateShape(d, otherState, world, pos, otherPos);
+				final BlockState nextState = newState.updateShape(world, world, pos, d, otherPos, otherState, world.getRandom());
 				if(nextState!=newState)
 				{
 					if(!nextState.isAir())
@@ -76,7 +76,7 @@ public class RotationUtil
 			{
 				final BlockPos otherPos = pos.relative(d);
 				final BlockState otherState = world.getBlockState(otherPos);
-				final BlockState nextOther = otherState.updateShape(d.getOpposite(), newState, world, otherPos, pos);
+				final BlockState nextOther = otherState.updateShape(world, world, otherPos, d.getOpposite(), pos, newState, world.getRandom());
 				if(nextOther!=otherState)
 					world.setBlockAndUpdate(otherPos, nextOther);
 			}

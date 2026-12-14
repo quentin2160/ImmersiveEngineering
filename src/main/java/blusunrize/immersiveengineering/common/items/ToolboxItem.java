@@ -175,8 +175,7 @@ public class ToolboxItem extends InternalStorageItem
 	{
 		// cut all empty slots from list
 		List<ItemStackTemplate> items = getContainedItems(stack)
-				.stream()
-				.filter(s -> !s.isEmpty())
+				.nonEmptyItemCopyStream()
 				.map(ItemStackTemplate::fromNonEmptyStack)
 				.toList();
 		if(!items.isEmpty())

@@ -56,7 +56,7 @@ public class SpawnInterdictionHandler
 	}
 
 	@SubscribeEvent
-	public static void onChorusTeleport(EntityTeleportEvent.ChorusFruit event)
+	public static void onChorusTeleport(EntityTeleportEvent.ItemConsumption event)
 	{
 		if(checkForLeadedBlocks(event, event.getEntityLiving()))
 			event.setCanceled(true);

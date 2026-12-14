@@ -40,4 +40,10 @@ public class IEDataAttachments
 					.serialize(WireNetworkCreator.SERIALIZER)
 					.build()
 	);
+	// 26.1: ChunkDataEvent no longer exposes the raw chunk NBT, so the retrogen marker is a chunk attachment
+	public static final Supplier<AttachmentType<String>> RETROGEN_MARKER = REGISTER.register(
+			"retrogen_marker", () -> AttachmentType.builder(() -> "")
+					.serialize(com.mojang.serialization.Codec.STRING.fieldOf("key"))
+					.build()
+	);
 }

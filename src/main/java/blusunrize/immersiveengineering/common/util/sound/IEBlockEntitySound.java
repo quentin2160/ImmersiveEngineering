@@ -39,7 +39,7 @@ public class IEBlockEntitySound implements TickableSoundInstance
 
 	public IEBlockEntitySound(SoundEvent event, float volume, float pitch, BlockPos pos)
 	{
-		this.resource = event.getLocation();
+		this.resource = event.location();
 		this.volume = volume;
 		this.pitch = pitch;
 		this.tilePos = pos;
@@ -52,7 +52,7 @@ public class IEBlockEntitySound implements TickableSoundInstance
 	}
 
 	@Override
-	public Identifier getLocation()
+	public Identifier getIdentifier()
 	{
 		return resource;
 	}

@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import blusunrize.immersiveengineering.common.crafting.fluidaware.TurnAndCopyRecipe;
 import blusunrize.immersiveengineering.common.crafting.serializers.CodecRecipeSerializer;
 import com.google.common.base.Suppliers;
 import blusunrize.immersiveengineering.api.crafting.IERecipeSerializer;

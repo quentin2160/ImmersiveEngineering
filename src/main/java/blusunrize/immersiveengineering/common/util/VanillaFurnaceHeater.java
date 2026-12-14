@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util;
 
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler;
 import blusunrize.immersiveengineering.api.tool.ExternalHeaterHandler.IExternalHeatable;
 import blusunrize.immersiveengineering.mixin.accessors.FurnaceTEAccess;
@@ -36,13 +37,13 @@ public class VanillaFurnaceHeater implements IExternalHeatable
 		ItemStack input = furnace.getItem(DATA_LIT_TIME);
 		if(input.isEmpty())
 			return false;
-		var output = ((FurnaceTEAccess)furnace).getQuickCheck().getRecipeFor(new SingleRecipeInput(furnace.getItem(0)), furnace.getLevel());
+		var output = ((FurnaceTEAccess)furnace).getQuickCheck().getRecipeFor(new SingleRecipeInput(furnace.getItem(0)), (ServerLevel)furnace.getLevel());
 		if(output.isEmpty())
 			return false;
 		ItemStack existingOutput = furnace.getItem(2);
 		if(existingOutput.isEmpty())
 			return true;
-		ItemStack outStack = output.get().value().getResultItem(furnace.getLevel().registryAccess());
+		ItemStack outStack = output.get().value().assemble(new SingleRecipeInput(furnace.getItem(0)));
 		if(!ItemStack.isSameItem(existingOutput, outStack))
 			return false;
 		int stackSize = existingOutput.getCount()+outStack.getCount();

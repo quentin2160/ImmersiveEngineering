@@ -494,7 +494,7 @@ public boolean useSpeedloader(Level level, Player player, ItemStack revolver, In
 				}
 			}
 		}
-		this.recalculateUpgrades(stack, world, player);
+		this.recalculateUpgrades(stack, player.level(), player);
 	}
 
 	public void applySpecialCrafting(ItemStack stack, SpecialRevolver r)

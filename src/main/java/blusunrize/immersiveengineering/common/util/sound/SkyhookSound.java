@@ -42,7 +42,7 @@ public class SkyhookSound implements TickableSoundInstance
 
 	@Nonnull
 	@Override
-	public Identifier getLocation()
+	public Identifier getIdentifier()
 	{
 		return soundLoc;
 	}

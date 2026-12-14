@@ -13,7 +13,7 @@ import blusunrize.immersiveengineering.common.fluids.PotionFluid.PotionBottleTyp
 import blusunrize.immersiveengineering.common.util.compat.IECompatModules.StandardIECompatModule;
 import com.mojang.serialization.JavaOps;
 import net.minecraft.core.component.DataComponentExactPredicate;
-import net.minecraft.core.component.predicates.DataComponentExactPredicate.Builder;
+import net.minecraft.core.component.DataComponentExactPredicate.Builder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,7 +31,7 @@ public class CreateCompatModule extends StandardIECompatModule
 	{
 		Fluid potionFluid = BuiltInRegistries.FLUID.getValue(Identifier.fromNamespaceAndPath("create", "potion"));
 		//noinspection unchecked
-		DataComponentType<Enum<?>> bottleComponentType = (DataComponentType<Enum<?>>)BuiltInRegistries.DATA_COMPONENT_TYPE.get(
+		DataComponentType<Enum<?>> bottleComponentType = (DataComponentType<Enum<?>>)BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(
 				Identifier.fromNamespaceAndPath("create", "potion_fluid_bottle_type")
 		);
 		if(bottleComponentType==null)

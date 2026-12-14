@@ -113,7 +113,7 @@ public class PotionBullet extends DamagingBullet<Data>
 								if(target instanceof EntityHitResult&&living==((EntityHitResult)target).getEntity())
 									dist2 = 1D;
 								for(MobEffectInstance p : effects)
-									if(p.getEffect().value().isInstantenous())
+									if(p.getEffect().value().isInstantenous()&&world instanceof ServerLevel serverLevel)
 										p.getEffect().value().applyInstantenousEffect(serverLevel, bullet, shooter, living, p.getAmplifier(), dist2);
 									else
 									{

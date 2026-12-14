@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util.fakeworld;
 
+import net.minecraft.core.component.DataComponentMap;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderOwner;
@@ -23,6 +24,18 @@ public record FakeRegisteredHolder<T>(
 		T value, ResourceKey<T> key
 ) implements Holder<T>
 {
+	@Override
+	public DataComponentMap components()
+	{
+		return DataComponentMap.EMPTY;
+	}
+
+	@Override
+	public boolean areComponentsBound()
+	{
+		return true;
+	}
+
 	@Override
 	public boolean isBound()
 	{

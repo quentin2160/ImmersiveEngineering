@@ -22,7 +22,7 @@ public class EnergyCallbacks extends Callback<BlockEntity>
 	@ComputerCallable
 	public int getMaxEnergyStored(CallbackEnvironment<BlockEntity> env)
 	{
-		IEnergyStorage storage = env.object().CapabilityUtils.getEnergyStorage(getLevel(), env.object().getBlockPos(), null);
+		IEnergyStorage storage = CapabilityUtils.getEnergyStorage(env.object().getLevel(), env.object().getBlockPos(), null);
 		if(storage!=null)
 			return storage.getMaxEnergyStored();
 		else
@@ -32,7 +32,7 @@ public class EnergyCallbacks extends Callback<BlockEntity>
 	@ComputerCallable
 	public int getEnergyStored(CallbackEnvironment<BlockEntity> env)
 	{
-		IEnergyStorage storage = env.object().CapabilityUtils.getEnergyStorage(getLevel(), env.object().getBlockPos(), null);
+		IEnergyStorage storage = CapabilityUtils.getEnergyStorage(env.object().getLevel(), env.object().getBlockPos(), null);
 		if(storage!=null)
 			return storage.getEnergyStored();
 		else

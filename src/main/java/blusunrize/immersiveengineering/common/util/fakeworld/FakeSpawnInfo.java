@@ -8,35 +8,24 @@
 
 package blusunrize.immersiveengineering.common.util.fakeworld;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.Difficulty;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.level.storage.WritableLevelData;
 
 public class FakeSpawnInfo implements WritableLevelData
 {
-	private static final GameRules RULES = new GameRules();
-
-	private BlockPos spawnPos = BlockPos.ZERO;
-	private float spawnAngle;
+	private LevelData.RespawnData respawnData = LevelData.RespawnData.DEFAULT;
 
 	@Override
-	public void setSpawn(BlockPos pos, float angle)
+	public void setSpawn(LevelData.RespawnData respawnData)
 	{
-		spawnAngle = angle;
-		spawnPos = pos;
+		this.respawnData = respawnData;
 	}
 
 	@Override
-	public BlockPos getSpawnPos()
+	public LevelData.RespawnData getRespawnData()
 	{
-		return spawnPos;
-	}
-
-	@Override
-	public float getSpawnAngle()
-	{
-		return spawnAngle;
+		return respawnData;
 	}
 
 	@Override
@@ -46,39 +35,9 @@ public class FakeSpawnInfo implements WritableLevelData
 	}
 
 	@Override
-	public long getDayTime()
-	{
-		return 0;
-	}
-
-	@Override
-	public boolean isThundering()
-	{
-		return false;
-	}
-
-	@Override
-	public boolean isRaining()
-	{
-		return false;
-	}
-
-	@Override
-	public void setRaining(boolean isRaining)
-	{
-
-	}
-
-	@Override
 	public boolean isHardcore()
 	{
 		return false;
-	}
-
-	@Override
-	public GameRules getGameRules()
-	{
-		return RULES;
 	}
 
 	@Override
