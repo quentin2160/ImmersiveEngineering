@@ -65,7 +65,7 @@ public class BucketWheelRenderer extends IEMultiblockRenderer<State>
 			ModelData extraData = ModelDataUtils.single(IEOBJCallbacks.getModelProperty(BucketWheelCallbacks.INSTANCE), key);
 
 			CACHED_BUFFERS.get(key, () -> IVertexBufferHolder.create(
-					() -> WHEEL.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, extraData, Sheets.cutoutBlockSheet())
+					() -> WHEEL.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, extraData)
 			)).render(Sheets.cutoutBlockSheet(), combinedLightIn, combinedOverlayIn, bufferIn, matrixStack, state.reverseRotation);
 		} catch(ExecutionException ex)
 		{

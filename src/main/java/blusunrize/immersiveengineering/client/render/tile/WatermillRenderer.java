@@ -34,7 +34,7 @@ public class WatermillRenderer extends IEBlockEntityRenderer<WatermillBlockEntit
 	private static final IVertexBufferHolder MODEL_BUFFER = IVertexBufferHolder.create(() -> {
 		BlockState state = WoodenDevices.WATERMILL.defaultBlockState()
 				.setValue(IEProperties.FACING_HORIZONTAL, Direction.NORTH);
-		return MODEL.get().getQuads(state, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null);
+		return MODEL.get().getQuads(state, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY);
 	});
 
 	@Override

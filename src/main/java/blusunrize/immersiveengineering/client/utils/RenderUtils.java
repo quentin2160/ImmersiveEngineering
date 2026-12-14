@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.neoforged.neoforge.model.data.ModelData;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import net.minecraft.util.RandomSource;
 import javax.annotation.Nullable;
@@ -47,6 +51,20 @@ public class RenderUtils
 	private static final Direction[] DIRECTIONS_AND_NULL = {
 			Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, null
 	};
+
+	/**
+	 * 26.1 replacement for ModelBlockRenderer#renderModel with IE's dynamic models
+	 */
+	public static void renderModel(
+			PoseStack.Pose pose, VertexConsumer out, @Nullable BlockState state, BakedIEModel model,
+			float red, float green, float blue, int light, int overlay, ModelData data, @Nullable RenderType ignored
+	)
+	{
+		RandomSource random = RandomSource.create(42);
+		for(Direction side : DIRECTIONS_AND_NULL)
+			for(BakedQuad quad : model.getQuads(state, side, random, data))
+				QuadRenderCompat.putQuad(out, pose, quad, red, green, blue, 1, light, overlay);
+	}
 
 	/**
 	 * 26.1 replacement for ItemRenderer#renderStatic. Items can only be rendered through the submit pipeline, so this

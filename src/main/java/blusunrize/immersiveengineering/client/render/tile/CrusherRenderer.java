@@ -71,7 +71,7 @@ public class CrusherRenderer extends IEMultiblockRenderer<CrusherLogic.State>
 	{
 		matrix.pushPose();
 		matrix.translate(-.5, -.5, -.5);
-		List<BakedQuad> quads = barrel.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null);
+		List<BakedQuad> quads = barrel.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY);
 		rotateForFacing(matrix, facing);
 		RenderUtils.renderModelTESRFast(quads, buffer.getBuffer(Sheets.cutoutBlockSheet()), matrix, light, overlay);
 		matrix.popPose();

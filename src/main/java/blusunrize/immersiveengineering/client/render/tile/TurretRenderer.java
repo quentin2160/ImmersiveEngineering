@@ -30,7 +30,7 @@ import org.joml.Vector3f;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -62,7 +62,7 @@ public class TurretRenderer extends IEBlockEntityRenderer<TurretBlockEntity<?>>
 		BlockState state = tile.getBlockState();
 		if(state.getBlock()!=MetalDevices.TURRET_CHEM.get()&&state.getBlock()!=MetalDevices.TURRET_GUN.get())
 			return;
-		BakedModel model = MODELS_BY_BLOCK.get(BuiltInRegistries.BLOCK.getKey(state.getBlock())).get();
+		BakedIEModel model = MODELS_BY_BLOCK.get(BuiltInRegistries.BLOCK.getKey(state.getBlock())).get();
 
 		//Outer GL Wrapping, initial translation
 		matrixStack.pushPose();
@@ -94,7 +94,7 @@ public class TurretRenderer extends IEBlockEntityRenderer<TurretBlockEntity<?>>
 	}
 
 	public static void renderModelPart(MultiBufferSource buffer, PoseStack matrix, Level world, BlockState state,
-									   BakedModel model, BlockPos pos, boolean isFirst, int light, String... parts)
+									   BakedIEModel model, BlockPos pos, boolean isFirst, int light, String... parts)
 	{
 		pos = pos.above();
 
@@ -103,8 +103,7 @@ public class TurretRenderer extends IEBlockEntityRenderer<TurretBlockEntity<?>>
 		matrix.translate(-.5, 0, -.5);
 		List<BakedQuad> quads = model.getQuads(
 				state, null, ApiUtils.RANDOM_SOURCE,
-				ModelDataUtils.single(DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(parts)),
-				Sheets.cutoutBlockSheet()
+				ModelDataUtils.single(DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(parts))
 		);
 		RenderUtils.renderModelTESRFancy(quads, solidBuilder, matrix, world, pos, !isFirst, -1, light);
 		matrix.popPose();

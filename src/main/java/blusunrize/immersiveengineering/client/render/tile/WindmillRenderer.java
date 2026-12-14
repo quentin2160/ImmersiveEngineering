@@ -23,7 +23,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.BakedModel;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.neoforged.neoforge.model.data.ModelData;
@@ -41,13 +41,13 @@ public class WindmillRenderer extends IEBlockEntityRenderer<WindmillBlockEntity>
 	{
 		if(BUFFERS[sails]==null)
 			BUFFERS[sails] = IVertexBufferHolder.create(() -> {
-				BakedModel model = MODEL.get();
+				BakedIEModel model = MODEL.get();
 				List<String> parts = new ArrayList<>();
 				parts.add("base");
 				for(int i = 1; i <= sails; i++)
 					parts.add("sail_"+i);
 				ModelData data = ModelDataUtils.single(DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(parts));
-				return model.getQuads(null, null, ApiUtils.RANDOM_SOURCE, data, Sheets.cutoutBlockSheet());
+				return model.getQuads(null, null, ApiUtils.RANDOM_SOURCE, data);
 			});
 		return BUFFERS[sails];
 	}

@@ -20,8 +20,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
-import net.minecraft.client.resources.model.BakedModel;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -83,9 +82,8 @@ public class MetalPressRenderer extends IEMultiblockRenderer<State>
 		matrixStack.translate(0, -piston*.6875f, 0);
 		matrixStack.pushPose();
 		matrixStack.translate(-0.5, -0.5, -0.5);
-		final BlockRenderDispatcher blockRenderer = Minecraft.getInstance().getBlockRenderer();
-		BakedModel pistonModel = PISTON.get();
-		blockRenderer.getModelRenderer().renderModel(
+		BakedIEModel pistonModel = PISTON.get();
+		RenderUtils.renderModel(
 				matrixStack.last(), bufferIn.getBuffer(Sheets.cutoutBlockSheet()), null, pistonModel,
 				1, 1, 1,
 				combinedLightIn, combinedOverlayIn, ModelData.EMPTY, Sheets.cutoutBlockSheet()

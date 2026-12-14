@@ -18,8 +18,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
-import net.minecraft.client.resources.model.BakedModel;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import net.neoforged.neoforge.model.data.ModelData;
 
 public class SqueezerRenderer extends IEMultiblockRenderer<State>
@@ -30,8 +29,7 @@ public class SqueezerRenderer extends IEMultiblockRenderer<State>
 	@Override
 	public void render(IMultiblockContext<State> ctx, float partialTicks, PoseStack matrixStack, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn)
 	{
-		final BlockRenderDispatcher blockRenderer = Minecraft.getInstance().getBlockRenderer();
-		BakedModel model = PISTON.get();
+		BakedIEModel model = PISTON.get();
 		final MultiblockOrientation orientation = ctx.getLevel().getOrientation();
 
 		matrixStack.pushPose();
@@ -47,7 +45,7 @@ public class SqueezerRenderer extends IEMultiblockRenderer<State>
 
 		matrixStack.translate(-.5, -.5, -.5);
 		rotateForFacing(matrixStack, orientation.front());
-		blockRenderer.getModelRenderer().renderModel(
+		RenderUtils.renderModel(
 				matrixStack.last(), buffer, null, model,
 				1, 1, 1,
 				combinedLightIn, combinedOverlayIn, ModelData.EMPTY, Sheets.cutoutBlockSheet()

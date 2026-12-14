@@ -67,7 +67,7 @@ public class ArcFurnaceRenderer extends IEMultiblockRenderer<State>
 		matrixStack.pushPose();
 		List<BakedQuad> quads = ELECTRODES.get().getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelDataUtils.single(
 				DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(renderedParts)
-		), Sheets.cutoutBlockSheet());
+		));
 		matrixStack.pushPose();
 		rotateForFacing(matrixStack, facing);
 		RenderUtils.renderModelTESRFast(
@@ -80,9 +80,8 @@ public class ArcFurnaceRenderer extends IEMultiblockRenderer<State>
 		{
 			if(hotMetal_flow==null)
 			{
-				TextureAtlas blockMap = ClientUtils.mc().getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS);
-				hotMetal_still = blockMap.getSprite(HOT_METLA_STILL);
-				hotMetal_flow = blockMap.getSprite(HOT_METLA_FLOW);
+				hotMetal_still = ClientUtils.getSprite(HOT_METLA_STILL);
+				hotMetal_flow = ClientUtils.getSprite(HOT_METLA_FLOW);
 			}
 			rotateForFacingNoCentering(matrixStack, facing);
 			int process = 40;

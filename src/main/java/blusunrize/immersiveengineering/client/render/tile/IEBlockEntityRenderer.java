@@ -35,7 +35,7 @@ public abstract class IEBlockEntityRenderer<T extends BlockEntity> implements Le
 	public int getViewDistance()
 	{
 		double increase = IEClientConfig.increasedTileRenderdistance.get();
-		return (int)(BlockEntityRenderer.super.getViewDistance()*increase);
+		return (int)(LegacyBlockEntityRenderer.super.getViewDistance()*increase);
 	}
 
 	protected static void rotateForFacingNoCentering(PoseStack stack, Direction facing)

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import blusunrize.immersiveengineering.api.shader.ShaderCase;
 import blusunrize.immersiveengineering.api.shader.ShaderLayer;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
@@ -36,69 +38,58 @@ import java.util.HashMap;
 
 public class ShaderBannerRenderer extends IEBlockEntityRenderer<ShaderBannerBlockEntity>
 {
-	private final ModelPart clothModel;
 	private final ModelPart standingModel;
-	private final ModelPart crossbar;
+	private final ModelPart wallModel;
+	private final ModelPart standingFlag;
+	private final ModelPart wallFlag;
 
 	public ShaderBannerRenderer(BlockEntityRendererProvider.Context ctx)
 	{
-		ModelPart modelpart = ctx.bakeLayer(ModelLayers.BANNER);
-		this.clothModel = modelpart.getChild("flag");
-		this.standingModel = modelpart.getChild("pole");
-		this.crossbar = modelpart.getChild("bar");
+		this.standingModel = ctx.bakeLayer(ModelLayers.STANDING_BANNER);
+		this.wallModel = ctx.bakeLayer(ModelLayers.WALL_BANNER);
+		this.standingFlag = ctx.bakeLayer(ModelLayers.STANDING_BANNER_FLAG);
+		this.wallFlag = ctx.bakeLayer(ModelLayers.WALL_BANNER_FLAG);
 	}
 
 	@Override
 	public void render(ShaderBannerBlockEntity te, float partialTicks, PoseStack matrixStack, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn)
 	{
+		Identifier resourcelocation = this.getBannerResourceLocation(te);
+		if(resourcelocation==null)
+			return;
 		long time = te.getLevelNonnull().getGameTime();
-		matrixStack.pushPose();
-
-		// Check which of the two blocks we are so we can calculate the orientation.
+		float angle;
+		ModelPart body;
+		ModelPart flagRoot;
 		if(te.getState().getBlock()==Cloth.SHADER_BANNER.get())
 		{
 			// Standing banner, we have 16 different rotations.
-			int orientation = te.getState().getValue(ShaderBannerStandingBlock.ROTATION);
-			matrixStack.translate(0.5F, 0.5F, 0.5F);
-			float f1 = (float)(orientation*360)/16.0F;
-			matrixStack.mulPose(new Quaternionf().rotateY(-f1 * Mth.DEG_TO_RAD));
-			standingModel.visible = true;
+			angle = te.getState().getValue(ShaderBannerStandingBlock.ROTATION)*360/16f;
+			body = standingModel;
+			flagRoot = standingFlag;
 		}
 		else
 		{
 			// Must be the wall banner, attaches to the side of the block with no support pillar.
 			assert te.getState().getBlock()==Cloth.SHADER_BANNER_WALL.get();
-
-			Direction facing = te.getState().getValue(ShaderBannerWallBlock.FACING);
-			float rotation = facing.toYRot();
-
-			matrixStack.translate(0.5F, -1/6f, 0.5F);
-			matrixStack.mulPose(new Quaternionf().rotateY(-rotation * Mth.DEG_TO_RAD));
-			matrixStack.translate(0.0F, -0.3125F, -0.4375F);
-			standingModel.visible = false;
+			angle = te.getState().getValue(ShaderBannerWallBlock.FACING).toYRot();
+			body = wallModel;
+			flagRoot = wallFlag;
 		}
+		matrixStack.pushPose();
+		matrixStack.translate(0.5F, 0, 0.5F);
+		matrixStack.mulPose(new Quaternionf().rotateY(-angle*Mth.DEG_TO_RAD));
+		matrixStack.scale(2f/3, -2f/3, -2f/3);
 
 		BlockPos blockpos = te.getBlockPos();
-		float f3 = (float)(blockpos.getX()*7+blockpos.getY()*9+blockpos.getZ()*13)+(float)time+partialTicks;
-		clothModel.xRot = (-0.0125F+0.01F*Mth.cos(f3*(float)Math.PI*0.02F))*(float)Math.PI;
-		clothModel.y = -32.0F;
-		Identifier resourcelocation = this.getBannerResourceLocation(te);
+		float phase = ((float)Math.floorMod(blockpos.getX()*7L+blockpos.getY()*9L+blockpos.getZ()*13L+time, 100L)+partialTicks)/100f;
+		ModelPart flag = flagRoot.getChild("flag");
+		flag.xRot = (-0.0125F+0.01F*Mth.cos((float)(Math.PI*2)*phase))*(float)Math.PI;
 
-		if(resourcelocation!=null)
-		{
-			matrixStack.pushPose();
-
-			matrixStack.scale(2f/3, -2f/3, -2f/3);
-			VertexConsumer builder;
-			builder = bufferIn.getBuffer(RenderType.entitySolid(resourcelocation));
-			this.clothModel.render(matrixStack, builder, combinedLightIn, combinedOverlayIn);
-			builder = ModelBakery.BANNER_BASE.buffer(bufferIn, RenderType::entitySolid);
-			this.crossbar.render(matrixStack, builder, combinedLightIn, combinedOverlayIn);
-			this.standingModel.render(matrixStack, builder, combinedLightIn, combinedOverlayIn);
-
-			matrixStack.popPose();
-		}
-
+		VertexConsumer builder = bufferIn.getBuffer(RenderTypes.entitySolid(resourcelocation));
+		flagRoot.render(matrixStack, builder, combinedLightIn, combinedOverlayIn);
+		builder = Sheets.BANNER_BASE.buffer(ClientUtils.mc().getAtlasManager(), bufferIn, RenderTypes::entitySolid);
+		body.render(matrixStack, builder, combinedLightIn, combinedOverlayIn);
 		matrixStack.popPose();
 	}
 

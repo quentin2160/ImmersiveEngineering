@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import blusunrize.immersiveengineering.client.utils.ModelUtils;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.crafting.ClocheRecipe;
 import blusunrize.immersiveengineering.client.ClientUtils;
@@ -21,9 +22,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -46,7 +45,6 @@ public class ClocheRenderer extends IEBlockEntityRenderer<ClocheBlockEntity>
 	{
 		if(!tile.getLevelNonnull().hasChunkAt(tile.getBlockPos()))
 			return;
-		final BlockRenderDispatcher blockRenderer = Minecraft.getInstance().getBlockRenderer();
 		BlockPos blockPos = tile.getBlockPos();
 
 		// Render particles in the TER rather than using the standard particle engine to avoid depth issues/the
@@ -75,14 +73,14 @@ public class ClocheRenderer extends IEBlockEntityRenderer<ClocheBlockEntity>
 				List<BakedQuad> plantQuadList = plantQuads.get(state);
 				if(plantQuadList==null)
 				{
-					BakedModel plantModel = blockRenderer.getBlockModel(state);
-					plantQuadList = new ArrayList<>(plantModel.getQuads(state, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null));
+					plantQuadList = new ArrayList<>(ModelUtils.getBlockQuads(state, null, ApiUtils.RANDOM_SOURCE));
 					for(Direction f : Direction.values())
-						plantQuadList.addAll(plantModel.getQuads(state, f, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null));
+						plantQuadList.addAll(ModelUtils.getBlockQuads(state, f, ApiUtils.RANDOM_SOURCE));
 					plantQuads.put(state, plantQuadList);
 				}
-				int col = ClientUtils.mc().getBlockColors().getColor(state, null, blockPos, -1);
-				matrixStack.pushTransformation(block.getSecond());
+				int col = ModelUtils.getBlockTint(state, null, null, 0);
+				matrixStack.pushPose();
+				matrixStack.mulPose(block.getSecond().getMatrix());
 				RenderUtils.renderModelTESRFancy(
 						plantQuadList, baseBuilder, matrixStack, tile.getLevelNonnull(), blockPos, false, col, combinedLightIn
 				);

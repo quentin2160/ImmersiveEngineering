@@ -168,7 +168,7 @@ public class BottlingMachineRenderer extends IEMultiblockRenderer<State>
 			matrixStack.translate(item.translation.x(), item.translation.y(), item.translation.z());
 			matrixStack.scale(.4375f, .4375f, .4375f);
 
-			if(!ClientUtils.mc().getMainRenderTarget().isStencilEnabled())
+			if(true) // 26.1: TODO stencil buffer support
 			{
 				for(ItemStack displayS : display)
 					RenderUtils.renderItem(
@@ -218,7 +218,7 @@ public class BottlingMachineRenderer extends IEMultiblockRenderer<State>
 				vertexBuilder -> {
 					innerStack.pushPose();
 					innerStack.mulPose(new Quaternionf()
-							.rotateY((90.0F-ClientUtils.mc().getEntityRenderDispatcher().camera.getYRot())*Mth.DEG_TO_RAD)
+							.rotateY((90.0F-ClientUtils.mc().gameRenderer.getMainCamera().yRot())*Mth.DEG_TO_RAD)
 					);
 					RenderUtils.renderBox(vertexBuilder, innerStack, -.5f, minY, -.5f, .5f, maxY, .5f);
 					innerStack.popPose();

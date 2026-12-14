@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.render.tile;
 
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.client.utils.IERenderTypes;
@@ -21,7 +23,6 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -63,16 +64,12 @@ public class BlueprintRenderer
 		List<TextureAtlasSprite> images = new ArrayList<>();
 		try
 		{
-			BakedModel ibakedmodel = ClientUtils.mc().getItemRenderer().getModel(stack, world, player, 0);
-			Set<Identifier> textures = new HashSet<>();
-			Collection<BakedQuad> quads = ibakedmodel.getQuads(null, null, world.getRandom(), ModelData.EMPTY, null);
-			final Function<Identifier, TextureAtlasSprite> blockAtlas = ClientUtils.mc().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
-			for(BakedQuad quad : quads)
-			{
-				final Identifier texture = quad.getSprite().contents().name();
-				if(textures.add(texture))
-					images.add(blockAtlas.apply(texture));
-			}
+			// 26.1: item models are no longer plain quad lists, only the particle texture is easily accessible
+			ItemStackRenderState renderState = new ItemStackRenderState();
+			ClientUtils.mc().getItemModelResolver().updateForTopItem(renderState, stack, ItemDisplayContext.GUI, world, player, 0);
+			var particle = renderState.pickParticleMaterial(world.getRandom());
+			if(particle!=null)
+				images.add(particle.sprite());
 		} catch(Exception e)
 		{
 			e.printStackTrace();
