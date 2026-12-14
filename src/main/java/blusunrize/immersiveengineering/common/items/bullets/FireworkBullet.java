@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items.bullets;
 
+import net.minecraft.core.component.DataComponentMap;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.api.tool.BulletHandler.CodecsAndDefault;
@@ -87,7 +88,7 @@ public class FireworkBullet implements BulletHandler.IBullet<Fireworks>
 	public void addTooltip(Fireworks data, TooltipContext world, List<Component> list, TooltipFlag flag)
 	{
 		if(data!=null)
-			data.addToTooltip(world, list::add, flag);
+			data.addToTooltip(world, list::add, flag, DataComponentMap.EMPTY);
 	}
 
 	@Override

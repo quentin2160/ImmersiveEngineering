@@ -91,6 +91,12 @@ public class CapabilityUtils
 		return handler!=null?IEnergyStorage.of(handler): null;
 	}
 
+	public static @Nullable IEnergyStorage getEnergyStorage(net.minecraft.world.entity.Entity entity)
+	{
+		EnergyHandler handler = entity.getCapability(Capabilities.Energy.ENTITY, null);
+		return handler!=null?IEnergyStorage.of(handler): null;
+	}
+
 	public static @Nullable IEnergyStorage getEnergyStorage(ItemStack stack)
 	{
 		EnergyHandler handler = accessFor(stack).getCapability(Capabilities.Energy.ITEM);

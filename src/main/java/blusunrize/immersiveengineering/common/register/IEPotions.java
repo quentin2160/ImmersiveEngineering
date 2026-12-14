@@ -97,7 +97,7 @@ public class IEPotions
 		}
 
 		@Override
-		public boolean applyEffectTick(LivingEntity living, int amplifier)
+		public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity living, int amplifier)
 		{
 			if(this==IEPotions.SLIPPERY.value())
 			{

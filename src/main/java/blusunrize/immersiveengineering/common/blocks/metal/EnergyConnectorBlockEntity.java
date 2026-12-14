@@ -206,9 +206,9 @@ public class EnergyConnectorBlockEntity extends ImmersiveConnectableBlockEntity 
 		SPEC_TO_TYPE.forEach((spec, type) -> {
 			if(!spec.getSecond())
 				event.registerBlockEntity(
-						LegacyCapabilities.ENERGY,
+						LegacyCapabilities.ENERGY.capability(),
 						type.get(),
-						(be, side) -> side==null||side==be.getFacing()?be.energyCap: null
+						(be, side) -> side==null||side==be.getFacing()?LegacyCapabilities.ENERGY.toNew().apply(be.energyCap): null
 				);
 		});
 	}

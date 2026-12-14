@@ -66,9 +66,7 @@ public class BlockItemBalloon extends BlockItemIE
 		Player player = context.getPlayer();
 		if(player!=null&&player.isShiftKeyDown())
 		{
-			final InteractionResult resultHolder = increaseOffset(player, context.getHand());
-			player.setItemInHand(context.getHand(), resultHolder.getObject());
-			return resultHolder.getResult();
+			return increaseOffset(player, context.getHand());
 		}
 		return super.useOn(context);
 	}

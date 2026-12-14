@@ -382,7 +382,7 @@ public boolean useSpeedloader(Level level, Player player, ItemStack revolver, In
 	@Override
 	public NonNullList<ItemStack> getBullets(ItemStack revolver)
 	{
-		return ListUtils.fromStream(getContainedItems(revolver).stream(), getBulletCount(revolver));
+		return ListUtils.fromStream(getContainedItems(revolver).allItemsCopyStream(), getBulletCount(revolver));
 	}
 
 	/* ------------- BULLET UTILITY ------------- */
@@ -468,7 +468,7 @@ public boolean useSpeedloader(Level level, Player player, ItemStack revolver, In
 	/* ------------- CRAFTING ------------- */
 
 	@Override
-	public void onCraftedBy(ItemStack stack, @Nonnull Level world, @Nonnull Player player)
+	public void onCraftedBy(ItemStack stack, @Nonnull Player player)
 	{
 		if(stack.isEmpty()||player==null)
 			return;

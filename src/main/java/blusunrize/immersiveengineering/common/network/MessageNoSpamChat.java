@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.network;
 
+import net.minecraft.client.multiplayer.chat.GuiMessageSource;
+import net.minecraft.client.multiplayer.chat.GuiMessageTag;
 import blusunrize.immersiveengineering.common.util.ChatUtils;
 import blusunrize.immersiveengineering.mixin.accessors.client.ChatComponentAccess;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
@@ -38,7 +40,7 @@ public record MessageNoSpamChat(Component message) implements IMessage
 			final List<GuiMessage> allMessages = chatAccess.getAllMessages();
 			allMessages.removeIf(guiMessage -> Objects.equals(guiMessage.signature(), ChatUtils.NO_SPAM_SIGNATURE));
 			chatAccess.invokeRefreshTrimmedMessages();
-			chat.addMessage(message, ChatUtils.NO_SPAM_SIGNATURE, null);
+			chatAccess.invokeAddMessage(message, ChatUtils.NO_SPAM_SIGNATURE, GuiMessageSource.SYSTEM_CLIENT, GuiMessageTag.systemSinglePlayer());
 		});
 	}
 

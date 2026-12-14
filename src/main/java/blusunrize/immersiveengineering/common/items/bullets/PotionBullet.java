@@ -114,7 +114,7 @@ public class PotionBullet extends DamagingBullet<Data>
 									dist2 = 1D;
 								for(MobEffectInstance p : effects)
 									if(p.getEffect().value().isInstantenous())
-										p.getEffect().value().applyInstantenousEffect(bullet, shooter, living, p.getAmplifier(), dist2);
+										p.getEffect().value().applyInstantenousEffect(serverLevel, bullet, shooter, living, p.getAmplifier(), dist2);
 									else
 									{
 										int j = (int)(dist2*p.getDuration()+.5D);
@@ -141,7 +141,7 @@ public class PotionBullet extends DamagingBullet<Data>
 	public void addTooltip(Data data, TooltipContext world, List<Component> list, TooltipFlag flag)
 	{
 		if(data.contents.hasEffects())
-			data.contents.addPotionTooltip(list::add, 0.25F, world.tickRate());
+			PotionContents.addPotionTooltip(data.contents.getAllEffects(), list::add, 0.25F, world.tickRate());
 	}
 
 	@Override

@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.ItemInstanceCompat;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemInstance;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -193,8 +196,9 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 	}
 
 	@Override
-	public int getEnchantmentLevel(ItemStack stack, Holder<Enchantment> enchantment)
+	public int getEnchantmentLevel(ItemInstance stackInstance, Holder<Enchantment> enchantment)
 	{
+		ItemStack stack = ItemInstanceCompat.toStack(stackInstance);
 		ItemStack sawblade = getSawblade(stack, 0);
 		if(sawblade.getItem() instanceof SawbladeItem blade)
 		{
@@ -412,8 +416,9 @@ public class BuzzsawItem extends DieselToolItem implements IScrollwheel
 	/* ------------- Tool Actions ------------- */
 
 	@Override
-	public boolean canPerformAction(ItemStack stack, ItemAbility toolAction)
+	public boolean canPerformAction(ItemInstance stackInstance, ItemAbility toolAction)
 	{
+		ItemStack stack = ItemInstanceCompat.toStack(stackInstance);
 		ItemStack sawblade = getHead(stack);
 		if(sawblade.getItem() instanceof SawbladeItem)
 			return ((SawbladeItem)sawblade.getItem()).getItemAbilities().contains(toolAction);

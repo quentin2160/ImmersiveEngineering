@@ -142,7 +142,7 @@ public abstract class DieselToolItem extends UpgradeableToolItem implements IAdv
 		ToolMaterial tier = getHarvestLevel(stack, null);
 		if(tier==null)
 			return false;
-		return isEffective(stack, state)&&canToolBeUsed(stack)&&!state.is(tier.getIncorrectBlocksForDrops());
+		return isEffective(stack, state)&&canToolBeUsed(stack)&&!state.is(tier.incorrectBlocksForDrops());
 	}
 
 	@Override
@@ -159,7 +159,7 @@ public abstract class DieselToolItem extends UpgradeableToolItem implements IAdv
 					BASE_ATTACK_SPEED_ID, -2.5D, Operation.ADD_VALUE
 			), EquipmentSlotGroup.MAINHAND));
 		}
-		return new ItemAttributeModifiers(modifiers, false);
+		return new ItemAttributeModifiers(modifiers);
 	}
 
 	@Override

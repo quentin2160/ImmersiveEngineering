@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.stone;
 
+import net.minecraft.world.level.BlockGetter;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -30,6 +31,12 @@ public class SlagGravelBlock extends FallingBlock
 	protected MapCodec<? extends FallingBlock> codec()
 	{
 		return MapCodec.unit(this);
+	}
+
+	@Override
+	public int getDustColor(BlockState state, BlockGetter level, BlockPos pos)
+	{
+		return 0xff3a3a3a;
 	}
 
 	@Override

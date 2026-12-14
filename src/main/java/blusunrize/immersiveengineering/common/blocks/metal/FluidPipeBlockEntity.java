@@ -327,7 +327,7 @@ public class FluidPipeBlockEntity extends IEBaseBlockEntity implements IFluidPip
 		if(updateConnectionByte(dir))
 		{
 			Level world = getLevelNonnull();
-			world.updateNeighborsAtExceptFromFacing(worldPosition, getBlockState().getBlock(), dir);
+			world.updateNeighborsAtExceptFromFacing(worldPosition, getBlockState().getBlock(), dir, null);
 			markContainingBlockForUpdate(null);
 			if(!world.isClientSide())
 				indirectConnections.clearDimension(world);

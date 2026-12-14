@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.core.component.DataComponents;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -75,11 +76,11 @@ public class RobotWolfItem extends IEBaseItem
 			else
 				spawnPos = targetPos.relative(direction);
 
-			Wolf wolf = EntityType.WOLF.spawn((ServerLevel)level, itemstack, player, spawnPos, EntitySpawnReason.SPAWN_EGG, true, !Objects.equals(targetPos, spawnPos)&&direction==Direction.UP);
+			Wolf wolf = EntityType.WOLF.spawn((ServerLevel)level, itemstack, player, spawnPos, EntitySpawnReason.SPAWN_ITEM_USE, true, !Objects.equals(targetPos, spawnPos)&&direction==Direction.UP);
 			if(wolf!=null)
 			{
 				// Set variant, tame and buff it
-				level.registryAccess().lookupOrThrow(Registries.WOLF_VARIANT).getHolder(REGISTRY_KEY).ifPresent(wolf::setVariant);
+				level.registryAccess().lookupOrThrow(Registries.WOLF_VARIANT).get(REGISTRY_KEY).ifPresent(variant -> wolf.setComponent(DataComponents.WOLF_VARIANT, variant));
 				wolf.tame(player);
 				wolf.setOrderedToSit(true);
 				wolf.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6);
@@ -104,7 +105,7 @@ public class RobotWolfItem extends IEBaseItem
 	@SubscribeEvent
 	public static void onWolfInteract(EntityInteractSpecific event)
 	{
-		if(!(event.getTarget() instanceof Wolf wolf)||!wolf.getVariant().is(RobotWolfItem.REGISTRY_KEY))
+		if(!(event.getTarget() instanceof Wolf wolf)||!wolf.get(DataComponents.WOLF_VARIANT).is(RobotWolfItem.REGISTRY_KEY))
 			// Only affect robot wolves
 			return;
 

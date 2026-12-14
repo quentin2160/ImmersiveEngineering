@@ -63,7 +63,7 @@ public class PotionBucketItem extends IEBaseItem
 	@Override
 	public void fillCreativeTab(Output out)
 	{
-		List<Reference<Potion>> sortedPotions = BuiltInRegistries.POTION.holders()
+		List<Reference<Potion>> sortedPotions = BuiltInRegistries.POTION.listElements()
 				.sorted(Comparator.comparing(e -> getPotionName(Optional.of(e)).getString()))
 				.toList();
 		for(Reference<Potion> p : sortedPotions)

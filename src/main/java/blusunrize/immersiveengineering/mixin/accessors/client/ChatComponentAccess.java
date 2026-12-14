@@ -15,6 +15,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MessageSignature;
+import net.minecraft.client.multiplayer.chat.GuiMessageSource;
+import net.minecraft.client.multiplayer.chat.GuiMessageTag;
 
 @Mixin(ChatComponent.class)
 public interface ChatComponentAccess
@@ -24,4 +29,7 @@ public interface ChatComponentAccess
 
 	@Invoker
 	void invokeRefreshTrimmedMessages();
+
+	@Invoker
+	void invokeAddMessage(Component contents, @Nullable MessageSignature signature, GuiMessageSource source, @Nullable GuiMessageTag tag);
 }

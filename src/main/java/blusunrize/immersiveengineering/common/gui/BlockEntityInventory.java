@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import net.minecraft.world.entity.ContainerUser;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IInteractionObjectIE;
 import blusunrize.immersiveengineering.common.util.inventory.IIEInventory;
 import net.minecraft.world.Container;
@@ -115,12 +116,12 @@ public class BlockEntityInventory implements Container
 	}
 
 	@Override
-	public void startOpen(Player player)
+	public void startOpen(ContainerUser player)
 	{
 	}
 
 	@Override
-	public void stopOpen(Player player)
+	public void stopOpen(ContainerUser player)
 	{
 		inv.doGraphicalUpdates();
 	}

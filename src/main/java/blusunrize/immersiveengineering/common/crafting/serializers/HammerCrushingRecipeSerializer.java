@@ -29,7 +29,7 @@ public class HammerCrushingRecipeSerializer extends IERecipeSerializer<LazyShape
 			TagOutput.CODECS.fieldOf("result"), LazyShapelessRecipe::getResult,
 			DualCodecs.INGREDIENT.fieldOf("input"), r -> r.getIngredientList().get(0),
 			(result, input) -> new LazyShapelessRecipe(
-					"", result, List.of(input, Ingredient.of(IEItems.Tools.HAMMER)), this
+					"", result, List.of(input, Ingredient.of(IEItems.Tools.HAMMER)), this.vanilla()
 			)
 	);
 

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic.bottling_machine;
 
+import blusunrize.immersiveengineering.api.crafting.RecipeIds;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 
 import blusunrize.immersiveengineering.api.IEApi;
@@ -34,6 +35,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -45,10 +48,10 @@ import java.util.function.BooleanSupplier;
 public class BottlingProcess extends MultiblockProcessInWorld<BottlingMachineRecipe>
 {
 	private static final RecipeHolder<BottlingMachineRecipe> DUMMY_RECIPE = new RecipeHolder<>(
-			IEApi.ieLoc("bottling_dummy"),
+			RecipeIds.key(IEApi.ieLoc("bottling_dummy")),
 			new BottlingMachineRecipe(
 					new TagOutputList(TagOutput.EMPTY), IngredientWithSize.of(ItemStack.EMPTY),
-					SizedFluidIngredient.of(FluidTags.WATER, 1)
+					new SizedFluidIngredient(FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(FluidTags.WATER)), 1)
 			)
 	);
 	private static final float TRANSFORMATION_POINT = 0.45f;

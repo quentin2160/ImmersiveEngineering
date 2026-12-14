@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.register;
 
+import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
@@ -112,8 +114,8 @@ public class IEFluids
 	{
 		for(FluidEntry entry : ALL_ENTRIES)
 			event.registerItem(
-					LegacyCapabilities.FLUID_ITEM,
-					stack -> new FluidBucketWrapper(stack),
+					Capabilities.Fluid.ITEM,
+					(stack, access) -> new BucketResourceHandler(access),
 					entry.bucket.get()
 			);
 	}

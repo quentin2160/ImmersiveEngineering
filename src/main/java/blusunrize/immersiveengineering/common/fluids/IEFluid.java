@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.fluids;
 
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.common.register.IEFluids;
 import blusunrize.immersiveengineering.common.register.IEFluids.FluidEntry;
 import net.minecraft.core.BlockPos;
@@ -151,7 +152,7 @@ public class IEFluid extends FlowingFluid
 	}
 
 	@Override
-	public boolean canConvertToSource(Level level)
+	protected boolean canConvertToSource(ServerLevel level)
 	{
 		return false;
 	}

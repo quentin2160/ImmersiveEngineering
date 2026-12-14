@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.ItemInstanceCompat;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemInstance;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -76,31 +79,27 @@ public class JerrycanItem extends IEBaseItem
 		return InteractionResult.PASS;
 	}
 
-	@Override
-	public boolean hasCraftingRemainingItem(ItemStack stack)
-	{
-		return stack.has(JERRYCAN_DRAIN)||FluidUtil.getFluidContained(stack).isPresent();
-	}
 
 	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack stack)
+	public ItemStackTemplate getCraftingRemainder(ItemInstance stackInstance)
 	{
+		ItemStack stack = ItemInstanceCompat.toStack(stackInstance);
 		if(stack.has(JERRYCAN_DRAIN))
 		{
 			ItemStack ret = stack.copy();
 			IFluidHandler handler = FluidUtil.getFluidHandler(ret).orElseThrow(RuntimeException::new);
 			handler.drain(ret.get(JERRYCAN_DRAIN), FluidAction.EXECUTE);
 			ret.remove(JERRYCAN_DRAIN);
-			return ret;
+			return ItemInstanceCompat.toTemplate(ret);
 		}
 		else if(FluidUtil.getFluidContained(stack).isPresent())
 		{
 			ItemStack ret = stack.copy();
 			IFluidHandler handler = FluidUtil.getFluidHandler(ret).orElseThrow(RuntimeException::new);
 			handler.drain(FluidType.BUCKET_VOLUME, FluidAction.EXECUTE);
-			return ret;
+			return ItemInstanceCompat.toTemplate(ret);
 		}
-		return stack;
+		return ItemInstanceCompat.toTemplate(stack);
 	}
 
 	public static void registerCapabilities(ItemCapabilityRegistrar registrar)

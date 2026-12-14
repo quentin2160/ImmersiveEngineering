@@ -484,7 +484,7 @@ public class SkylineHookEntity extends Entity
 	}
 
 	@Override
-	public boolean isControlledByLocalInstance()
+	protected boolean isLocalClientAuthoritative()
 	{
 		return false;
 	}
@@ -520,7 +520,7 @@ public class SkylineHookEntity extends Entity
 	}
 
 	@Override
-	public void absMoveTo(double x, double y, double z, float yaw, float pitch)
+	public void absSnapTo(double x, double y, double z, float yaw, float pitch)
 	{
 		//NOP
 	}

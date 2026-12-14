@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.gui;
 
+import net.minecraft.world.entity.ContainerUser;
 import blusunrize.immersiveengineering.api.shader.CapabilityShader.ShaderWrapper;
 import blusunrize.immersiveengineering.api.shader.IShaderItem;
 import blusunrize.immersiveengineering.api.shader.ShaderRegistry;
@@ -123,12 +124,12 @@ public class ShaderInventory implements Container
 	}
 
 	@Override
-	public void startOpen(Player player)
+	public void startOpen(ContainerUser player)
 	{
 	}
 
 	@Override
-	public void stopOpen(Player player)
+	public void stopOpen(ContainerUser player)
 	{
 	}
 

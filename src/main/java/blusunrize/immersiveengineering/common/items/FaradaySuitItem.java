@@ -20,7 +20,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.minecraft.world.item.equipment.ArmorMaterial.Layer;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
@@ -28,9 +27,12 @@ import java.util.Map;
 
 public class FaradaySuitItem extends Item implements IElectricEquipment
 {
+	private final ArmorType type;
+
 	public FaradaySuitItem(ArmorType type)
 	{
 		super(IEArmorMaterials.getProperties(IEArmorMaterials.FARADAY, type));
+		this.type = type;
 	}
 
 	@Override
@@ -55,17 +57,6 @@ public class FaradaySuitItem extends Item implements IElectricEquipment
 			if(!(owner instanceof Player)||!((Player)owner).getAbilities().instabuild)
 				equipped.hurtAndBreak(2, (dmg.getEntity() instanceof ServerPlayer)?(ServerPlayer)dmg.getEntity(): null, eqSlot);
 		}
-	}
-
-	@Override
-	@Nullable
-	public Identifier getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, Layer layer, boolean innerModel)
-	{
-		// TODO remove
-		//if(slot==EquipmentSlot.LEGS)
-		//	return IEApi.ieLoc("textures/models/armor/faraday_layer_2.png");
-		//else
-			return null;
 	}
 
 	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called

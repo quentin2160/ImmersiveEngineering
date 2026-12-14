@@ -104,7 +104,7 @@ public class BlueprintShelfBlockEntity extends IEBaseBlockEntity implements IIEI
 	{
 		final ItemStack stack = ctx.getItemInHand();
 		if(stack.has(IEDataComponents.GENERIC_ITEMS))
-			inventory = ListUtils.fromStream(stack.get(IEDataComponents.GENERIC_ITEMS).stream(), inventory.size());
+			inventory = ListUtils.fromStream(stack.get(IEDataComponents.GENERIC_ITEMS).allItemsCopyStream(), inventory.size());
 	}
 
 	@Override

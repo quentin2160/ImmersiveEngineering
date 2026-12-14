@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import net.minecraft.core.HolderLookup;
@@ -120,6 +121,12 @@ public record RGBColourationRecipe(Ingredient target) implements CraftingRecipe
 	public ItemStack getResultItem(Provider access)
 	{
 		return ItemStack.EMPTY;
+	}
+
+	@Override
+	public PlacementInfo placementInfo()
+	{
+		return PlacementInfo.NOT_PLACEABLE;
 	}
 
 	@Override

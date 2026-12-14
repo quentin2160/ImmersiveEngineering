@@ -334,7 +334,7 @@ public abstract class IESlot extends Slot
 		{
 			super(container, inv, id, x, y);
 			this.tool = tool;
-			this.setBackground(InventoryMenu.BLOCK_ATLAS, ImmersiveEngineering.rl("item/shader_slot"));
+			this.setBackground(ImmersiveEngineering.rl("container/slot/shader"));
 		}
 
 		@Override

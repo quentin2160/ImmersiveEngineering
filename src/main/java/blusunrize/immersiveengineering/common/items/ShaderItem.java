@@ -58,7 +58,7 @@ public class ShaderItem extends IEBaseItem implements IShaderItem, IColouredItem
 
 	public ShaderItem(Identifier shaderName, Rarity rarity)
 	{
-		super(RegistryIds.itemProperties().stacksTo(1).rarity(rarity));
+		super(RegistryIds.itemProperties().stacksTo(1).rarity(rarity).overrideDescription("item.immersiveengineering.shader"));
 		this.shaderName = shaderName;
 	}
 
@@ -153,12 +153,6 @@ public class ShaderItem extends IEBaseItem implements IShaderItem, IColouredItem
 		MutableComponent itc = super.getName(stack).copy();
 		itc.append(": ").append(getShaderName(shaderName));
 		return itc;
-	}
-
-	@Override
-	public String getDescriptionId()
-	{
-		return "item.immersiveengineering.shader";
 	}
 
 	public static Component getShaderName(Identifier shader)

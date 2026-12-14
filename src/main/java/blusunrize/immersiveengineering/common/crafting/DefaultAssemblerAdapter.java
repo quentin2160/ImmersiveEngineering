@@ -58,9 +58,9 @@ public class DefaultAssemblerAdapter implements IRecipeAdapter<Recipe<CraftingIn
 				// If the ingredients provided by the recipe are plausible request those
 				// Try to request each ingredient at the index where it is in the input pattern, this is needed for
 				// some CraftTweaker recipes
-				query = AssemblerHandler.createQueryFromIngredient(
-						ingredientsForMatching.get(ingredientAssignment[i]), remains.get(i)
-				);
+				query = ingredientsForMatching.get(ingredientAssignment[i]) instanceof Ingredient ingredient?
+						AssemblerHandler.createQueryFromIngredient(ingredient, remains.get(i)):
+						AssemblerHandler.createQueryFromItemStack(craftingInput.getItem(i), remains.get(i));
 			else
 				// Otherwise request the exact stacks used in the input
 				query = AssemblerHandler.createQueryFromItemStack(craftingInput.getItem(i), remains.get(i));

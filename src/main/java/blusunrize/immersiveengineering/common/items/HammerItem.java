@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import blusunrize.immersiveengineering.api.utils.ItemInstanceCompat;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemInstance;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -204,18 +207,13 @@ public class HammerItem extends IEBaseItem
 		return true;
 	}
 
-	@Nonnull
 	@Override
-	public ItemStack getCraftingRemainingItem(@Nonnull ItemStack stack)
+	public ItemStackTemplate getCraftingRemainder(ItemInstance stackInstance)
 	{
-		return ItemUtils.damageCopy(stack, 1);
+		ItemStack stack = ItemInstanceCompat.toStack(stackInstance);
+		return ItemInstanceCompat.toTemplate(ItemUtils.damageCopy(stack, 1));
 	}
 
-	@Override
-	public boolean hasCraftingRemainingItem(@Nonnull ItemStack stack)
-	{
-		return true;
-	}
 
 	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isEnchantable(@Nonnull ItemStack stack)

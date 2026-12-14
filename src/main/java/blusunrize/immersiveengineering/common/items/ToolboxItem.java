@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import java.util.List;
+import net.minecraft.world.item.ItemStackTemplate;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import blusunrize.immersiveengineering.api.tool.ToolboxHandler.ToolboxCategory;
@@ -172,10 +174,11 @@ public class ToolboxItem extends InternalStorageItem
 	public Optional<TooltipComponent> getTooltipImage(@Nonnull ItemStack stack)
 	{
 		// cut all empty slots from list
-		NonNullList<ItemStack> items = getContainedItems(stack)
+		List<ItemStackTemplate> items = getContainedItems(stack)
 				.stream()
 				.filter(s -> !s.isEmpty())
-				.collect(NonNullList::create, AbstractList::add, AbstractCollection::addAll);
+				.map(ItemStackTemplate::fromNonEmptyStack)
+				.toList();
 		if(!items.isEmpty())
 			return Optional.of(new BundleTooltip(new BundleContents(items)));
 		else

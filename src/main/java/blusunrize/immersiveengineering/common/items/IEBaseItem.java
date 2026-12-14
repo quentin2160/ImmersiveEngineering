@@ -98,7 +98,7 @@ public class IEBaseItem extends Item
 
 	public boolean isIERepairable(@Nonnull ItemStack stack)
 	{
-		return super.isRepairable(stack);
+		return stack.isDamageableItem();
 	}
 
 	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called

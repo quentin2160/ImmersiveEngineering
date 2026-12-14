@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.util.random.WeightedList;
 import blusunrize.immersiveengineering.api.utils.IngredientUtils;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.Lib.DamageTypes;
@@ -111,7 +112,7 @@ public class RailgunProjectiles
 							3.0F, false,
 							ExplosionInteraction.TRIGGER,
 							ParticleTypes.GUST_EMITTER_SMALL, ParticleTypes.GUST_EMITTER_LARGE,
-							SoundEvents.BREEZE_WIND_CHARGE_BURST
+							WeightedList.of(), SoundEvents.BREEZE_WIND_CHARGE_BURST
 					);
 			}
 
@@ -199,8 +200,7 @@ public class RailgunProjectiles
 			{
 				if(shooter!=null)
 				{
-					ThrownEnderpearl pearl = new ThrownEnderpearl(shooter.level(), shooter);
-					pearl.setItem(ammo);
+					ThrownEnderpearl pearl = new ThrownEnderpearl(shooter.level(), shooter, ammo);
 					pearl.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 0);
 					return pearl;
 				}

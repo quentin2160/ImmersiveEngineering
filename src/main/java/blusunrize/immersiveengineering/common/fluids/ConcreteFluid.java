@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.fluids;
 
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.common.register.IEBlocks;
 import blusunrize.immersiveengineering.common.register.IEBlocks.BlockEntry;
@@ -57,10 +58,10 @@ public class ConcreteFluid extends IEFluid
 	boolean hasFlownInTick = false;
 
 	@Override
-	public void tick(Level world, BlockPos pos, FluidState state)
+	public void tick(ServerLevel world, BlockPos pos, BlockState blockState, FluidState state)
 	{
 		hasFlownInTick = false;
-		super.tick(world, pos, state);
+		super.tick(world, pos, blockState, state);
 		int timer = state.getValue(IEProperties.INT_32);
 		int level = getLegacyLevel(state);
 		int quantaRemaining = 16-level;
@@ -108,7 +109,7 @@ public class ConcreteFluid extends IEFluid
 
 	@Nonnull
 	@Override
-	protected FluidState getNewLiquid(Level worldIn, BlockPos pos, @Nonnull BlockState blockStateIn)
+	protected FluidState getNewLiquid(ServerLevel worldIn, BlockPos pos, @Nonnull BlockState blockStateIn)
 	{
 		//Based on super version, respects timer/decay
 		int maxNeighborLevel = 0;

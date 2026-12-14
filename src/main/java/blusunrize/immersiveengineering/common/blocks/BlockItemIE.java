@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -126,7 +127,7 @@ public class BlockItemIE extends BlockItem
 	{
 		final ItemContainerContents items = stack.get(DataComponents.CONTAINER);
 		if(items!=null)
-			return Optional.of(new BundleTooltip(new BundleContents(items.stream().toList())));
+			return Optional.of(new BundleTooltip(new BundleContents(items.nonEmptyItemCopyStream().map(ItemStackTemplate::fromNonEmptyStack).toList())));
 		return super.getTooltipImage(stack);
 	}
 

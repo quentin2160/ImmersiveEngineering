@@ -137,11 +137,6 @@ public class PowerpackRecipe extends CustomRecipe
 		return RecipeSerializers.POWERPACK_SERIALIZER.get();
 	}
 
-	@Override
-	public NonNullList<Ingredient> getIngredients()
-	{
-		return NonNullList.withSize(1, Ingredient.of(Misc.POWERPACK));
-	}
 
 	@Override
 	public CraftingBookCategory category()

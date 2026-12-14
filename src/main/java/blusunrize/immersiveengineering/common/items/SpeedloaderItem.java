@@ -75,7 +75,7 @@ public class SpeedloaderItem extends InternalStorageItem implements IBulletConta
 	@Override
 	public NonNullList<ItemStack> getBullets(ItemStack revolver)
 	{
-		return ListUtils.fromStream(getContainedItems(revolver).stream(), getSlotCount());
+		return ListUtils.fromStream(getContainedItems(revolver).allItemsCopyStream(), getSlotCount());
 	}
 
 	@Nonnull

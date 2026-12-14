@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.multiblocks.logic;
 
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import blusunrize.immersiveengineering.api.utils.ValueIOCompat;
 import blusunrize.immersiveengineering.api.utils.transfer.LegacyCapabilities;
 import blusunrize.immersiveengineering.api.energy.MutableEnergyStorage;
@@ -168,11 +169,11 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 			RecipeInputSources sources = new RecipeInputSources(craftingInput);
 			this.consumeIngredients(state, queries, availableStacks, true, sources);
 
-			NonNullList<ItemStack> remainingItems = pattern.recipe.getRemainingItems(craftingInput);
+			NonNullList<ItemStack> remainingItems = pattern.recipe instanceof CraftingRecipe craftingRecipe?craftingRecipe.getRemainingItems(craftingInput): CraftingRecipe.defaultCraftingReminder(craftingInput);
 			for(int i = 0; i < remainingItems.size(); i++)
 			{
 				ItemStack rem = remainingItems.get(i);
-				if(!sources.providedByNonItem.getBooleanOr(i, false)&&!rem.isEmpty())
+				if(!sources.providedByNonItem.getBoolean(i)&&!rem.isEmpty())
 					outputList.add(rem);
 			}
 
@@ -409,10 +410,10 @@ public class AssemblerLogic implements IMultiblockLogic<State>, IServerTickableC
 		{
 			ListTag tanks = nbt.getListOrEmpty("tanks");
 			for(int i = 0; i < NUM_TANKS; ++i)
-				this.tanks[i].readFromNBT(provider, tanks.getCompoundOrEmpty(i));
+				ValueIOCompat.loadAndReturn(this.tanks[i], provider, tanks.getCompoundOrEmpty(i));
 			ListTag patterns = nbt.getListOrEmpty("patterns");
 			for(int i = 0; i < NUM_PATTERNS; ++i)
-				this.patterns[i].readFromNBT(patterns.getList(i), provider);
+				this.patterns[i].readFromNBT(patterns.getListOrEmpty(i), provider);
 			recursiveIngredients = nbt.getBooleanOr("recursiveIngredients", false);
 			ValueIOCompat.load(inventory, provider, nbt.getCompoundOrEmpty("inventory"));
 			ValueIOCompat.load(energy, provider, nbt.get("energy"));

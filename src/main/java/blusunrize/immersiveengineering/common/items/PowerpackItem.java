@@ -212,7 +212,7 @@ public class PowerpackItem extends UpgradeableToolItem
 		boolean grounded = player.getRootVehicle().onGround();
 		if(!grounded&&player.getRootVehicle() instanceof AbstractMinecart minecart)
 		{
-			BlockPos railPos = minecart.getCurrentRailPosition();
+			BlockPos railPos = minecart.getCurrentBlockPosOrRailBelow();
 			if(world.getBlockState(railPos).is(BlockTags.RAILS))
 				grounded = true;
 		}
@@ -314,7 +314,7 @@ public class PowerpackItem extends UpgradeableToolItem
 			if(itemEntity.hasPickUpDelay())
 				return false;
 			// check if already being pulled by a different magnet
-			String magnetSource = itemEntity.getPersistentData().getString(Lib.MAGNET_SOURCE_NBT);
+			String magnetSource = itemEntity.getPersistentData().getStringOr(Lib.MAGNET_SOURCE_NBT, "");
 			if(!magnetSource.isEmpty()&&!magnetSource.equals(player.getStringUUID()))
 				return false;
 			// check if NBT blacklisted (e.g.: on a conveyor)

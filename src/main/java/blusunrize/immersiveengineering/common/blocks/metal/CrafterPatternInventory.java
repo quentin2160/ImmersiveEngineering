@@ -40,7 +40,7 @@ public class CrafterPatternInventory
 			return;
 		CraftingInput invC = InventoryCraftingFalse.createFilledCraftingInventory(3, 3, inv);
 		this.recipe = Utils.findCraftingRecipe(invC, level).map(RecipeHolder::value).orElse(null);
-		this.inv.set(9, recipe!=null?recipe.assemble(invC, level.registryAccess()): ItemStack.EMPTY);
+		this.inv.set(9, recipe!=null?recipe.assemble(invC): ItemStack.EMPTY);
 	}
 
 	public ListTag writeToNBT(Provider provider)

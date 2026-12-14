@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.entities.illager;
 
+import net.minecraft.server.level.ServerLevel;
 import blusunrize.immersiveengineering.common.entities.ai.ShieldCombatGoal;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -21,14 +22,8 @@ public abstract class EngineerIllager extends AbstractIllager
 	protected EngineerIllager(EntityType<? extends AbstractIllager> entityType, Level level)
 	{
 		super(entityType, level);
-	}
-
-	@Override
-	protected float getEquipmentDropChance(EquipmentSlot slot)
-	{
-		if(slot==EquipmentSlot.HEAD)
-			return 2f;
-		return 0;
+		for(EquipmentSlot slot : EquipmentSlot.values())
+			setDropChance(slot, slot==EquipmentSlot.HEAD?2f: 0);
 	}
 
 	@Override
@@ -38,10 +33,10 @@ public abstract class EngineerIllager extends AbstractIllager
 	}
 
 	@Override
-	protected void blockUsingShield(LivingEntity entity)
+	protected void blockUsingItem(ServerLevel level, LivingEntity entity)
 	{
-		super.blockUsingShield(entity);
-		if(entity.getMainHandItem().canDisableShield(this.useItem, this, entity))
+		super.blockUsingItem(level, entity);
+		if(entity.getSecondsToDisableBlocking() > 0)
 			disableShield();
 	}
 
