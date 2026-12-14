@@ -68,9 +68,9 @@ public interface IConveyorModelRender<T extends IConveyorBelt>
 	}
 
 	/**
-	 * @param renderType is null for item render
+	 * 26.1: quads carry their own render layer, so this is only called once for all layers
 	 */
-	List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<T> context, @Nullable RenderType renderType);
+	List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<T> context);
 
 	/**
 	 * @return whether the wall should be drawn on the model. Also used for they cache key
@@ -85,7 +85,7 @@ public interface IConveyorModelRender<T extends IConveyorBelt>
 		return ConveyorHandler.connectsToConveyor(instance.getBlockEntity().getLevel(), pos, side);
 	}
 
-	default void updateCachedModels(ModelBaker baker, Function<Material, TextureAtlasSprite> getTexture)
+	default void updateCachedModels(ModelBaker baker)
 	{
 	}
 

@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.client.render.conveyor;
 
+import java.util.ArrayList;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler.ConveyorDirection;
 import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorWall;
@@ -20,7 +23,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.resources.Identifier;
@@ -28,7 +30,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.model.data.ModelData;
 
 import javax.annotation.Nullable;
@@ -61,18 +62,18 @@ public class BasicConveyorRender<T extends ConveyorBase> implements IConveyorMod
 	}
 
 	@Override
-	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<T> context, @Nullable RenderType renderType)
+	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<T> context)
 	{
-		addCoverToQuads(baseModel, context, renderType);
+		addCoverToQuads(baseModel, context);
 		return baseModel;
 	}
 
-	protected void addCoverToQuads(List<BakedQuad> baseModel, RenderContext<T> context, @Nullable RenderType type)
+	protected void addCoverToQuads(List<BakedQuad> baseModel, RenderContext<T> context)
 	{
 		Block cover = context.getCover();
 		if(cover==Blocks.AIR)
 			return;
-		Function<Direction, TextureAtlasSprite> getSprite = makeCoverTextureGetter(cover, type);
+		Function<Direction, TextureAtlasSprite> getSprite = makeCoverTextureGetter(cover);
 		if(getSprite==null)
 			return;
 		Direction facing = context.getFacing();
@@ -110,28 +111,22 @@ public class BasicConveyorRender<T extends ConveyorBase> implements IConveyorMod
 	}
 
 	@Nullable
-	protected static Function<Direction, TextureAtlasSprite> makeCoverTextureGetter(
-			Block cover, @Nullable RenderType layer
-	)
+	protected static Function<Direction, TextureAtlasSprite> makeCoverTextureGetter(Block cover)
 	{
 		BlockState state = cover.defaultBlockState();
-		BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getBlockModel(state);
-		if(layer!=null)
-		{
-			final ChunkRenderTypeSet modelLayers = model.getRenderTypes(state, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY);
-			if(modelLayers.isEmpty()||modelLayers.iterator().next()!=layer)
-				return null;
-		}
-		TextureAtlasSprite sprite = model.getParticleIcon(ModelData.EMPTY);
+		BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
+		TextureAtlasSprite sprite = model.particleMaterial().sprite();
 		Map<Direction, TextureAtlasSprite> sprites = new EnumMap<>(Direction.class);
-
-		for(Direction f : DirectionUtils.VALUES)
-			for(BakedQuad q : model.getQuads(state, f, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null))
-				if(q!=null&&q.getSprite()!=null)
-					sprites.put(f, q.getSprite());
-		for(BakedQuad q : model.getQuads(state, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null))
-			if(q!=null&&q.getSprite()!=null&&q.getDirection()!=null)
-				sprites.put(q.getDirection(), q.getSprite());
+		List<BlockStateModelPart> parts = new ArrayList<>();
+		model.collectParts(ApiUtils.RANDOM_SOURCE, parts);
+		for(BlockStateModelPart part : parts)
+		{
+			for(Direction f : DirectionUtils.VALUES)
+				for(BakedQuad q : part.getQuads(f))
+					sprites.put(f, q.materialInfo().sprite());
+			for(BakedQuad q : part.getQuads(null))
+				sprites.put(q.direction(), q.materialInfo().sprite());
+		}
 		return d -> sprites.getOrDefault(d, sprite);
 	}
 }

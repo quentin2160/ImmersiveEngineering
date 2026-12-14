@@ -9,37 +9,37 @@
 package blusunrize.immersiveengineering.client.models.connection;
 
 import blusunrize.immersiveengineering.api.IEApi;
-import blusunrize.immersiveengineering.client.models.connection.FeedthroughLoader.FeedthroughModelRaw;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
+import blusunrize.immersiveengineering.client.models.GeometryModelLoader;
+import blusunrize.immersiveengineering.client.models.IEDynamicGeometry;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ModelDebugName;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
+import net.minecraft.util.context.ContextMap;
 
-import java.util.function.Function;
-
-public class FeedthroughLoader implements IGeometryLoader<FeedthroughModelRaw>
+public class FeedthroughLoader extends GeometryModelLoader<FeedthroughLoader.FeedthroughModelRaw>
 {
 	public static final Identifier LOCATION = IEApi.ieLoc("feedthrough");
 
 	@Override
-	public FeedthroughModelRaw read(JsonObject jsonObject, JsonDeserializationContext deserializationContext) throws JsonParseException
+	protected FeedthroughModelRaw readGeometry(JsonObject jsonObject, JsonDeserializationContext deserializationContext) throws JsonParseException
 	{
 		return new FeedthroughModelRaw();
 	}
 
-	public static class FeedthroughModelRaw implements IUnbakedGeometry<FeedthroughModelRaw>
+	public static class FeedthroughModelRaw implements IEDynamicGeometry
 	{
 		@Override
-		public BakedModel bake(IGeometryBakingContext context, ModelBaker bakery, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides)
+		public BakedIEModel bakeDynamic(
+				TextureSlots textures, ModelBaker baker, ModelState state, ModelDebugName name, ContextMap properties,
+				ItemTransforms transforms
+		)
 		{
 			return new FeedthroughModel();
 		}

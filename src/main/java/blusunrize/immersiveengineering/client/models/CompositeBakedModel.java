@@ -9,27 +9,24 @@
 
 package blusunrize.immersiveengineering.client.models;
 
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.model.data.ModelData;
-import net.minecraft.util.TriState;
-import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class CompositeBakedModel<T extends BakedModel> implements BakedModel
+public class CompositeBakedModel<T extends BakedIEModel> extends BakedIEModel
 {
 	protected final T base;
 
@@ -38,11 +35,10 @@ public class CompositeBakedModel<T extends BakedModel> implements BakedModel
 		this.base = base;
 	}
 
-	@Nonnull
 	@Override
-	public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @Nonnull RandomSource rand)
+	public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @Nonnull RandomSource rand, @Nonnull ModelData data)
 	{
-		return base.getQuads(state, side, rand, ModelData.EMPTY, null);
+		return base.getQuads(state, side, rand, data);
 	}
 
 	@Override
@@ -52,71 +48,27 @@ public class CompositeBakedModel<T extends BakedModel> implements BakedModel
 	}
 
 	@Override
-	public boolean isGui3d()
-	{
-		return base.isGui3d();
-	}
-
-	@Override
-	public boolean usesBlockLight()
-	{
-		return base.usesBlockLight();
-	}
-
-	@Override
-	public boolean isCustomRenderer()
-	{
-		return base.isCustomRenderer();
-	}
-
-	@Nonnull
-	@Override
-	public TextureAtlasSprite getParticleIcon()
-	{
-		return base.getParticleIcon(ModelData.EMPTY);
-	}
-
-	@Nonnull
-	@Override
-	public ItemOverrides getOverrides()
-	{
-		return base.getOverrides();
-	}
-
-	@Override
-	public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand, @NotNull ModelData data, @Nullable RenderType renderType)
-	{
-		return base.getQuads(state, side, rand, data, renderType);
-	}
-
-	@Override
-	public TriState useAmbientOcclusion(BlockState state, ModelData data, RenderType renderType)
-	{
-		return base.useAmbientOcclusion(state, data, renderType);
-	}
-
-	@Nonnull
-	@Override
-	public ModelData getModelData(@Nonnull BlockAndTintGetter world, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull ModelData tileData)
+	public ModelData getModelData(BlockAndTintGetter world, BlockPos pos, BlockState state, ModelData tileData)
 	{
 		return base.getModelData(world, pos, state, tileData);
 	}
 
 	@Override
-	public TextureAtlasSprite getParticleIcon(@Nonnull ModelData data)
+	public TextureAtlasSprite getParticleIcon()
 	{
-		return base.getParticleIcon(data);
+		return base.getParticleIcon();
 	}
 
 	@Override
-	public List<RenderType> getRenderTypes(ItemStack itemStack, boolean fabulous)
+	public List<BakedQuad> getItemQuads(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity holder)
 	{
-		return base.getRenderTypes(itemStack, fabulous);
+		return base.getItemQuads(stack, level, holder);
 	}
 
+	@Nullable
 	@Override
-	public ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data)
+	public ItemTransforms getTransforms()
 	{
-		return base.getRenderTypes(state, rand, data);
+		return base.getTransforms();
 	}
 }

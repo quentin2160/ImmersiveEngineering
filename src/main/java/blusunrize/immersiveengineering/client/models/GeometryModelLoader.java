@@ -12,6 +12,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import net.minecraft.client.resources.model.geometry.UnbakedGeometry;
+import net.minecraft.client.resources.model.ResolvableModel;
 import net.neoforged.neoforge.client.model.AbstractUnbakedModel;
 import net.neoforged.neoforge.client.model.StandardModelParameters;
 import net.neoforged.neoforge.client.model.UnbakedModelLoader;
@@ -44,6 +45,15 @@ public abstract class GeometryModelLoader<G extends UnbakedGeometry> implements 
 		public G geometry()
 		{
 			return geometry;
+		}
+
+		@Override
+		public void resolveDependencies(Resolver resolver)
+		{
+			super.resolveDependencies(resolver);
+			// Geometries with nested models (e.g. split models) need their dependencies resolved too
+			if(geometry instanceof ResolvableModel resolvable)
+				resolvable.resolveDependencies(resolver);
 		}
 	}
 }

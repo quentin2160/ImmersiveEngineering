@@ -9,49 +9,78 @@
 package blusunrize.immersiveengineering.client.models.mirror;
 
 import blusunrize.immersiveengineering.api.client.ICacheKeyProvider;
-import blusunrize.immersiveengineering.api.utils.DirectionUtils;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
+import blusunrize.immersiveengineering.client.models.CompositeBakedModel;
+import blusunrize.immersiveengineering.client.models.IEDynamicGeometry;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ModelDebugName;
+import net.minecraft.client.resources.model.ResolvableModel;
+import net.minecraft.client.resources.model.ResolvedModel;
+import net.minecraft.client.resources.model.UnbakedModel;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.*;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.context.ContextMap;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 
-import static blusunrize.immersiveengineering.client.utils.ModelUtils.copyTypes;
-
-public record MirroredGeometry(UnbakedModel inner) implements IUnbakedGeometry<MirroredGeometry>
+public record MirroredGeometry(UnbakedModel inner) implements IEDynamicGeometry, ResolvableModel
 {
 	@Override
-	public BakedModel bake(
-			IGeometryBakingContext owner, ModelBaker bakery,
-			Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState,
-			ItemOverrides overrides
+	public void resolveDependencies(Resolver resolver)
+	{
+		Identifier parent = inner.parent();
+		if(parent!=null)
+			resolver.markDependency(parent);
+		inner.resolveDependencies(resolver);
+	}
+
+	@Override
+	public BakedIEModel bakeDynamic(
+			TextureSlots textures, ModelBaker baker, ModelState state, ModelDebugName name, ContextMap properties,
+			ItemTransforms transforms
 	)
 	{
-		BakedModel baseResult = inner.bake(bakery, spriteGetter, new MirroredModelState(modelState));
-		if(baseResult instanceof SimpleBakedModel simpleModel)
+		ResolvedModel resolvedInner = baker.resolveInlineModel(inner, () -> name.debugName()+"_mirrored");
+		BakedIEModel baseResult = IEDynamicGeometry.bakeAny(resolvedInner, baker, new MirroredModelState(state));
+		if(baseResult instanceof ICacheKeyProvider<?> cachedModel)
+			return makeCached(baseResult);
+		return new StaticMirroredModel(baseResult);
+	}
+
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	private static BakedIEModel makeCached(BakedIEModel base)
+	{
+		return new CachedMirroredModel(base);
+	}
+
+	private static class StaticMirroredModel extends CompositeBakedModel<BakedIEModel>
+	{
+		private final List<BakedQuad> unculled;
+		private final Map<Direction, List<BakedQuad>> culled = new EnumMap<>(Direction.class);
+
+		public StaticMirroredModel(BakedIEModel base)
 		{
-			List<BakedQuad> unculledQuads = MirroredModelLoader.getReversedQuads(simpleModel, null);
-			Map<Direction, List<BakedQuad>> culledQuads = new EnumMap<>(Direction.class);
-			for(Direction d : DirectionUtils.VALUES)
-				culledQuads.put(d, MirroredModelLoader.getReversedQuads(simpleModel, d));
-			return new SimpleBakedModel(
-					unculledQuads, culledQuads,
-					baseResult.useAmbientOcclusion(), baseResult.usesBlockLight(), baseResult.isGui3d(),
-					baseResult.getParticleIcon(ModelData.EMPTY), baseResult.getTransforms(), baseResult.getOverrides(),
-					copyTypes(simpleModel)
-			);
+			super(base);
+			this.unculled = MirroredModelLoader.reversedQuads(base.getQuads(null, null, RandomSource.create()));
+			for(Direction d : Direction.values())
+				culled.put(d, MirroredModelLoader.reversedQuads(base.getQuads(null, d, RandomSource.create())));
 		}
-		else if(baseResult instanceof ICacheKeyProvider<?> cachedModel)
-			return new CachedMirroredModel<>(cachedModel);
-		else
-			throw new RuntimeException("Tried to mirror model "+inner+" which is neither simple nor cacheable");
+
+		@Override
+		public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @Nonnull RandomSource rand, @Nonnull ModelData data)
+		{
+			return side==null?unculled: culled.get(side);
+		}
 	}
 }

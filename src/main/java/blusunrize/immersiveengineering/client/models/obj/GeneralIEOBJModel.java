@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.client.models.obj;
 
+import blusunrize.immersiveengineering.api.client.ICacheKeyProvider;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
 import blusunrize.immersiveengineering.api.client.ieobj.IEOBJCallback;
 import blusunrize.immersiveengineering.api.client.ieobj.IEOBJCallbacks;
@@ -47,7 +48,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
 
-public class GeneralIEOBJModel<T> extends BakedIEModel
+public class GeneralIEOBJModel<T> extends BakedIEModel implements ICacheKeyProvider<GeneralIEOBJModel.ModelKey<T>>
 {
 	private final Cache<GroupKey<T>, List<ShadedQuads>> groupCache = CacheBuilder.newBuilder()
 			.maximumSize(100)
@@ -105,6 +106,20 @@ public class GeneralIEOBJModel<T> extends BakedIEModel
 			return List.of();
 		ShaderCase shader = extraData.get(CapabilityShader.MODEL_PROPERTY);
 		return getSpecificModel(key, shader).getQuads();
+	}
+
+	@Override
+	public List<BakedQuad> getQuads(ModelKey<T> key)
+	{
+		return modelCache.getUnchecked(key).getQuads();
+	}
+
+	@Nullable
+	@Override
+	public ModelKey<T> getKey(@Nullable BlockState state, @Nonnull RandomSource rand, @Nonnull ModelData extraData)
+	{
+		T key = extraData.has(keyProperty)?extraData.get(keyProperty): callback.getDefaultKey();
+		return new ModelKey<>(key, extraData.get(CapabilityShader.MODEL_PROPERTY));
 	}
 
 	public SpecificIEOBJModel<T> getSpecificModel(T key, @Nullable ShaderCase shader)

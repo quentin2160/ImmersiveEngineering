@@ -45,10 +45,8 @@ public class SplitConveyorRender extends BasicConveyorRender<SplitConveyor>
 	public static Identifier texture_casing = IEApi.ieLoc("block/conveyor/split_wall");
 
 	@Override
-	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<SplitConveyor> context, @Nullable RenderType renderType)
+	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<SplitConveyor> context)
 	{
-		if(renderType!=null&&renderType!=RenderType.cutout())
-			return super.modifyQuads(baseModel, context, renderType);
 		TextureAtlasSprite tex_casing0 = ClientUtils.getSprite(texture_casing);
 		Direction facing = context!=null?context.getFacing(): Direction.NORTH;
 		Matrix4 matrix = new Matrix4(facing);
@@ -87,6 +85,6 @@ public class SplitConveyorRender extends BasicConveyorRender<SplitConveyor>
 				baseModel.add(ModelUtils.createBakedQuad(ClientUtils.applyMatrixToVertices(tMatrix, vertices3), facing, tex_casing0, new double[]{u-1, 16, u, 8}, colour, false));
 			}
 		}
-		return super.modifyQuads(baseModel, context, renderType);
+		return super.modifyQuads(baseModel, context);
 	}
 }

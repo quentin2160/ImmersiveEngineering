@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.models.split;
 
+import blusunrize.immersiveengineering.client.models.GeometryModelLoader;
+import net.minecraft.client.resources.model.UnbakedModel;
 import blusunrize.immersiveengineering.api.IEApi;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonDeserializationContext;
@@ -26,7 +28,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SplitModelLoader implements IGeometryLoader<UnbakedSplitModel>
+public class SplitModelLoader extends GeometryModelLoader<UnbakedSplitModel>
 {
 	public static final Identifier LOCATION = IEApi.ieLoc("basic_split");
 	public static final String PARTS = "split_parts";
@@ -35,11 +37,11 @@ public class SplitModelLoader implements IGeometryLoader<UnbakedSplitModel>
 
 	@Nonnull
 	@Override
-	public UnbakedSplitModel read(JsonObject modelContents, @Nonnull JsonDeserializationContext deserializationContext)
+	protected UnbakedSplitModel readGeometry(JsonObject modelContents, @Nonnull JsonDeserializationContext deserializationContext)
 	{
 		UnbakedModel baseModel;
 		JsonElement innerJson = modelContents.get(INNER_MODEL);
-		baseModel = ExtendedBlockModelDeserializer.INSTANCE.fromJson(innerJson, BlockModel.class);
+		baseModel = deserializationContext.deserialize(innerJson, UnbakedModel.class);
 		JsonArray partsJson = modelContents.getAsJsonArray(PARTS);
 		List<Vec3i> parts = new ArrayList<>(partsJson.size());
 		for(JsonElement e : partsJson)

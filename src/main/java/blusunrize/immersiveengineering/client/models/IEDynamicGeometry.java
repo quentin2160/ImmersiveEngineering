@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.resources.model.ModelBaker;
@@ -40,6 +45,40 @@ public interface IEDynamicGeometry extends ExtendedUnbakedGeometry
 		return geometry.bakeDynamic(
 				model.getTopTextureSlots(), baker, state, model, model.getTopAdditionalProperties(), model.getTopTransforms()
 		);
+	}
+
+	/**
+	 * Bakes any model into a {@link BakedIEModel}: IE models keep their dynamic behavior, all others are wrapped with
+	 * their static quads
+	 */
+	static BakedIEModel bakeAny(ResolvedModel model, ModelBaker baker, ModelState state)
+	{
+		if(model.getTopGeometry() instanceof IEDynamicGeometry)
+			return bakeDynamic(model, baker, state);
+		TextureSlots slots = model.getTopTextureSlots();
+		QuadCollection quads = model.bakeTopGeometry(slots, baker, state);
+		TextureAtlasSprite particle = model.resolveParticleMaterial(slots, baker).sprite();
+		boolean ao = model.getTopAmbientOcclusion();
+		return new BakedIEModel()
+		{
+			@Override
+			public List<BakedQuad> getQuads(@Nullable BlockState blockState, @Nullable Direction side, RandomSource rand, ModelData extraData)
+			{
+				return quads.getQuads(side);
+			}
+
+			@Override
+			public TextureAtlasSprite getParticleIcon()
+			{
+				return particle;
+			}
+
+			@Override
+			public boolean useAmbientOcclusion()
+			{
+				return ao;
+			}
+		};
 	}
 
 	/**

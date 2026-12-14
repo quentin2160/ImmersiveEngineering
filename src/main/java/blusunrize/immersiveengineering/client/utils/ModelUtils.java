@@ -8,6 +8,18 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import java.util.function.IntUnaryOperator;
+import net.neoforged.neoforge.client.model.quad.QuadTransforms;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.RandomSource;
+import net.minecraft.core.BlockPos;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.color.block.BlockTintSource;
+import java.util.ArrayList;
+import net.neoforged.neoforge.client.model.quad.MutableQuad;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.world.item.BlockItem;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.util.Utils;
@@ -21,16 +33,12 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.RenderTypeGroup;
 import net.neoforged.neoforge.model.data.ModelData;
 
 import javax.annotation.Nonnull;
@@ -44,17 +52,6 @@ import static blusunrize.immersiveengineering.client.ClientUtils.mc;
 
 public class ModelUtils
 {
-	public static RenderTypeGroup copyTypes(SimpleBakedModel simpleModel)
-	{
-		SimpleModelAccess access = (SimpleModelAccess)simpleModel;
-		ChunkRenderTypeSet blockTypes = access.getBlockRenderTypes();
-		if(blockTypes==null||blockTypes.isEmpty())
-			return RenderTypeGroup.EMPTY;
-		List<RenderType> itemTypes = access.getItemRenderTypes();
-		List<RenderType> fabulousItemTypes = access.getFabulousItemRenderTypes();
-		return new RenderTypeGroup(blockTypes.iterator().next(), itemTypes.get(0), fabulousItemTypes.get(0));
-	}
-
 	public static Transformation fromItemTransform(ItemTransform transform, boolean leftHand)
 	{
 		Vector3f translate = transform.translation;
@@ -179,35 +176,106 @@ public class ModelUtils
 		return builder.bake(-1, facing, sprite, true);
 	}
 
+	@Nullable
 	public static Identifier getSideTexture(@Nonnull ItemStack stack, Direction side)
 	{
-		BakedModel model = mc().getItemRenderer().getModel(stack, null, null, 0);
-		return getSideTexture(model, side, null);
+		// 26.1: TODO non-block items (item models are no longer simple quad lists)
+		if(stack.getItem() instanceof BlockItem blockItem)
+			return getSideTexture(blockItem.getBlock().defaultBlockState(), side);
+		return null;
 	}
 
+	@Nullable
 	public static Identifier getSideTexture(@Nonnull BlockState state, Direction side)
 	{
-		BakedModel model = mc().getBlockRenderer().getBlockModel(state);
-		return getSideTexture(model, side, state);
-	}
-
-	public static Identifier getSideTexture(@Nonnull BakedModel model, Direction side, @Nullable BlockState state)
-	{
-		List<BakedQuad> quads = model.getQuads(state, side, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null);
-		if(quads.isEmpty())//no quads for the specified side D:
-			quads = model.getQuads(state, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null);
-		if(quads.isEmpty())//no quads at all D:
-			return null;
-		return quads.get(0).getSprite().contents().name();
+		BlockStateModel model = mc().getModelManager().getBlockStateModelSet().get(state);
+		List<BlockStateModelPart> parts = new ArrayList<>();
+		model.collectParts(ApiUtils.RANDOM_SOURCE, parts);
+		for(Direction d : new Direction[]{side, null})
+			for(BlockStateModelPart part : parts)
+			{
+				List<BakedQuad> quads = part.getQuads(d);
+				if(!quads.isEmpty())
+					return quads.get(0).materialInfo().sprite().contents().name();
+			}
+		return null;
 	}
 
 	public static BakedQuad reverseOrder(BakedQuad in)
 	{
-		int[] oldData = in.getVertices();
-		int[] newData = new int[oldData.length];
-		final int vertexLength = oldData.length/4;
+		MutableQuad quad = new MutableQuad().setFrom(in);
+		MutableQuad reversed = new MutableQuad().setFrom(in);
 		for(int i = 0; i < 4; ++i)
-			System.arraycopy(oldData, i*vertexLength, newData, (3-i)*vertexLength, vertexLength);
-		return new BakedQuad(newData, in.getTintIndex(), in.getDirection(), in.getSprite(), in.isShade());
+		{
+			reversed.setPosition(3-i, quad.x(i), quad.y(i), quad.z(i));
+			reversed.setPackedUv(3-i, quad.packedUv(i));
+			reversed.setColor(3-i, quad.color(i));
+			reversed.setNormal(3-i, quad.normalX(i), quad.normalY(i), quad.normalZ(i));
+		}
+		return reversed.toBakedQuad();
+	}
+
+	/**
+	 * @return the quads of the block state model for the given state, from all model parts
+	 */
+	public static List<BakedQuad> getBlockQuads(BlockState state, @Nullable Direction side, RandomSource random)
+	{
+		BlockStateModel model = mc().getModelManager().getBlockStateModelSet().get(state);
+		List<BlockStateModelPart> parts = new ArrayList<>();
+		model.collectParts(random, parts);
+		List<BakedQuad> quads = new ArrayList<>();
+		for(BlockStateModelPart part : parts)
+			quads.addAll(part.getQuads(side));
+		return quads;
+	}
+
+	public static TextureAtlasSprite getParticleSprite(BlockState state)
+	{
+		return mc().getModelManager().getBlockStateModelSet().get(state).particleMaterial().sprite();
+	}
+
+	/**
+	 * @return the ARGB tint of the given tint layer of a block, -1 if untinted
+	 */
+	public static int getBlockTint(BlockState state, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, int tintIndex)
+	{
+		BlockTintSource source = mc().getBlockColors().getTintSource(state, tintIndex);
+		if(source==null)
+			return -1;
+		if(level!=null&&pos!=null)
+			return source.colorInWorld(state, level, pos);
+		return source.color(state);
+	}
+
+	/**
+	 * Bakes the tint of tinted quads into the vertex colors
+	 */
+	public static List<BakedQuad> applyTint(List<BakedQuad> quads, IntUnaryOperator tintForIndex)
+	{
+		List<BakedQuad> result = new ArrayList<>(quads.size());
+		for(BakedQuad quad : quads)
+		{
+			int tintIndex = quad.materialInfo().tintIndex();
+			if(tintIndex < 0)
+			{
+				result.add(quad);
+				continue;
+			}
+			int tint = tintForIndex.applyAsInt(tintIndex);
+			MutableQuad mutable = new MutableQuad().setFrom(quad);
+			for(int i = 0; i < 4; ++i)
+				mutable.setColor(i, ARGB.multiply(mutable.color(i), tint|0xff000000));
+			mutable.setTintIndex(-1);
+			result.add(mutable.toBakedQuad());
+		}
+		return result;
+	}
+
+	public static List<BakedQuad> transform(List<BakedQuad> quads, Transformation transform)
+	{
+		List<BakedQuad> result = new ArrayList<>(quads.size());
+		for(BakedQuad quad : quads)
+			result.add(QuadTransforms.applyTransformation(quad, transform));
+		return result;
 	}
 }

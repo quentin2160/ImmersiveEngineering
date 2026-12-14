@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.client.render.conveyor;
 
+import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
+import com.mojang.math.Quadrant;
+import blusunrize.immersiveengineering.client.models.IEDynamicGeometry;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEProperties.VisibilityList;
 import blusunrize.immersiveengineering.api.tool.conveyor.BasicConveyorCacheData;
@@ -37,16 +41,18 @@ public class RedstoneConveyorRender extends BasicConveyorRender<RedstoneConveyor
 	public static final String MODEL_NAME = "conveyor_redstone_panel";
 	public static DynamicModel MODEL_PANEL;
 
-	private static final Map<Direction, BakedModel> ROTATED_MODELS = new EnumMap<>(Direction.class);
+	private static final Map<Direction, BakedIEModel> ROTATED_MODELS = new EnumMap<>(Direction.class);
 
 	@Override
-	public void updateCachedModels(ModelBaker baker, Function<Material, TextureAtlasSprite> getTexture)
+	public void updateCachedModels(ModelBaker baker)
 	{
 		Identifier modelName = MODEL_PANEL.getName();
 		for(Direction d : DirectionUtils.BY_HORIZONTAL_INDEX)
 		{
-			ModelState transform = BlockModelRotation.by(0, (int)d.toYRot()+180);
-			ROTATED_MODELS.put(d, baker.bake(modelName, transform, getTexture));
+			ModelState transform = BlockModelRotation.get(Quadrant.fromXYAngles(
+					Quadrant.R0, Quadrant.parseJson(((int)d.toYRot()+180)%360)
+			));
+			ROTATED_MODELS.put(d, IEDynamicGeometry.bakeAny(baker.getModel(modelName), baker, transform));
 		}
 	}
 
@@ -75,19 +81,17 @@ public class RedstoneConveyorRender extends BasicConveyorRender<RedstoneConveyor
 	}
 
 	@Override
-	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<RedstoneConveyor> context, @Nullable RenderType renderType)
+	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<RedstoneConveyor> context)
 	{
-		if(renderType!=null&&renderType!=RenderType.cutout())
-			return super.modifyQuads(baseModel, context, renderType);
 		boolean panelRight = context.instance()==null||context.instance().isPanelRight();
 		Direction facing = context.getFacing();
-		BakedModel model = ROTATED_MODELS.get(panelRight?facing: facing.getOpposite());
+		BakedIEModel model = ROTATED_MODELS.get(panelRight?facing: facing.getOpposite());
 		if(model!=null)
 		{
 			String[] parts = context.isActiveOr(false)?new String[]{"panel", "lamp"}: new String[]{"panel"};
 			baseModel.addAll(model.getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelDataUtils.single(
 					DynamicSubmodelCallbacks.getProperty(), VisibilityList.show(parts)
-			), null));
+			)));
 		}
 		return baseModel;
 	}

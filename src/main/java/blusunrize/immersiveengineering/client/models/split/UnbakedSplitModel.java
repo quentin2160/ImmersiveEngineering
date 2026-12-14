@@ -8,22 +8,28 @@
 
 package blusunrize.immersiveengineering.client.models.split;
 
-import blusunrize.immersiveengineering.api.client.ICacheKeyProvider;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.*;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
+import blusunrize.immersiveengineering.client.models.IEDynamicGeometry;
+import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ModelDebugName;
+import net.minecraft.client.resources.model.ResolvableModel;
+import net.minecraft.client.resources.model.ResolvedModel;
+import net.minecraft.client.resources.model.UnbakedModel;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.Vec3i;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.context.ContextMap;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Function;
 
-public class UnbakedSplitModel implements IUnbakedGeometry<UnbakedSplitModel>
+public class UnbakedSplitModel implements IEDynamicGeometry, ResolvableModel
 {
 	private final UnbakedModel baseModel;
 	private final Set<Vec3i> parts;
@@ -40,20 +46,31 @@ public class UnbakedSplitModel implements IUnbakedGeometry<UnbakedSplitModel>
 	}
 
 	@Override
-	public BakedModel bake(
-			IGeometryBakingContext owner,
-			ModelBaker bakery,
-			Function<Material, TextureAtlasSprite> spriteGetter,
-			ModelState modelTransform,
-			ItemOverrides overrides
+	public void resolveDependencies(Resolver resolver)
+	{
+		Identifier parent = baseModel.parent();
+		if(parent!=null)
+			resolver.markDependency(parent);
+		baseModel.resolveDependencies(resolver);
+	}
+
+	@Override
+	public BakedIEModel bakeDynamic(
+			TextureSlots textures, ModelBaker baker, ModelState modelTransform, ModelDebugName name,
+			ContextMap properties, ItemTransforms transforms
 	)
 	{
-		BakedModel bakedBase = baseModel.bake(bakery, spriteGetter, BlockModelRotation.X0_Y0);
+		ResolvedModel inner = baker.resolveInlineModel(baseModel, () -> name.debugName()+"_inner");
+		BakedIEModel bakedBase = IEDynamicGeometry.bakeAny(inner, baker, BlockModelRotation.IDENTITY);
 		if(dynamic)
-			return new BakedDynamicSplitModel<>(
-					(ICacheKeyProvider<?>)bakedBase, parts, modelTransform, size
-			);
+			return makeDynamic(bakedBase, modelTransform);
 		else
-			return new BakedBasicSplitModel(bakedBase, parts, modelTransform, size, owner.getTransforms());
+			return new BakedBasicSplitModel(bakedBase, parts, modelTransform, size, transforms);
+	}
+
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	private BakedIEModel makeDynamic(BakedIEModel bakedBase, ModelState modelTransform)
+	{
+		return new BakedDynamicSplitModel(bakedBase, parts, modelTransform, size);
 	}
 }

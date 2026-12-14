@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import net.minecraft.util.context.ContextMap;
+import net.minecraft.client.resources.model.ModelDebugName;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
 import blusunrize.immersiveengineering.api.IEProperties.Model;
@@ -23,11 +26,9 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
@@ -41,18 +42,12 @@ import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.RenderTypeGroup;
 import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
@@ -132,15 +127,13 @@ public class ModelConfigurableSides extends BakedIEModel
 
 	final String name;
 	public Map<Direction, Map<IOSideConfig, TextureAtlasSprite>> textures;
-	private final RenderTypeGroup renderTypes;
 
 	public ModelConfigurableSides(
-			String name, Map<Direction, Map<IOSideConfig, TextureAtlasSprite>> textures, RenderTypeGroup renderTypes
+			String name, Map<Direction, Map<IOSideConfig, TextureAtlasSprite>> textures
 	)
 	{
 		this.name = name;
 		this.textures = textures;
-		this.renderTypes = renderTypes;
 	}
 
 	@Nonnull
@@ -149,9 +142,7 @@ public class ModelConfigurableSides extends BakedIEModel
 			@Nullable BlockState state,
 			@Nullable Direction side,
 			@Nonnull RandomSource rand,
-			@Nonnull ModelData extraData,
-			@Nullable RenderType layer
-	)
+			@Nonnull ModelData extraData)
 	{
 		if(side==null)
 			return ImmutableList.of();
@@ -220,17 +211,7 @@ public class ModelConfigurableSides extends BakedIEModel
 		return true;
 	}
 
-	@Override
-	public boolean isGui3d()
-	{
-		return true;
-	}
 
-	@Override
-	public boolean isCustomRenderer()
-	{
-		return false;
-	}
 
 	@Nonnull
 	@Override
@@ -251,39 +232,22 @@ public class ModelConfigurableSides extends BakedIEModel
 			new ItemTransform(new Vector3f(0, 0, 0), new Vector3f(0, .1875f, 0), new Vector3f(.25f, .25f, .25f)), //ground
 			new ItemTransform(new Vector3f(0, 0, 0), new Vector3f(0, 0, 0), new Vector3f(.5f, .5f, .5f))); //fixed
 
-	@Nonnull
 	@Override
 	public ItemTransforms getTransforms()
 	{
 		return defaultTransforms;
 	}
 
-	@Nonnull
-	@Override
-	public ItemOverrides getOverrides()
-	{
-		return ItemOverrides.EMPTY;
-	}
 
-	@Override
-	public ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data)
-	{
-		return ChunkRenderTypeSet.of(renderTypes.block());
-	}
 
-	@Override
-	public List<RenderType> getRenderTypes(ItemStack itemStack, boolean fabulous)
-	{
-		return List.of(fabulous?renderTypes.entityFabulous(): renderTypes.entity());
-	}
 
-	public static class Loader implements IGeometryLoader<ConfigSidesModelBase>
+	public static class Loader extends GeometryModelLoader<ConfigSidesModelBase>
 	{
 		public static Identifier NAME = IEApi.ieLoc("conf_sides");
 
 		@Nonnull
 		@Override
-		public ConfigSidesModelBase read(JsonObject modelContents, @Nonnull JsonDeserializationContext deserializationContext)
+		protected ConfigSidesModelBase readGeometry(JsonObject modelContents, @Nonnull JsonDeserializationContext deserializationContext)
 		{
 			final String name = modelContents.get("base_name").getAsString();
 			final String type = modelContents.get("type").getAsString();
@@ -294,7 +258,7 @@ public class ModelConfigurableSides extends BakedIEModel
 				{
 					String key = f.getSerializedName()+"_"+cfg.getTextureName();
 					String tex = name+"_"+namer.getTextureName(f, cfg);
-					builder.put(key, new Material(InventoryMenu.BLOCK_ATLAS, Identifier.parse(tex)));
+					builder.put(key, new Material(Identifier.parse(tex)));
 				}
 			return new ConfigSidesModelBase(name, type, builder.build());
 		}
@@ -302,11 +266,14 @@ public class ModelConfigurableSides extends BakedIEModel
 
 	private record ConfigSidesModelBase(
 			String name, String type, Map<String, Material> textures
-	) implements IUnbakedGeometry<ConfigSidesModelBase>
+	) implements IEDynamicGeometry
 	{
 
 		@Override
-		public BakedModel bake(IGeometryBakingContext owner, ModelBaker bakery, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelTransform, ItemOverrides overrides)
+		public BakedIEModel bakeDynamic(
+				TextureSlots textureSlots, ModelBaker baker, ModelState modelTransform, ModelDebugName debugName,
+				ContextMap properties, ItemTransforms transforms
+		)
 		{
 			Map<Direction, Map<IOSideConfig, TextureAtlasSprite>> tex = new EnumMap<>(Direction.class);
 			for(Direction f : DirectionUtils.VALUES)
@@ -316,14 +283,11 @@ public class ModelConfigurableSides extends BakedIEModel
 				{
 					Material rl = textures.get(f.getSerializedName()+"_"+cfg.getTextureName());
 					if(rl!=null)
-						forSide.put(cfg, spriteGetter.apply(rl));
+						forSide.put(cfg, baker.materials().get(rl, debugName).sprite());
 				}
 				tex.put(f, forSide);
 			}
-			final Identifier renderTypeName = Objects.requireNonNullElseGet(
-					owner.getRenderTypeHint(), () -> Identifier.withDefaultNamespace("solid")
-			);
-			return new ModelConfigurableSides(name, tex, owner.getRenderType(renderTypeName));
+			return new ModelConfigurableSides(name, tex);
 		}
 	}
 

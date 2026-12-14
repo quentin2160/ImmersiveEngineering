@@ -11,17 +11,15 @@ package blusunrize.immersiveengineering.client.models.connection;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.client.ICacheKeyProvider;
 import blusunrize.immersiveengineering.api.utils.DirectionUtils;
-import blusunrize.immersiveengineering.api.utils.QuadTransformer;
 import blusunrize.immersiveengineering.api.wires.WireApi;
 import blusunrize.immersiveengineering.api.wires.WireApi.FeedthroughModelInfo;
 import blusunrize.immersiveengineering.api.wires.WireType;
+import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.client.models.BakedIEModel;
-import blusunrize.immersiveengineering.client.models.connection.FeedthroughModel.FeedthroughCacheKey;
 import blusunrize.immersiveengineering.client.utils.ModelUtils;
 import blusunrize.immersiveengineering.common.blocks.metal.FeedthroughBlockEntity;
 import blusunrize.immersiveengineering.common.blocks.metal.FeedthroughBlockEntity.FeedthroughData;
 import blusunrize.immersiveengineering.common.blocks.metal.FeedthroughBlockEntity.ItemData;
-import blusunrize.immersiveengineering.common.register.IEBlocks.Connectors;
 import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import blusunrize.immersiveengineering.common.util.chickenbones.Matrix4;
 import com.google.common.cache.Cache;
@@ -31,40 +29,24 @@ import com.google.common.cache.LoadingCache;
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.math.Transformation;
-import it.unimi.dsi.fastutil.ints.Int2IntFunction;
-import it.unimi.dsi.fastutil.ints.Int2IntMap;
-import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.ItemColors;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
-import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.inventory.InventoryMenu;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.QuadTransformers;
 import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelData.Builder;
 import net.neoforged.neoforge.model.data.ModelProperty;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 import javax.annotation.Nonnull;
@@ -74,37 +56,37 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.function.IntUnaryOperator;
 
-import static blusunrize.immersiveengineering.api.ApiUtils.RANDOM_SOURCE;
 import static blusunrize.immersiveengineering.api.wires.WireApi.INFOS;
-import static blusunrize.immersiveengineering.client.ClientUtils.mc;
 import static net.minecraft.core.Direction.Axis.Y;
 
-public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<Pair<FeedthroughCacheKey, Direction>>
+public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<Pair<FeedthroughModel.FeedthroughCacheKey, Direction>>
 {
 	public static final LoadingCache<FeedthroughCacheKey, SpecificFeedthroughModel> CACHE = CacheBuilder.newBuilder()
 			.expireAfterAccess(2, TimeUnit.MINUTES)
 			.maximumSize(100)
-			.build(CacheLoader.from(key -> new SpecificFeedthroughModel(key, s -> key.defaultColorMultipliers)));
+			.build(CacheLoader.from(key -> new SpecificFeedthroughModel(key, i -> key.defaultColorMultipliers)));
+	private static final Cache<ItemStack, SpecificFeedthroughModel> ITEM_MODEL_CACHE = CacheBuilder.newBuilder()
+			.maximumSize(100)
+			.expireAfterAccess(60, TimeUnit.SECONDS)
+			.build();
 	private static final ModelProperty<FeedthroughData> FEEDTHROUGH = new ModelProperty<>();
-	private static final Material MISSING_TEXTURE = new Material(TextureAtlas.LOCATION_BLOCKS, MissingTextureAtlasSprite.getLocation());
 
-	@Nonnull
 	@Override
 	public List<BakedQuad> getQuads(Pair<FeedthroughCacheKey, Direction> key)
 	{
-		return CACHE.getUnchecked(key.getFirst()).getQuads(null, key.getSecond(), RANDOM_SOURCE);
+		return CACHE.getUnchecked(key.getFirst()).getQuads(null, key.getSecond(), RandomSource.create());
 	}
 
-	@Nonnull
 	@Override
-	public ModelData getModelData(@Nonnull BlockAndTintGetter world, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull ModelData tileData)
+	public ModelData getModelData(BlockAndTintGetter world, BlockPos pos, BlockState state, ModelData tileData)
 	{
 		Builder fullData = tileData.derive();
 		BlockEntity te = world.getBlockEntity(pos);
 		if(te instanceof FeedthroughBlockEntity feedthrough)
 		{
-			int color = Minecraft.getInstance().getBlockColors().getColor(feedthrough.stateForMiddle, world, pos, 0);
+			int color = ModelUtils.getBlockTint(feedthrough.stateForMiddle, world, pos, 0);
 			FeedthroughData d = new FeedthroughData(
 					feedthrough.stateForMiddle,
 					feedthrough.reference,
@@ -118,39 +100,9 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 	}
 
 	@Override
-	public boolean useAmbientOcclusion()
-	{
-		return true;
-	}
-
-	@Override
-	public boolean isGui3d()
-	{
-		return true;
-	}
-
-	@Override
-	public boolean isCustomRenderer()
-	{
-		return false;
-	}
-
-	@Nonnull
-	@Override
 	public TextureAtlasSprite getParticleIcon()
 	{
-		return getParticleIcon(ModelData.EMPTY);
-	}
-
-	@Nonnull
-	@Override
-	public TextureAtlasSprite getParticleIcon(@NotNull ModelData data)
-	{
-		FeedthroughData feedthroughInfo = data.get(FEEDTHROUGH);
-		if(feedthroughInfo==null)
-			return MISSING_TEXTURE.sprite();
-		BakedModel centerModel = Minecraft.getInstance().getBlockRenderer().getBlockModel(feedthroughInfo.baseState());
-		return centerModel.getParticleIcon(ModelData.EMPTY);
+		return ModelUtils.getParticleSprite(Blocks.STONE.defaultBlockState());
 	}
 
 	// TODO move to JSON
@@ -164,31 +116,15 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 			new ItemTransform(new Vector3f(), new Vector3f(0, .3F, 0), new Vector3f(.25F, .25F, .25F)),//Ground
 			new ItemTransform(new Vector3f(0, 180, 45), new Vector3f(0, 0, -.1875F), new Vector3f(.5F, .5F, .5F)));
 
-	@Nonnull
 	@Override
 	public ItemTransforms getTransforms()
 	{
 		return transform;
 	}
 
-	private static final FeedthroughItemOverride INSTANCE = new FeedthroughItemOverride();
-
-	@Nonnull
-	@Override
-	public ItemOverrides getOverrides()
-	{
-		return INSTANCE;
-	}
-
 	@Nullable
 	@Override
-	public Pair<FeedthroughCacheKey, Direction> getKey(
-			@Nullable BlockState state,
-			@Nullable Direction side,
-			@Nonnull RandomSource rand,
-			@Nonnull ModelData extraData,
-			@Nullable RenderType layer
-	)
+	public Pair<FeedthroughCacheKey, Direction> getKey(@Nullable BlockState state, @Nonnull RandomSource rand, @Nonnull ModelData extraData)
 	{
 		BlockState baseState = Blocks.STONE.defaultBlockState();
 		WireType wire = WireType.COPPER;
@@ -206,54 +142,29 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 			offset = data.offset();
 			colorMultiplier = data.colorMultiplier();
 		}
-		return Pair.of(new FeedthroughCacheKey(wire, baseState, offset, facing, layer, colorMultiplier), side);
-	}
-
-	@Nonnull
-	@Override
-	public List<BakedQuad> getQuads(
-			@Nullable BlockState state,
-			@Nullable Direction side,
-			@Nonnull RandomSource rand,
-			@Nonnull ModelData extraData,
-			@Nullable RenderType layer
-	)
-	{
-		return ICacheKeyProvider.super.getQuads(state, side, rand, extraData, layer);
+		return Pair.of(new FeedthroughCacheKey(wire, baseState, offset, facing, colorMultiplier), null);
 	}
 
 	@Override
-	public ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data)
+	public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @Nonnull RandomSource rand, @Nonnull ModelData extraData)
 	{
-		return ChunkRenderTypeSet.all();
+		Pair<FeedthroughCacheKey, Direction> key = getKey(state, rand, extraData);
+		if(key==null)
+			return List.of();
+		return CACHE.getUnchecked(key.getFirst()).getQuads(null, side, rand);
 	}
 
-	private static class FeedthroughItemOverride extends ItemOverrides
+	@Override
+	public List<BakedQuad> getItemQuads(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity holder)
 	{
-		private static final Cache<ItemStack, FeedthroughModel> ITEM_MODEL_CACHE = CacheBuilder.newBuilder()
-				.maximumSize(100)
-				.expireAfterAccess(60, TimeUnit.SECONDS)
-				.build();
-
-		@Nonnull
-		@Override
-		public BakedModel resolve(@Nonnull BakedModel originalModel, ItemStack stack,
-											@Nullable ClientLevel world, @Nullable LivingEntity entity, int unused)
+		try
 		{
-			Item connItem = Connectors.FEEDTHROUGH.get().asItem();
-			if(stack.getItem()==connItem)
-			{
-				try
-				{
-					return ITEM_MODEL_CACHE.get(stack, () -> new SpecificFeedthroughModel(stack));
-				} catch(ExecutionException e)
-				{
-					e.printStackTrace();
-				}
-			}
-			return originalModel;
+			return ITEM_MODEL_CACHE.get(stack, () -> new SpecificFeedthroughModel(stack))
+					.getQuads(null, null, RandomSource.create());
+		} catch(ExecutionException e)
+		{
+			throw new RuntimeException(e);
 		}
-
 	}
 
 	public static class FeedthroughCacheKey
@@ -262,26 +173,20 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 		final BlockState baseState;
 		final int offset;
 		final Direction facing;
-		final RenderType layer;
 		final int defaultColorMultipliers;
-		final Int2IntMap specificColorMultipliers;
 
-		public FeedthroughCacheKey(WireType type, BlockState baseState, int offset, Direction facing,
-								   RenderType layer)
+		public FeedthroughCacheKey(WireType type, BlockState baseState, int offset, Direction facing)
 		{
-			this(type, baseState, offset, facing, layer, -1);
+			this(type, baseState, offset, facing, -1);
 		}
 
-		public FeedthroughCacheKey(WireType type, BlockState baseState, int offset, Direction facing,
-								   RenderType layer, int colorMultiplier)
+		public FeedthroughCacheKey(WireType type, BlockState baseState, int offset, Direction facing, int colorMultiplier)
 		{
 			this.type = type;
 			this.baseState = baseState;
 			this.offset = offset;
 			this.facing = facing;
-			this.layer = layer;
 			this.defaultColorMultipliers = colorMultiplier;
-			this.specificColorMultipliers = new Int2IntOpenHashMap();
 		}
 
 		@Override
@@ -294,18 +199,17 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 					defaultColorMultipliers==that.defaultColorMultipliers&&
 					type.equals(that.type)&&
 					baseState.equals(that.baseState)&&
-					facing==that.facing&&
-					Objects.equals(layer, that.layer);
+					facing==that.facing;
 		}
 
 		@Override
 		public int hashCode()
 		{
-			return Objects.hash(type, baseState, offset, facing, layer, defaultColorMultipliers);
+			return Objects.hash(type, baseState, offset, facing, defaultColorMultipliers);
 		}
 	}
 
-	private static class SpecificFeedthroughModel extends FeedthroughModel
+	private static class SpecificFeedthroughModel
 	{
 		private static final float[] WHITE = {1, 1, 1, 1};
 		private static final Vec3[] vertices = {
@@ -320,33 +224,19 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 			BlockState state = itemData.middleState();
 			if(state.getBlock()==Blocks.AIR)
 				state = Blocks.BOOKSHELF.defaultBlockState();
-			init(new FeedthroughCacheKey(itemData.type(), state, Integer.MAX_VALUE, Direction.NORTH, null),
-					i -> mc().getItemColors().getColor(stack, i));
+			final BlockState middle = state;
+			init(new FeedthroughCacheKey(itemData.type(), state, Integer.MAX_VALUE, Direction.NORTH),
+					i -> ModelUtils.getBlockTint(middle, null, null, i));
 		}
 
-		public SpecificFeedthroughModel(FeedthroughCacheKey key, Int2IntFunction colorMultiplier)
+		public SpecificFeedthroughModel(FeedthroughCacheKey key, IntUnaryOperator colorMultiplier)
 		{
 			init(key, colorMultiplier);
 		}
 
-		private void init(FeedthroughCacheKey k, Int2IntFunction colorMultiplierBasic)
+		private void init(FeedthroughCacheKey k, IntUnaryOperator colorMultiplier)
 		{
 			RandomSource random = RandomSource.create(0);
-			BakedModel model = mc().getBlockRenderer().getBlockModelShaper()
-					.getBlockModel(k.baseState);
-			if(colorMultiplierBasic==null)
-			{
-				ItemColors colors = mc().getItemColors();
-				ItemStack stack = new ItemStack(k.baseState.getBlock(), 1);
-				colorMultiplierBasic = i -> colors.getColor(stack, i);
-			}
-			Int2IntFunction colorMultiplierFinal = colorMultiplierBasic;
-			Int2IntFunction colorMultiplier = i -> {
-				int ret = colorMultiplierFinal.get(i);
-				k.specificColorMultipliers.put(i, ret);
-				return ret;
-			};
-			boolean renderBlockInLayer = k.layer==null||model.getRenderTypes(k.baseState, random, ModelData.EMPTY).contains(k.layer);
 			for(int j = 0; j < 7; j++)
 			{
 				Direction side = j < 6?DirectionUtils.VALUES[j]: null;
@@ -354,34 +244,21 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 				switch(k.offset)
 				{
 					case 0:
-						if(renderBlockInLayer)
-						{
-							List<BakedQuad> modelQuads = model.getQuads(
-									k.baseState, side, random, ModelData.EMPTY, k.layer
-							);
-							quads.add(QuadTransformer.color(colorMultiplier).process(modelQuads));
-						}
+						quads.add(ModelUtils.applyTint(ModelUtils.getBlockQuads(k.baseState, side, random), colorMultiplier));
 						break;
 					case 1:
 						facing = facing.getOpposite();
 					case -1:
-						if(k.layer==RenderType.solid())
-							quads.add(getConnQuads(facing, side, k.type, new Matrix4(), k.layer, random));
+						quads.add(getConnQuads(facing, side, k.type, new Matrix4(), random));
 						break;
 					case Integer.MAX_VALUE:
 						Matrix4 mat = new Matrix4();
 						mat.translate(0, 0, 1);
-						List<BakedQuad> all = new ArrayList<>(getConnQuads(facing, side, k.type, mat, k.layer, random));
+						List<BakedQuad> all = new ArrayList<>(getConnQuads(facing, side, k.type, mat, random));
 						mat = new Matrix4();
 						mat.translate(0, 0, -1);
-						all.addAll(getConnQuads(facing.getOpposite(), side, k.type, mat, k.layer, random));
-						if(renderBlockInLayer)
-						{
-							var tintTransformer = QuadTransformer.color(colorMultiplier);
-							all.addAll(tintTransformer.process(
-									model.getQuads(k.baseState, side, random, ModelData.EMPTY, k.layer)
-							));
-						}
+						all.addAll(getConnQuads(facing.getOpposite(), side, k.type, mat, random));
+						all.addAll(ModelUtils.applyTint(ModelUtils.getBlockQuads(k.baseState, side, random), colorMultiplier));
 						quads.add(all);
 						break;
 				}
@@ -390,9 +267,7 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 			}
 		}
 
-		private List<BakedQuad> getConnQuads(
-				Direction facing, Direction side, WireType type, Matrix4 mat, RenderType layer, RandomSource source
-		)
+		private List<BakedQuad> getConnQuads(Direction facing, Direction side, WireType type, Matrix4 mat, RandomSource source)
 		{
 			//connector model+feedthrough border
 			WireApi.FeedthroughModelInfo info = INFOS.get(type);
@@ -409,33 +284,22 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 						rotateAround.getStepZ());
 			}
 			mat.translate(-.5, -.5, -.5);
-			BakedModel model = mc().getBlockRenderer().getBlockModelShaper()
-					.getBlockModel(info.connector().setValue(IEProperties.FACING_ALL, Direction.DOWN));
-			List<BakedQuad> conn = new ArrayList<>(model.getQuads(null, side, source, ModelData.EMPTY, layer));
+			List<BakedQuad> conn = new ArrayList<>(ModelUtils.getBlockQuads(
+					info.connector().setValue(IEProperties.FACING_ALL, Direction.DOWN), side, source
+			));
 			if(side==facing)
 				conn.add(ModelUtils.createBakedQuad(
 						vertices, Direction.UP, getTexture(info), info.uvs(), WHITE, false
 				));
-			return QuadTransformers.applying(new Transformation(mat.toMatrix4f())).process(conn);
+			return ModelUtils.transform(conn, new Transformation(mat.toMatrix4f()));
 		}
 
 		private static TextureAtlasSprite getTexture(FeedthroughModelInfo info)
 		{
-			return Minecraft.getInstance()
-					.getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-					.apply(info.texture());
+			return ClientUtils.getSprite(info.texture());
 		}
 
-		@Nonnull
-		@Override
-		public List<BakedQuad> getQuads(
-				@Nullable BlockState state,
-				@Nullable Direction side,
-				@Nonnull RandomSource rand,
-				@Nonnull ModelData extraData,
-				// TODO restructure, this class needs to be for all render types now
-				@Nullable RenderType layer
-		)
+		public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand)
 		{
 			return quads.get(side==null?6: side.get3DDataValue());
 		}

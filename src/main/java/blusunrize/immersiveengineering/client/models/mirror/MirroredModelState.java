@@ -9,10 +9,10 @@
 package blusunrize.immersiveengineering.client.models.mirror;
 
 import com.mojang.math.Transformation;
-import org.joml.Vector3f;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
-
-import javax.annotation.Nonnull;
+import net.minecraft.core.Direction;
+import org.joml.Matrix4fc;
+import org.joml.Vector3f;
 
 public class MirroredModelState implements ModelState
 {
@@ -25,22 +25,24 @@ public class MirroredModelState implements ModelState
 	public MirroredModelState(ModelState inner)
 	{
 		this.inner = inner;
-		this.mirroredMainRotation = mirror(inner.getRotation());
+		this.mirroredMainRotation = inner.transformation().compose(MIRRORED_IDENTITY);
 	}
 
-	@Nonnull
-	public Transformation getRotation()
+	@Override
+	public Transformation transformation()
 	{
 		return mirroredMainRotation;
 	}
 
-	public boolean isUvLocked()
+	@Override
+	public Matrix4fc faceTransformation(Direction face)
 	{
-		return inner.isUvLocked();
+		return inner.faceTransformation(face);
 	}
 
-	private static Transformation mirror(Transformation in)
+	@Override
+	public Matrix4fc inverseFaceTransformation(Direction face)
 	{
-		return in.compose(MIRRORED_IDENTITY);
+		return inner.inverseFaceTransformation(face);
 	}
 }

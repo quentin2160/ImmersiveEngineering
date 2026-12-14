@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.models.split;
 
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEProperties.Model;
@@ -29,7 +30,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.*;
 
-public class BakedBasicSplitModel extends AbstractSplitModel<BakedModel>
+public class BakedBasicSplitModel extends AbstractSplitModel<BakedIEModel>
 {
 	private static final Set<BakedBasicSplitModel> WEAK_INSTANCES = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -42,13 +43,13 @@ public class BakedBasicSplitModel extends AbstractSplitModel<BakedModel>
 	private final ItemTransforms itemTransforms;
 
 	public BakedBasicSplitModel(
-			BakedModel base, Set<Vec3i> parts, ModelState transform, Vec3i size, ItemTransforms itemTransforms
+			BakedIEModel base, Set<Vec3i> parts, ModelState transform, Vec3i size, ItemTransforms itemTransforms
 	)
 	{
 		super(base, size);
 		this.itemTransforms = itemTransforms;
 		this.splitModels = new ResettableLazy<>(() -> {
-			List<BakedQuad> quads = base.getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY, null);
+			List<BakedQuad> quads = base.getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY);
 			return split(quads, parts, transform);
 		});
 		WEAK_INSTANCES.add(this);
@@ -58,17 +59,15 @@ public class BakedBasicSplitModel extends AbstractSplitModel<BakedModel>
 	@Override
 	public List<BakedQuad> getQuads(
 			@Nullable BlockState state, @Nullable Direction side, @Nonnull RandomSource rand,
-			@Nonnull ModelData extraData, @Nullable RenderType layer
-	)
+			@Nonnull ModelData extraData)
 	{
 		BlockPos offset = extraData.get(Model.SUBMODEL_OFFSET);
 		if(offset!=null)
 			return splitModels.get().getOrDefault(offset, ImmutableList.of());
 		else
-			return base.getQuads(state, side, rand, extraData, layer);
+			return base.getQuads(state, side, rand, extraData);
 	}
 
-	@Nonnull
 	@Override
 	public ItemTransforms getTransforms()
 	{

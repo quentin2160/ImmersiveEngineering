@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
+import net.minecraft.util.context.ContextMap;
+import net.minecraft.client.resources.model.ModelDebugName;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.Lib;
@@ -36,10 +40,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
@@ -61,20 +63,15 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.NeoForgeRenderTypes;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -90,13 +87,7 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 			IEApi.ieLoc("block/conveyor/casing_full")
 	};
 
-	private final Map<RenderType, Cache<Object, List<BakedQuad>>> modelCache = new HashMap<>();
-
-	{
-		modelCache.put(RenderType.translucent(), CacheBuilder.newBuilder().maximumSize(100).build());
-		modelCache.put(RenderType.cutout(), CacheBuilder.newBuilder().maximumSize(100).build());
-		modelCache.put(null, CacheBuilder.newBuilder().maximumSize(100).build());
-	}
+	private final Cache<Object, List<BakedQuad>> modelCache = CacheBuilder.newBuilder().maximumSize(100).build();
 
 	private final IConveyorType<T> type;
 	private final Block fallbackCover;
@@ -113,9 +104,7 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 			@Nullable BlockState blockState,
 			@Nullable Direction side,
 			@Nonnull RandomSource rand,
-			@Nonnull ModelData extraData,
-			@Nullable RenderType layer
-	)
+			@Nonnull ModelData extraData)
 	{
 		if(side!=null)
 			return List.of();
@@ -136,7 +125,7 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 		IConveyorModelRender<T> clientData = ClientConveyors.getData(type);
 		IConveyorModelRender.RenderContext<T> context = new RenderContext<>(type, conveyor, fallbackCover);
 		Object key = clientData.getModelCacheKey(context);
-		Cache<Object, List<BakedQuad>> layerCache = modelCache.get(layer);
+		Cache<Object, List<BakedQuad>> layerCache = modelCache;
 		List<BakedQuad> cachedQuads = layerCache.getIfPresent(key);
 		if(cachedQuads==null)
 		{
@@ -153,9 +142,8 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 			TextureAtlasSprite tex_conveyor_colour = null;
 			if(conveyor!=null&&(colourStripes = conveyor.getDyeColour())!=null)
 				tex_conveyor_colour = ClientUtils.getSprite(clientData.getColouredStripesTexture());
-			if(layer==null||layer==RenderType.cutout())
-				cachedQuads.addAll(getBaseConveyor(facing, 1, matrix, conDir, tex_conveyor, walls, new boolean[]{true, true}, tex_conveyor_colour, colourStripes));
-			cachedQuads = clientData.modifyQuads(cachedQuads, context, layer);
+			cachedQuads.addAll(getBaseConveyor(facing, 1, matrix, conDir, tex_conveyor, walls, new boolean[]{true, true}, tex_conveyor_colour, colourStripes));
+			cachedQuads = clientData.modifyQuads(cachedQuads, context);
 			layerCache.put(key, ImmutableList.copyOf(cachedQuads));
 		}
 		return ImmutableList.copyOf(cachedQuads);
@@ -278,17 +266,7 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 		return true;
 	}
 
-	@Override
-	public boolean isGui3d()
-	{
-		return true;
-	}
 
-	@Override
-	public boolean isCustomRenderer()
-	{
-		return false;
-	}
 
 	TextureAtlasSprite tex_particle;
 
@@ -301,46 +279,28 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 		return tex_particle;
 	}
 
-	@Nonnull
-	@Override
-	public ItemTransforms getTransforms()
+
+
+	private static final LoadingCache<ItemKey, ModelConveyor<?>> ITEM_MODEL_CACHE = CacheBuilder.newBuilder()
+			.maximumSize(100)
+			.build(CacheLoader.from(key -> new ModelConveyor<>(key.type(), key.defaultCover())));
+
+	private record ItemKey(IConveyorType<?> type, Block defaultCover)
 	{
-		return ItemTransforms.NO_TRANSFORMS;
 	}
 
-	@Nonnull
 	@Override
-	public ItemOverrides getOverrides()
+	public List<BakedQuad> getItemQuads(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity holder)
 	{
-		return overrideList;
+		if(stack.getItem() instanceof BlockItem asBlock)
+		{
+			IConveyorType<?> conveyorType = ConveyorHandler.getType(asBlock.getBlock());
+			if(conveyorType!=null)
+				return ITEM_MODEL_CACHE.getUnchecked(new ItemKey(conveyorType, ConveyorBlock.getCover(stack)))
+						.getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY);
+		}
+		return List.of();
 	}
-
-	private static final ItemOverrides overrideList = new ItemOverrides()
-	{
-		static record Key(IConveyorType<?> type, Block defaultCover)
-		{
-		}
-
-		private final LoadingCache<Key, BakedModel> itemModelCache = CacheBuilder.newBuilder()
-				.maximumSize(100)
-				.build(CacheLoader.from(key -> new ModelConveyor<>(key.type(), key.defaultCover())));
-
-		@Override
-		public BakedModel resolve(@Nonnull BakedModel originalModel, @Nonnull ItemStack stack, @Nullable ClientLevel world, @Nullable LivingEntity entity, int unused)
-		{
-			if(stack.getItem() instanceof BlockItem asBlock)
-			{
-				Block b = asBlock.getBlock();
-				IConveyorType<?> conveyorType = ConveyorHandler.getType(b);
-				if(conveyorType!=null)
-				{
-					Block defaultCover = ConveyorBlock.getCover(stack);
-					return itemModelCache.getUnchecked(new Key(conveyorType, defaultCover));
-				}
-			}
-			return Minecraft.getInstance().getModelManager().getMissingModel();
-		}
-	};
 
 	// TODO this needs to move to JSON at some points, like all other transforms
 	private static final Map<ItemDisplayContext, Transformation> TRANSFORMATION_MAP;
@@ -361,22 +321,6 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 				.collect(Collectors.toMap(Pair::getFirst, Pair::getSecond));
 	}
 
-	@Nonnull
-	@Override
-	public BakedModel applyTransform(ItemDisplayContext transformType, PoseStack stack, boolean applyLeftHandTransform)
-	{
-		Transformation transform = TRANSFORMATION_MAP.get(transformType);
-		if(transform!=null)
-		{
-			Vector3f translate = transform.getTranslation();
-			stack.translate(translate.x(), translate.y(), translate.z());
-			stack.mulPose(transform.getLeftRotation());
-			Vector3f scale = transform.getScale();
-			stack.scale(scale.x(), scale.y(), scale.z());
-			stack.mulPose(transform.getRightRotation());
-		}
-		return this;
-	}
 
 	@Nonnull
 	@Override
@@ -394,35 +338,22 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 				.build();
 	}
 
-	@Override
-	public List<RenderType> getRenderTypes(ItemStack itemStack, boolean fabulous)
-	{
-		return List.of(NeoForgeRenderTypes.ITEM_LAYERED_CUTOUT.get());
-	}
 
-	@Override
-	public ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data)
-	{
-		return ChunkRenderTypeSet.of(RenderType.cutout(), RenderType.translucent());
-	}
 
 	@EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID)
-	public record RawConveyorModel(IConveyorType<?> type) implements IUnbakedGeometry<RawConveyorModel>
+	public record RawConveyorModel(IConveyorType<?> type) implements IEDynamicGeometry
 	{
 		private static final AtomicBoolean REFRESHED_SINCE_BAKE = new AtomicBoolean(false);
 
 		@Override
-		public BakedModel bake(
-				IGeometryBakingContext context,
-				ModelBaker bakery,
-				Function<Material, TextureAtlasSprite> spriteGetter,
-				ModelState modelState,
-				ItemOverrides overrides
+		public BakedIEModel bakeDynamic(
+				TextureSlots textures, ModelBaker bakery, ModelState modelState, ModelDebugName name,
+				ContextMap properties, ItemTransforms transforms
 		)
 		{
 			if(!REFRESHED_SINCE_BAKE.getAndSet(true))
 				for(final var conveyorType : ConveyorHandler.getConveyorTypes())
-					ClientConveyors.getData(conveyorType).updateCachedModels(bakery, spriteGetter);
+					ClientConveyors.getData(conveyorType).updateCachedModels(bakery);
 			return new ModelConveyor<>(type, Blocks.AIR);
 		}
 
@@ -433,14 +364,14 @@ public class ModelConveyor<T extends IConveyorBelt> extends BakedIEModel
 		}
 	}
 
-	public static class ConveyorLoader implements IGeometryLoader<RawConveyorModel>
+	public static class ConveyorLoader extends GeometryModelLoader<RawConveyorModel>
 	{
 		public static final Identifier LOCATION = IEApi.ieLoc("models/conveyor");
 		public static final String TYPE_KEY = "conveyorType";
 
 		@Nonnull
 		@Override
-		public RawConveyorModel read(JsonObject modelContents, @Nonnull JsonDeserializationContext deserializationContext)
+		protected RawConveyorModel readGeometry(JsonObject modelContents, @Nonnull JsonDeserializationContext deserializationContext)
 		{
 			String typeName = modelContents.get(TYPE_KEY).getAsString();
 			IConveyorType<?> type = ConveyorHandler.getConveyorType(Identifier.parse(typeName));

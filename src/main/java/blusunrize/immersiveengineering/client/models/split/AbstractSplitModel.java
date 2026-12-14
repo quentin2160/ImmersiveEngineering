@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.client.models.split;
 
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import blusunrize.immersiveengineering.api.IEProperties.Model;
 import blusunrize.immersiveengineering.api.client.IModelOffsetProvider;
 import blusunrize.immersiveengineering.client.models.CompositeBakedModel;
@@ -33,7 +34,7 @@ import java.util.*;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
-public abstract class AbstractSplitModel<T extends BakedModel> extends CompositeBakedModel<T>
+public abstract class AbstractSplitModel<T extends BakedIEModel> extends CompositeBakedModel<T>
 {
 	@Nonnull
 	private final Vec3i size;

@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.client.models.split;
 
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEProperties.Model;
 import blusunrize.immersiveengineering.api.client.ICacheKeyProvider;
@@ -33,7 +34,7 @@ import javax.annotation.Nullable;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-public class BakedDynamicSplitModel<K, T extends ICacheKeyProvider<K> & BakedModel> extends AbstractSplitModel<T>
+public class BakedDynamicSplitModel<K, T extends BakedIEModel & ICacheKeyProvider<K>> extends AbstractSplitModel<T>
 {
 	private static final Set<BakedDynamicSplitModel<?, ?>> WEAK_INSTANCES = Collections.newSetFromMap(new WeakHashMap<>());
 	static {
@@ -55,12 +56,14 @@ public class BakedDynamicSplitModel<K, T extends ICacheKeyProvider<K> & BakedMod
 	}
 
 	@Override
-	public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand, @NotNull ModelData data, @Nullable RenderType renderType)
+	public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand, @NotNull ModelData data)
 	{
 		BlockPos offset = data.get(Model.SUBMODEL_OFFSET);
 		if(offset==null)
-			return super.getQuads(state, side, rand, data, renderType);
-		K key = base.getKey(state, side, rand, data, renderType);
+			return super.getQuads(state, side, rand, data);
+		if(side!=null)
+			return List.of();
+		K key = base.getKey(state, rand, data);
 		if(key==null)
 			return ImmutableList.of();
 		return subModelCache.getUnchecked(key).getOrDefault(offset, ImmutableList.of());

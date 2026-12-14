@@ -85,7 +85,7 @@ public class VerticalConveyorRender extends BasicConveyorRender<VerticalConveyor
 	}
 
 	@Override
-	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<VerticalConveyor> context, @Nullable RenderType renderType)
+	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<VerticalConveyor> context)
 	{
 		VerticalConveyor instance = context.instance();
 		boolean[] walls = {true, true};
@@ -105,19 +105,19 @@ public class VerticalConveyorRender extends BasicConveyorRender<VerticalConveyor
 						renderBottomWall(facing, ConveyorWall.LEFT, context),
 						renderBottomWall(facing, ConveyorWall.RIGHT, context)
 				};
-				if(renderType==null||renderType==RenderType.cutout())
+				if(true)
 					baseModel.addAll(ModelConveyor.getBaseConveyor(
 							facing, .875f, ClientUtils.rotateTo(facing), ConveyorDirection.HORIZONTAL, sprite, walls,
 							new boolean[]{true, false}, spriteColour, dyeColour
 					));
 			}
 		}
-		addCoverQuads(baseModel, context, walls, renderType);
+		addCoverQuads(baseModel, context, walls);
 		return baseModel;
 	}
 
 	private void addCoverQuads(
-			List<BakedQuad> baseModel, RenderContext<VerticalConveyor> context, boolean[] walls, RenderType type
+			List<BakedQuad> baseModel, RenderContext<VerticalConveyor> context, boolean[] walls
 	)
 	{
 		Block cover = context.getCover();
@@ -127,7 +127,7 @@ public class VerticalConveyorRender extends BasicConveyorRender<VerticalConveyor
 		VerticalConveyor conveyor = context.instance();
 		BlockEntity blockEntity = conveyor!=null?conveyor.getBlockEntity(): null;
 		boolean renderBottom = conveyor!=null&&VerticalConveyor.renderBottomBelt(blockEntity, facing);
-		Function<Direction, TextureAtlasSprite> getSprite = makeCoverTextureGetter(cover, type);
+		Function<Direction, TextureAtlasSprite> getSprite = makeCoverTextureGetter(cover);
 		if(getSprite==null)
 			return;
 		float[] colour = {1, 1, 1, 1};

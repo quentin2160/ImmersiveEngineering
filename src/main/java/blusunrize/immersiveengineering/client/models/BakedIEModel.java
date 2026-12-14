@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import blusunrize.immersiveengineering.api.ApiUtils;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -50,6 +51,15 @@ public abstract class BakedIEModel implements DynamicBlockStateModel
 	public boolean useAmbientOcclusion()
 	{
 		return true;
+	}
+
+	/**
+	 * @return item display transforms to use instead of the ones of the model JSON, or null
+	 */
+	@Nullable
+	public ItemTransforms getTransforms()
+	{
+		return null;
 	}
 
 	/**

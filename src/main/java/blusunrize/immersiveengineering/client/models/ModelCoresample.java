@@ -8,6 +8,11 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import blusunrize.immersiveengineering.api.ApiUtils;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.util.context.ContextMap;
+import net.minecraft.client.resources.model.ModelDebugName;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEProperties.Model;
 import blusunrize.immersiveengineering.api.crafting.StackWithChance;
@@ -25,11 +30,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.core.Direction;
@@ -44,10 +46,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
-import net.neoforged.neoforge.client.model.lighting.QuadLighter;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -82,8 +80,7 @@ public class ModelCoresample extends BakedIEModel
 	@Override
 	public List<BakedQuad> getQuads(
 			@Nullable BlockState coreState, @Nullable Direction side, @Nonnull RandomSource rand,
-			@Nonnull ModelData extraData, @Nullable RenderType layer
-	)
+			@Nonnull ModelData extraData)
 	{
 		MineralMix[] minerals;
 		if(extraData.has(Model.MINERAL))
@@ -117,12 +114,12 @@ public class ModelCoresample extends BakedIEModel
 								if(b==Blocks.AIR)
 									b = mineral.background;
 								BlockState state = b.defaultBlockState();
-								BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getBlockModel(state);
-								textureOre.add(Pair.of(model.getParticleIcon(), weight));
+								BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
+								textureOre.add(Pair.of(model.particleMaterial().sprite(), weight));
 								pixelLength += weight;
 							}
-						BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getBlockModel(mineral.background.defaultBlockState());
-						textureStone = model.getParticleIcon();
+						BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(mineral.background.defaultBlockState());
+						textureStone = model.particleMaterial().sprite();
 					}
 				}
 				else
@@ -239,7 +236,8 @@ public class ModelCoresample extends BakedIEModel
 
 	protected final void putVertexData(Vec3 normal, Vec3[] vertices, double[] uvs, TextureAtlasSprite sprite, List<BakedQuad> out)
 	{
-		float d = QuadLighter.calculateShade((float)normal.x, (float)normal.y, (float)normal.z, false);
+		// 26.1: directional shading is applied by the renderer since quads are marked as shaded
+		float d = 1;
 		BakedQuad quad = ModelUtils.createBakedQuad(
 				vertices, Direction.getApproximateNearest(normal.x, normal.y, normal.z), sprite, uvs, new float[]{d, d, d, 1}, false
 		);
@@ -252,17 +250,7 @@ public class ModelCoresample extends BakedIEModel
 		return true;
 	}
 
-	@Override
-	public boolean isGui3d()
-	{
-		return true;
-	}
 
-	@Override
-	public boolean isCustomRenderer()
-	{
-		return false;
-	}
 
 	@Override
 	public TextureAtlasSprite getParticleIcon()
@@ -270,44 +258,30 @@ public class ModelCoresample extends BakedIEModel
 		return null;
 	}
 
-	@Override
-	public ItemTransforms getTransforms()
-	{
-		return ItemTransforms.NO_TRANSFORMS;
-	}
+
+
 
 	@Override
-	public ItemOverrides getOverrides()
+	public List<BakedQuad> getItemQuads(ItemStack stack, @Nullable ClientLevel worldIn, @Nullable LivingEntity entityIn)
 	{
-		return overrideList;
-	}
-
-
-	private final ItemOverrides overrideList = new ItemOverrides()
-	{
-		@Nullable
-		@Override
-		public BakedModel resolve(BakedModel originalModel, ItemStack stack, @Nullable ClientLevel worldIn, @Nullable LivingEntity entityIn, int unused)
+		List<RecipeHolder<MineralMix>> minerals = CoresampleItem.getMineralMixes(Minecraft.getInstance().level, stack);
+		if(!minerals.isEmpty())
 		{
-			List<RecipeHolder<MineralMix>> minerals = CoresampleItem.getMineralMixes(Minecraft.getInstance().level, stack);
-			if(!minerals.isEmpty())
+			try
 			{
-				try
-				{
-					List<Identifier> cacheKey = minerals.stream()
-							.map(RecipeHolder::id)
-							.toList();
-					return modelCache.get(cacheKey, () -> new ModelCoresample(
-							minerals.stream().map(RecipeHolder::value).toArray(MineralMix[]::new)
-					));
-				} catch(ExecutionException e)
-				{
-					throw new RuntimeException(e);
-				}
+				List<Identifier> cacheKey = minerals.stream()
+						.map(h -> h.id().identifier())
+						.toList();
+				return modelCache.get(cacheKey, () -> new ModelCoresample(
+						minerals.stream().map(RecipeHolder::value).toArray(MineralMix[]::new)
+				)).getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY);
+			} catch(ExecutionException e)
+			{
+				throw new RuntimeException(e);
 			}
-			return originalModel;
 		}
-	};
+		return getQuads(null, null, ApiUtils.RANDOM_SOURCE, ModelData.EMPTY);
+	}
 
 	static HashMap<ItemDisplayContext, Matrix4> transformationMap = new HashMap<>();
 
@@ -322,27 +296,25 @@ public class ModelCoresample extends BakedIEModel
 		transformationMap.put(ItemDisplayContext.GROUND, new Matrix4().scale(1.5, 1.5, 1.5).rotate(Math.toRadians(180), 1, 0, 0));
 	}
 
-	@Override
-	public boolean usesBlockLight()
-	{
-		return false;
-	}
 
-	public static class RawCoresampleModel implements IUnbakedGeometry<RawCoresampleModel>
+	public static class RawCoresampleModel implements IEDynamicGeometry
 	{
 		@Override
-		public BakedModel bake(IGeometryBakingContext owner, ModelBaker bakery, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelTransform, ItemOverrides overrides)
+		public BakedIEModel bakeDynamic(
+				TextureSlots textures, ModelBaker baker, ModelState modelTransform, ModelDebugName name,
+				ContextMap properties, ItemTransforms transforms
+		)
 		{
 			return new ModelCoresample(null);
 		}
 	}
 
-	public static class CoresampleLoader implements IGeometryLoader<RawCoresampleModel>
+	public static class CoresampleLoader extends GeometryModelLoader<RawCoresampleModel>
 	{
 		public static final Identifier LOCATION = IEApi.ieLoc("models/coresample");
 
 		@Override
-		public RawCoresampleModel read(JsonObject modelContents, JsonDeserializationContext deserializationContext)
+		protected RawCoresampleModel readGeometry(JsonObject modelContents, JsonDeserializationContext deserializationContext)
 		{
 			return new RawCoresampleModel();
 		}

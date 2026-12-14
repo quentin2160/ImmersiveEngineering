@@ -9,11 +9,11 @@
 package blusunrize.immersiveengineering.client.models.mirror;
 
 import blusunrize.immersiveengineering.api.client.ICacheKeyProvider;
+import blusunrize.immersiveengineering.client.models.BakedIEModel;
 import blusunrize.immersiveengineering.client.models.CompositeBakedModel;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-public class CachedMirroredModel<K, T extends ICacheKeyProvider<K>> extends CompositeBakedModel<T> implements ICacheKeyProvider<K>
+public class CachedMirroredModel<K, T extends BakedIEModel & ICacheKeyProvider<K>> extends CompositeBakedModel<T> implements ICacheKeyProvider<K>
 {
 	private final LoadingCache<K, List<BakedQuad>> cache;
 
@@ -48,27 +48,16 @@ public class CachedMirroredModel<K, T extends ICacheKeyProvider<K>> extends Comp
 
 	@Nullable
 	@Override
-	public K getKey(
-			@Nullable BlockState state,
-			@Nullable Direction side,
-			@Nonnull RandomSource rand,
-			@Nonnull ModelData extraData,
-			@Nullable RenderType layer
-	)
+	public K getKey(@Nullable BlockState state, @Nonnull RandomSource rand, @Nonnull ModelData extraData)
 	{
-		return base.getKey(state, side, rand, extraData, layer);
+		return base.getKey(state, rand, extraData);
 	}
 
-	@Nonnull
 	@Override
-	public List<BakedQuad> getQuads(
-			@Nullable BlockState pState,
-			@Nullable Direction pSide,
-			@Nonnull RandomSource pRand,
-			@Nonnull ModelData extraData,
-			@Nullable RenderType layer
-	)
+	public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @Nonnull RandomSource rand, @Nonnull ModelData extraData)
 	{
-		return ICacheKeyProvider.super.getQuads(pState, pSide, pRand, extraData, layer);
+		if(side!=null)
+			return List.of();
+		return getQuads(getKey(state, rand, extraData));
 	}
 }

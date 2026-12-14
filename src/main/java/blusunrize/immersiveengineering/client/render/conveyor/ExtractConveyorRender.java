@@ -39,10 +39,8 @@ public class ExtractConveyorRender extends BasicConveyorRender<ExtractConveyor>
 	}
 
 	@Override
-	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<ExtractConveyor> context, @Nullable RenderType renderType)
+	public List<BakedQuad> modifyQuads(List<BakedQuad> baseModel, RenderContext<ExtractConveyor> context)
 	{
-		if(renderType!=null&&renderType!=RenderType.cutout())
-			return super.modifyQuads(baseModel, context, renderType);
 
 		final TextureAtlasSprite texture_steel = ClientUtils.getSprite(IEApi.ieLoc("block/metal/storage_steel"));
 		final TextureAtlasSprite texture_casing = ClientUtils.getSprite(IEApi.ieLoc("block/wooden_device/turntable_bottom"));
@@ -105,7 +103,7 @@ public class ExtractConveyorRender extends BasicConveyorRender<ExtractConveyor>
 			baseModel.addAll(ModelUtils.createBakedBox(new Vec3(.203125f+off, .1875f, .09375f), new Vec3(.296875f+off, .625f, .125f), matrix, facing, vertexTransformer, (facing1) -> texture_curtain, colour));
 		}
 
-		return super.modifyQuads(baseModel, context, renderType);
+		return super.modifyQuads(baseModel, context);
 	}
 
 	@Override
