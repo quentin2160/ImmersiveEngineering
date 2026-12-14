@@ -62,15 +62,13 @@ public class EarmuffHandler
 			if(LAST_MULTIPLIERS.get(source).floatValue()!=newMultipliers.get(source))
 			{
 				LAST_MULTIPLIERS.put(source, newMultipliers.get(source));
-				Minecraft.getInstance().getSoundManager().updateSourceVolume(
-						source, Minecraft.getInstance().options.getSoundSourceVolume(source)
-				);
+				Minecraft.getInstance().getSoundManager().refreshCategoryVolume(source);
 			}
 	}
 
 	public static float getVolumeMultiplier(SoundInstance sound)
 	{
-		if(IGNORED_SOUNDS.contains(sound.getLocation()))
+		if(IGNORED_SOUNDS.contains(sound.getIdentifier()))
 			return 1;
 		else
 			return LAST_MULTIPLIERS.get(sound.getSource());

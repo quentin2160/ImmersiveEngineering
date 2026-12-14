@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.tool.ZoomHandler.IZoomTool;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -25,13 +26,15 @@ import static blusunrize.immersiveengineering.client.ClientUtils.mc;
 @EventBusSubscriber(modid = Lib.MODID, value = Dist.CLIENT)
 public class IEKeybinds
 {
-	public static KeyMapping keybind_magnetEquip = new KeyMapping("key.immersiveengineering.magnetEquip", GLFW.GLFW_KEY_S, "key.categories.immersiveengineering");
-	public static KeyMapping keybind_chemthrowerSwitch = new KeyMapping("key.immersiveengineering.chemthrowerSwitch", -1, "key.categories.immersiveengineering");
-	public static KeyMapping keybind_railgunZoom = new KeyMapping("key.immersiveengineering.railgunZoom", InputConstants.Type.MOUSE, 2, "key.categories.immersiveengineering");
+	public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(IEApi.ieLoc("main"));
+	public static KeyMapping keybind_magnetEquip = new KeyMapping("key.immersiveengineering.magnetEquip", GLFW.GLFW_KEY_S, CATEGORY);
+	public static KeyMapping keybind_chemthrowerSwitch = new KeyMapping("key.immersiveengineering.chemthrowerSwitch", -1, CATEGORY);
+	public static KeyMapping keybind_railgunZoom = new KeyMapping("key.immersiveengineering.railgunZoom", InputConstants.Type.MOUSE, 2, CATEGORY);
 
 	@SubscribeEvent
 	public static void registerKeybinds(RegisterKeyMappingsEvent ev)
 	{
+		ev.registerCategory(CATEGORY);
 		IKeyConflictContext noKeyConflict = new IKeyConflictContext()
 		{
 			@Override

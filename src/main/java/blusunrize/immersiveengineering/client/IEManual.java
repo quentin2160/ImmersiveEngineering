@@ -173,10 +173,10 @@ public class IEManual
 				MineralMix.RECIPES.getRecipes(Minecraft.getInstance().level)
 		);
 		Function<RecipeHolder<MineralMix>, String> toName = mineral -> {
-			String translationKey = MineralMix.getTranslationKey(mineral.id());
+			String translationKey = MineralMix.getTranslationKey(mineral.id().identifier());
 			String localizedName = I18n.get(translationKey);
 			if(localizedName.equals(translationKey))
-				localizedName = MineralMix.getPlainName(mineral.id());
+				localizedName = MineralMix.getPlainName(mineral.id().identifier());
 			return localizedName;
 		};
 		mineralsToAdd.sort((i1, i2) -> toName.apply(i1).compareToIgnoreCase(toName.apply(i2)));
@@ -353,7 +353,7 @@ public class IEManual
 			JsonArray arr = json.get("recipes").getAsJsonArray();
 			stacks = new Fluid[arr.size()];
 			for(int i = 0; i < stacks.length; ++i)
-				stacks[i] = BuiltInRegistries.FLUID.get(
+				stacks[i] = BuiltInRegistries.FLUID.getValue(
 						Identifier.parse(GsonHelper.getAsString(arr.get(i).getAsJsonObject(), "fluid"))
 				);
 		}
@@ -361,7 +361,7 @@ public class IEManual
 		{
 			JsonElement recipe = json.get("recipe");
 			Preconditions.checkArgument(recipe.isJsonObject());
-			stacks = new Fluid[]{BuiltInRegistries.FLUID.get(
+			stacks = new Fluid[]{BuiltInRegistries.FLUID.getValue(
 					Identifier.parse(GsonHelper.getAsString(recipe.getAsJsonObject(), "fluid"))
 			)};
 		}

@@ -560,7 +560,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				{
 					transform.pushMatrix();
 					transform.translate(0.5, 0.5);
-					transform.pushTransformation(ClientUtils.toModelRotation(side).getRotation());
+					transform.pushTransformation(ClientUtils.toModelRotation(side).transformation());
 					transform.mulPose(new Quaternionf().rotateXYZ(-Mth.HALF_PI, 0, 0));
 					Rotation rotation = turntableTile.getRotationFromSide(side);
 					boolean cw180 = rotation==Rotation.CLOCKWISE_180;

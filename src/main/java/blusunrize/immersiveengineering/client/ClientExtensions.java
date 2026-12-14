@@ -43,7 +43,7 @@ public class ClientExtensions
 		// 26.1: fluid textures and tints are defined through fluid models instead of IClientFluidTypeExtensions
 		ev.register(
 				new FluidModel.Unbaked(
-						new Material(TEXTURE_STILL), new Material(TEXTURE_FLOW), null,
+						new Material(TEXTURE_STILL, true), new Material(TEXTURE_FLOW, true), null,
 						new FluidTintSource()
 						{
 							@Override
@@ -65,10 +65,17 @@ public class ClientExtensions
 				IEFluids.POTION
 		);
 		for(var fluid : IEFluids.ALL_ENTRIES)
+		{
+			// Everything but concrete renders translucent (this used to be set in BlockRenderLayers)
+			boolean translucent = fluid!=IEFluids.CONCRETE;
 			ev.register(
-					new FluidModel.Unbaked(new Material(fluid.stillTexture()), new Material(fluid.flowingTexture()), null, (FluidTintSource)null),
+					new FluidModel.Unbaked(
+							new Material(fluid.stillTexture(), translucent), new Material(fluid.flowingTexture(), translucent),
+							null, (FluidTintSource)null
+					),
 					fluid::getStill, fluid::getFlowing
 			);
+		}
 	}
 
 	@SubscribeEvent

@@ -8,13 +8,21 @@
 
 package blusunrize.immersiveengineering.client;
 
+import java.util.ArrayList;
+import java.util.List;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.multiplayer.ClientLevel;
+import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.blocks.IEBlockInterfaces.IColouredBlock;
 import blusunrize.immersiveengineering.common.items.IEItemInterfaces.IColouredItem;
 import blusunrize.immersiveengineering.common.register.IEBlocks.BlockEntry;
 import blusunrize.immersiveengineering.common.register.IEItems;
-import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.client.color.item.ItemColor;
+import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
@@ -33,45 +41,72 @@ import javax.annotation.Nullable;
  * @author BluSunrize - 03.10.2016
  */
 @EventBusSubscriber(value = Dist.CLIENT, modid = Lib.MODID)
-public class IEDefaultColourHandlers implements ItemColor, BlockColor
+public class IEDefaultColourHandlers
 {
-	public static IEDefaultColourHandlers INSTANCE = new IEDefaultColourHandlers();
+	/**
+	 * Number of tint indices exposed for IE blocks. 26.1 tint sources are registered per tint index
+	 */
+	private static final int BLOCK_TINT_LAYERS = 4;
 
 	@SubscribeEvent
-	public static void registerItemColors(RegisterColorHandlersEvent.Item ev)
+	public static void registerItemTints(RegisterColorHandlersEvent.ItemTintSources ev)
 	{
-		for(Holder<Item> itemRO : IEItems.REGISTER.getEntries())
-		{
-			Item item = itemRO.value();
-			if(item instanceof IColouredItem)
-				ev.register(INSTANCE, item);
-		}
+		// 26.1: item tints are data driven. IE item models reference this source with
+		// {"type": "immersiveengineering:coloured_item", "index": <tintIndex>}
+		ev.register(IEApi.ieLoc("coloured_item"), ColouredItemTint.CODEC);
 	}
 
 	@SubscribeEvent
-	public static void registerBlockColors(RegisterColorHandlersEvent.Block ev)
+	public static void registerBlockColors(RegisterColorHandlersEvent.BlockTintSources ev)
 	{
+		List<BlockTintSource> sources = new ArrayList<>();
+		for(int i = 0; i < BLOCK_TINT_LAYERS; ++i)
+			sources.add(new ColouredBlockTint(i));
 		for(BlockEntry<?> blockEntry : BlockEntry.ALL_ENTRIES)
 		{
 			Block block = blockEntry.get();
 			if(block instanceof IColouredBlock colouredBlock&&colouredBlock.hasCustomBlockColours())
-				ev.register(INSTANCE, block);
+				ev.register(sources, block);
 		}
 	}
 
-	@Override
-	public int getColor(BlockState state, @Nullable BlockAndTintGetter worldIn, @Nullable BlockPos pos, int tintIndex)
+	private record ColouredBlockTint(int tintIndex) implements BlockTintSource
 	{
-		if(state.getBlock() instanceof IColouredBlock colouredBlock)
-			return colouredBlock.getRenderColour(state, worldIn, pos, tintIndex)|0xff000000;
-		return 0xffffff;
+		@Override
+		public int color(BlockState state)
+		{
+			if(state.getBlock() instanceof IColouredBlock colouredBlock)
+				return colouredBlock.getRenderColour(state, null, null, tintIndex)|0xff000000;
+			return 0xffffffff;
+		}
+
+		@Override
+		public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos)
+		{
+			if(state.getBlock() instanceof IColouredBlock colouredBlock)
+				return colouredBlock.getRenderColour(state, level, pos, tintIndex)|0xff000000;
+			return 0xffffffff;
+		}
 	}
 
-	@Override
-	public int getColor(ItemStack stack, int tintIndex)
+	public record ColouredItemTint(int tintIndex) implements ItemTintSource
 	{
-		if(stack.getItem() instanceof IColouredItem colouredItem)
-			return colouredItem.getColourForIEItem(stack, tintIndex)|0xff000000;
-		return 0xffffffff;
+		public static final MapCodec<ColouredItemTint> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
+				Codec.INT.optionalFieldOf("index", 0).forGetter(ColouredItemTint::tintIndex)
+		).apply(inst, ColouredItemTint::new));
+
+		@Override
+		public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner)
+		{
+			if(stack.getItem() instanceof IColouredItem colouredItem)
+				return colouredItem.getColourForIEItem(stack, tintIndex)|0xff000000;
+			return 0xffffffff;
+		}
+
+		@Override
+		public MapCodec<? extends ItemTintSource> type()
+		{
+			return CODEC;
+		}
 	}
 }

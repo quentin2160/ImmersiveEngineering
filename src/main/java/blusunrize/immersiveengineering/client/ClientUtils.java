@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.minecraft.data.AtlasIds;
+import com.mojang.math.Quadrant;
 import blusunrize.immersiveengineering.api.utils.Color4;
 import blusunrize.immersiveengineering.common.util.sound.IEBlockEntitySound;
 import blusunrize.immersiveengineering.mixin.accessors.client.FontResourceManagerAccess;
@@ -16,8 +18,6 @@ import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
-import com.mojang.blaze3d.vertex.VertexFormatElement.Type;
-import com.mojang.blaze3d.vertex.VertexFormatElement.Usage;
 import com.mojang.math.Transformation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -49,16 +49,9 @@ public class ClientUtils
 		return Minecraft.getInstance();
 	}
 
-	// Should probably be replaced by passing the texture to blit directly in most cases
-	@Deprecated
-	public static void bindTexture(Identifier texture)
-	{
-		RenderSystem.setShaderTexture(0, texture);
-	}
-
 	public static TextureAtlasSprite getSprite(Identifier rl)
 	{
-		return mc().getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS).getSprite(rl);
+		return mc().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(rl);
 	}
 
 	public static Font font()
@@ -68,7 +61,7 @@ public class ClientUtils
 
 	public static float partialTicks()
 	{
-		return mc().getTimer().getGameTimeDeltaTicks();
+		return mc().getDeltaTracker().getGameTimeDeltaTicks();
 	}
 
 	public static BufferedImage readBufferedImage(InputStream imageStream) throws IOException
@@ -86,17 +79,10 @@ public class ClientUtils
 		return bufferedimage;
 	}
 
-	private static Font unicodeRenderer;
-
 	public static Font unicodeFontRender()
 	{
-		if(unicodeRenderer==null)
-			unicodeRenderer = new Font(rl -> {
-				FontManager resourceManager = ((MinecraftAccess)Minecraft.getInstance()).getFontManager();
-				Map<Identifier, FontSet> fonts = ((FontResourceManagerAccess)resourceManager).getFontSets();
-				return fonts.get(Minecraft.UNIFORM_FONT);
-			}, false);
-		return unicodeRenderer;
+		// 26.1: TODO restore a uniform font renderer (fonts are now selected via FontDescription in the text style)
+		return font();
 	}
 
 	public static int getDarkenedTextColour(int colour)
@@ -152,56 +138,41 @@ public class ClientUtils
 		return new Color4(rgba.r(), rgba.g(), rgba.b(), Mth.clamp(f_alpha, min, max));
 	}
 
-	public static int findOffset(VertexFormat vf, Usage u, Type t)
-	{
-		int offset = 0;
-		for(VertexFormatElement element : vf.getElements())
-		{
-			if(element.usage()==u&&element.type()==t)
-			{
-				Preconditions.checkState(offset%4==0);
-				return offset/4;
-			}
-			offset += element.byteSize();
-		}
-		throw new IllegalStateException();
-	}
-
 	public static int findTextureOffset(VertexFormat vf)
 	{
-		return findOffset(vf, Usage.UV, Type.FLOAT);
+		return findOffset(vf, VertexFormatElement.UV0);
 	}
 
 	public static int findPositionOffset(VertexFormat vf)
 	{
-		return findOffset(vf, Usage.POSITION, Type.FLOAT);
+		return findOffset(vf, VertexFormatElement.POSITION);
+	}
+
+	private static int findOffset(VertexFormat vf, VertexFormatElement element)
+	{
+		int offset = vf.getOffset(element);
+		Preconditions.checkState(offset >= 0&&offset%4==0);
+		return offset/4;
 	}
 
 	public static Transformation rotateTo(Direction d)
 	{
 		return new Transformation(null)
 				.blockCornerToCenter()
-				.compose(toModelRotation(d).getRotation())
+				.compose(toModelRotation(d).transformation())
 				.blockCenterToCorner();
 	}
 
 	public static BlockModelRotation toModelRotation(Direction d)
 	{
-		switch(d)
+		return BlockModelRotation.get(switch(d)
 		{
-			case DOWN:
-				return BlockModelRotation.X90_Y0;
-			case UP:
-				return BlockModelRotation.X270_Y0;
-			case NORTH:
-				return BlockModelRotation.X0_Y0;
-			case SOUTH:
-				return BlockModelRotation.X0_Y180;
-			case WEST:
-				return BlockModelRotation.X0_Y270;
-			case EAST:
-				return BlockModelRotation.X0_Y90;
-		}
-		throw new IllegalArgumentException(String.valueOf(d));
+			case DOWN -> Quadrant.fromXYAngles(Quadrant.R90, Quadrant.R0);
+			case UP -> Quadrant.fromXYAngles(Quadrant.R270, Quadrant.R0);
+			case NORTH -> Quadrant.fromXYAngles(Quadrant.R0, Quadrant.R0);
+			case SOUTH -> Quadrant.fromXYAngles(Quadrant.R0, Quadrant.R180);
+			case WEST -> Quadrant.fromXYAngles(Quadrant.R0, Quadrant.R270);
+			case EAST -> Quadrant.fromXYAngles(Quadrant.R0, Quadrant.R90);
+		});
 	}
 }
