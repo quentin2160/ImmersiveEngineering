@@ -9,7 +9,7 @@ Branch: `port-26.1.2`. Build: `JAVA_HOME=<JDK 25> ./gradlew --no-configuration-c
 | build (Gradle 9.2.1, MDG 2.0.150, Java 25, no Parchment: 26.1 is unobfuscated) | done |
 | `manual` | **compiles** |
 | `api` | **compiles** |
-| `main` | in progress (~980 errors, mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
+| `main` | in progress (~800 errors (code commun terminé, reste le client), mostly client models/rendering; common code shrinking in javac's first phase; more will appear in later phases) |
 | `datagen`, `test` | not started |
 | optional compat (JEI, Jade, TOP, CC:Tweaked) | excluded in `build.gradle` (sources kept) |
 
@@ -60,3 +60,10 @@ Since 1.21.2, item and block properties must know their registry id before const
 7. Datagen: `ExistingFileHelper` and Neo's model/blockstate generators are gone → vanilla `ModelProvider`/`BlockModelGenerators`.
 
 Scripts used for the mechanical passes are not part of the repo; every mechanical change is visible in the branch history.
+
+### Notes (lot code commun)
+- Retrogen : le marqueur de chunk est maintenant une attachment (`immersiveengineering:retrogen_marker`), les marqueurs 1.21.1 ne sont pas migrés.
+- Villageois : chaque métier pointe vers `immersiveengineering:<métier>/level_<n>` (registre `trade_set`) ; les JSON restent à générer.
+- Shaders : `func_modifyRender` ignoré (plus de callbacks setup/clear sur RenderType).
+- Slot shader : sprite déplacé vers `gui/sprites/container/slot/shader.png`.
+- Outils (marteau, coupe-fil, scie, jerrycan) : `getCraftingRemainder(ItemInstance)` via `ItemInstanceCompat`.

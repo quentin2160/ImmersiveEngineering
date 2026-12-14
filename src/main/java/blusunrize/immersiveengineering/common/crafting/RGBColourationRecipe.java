@@ -124,6 +124,12 @@ public record RGBColourationRecipe(Ingredient target) implements CraftingRecipe
 	}
 
 	@Override
+	public boolean showNotification()
+	{
+		return false;
+	}
+
+	@Override
 	public String group()
 	{
 		return "";

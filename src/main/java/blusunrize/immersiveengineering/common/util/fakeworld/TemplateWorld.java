@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util.fakeworld;
 
+import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.core.particles.ExplosionParticleInfo;
@@ -212,6 +213,20 @@ public class TemplateWorld extends Level
 	public LevelData.RespawnData getRespawnData()
 	{
 		return getLevelData().getRespawnData();
+	}
+
+	private final WorldBorder worldBorder = new WorldBorder();
+
+	@Override
+	public WorldBorder getWorldBorder()
+	{
+		return worldBorder;
+	}
+
+	@Override
+	public int getSeaLevel()
+	{
+		return 0;
 	}
 
 	private static Level clientWorld()
