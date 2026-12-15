@@ -18,13 +18,9 @@
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
   "input": {
-    "basePredicate": {
-      "tag": "c:ingots/cobalt"
-    },
+    "basePredicate": "#c:ingots/cobalt",
     "count": 4
   },
   "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "tag": "c:gears/cobalt"
-  }
+  "result": "#c:gears/cobalt"
 }

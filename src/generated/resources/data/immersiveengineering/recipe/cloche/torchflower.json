@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:torchflower_seeds"
-  },
+  "input": "minecraft:torchflower_seeds",
   "render": {
     "type": "immersiveengineering:crop",
     "block": "minecraft:torchflower_crop"
@@ -12,8 +10,6 @@
       "id": "minecraft:torchflower"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 1200
 }

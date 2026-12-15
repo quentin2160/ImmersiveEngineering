@@ -2,15 +2,9 @@
   "type": "immersiveengineering:shaped_fluid",
   "category": "misc",
   "key": {
-    "d": {
-      "tag": "c:plates/plastic"
-    },
-    "g": {
-      "tag": "c:glass_panes"
-    },
-    "r": {
-      "tag": "c:rods/netherite"
-    }
+    "d": "#c:plates/plastic",
+    "g": "#c:glass_panes",
+    "r": "#c:rods/netherite"
   },
   "pattern": [
     "rgr",

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "minecraft:shield"
-    },
-    "s": {
-      "tag": "c:plates/steel"
-    },
-    "w": {
-      "tag": "immersiveengineering:treated_wood"
-    }
+    "c": "minecraft:shield",
+    "s": "#c:plates/steel",
+    "w": "#immersiveengineering:treated_wood"
   },
   "pattern": [
     "sws",

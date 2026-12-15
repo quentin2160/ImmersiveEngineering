@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:connector_lv"
-    },
-    "r": {
-      "tag": "c:rods/aluminum"
-    },
-    "w": {
-      "tag": "c:wires/aluminum"
-    }
+    "c": "immersiveengineering:connector_lv",
+    "r": "#c:rods/aluminum",
+    "w": "#c:wires/aluminum"
   },
   "pattern": [
     "www",

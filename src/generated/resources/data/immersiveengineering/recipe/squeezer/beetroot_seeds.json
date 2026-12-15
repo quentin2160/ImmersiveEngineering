@@ -5,7 +5,5 @@
     "amount": 60,
     "id": "immersiveengineering:plantoil"
   },
-  "input": {
-    "item": "minecraft:beetroot_seeds"
-  }
+  "input": "minecraft:beetroot_seeds"
 }

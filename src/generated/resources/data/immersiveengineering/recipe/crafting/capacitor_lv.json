@@ -2,20 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "a": {
-      "tag": "c:plates/lead"
-    },
-    "e": {
-      "tag": "c:ingots/copper"
-    },
+    "a": "#c:plates/lead",
+    "e": "#c:ingots/copper",
     "r": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "c:redstone_acid"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#c:redstone_acid",
+        "amount": 1000
+      }
     },
-    "w": {
-      "item": "immersiveengineering:basic_engineering"
-    }
+    "w": "immersiveengineering:basic_engineering"
   },
   "pattern": [
     "ere",

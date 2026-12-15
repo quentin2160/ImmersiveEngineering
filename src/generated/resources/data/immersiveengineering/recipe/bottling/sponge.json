@@ -1,12 +1,10 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "amount": 1000,
-    "tag": "minecraft:water"
+    "ingredient": "#minecraft:water",
+    "amount": 1000
   },
-  "input": {
-    "item": "minecraft:sponge"
-  },
+  "input": "minecraft:sponge",
   "results": [
     {
       "id": "minecraft:wet_sponge"

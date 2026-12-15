@@ -3,9 +3,7 @@
   "category": "blocks",
   "cookingtime": 200,
   "experience": 0.1,
-  "ingredient": {
-    "item": "immersiveengineering:hempcrete_brick"
-  },
+  "ingredient": "immersiveengineering:hempcrete_brick",
   "result": {
     "count": 1,
     "id": "immersiveengineering:hempcrete_brick_cracked"

@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_electronic"
-    },
-    "h": {
-      "item": "immersiveengineering:connector_hv"
-    },
-    "i": {
-      "tag": "c:plates/iron"
-    },
-    "r": {
-      "item": "minecraft:repeater"
-    }
+    "c": "immersiveengineering:component_electronic",
+    "h": "immersiveengineering:connector_hv",
+    "i": "#c:plates/iron",
+    "r": "minecraft:repeater"
   },
   "pattern": [
     "hrh",

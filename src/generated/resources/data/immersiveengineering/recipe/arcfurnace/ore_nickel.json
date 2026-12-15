@@ -2,19 +2,13 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 102400,
-  "input": {
-    "tag": "c:ores/nickel"
-  },
+  "input": "#c:ores/nickel",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/nickel"
-      },
+      "basePredicate": "#c:ingots/nickel",
       "count": 2
     }
   ],
-  "slag": {
-    "tag": "c:slag"
-  },
+  "slag": "#c:slag",
   "time": 200
 }

@@ -1,9 +1,5 @@
 {
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:raw_materials/silver"
-  },
-  "result": {
-    "tag": "c:dusts/silver"
-  }
+  "input": "#c:raw_materials/silver",
+  "result": "#c:dusts/silver"
 }

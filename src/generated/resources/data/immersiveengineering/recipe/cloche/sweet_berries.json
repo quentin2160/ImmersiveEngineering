@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:sweet_berries"
-  },
+  "input": "minecraft:sweet_berries",
   "render": {
     "type": "immersiveengineering:crop",
     "block": "minecraft:sweet_berry_bush"
@@ -13,8 +11,6 @@
       "id": "minecraft:sweet_berries"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 560
 }

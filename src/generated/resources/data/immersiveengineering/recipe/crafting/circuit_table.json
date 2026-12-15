@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:craftingtable"
-    },
-    "e": {
-      "item": "immersiveengineering:light_engineering"
-    },
-    "s": {
-      "tag": "immersiveengineering:treated_wood_slab"
-    },
-    "t": {
-      "item": "immersiveengineering:screwdriver"
-    }
+    "c": "immersiveengineering:craftingtable",
+    "e": "immersiveengineering:light_engineering",
+    "s": "#immersiveengineering:treated_wood_slab",
+    "t": "immersiveengineering:screwdriver"
   },
   "pattern": [
     "sst",

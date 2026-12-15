@@ -3,15 +3,9 @@
   "category": "misc",
   "eight_turn": true,
   "key": {
-    "c": {
-      "tag": "c:ingots/copper"
-    },
-    "i": {
-      "tag": "c:sheetmetals/iron"
-    },
-    "r": {
-      "tag": "c:dusts/redstone"
-    }
+    "c": "#c:ingots/copper",
+    "i": "#c:sheetmetals/iron",
+    "r": "#c:dusts/redstone"
   },
   "pattern": [
     "iri",

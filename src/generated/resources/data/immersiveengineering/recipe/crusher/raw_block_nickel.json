@@ -1,13 +1,9 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 54000,
-  "input": {
-    "tag": "c:storage_blocks/raw_nickel"
-  },
+  "input": "#c:storage_blocks/raw_nickel",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/nickel"
-    },
+    "basePredicate": "#c:dusts/nickel",
     "count": 12
   }
 }

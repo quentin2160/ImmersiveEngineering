@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 200,
   "experience": 0.1,
-  "ingredient": {
-    "tag": "c:nuggets/lead"
-  },
+  "ingredient": "#c:nuggets/lead",
   "result": {
     "count": 1,
     "id": "minecraft:red_dye"

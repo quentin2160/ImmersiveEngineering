@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:concrete_tile"
-  },
+  "ingredient": "immersiveengineering:concrete_tile",
   "result": {
     "count": 1,
     "id": "immersiveengineering:concrete_brick"

@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:nether_wart"
-  },
+  "input": "minecraft:nether_wart",
   "render": {
     "type": "immersiveengineering:crop",
     "block": "minecraft:nether_wart"
@@ -13,8 +11,6 @@
       "id": "minecraft:nether_wart"
     }
   ],
-  "soil": {
-    "item": "minecraft:soul_sand"
-  },
+  "soil": "minecraft:soul_sand",
   "time": 800
 }

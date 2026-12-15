@@ -17,14 +17,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/platinum"
-  },
+  "input": "#c:ingots/platinum",
   "mold": "immersiveengineering:mold_rod",
   "result": {
-    "basePredicate": {
-      "tag": "c:rods/platinum"
-    },
+    "basePredicate": "#c:rods/platinum",
     "count": 2
   }
 }

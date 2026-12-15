@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:pitcher_pod"
-  },
+  "input": "minecraft:pitcher_pod",
   "render": {
     "type": "immersiveengineering:doublecrop",
     "block": "minecraft:pitcher_crop",
@@ -13,8 +11,6 @@
       "id": "minecraft:pitcher_plant"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 1200
 }

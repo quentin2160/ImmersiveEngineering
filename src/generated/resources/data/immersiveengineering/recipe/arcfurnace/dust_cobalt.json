@@ -18,13 +18,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/cobalt"
-  },
+  "input": "#c:dusts/cobalt",
   "results": [
-    {
-      "tag": "c:ingots/cobalt"
-    }
+    "#c:ingots/cobalt"
   ],
   "time": 100
 }

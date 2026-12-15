@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:dandelion"
-  },
+  "input": "minecraft:dandelion",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:dandelion"
@@ -12,8 +10,6 @@
       "id": "minecraft:dandelion"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 480
 }

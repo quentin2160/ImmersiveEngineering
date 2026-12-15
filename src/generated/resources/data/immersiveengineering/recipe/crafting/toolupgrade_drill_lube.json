@@ -2,17 +2,15 @@
   "type": "immersiveengineering:shaped_fluid",
   "category": "misc",
   "key": {
-    "i": {
-      "tag": "c:plates/iron"
-    },
+    "i": "#c:plates/iron",
     "o": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "c:plantoil"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#c:plantoil",
+        "amount": 1000
+      }
     },
-    "p": {
-      "item": "immersiveengineering:fluid_pipe"
-    }
+    "p": "immersiveengineering:fluid_pipe"
   },
   "pattern": [
     " i ",

@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/manyullyn"
-  },
-  "result": {
-    "tag": "c:dusts/manyullyn"
-  }
+  "input": "#c:ingots/manyullyn",
+  "result": "#c:dusts/manyullyn"
 }

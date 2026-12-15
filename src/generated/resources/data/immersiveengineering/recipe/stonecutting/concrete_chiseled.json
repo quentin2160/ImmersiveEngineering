@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:concrete"
-  },
+  "ingredient": "immersiveengineering:concrete",
   "result": {
     "count": 1,
     "id": "immersiveengineering:concrete_chiseled"

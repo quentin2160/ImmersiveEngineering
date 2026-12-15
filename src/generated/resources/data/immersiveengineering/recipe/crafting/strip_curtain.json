@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "f": {
-      "item": "immersiveengineering:hemp_fabric"
-    },
-    "s": {
-      "tag": "c:rods/all_metal"
-    }
+    "f": "immersiveengineering:hemp_fabric",
+    "s": "#c:rods/all_metal"
   },
   "pattern": [
     "sss",

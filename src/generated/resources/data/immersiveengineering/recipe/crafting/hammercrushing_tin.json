@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:ores/tin"
-  },
-  "result": {
-    "tag": "c:dusts/tin"
-  }
+  "input": "#c:ores/tin",
+  "result": "#c:dusts/tin"
 }

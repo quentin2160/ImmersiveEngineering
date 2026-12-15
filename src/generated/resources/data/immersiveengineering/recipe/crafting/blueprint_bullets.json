@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:empty_casing"
-    },
-    "d": {
-      "tag": "c:dyes/blue"
-    },
-    "g": {
-      "tag": "c:gunpowders"
-    },
-    "p": {
-      "tag": "c:paper"
-    }
+    "c": "immersiveengineering:empty_casing",
+    "d": "#c:dyes/blue",
+    "g": "#c:gunpowders",
+    "p": "#c:paper"
   },
   "pattern": [
     "gcg",

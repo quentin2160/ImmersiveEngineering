@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:coil_mv"
-    },
-    "g": {
-      "item": "immersiveengineering:wooden_grip"
-    },
-    "i": {
-      "tag": "c:ingots/steel"
-    },
-    "p": {
-      "item": "immersiveengineering:component_electronic_adv"
-    },
-    "v": {
-      "item": "immersiveengineering:capacitor_hv"
-    }
+    "c": "immersiveengineering:coil_mv",
+    "g": "immersiveengineering:wooden_grip",
+    "i": "#c:ingots/steel",
+    "p": "immersiveengineering:component_electronic_adv",
+    "v": "immersiveengineering:capacitor_hv"
   },
   "pattern": [
     " vg",

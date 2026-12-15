@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.crafting.serializers;
 
+import blusunrize.immersiveengineering.api.crafting.FluidOutput;
 import blusunrize.immersiveengineering.api.crafting.IERecipeSerializer;
 import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
 import blusunrize.immersiveengineering.api.crafting.RefineryRecipe;
@@ -25,7 +26,7 @@ import java.util.Optional;
 public class RefineryRecipeSerializer extends IERecipeSerializer<RefineryRecipe>
 {
 	public static final DualMapCodec<RegistryFriendlyByteBuf, RefineryRecipe> CODECS = DualCompositeMapCodecs.composite(
-			IEDualCodecs.FLUID_STACK.fieldOf("result"), r -> r.output,
+			FluidOutput.CODECS.fieldOf("result"), r -> r.output,
 			IEDualCodecs.SIZED_FLUID_INGREDIENT.fieldOf("input0"), r -> r.input0,
 			IEDualCodecs.SIZED_FLUID_INGREDIENT.optionalFieldOf("input1"), r -> Optional.ofNullable(r.input1),
 			DualCodecs.INGREDIENT.optionalFieldOf("catalyst"), r -> Optional.ofNullable(r.catalyst),

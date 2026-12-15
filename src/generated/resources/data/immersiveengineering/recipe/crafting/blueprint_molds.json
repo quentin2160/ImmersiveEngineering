@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": {
-      "tag": "c:plates/iron"
-    },
-    "d": {
-      "tag": "c:dyes/blue"
-    },
-    "p": {
-      "tag": "c:paper"
-    }
+    "P": "#c:plates/iron",
+    "d": "#c:dyes/blue",
+    "p": "#c:paper"
   },
   "pattern": [
     " P ",

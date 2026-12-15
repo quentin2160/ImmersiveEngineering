@@ -1,16 +1,12 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 800,
-  "input": {
-    "item": "minecraft:mangrove_door"
-  },
+  "input": "minecraft:mangrove_door",
   "result": {
     "id": "minecraft:mangrove_planks"
   },
   "secondaryOutputs": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ],
   "strippingSecondaries": []
 }

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:book"
-    },
-    {
-      "item": "minecraft:lever"
-    }
+    "minecraft:book",
+    "minecraft:lever"
   ],
   "result": {
     "count": 1,

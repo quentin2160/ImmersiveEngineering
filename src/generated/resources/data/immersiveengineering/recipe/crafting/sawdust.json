@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:dusts/wood"
-    }
+    "s": "#c:dusts/wood"
   },
   "pattern": [
     "sss",

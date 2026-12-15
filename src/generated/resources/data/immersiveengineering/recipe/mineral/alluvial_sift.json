@@ -12,9 +12,7 @@
   "ores": [
     {
       "chance": 0.2,
-      "output": {
-        "tag": "c:gems/diamond"
-      }
+      "output": "#c:gems/diamond"
     },
     {
       "chance": 0.4,

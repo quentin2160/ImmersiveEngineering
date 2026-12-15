@@ -48,9 +48,9 @@ public abstract class IERecipeSerializer<R extends Recipe<?>>
 		return TagOutput.CODECS.optionalFieldOf(name, TagOutput.EMPTY);
 	}
 
-	public static DualMapCodec<RegistryFriendlyByteBuf, FluidStack> optionalFluidOutput(String name)
+	public static DualMapCodec<RegistryFriendlyByteBuf, FluidOutput> optionalFluidOutput(String name)
 	{
-		return IEDualCodecs.FLUID_STACK.optionalFieldOf(name, FluidStack.EMPTY);
+		return FluidOutput.CODECS.optionalFieldOf(name, FluidOutput.EMPTY);
 	}
 
 	public abstract ItemStack getIcon();

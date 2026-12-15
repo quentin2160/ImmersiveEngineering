@@ -3,16 +3,10 @@
   "category": "misc",
   "key": {
     "c": [
-      {
-        "item": "immersiveengineering:insulating_glass"
-      },
-      {
-        "item": "immersiveengineering:slag_glass"
-      }
+      "immersiveengineering:insulating_glass",
+      "immersiveengineering:slag_glass"
     ],
-    "i": {
-      "tag": "c:ingots/aluminum"
-    }
+    "i": "#c:ingots/aluminum"
   },
   "pattern": [
     " i ",

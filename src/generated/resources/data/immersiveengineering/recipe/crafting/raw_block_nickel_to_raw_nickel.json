@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:raw_block_nickel"
-    }
+    "immersiveengineering:raw_block_nickel"
   ],
   "result": {
     "count": 9,

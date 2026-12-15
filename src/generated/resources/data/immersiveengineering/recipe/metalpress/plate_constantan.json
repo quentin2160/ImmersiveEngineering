@@ -1,11 +1,7 @@
 {
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/constantan"
-  },
+  "input": "#c:ingots/constantan",
   "mold": "immersiveengineering:mold_plate",
-  "result": {
-    "tag": "c:plates/constantan"
-  }
+  "result": "#c:plates/constantan"
 }

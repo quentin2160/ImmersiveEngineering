@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/invar"
-  },
-  "result": {
-    "tag": "c:dusts/invar"
-  }
+  "input": "#c:ingots/invar",
+  "result": "#c:dusts/invar"
 }

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:raw_uranium"
-    },
-    "s": {
-      "tag": "c:raw_materials/uranium"
-    }
+    "i": "immersiveengineering:raw_uranium",
+    "s": "#c:raw_materials/uranium"
   },
   "pattern": [
     "sss",

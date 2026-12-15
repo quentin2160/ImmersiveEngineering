@@ -18,13 +18,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/bronze"
-  },
+  "input": "#c:dusts/bronze",
   "results": [
-    {
-      "tag": "c:ingots/bronze"
-    }
+    "#c:ingots/bronze"
   ],
   "time": 100
 }

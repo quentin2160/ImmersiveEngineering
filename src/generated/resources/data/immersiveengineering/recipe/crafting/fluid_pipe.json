@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "p": {
-      "tag": "c:plates/iron"
-    }
+    "p": "#c:plates/iron"
   },
   "pattern": [
     "ppp",

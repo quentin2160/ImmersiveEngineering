@@ -17,14 +17,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/zinc"
-  },
+  "input": "#c:ingots/zinc",
   "mold": "immersiveengineering:mold_rod",
   "result": {
-    "basePredicate": {
-      "tag": "c:rods/zinc"
-    },
+    "basePredicate": "#c:rods/zinc",
     "count": 2
   }
 }

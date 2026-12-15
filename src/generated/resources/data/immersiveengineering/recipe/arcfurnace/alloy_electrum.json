@@ -1,19 +1,13 @@
 {
   "type": "immersiveengineering:arc_furnace",
   "additives": [
-    {
-      "tag": "c:ingots/silver"
-    }
+    "#c:ingots/silver"
   ],
   "energy": 51200,
-  "input": {
-    "tag": "c:ingots/gold"
-  },
+  "input": "#c:ingots/gold",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/electrum"
-      },
+      "basePredicate": "#c:ingots/electrum",
       "count": 2
     }
   ],

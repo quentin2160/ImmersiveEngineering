@@ -3,9 +3,7 @@
   "category": "blocks",
   "cookingtime": 200,
   "experience": 0.1,
-  "ingredient": {
-    "item": "immersiveengineering:concrete_brick"
-  },
+  "ingredient": "immersiveengineering:concrete_brick",
   "result": {
     "count": 1,
     "id": "immersiveengineering:concrete_brick_cracked"

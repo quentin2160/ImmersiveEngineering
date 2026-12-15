@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:plates/copper"
-    },
-    "p": {
-      "tag": "c:paper"
-    },
-    "r": {
-      "tag": "c:dyes/red"
-    }
+    "c": "#c:plates/copper",
+    "p": "#c:paper",
+    "r": "#c:dyes/red"
   },
   "pattern": [
     "prp",

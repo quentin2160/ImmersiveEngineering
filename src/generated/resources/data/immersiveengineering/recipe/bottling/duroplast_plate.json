@@ -1,12 +1,10 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "amount": 250,
-    "tag": "c:phenolic_resin"
+    "ingredient": "#c:phenolic_resin",
+    "amount": 250
   },
-  "input": {
-    "item": "immersiveengineering:mold_plate"
-  },
+  "input": "immersiveengineering:mold_plate",
   "results": [
     {
       "id": "immersiveengineering:plate_duroplast"

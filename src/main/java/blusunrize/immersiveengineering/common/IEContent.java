@@ -143,6 +143,7 @@ public class IEContent
 		IECreativeTabs.REGISTER.register(modBus);
 		IEEntityDataSerializers.REGISTER.register(modBus);
 		IEIngredients.REGISTER.register(modBus);
+		IEIngredients.FLUID_REGISTER.register(modBus);
 		IEDataAttachments.REGISTER.register(modBus);
 		IEItemSubPredicates.REGISTER.register(modBus);
 		MultiblockAdvancementTrigger.REGISTER.register(modBus);

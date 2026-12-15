@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:raw_silver"
-    },
-    "s": {
-      "tag": "c:raw_materials/silver"
-    }
+    "i": "immersiveengineering:raw_silver",
+    "s": "#c:raw_materials/silver"
   },
   "pattern": [
     "sss",

@@ -18,15 +18,11 @@
   "ores": [
     {
       "chance": 0.7,
-      "output": {
-        "tag": "c:ores/tungsten"
-      }
+      "output": "#c:ores/tungsten"
     },
     {
       "chance": 0.3,
-      "output": {
-        "tag": "c:ores/iron"
-      }
+      "output": "#c:ores/iron"
     },
     {
       "chance": 0.3,
@@ -39,9 +35,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:ores/manganese"
-      }
+      "output": "#c:ores/manganese"
     },
     {
       "chance": 0.3,
@@ -54,9 +48,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:ores/tin"
-      }
+      "output": "#c:ores/tin"
     }
   ],
   "spoils": [

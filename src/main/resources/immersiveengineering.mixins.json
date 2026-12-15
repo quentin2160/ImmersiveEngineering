@@ -21,6 +21,7 @@
     "accessors.ServerPlayNetHandlerAccess",
     "accessors.ShapedPatternAccess",
     "accessors.ShapedRecipeAccess",
+    "accessors.ShapelessRecipeAccess",
     "accessors.TemplateAccess",
     "accessors.TemplatePoolAccess",
     "accessors.TNTEntityAccess",

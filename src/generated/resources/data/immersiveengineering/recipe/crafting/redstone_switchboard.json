@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:connector_redstone"
-    },
-    "e": {
-      "item": "immersiveengineering:component_electronic"
-    },
-    "s": {
-      "tag": "c:plates/steel"
-    },
-    "w": {
-      "item": "immersiveengineering:wirecoil_redstone"
-    }
+    "c": "immersiveengineering:connector_redstone",
+    "e": "immersiveengineering:component_electronic",
+    "s": "#c:plates/steel",
+    "w": "immersiveengineering:wirecoil_redstone"
   },
   "pattern": [
     "c c",

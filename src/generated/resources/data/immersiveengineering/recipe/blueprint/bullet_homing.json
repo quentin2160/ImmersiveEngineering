@@ -3,20 +3,12 @@
   "category": "specialBullet",
   "inputs": [
     {
-      "basePredicate": {
-        "item": "immersiveengineering:empty_casing"
-      },
+      "basePredicate": "immersiveengineering:empty_casing",
       "count": 4
     },
-    {
-      "tag": "c:gunpowders"
-    },
-    {
-      "tag": "c:nuggets/lead"
-    },
-    {
-      "item": "minecraft:ender_eye"
-    }
+    "#c:gunpowders",
+    "#c:nuggets/lead",
+    "minecraft:ender_eye"
   ],
   "result": {
     "count": 4,

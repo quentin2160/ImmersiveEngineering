@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "d": {
-      "tag": "c:dyes/blue"
-    },
-    "j": {
-      "tag": "c:ingots/copper"
-    },
-    "k": {
-      "tag": "c:ingots/lead"
-    },
-    "l": {
-      "tag": "c:ingots/iron"
-    },
-    "p": {
-      "tag": "c:paper"
-    }
+    "d": "#c:dyes/blue",
+    "j": "#c:ingots/copper",
+    "k": "#c:ingots/lead",
+    "l": "#c:ingots/iron",
+    "p": "#c:paper"
   },
   "pattern": [
     "jkl",

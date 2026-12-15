@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "minecraft:honeycomb"
-    },
-    "f": {
-      "tag": "c:fabric_hemp"
-    }
+    "c": "minecraft:honeycomb",
+    "f": "#c:fabric_hemp"
   },
   "pattern": [
     "fff",

@@ -18,13 +18,9 @@
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
   "input": {
-    "basePredicate": {
-      "tag": "c:ingots/ardite"
-    },
+    "basePredicate": "#c:ingots/ardite",
     "count": 4
   },
   "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "tag": "c:gears/ardite"
-  }
+  "result": "#c:gears/ardite"
 }

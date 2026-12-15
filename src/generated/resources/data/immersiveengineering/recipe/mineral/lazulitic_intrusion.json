@@ -9,21 +9,15 @@
   "ores": [
     {
       "chance": 0.75,
-      "output": {
-        "tag": "c:ores/lapis"
-      }
+      "output": "#c:ores/lapis"
     },
     {
       "chance": 0.15,
-      "output": {
-        "tag": "c:ores/gold"
-      }
+      "output": "#c:ores/gold"
     },
     {
       "chance": 0.1,
-      "output": {
-        "tag": "c:dusts/sulfur"
-      }
+      "output": "#c:dusts/sulfur"
     }
   ],
   "spoils": [

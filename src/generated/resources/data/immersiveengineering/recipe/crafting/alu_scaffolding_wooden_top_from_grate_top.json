@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:alu_scaffolding_grate_top"
-    }
+    "immersiveengineering:alu_scaffolding_grate_top"
   ],
   "result": {
     "count": 1,

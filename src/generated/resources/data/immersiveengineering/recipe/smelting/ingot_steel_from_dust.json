@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 200,
   "experience": 0.0,
-  "ingredient": {
-    "item": "immersiveengineering:dust_steel"
-  },
+  "ingredient": "immersiveengineering:dust_steel",
   "result": {
     "count": 1,
     "id": "immersiveengineering:ingot_steel"

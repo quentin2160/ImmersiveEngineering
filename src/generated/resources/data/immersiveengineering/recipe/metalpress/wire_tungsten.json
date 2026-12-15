@@ -17,14 +17,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/tungsten"
-  },
+  "input": "#c:ingots/tungsten",
   "mold": "immersiveengineering:mold_wire",
   "result": {
-    "basePredicate": {
-      "tag": "c:wires/tungsten"
-    },
+    "basePredicate": "#c:wires/tungsten",
     "count": 2
   }
 }

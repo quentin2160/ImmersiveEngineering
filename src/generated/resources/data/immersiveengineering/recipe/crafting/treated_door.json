@@ -2,9 +2,7 @@
   "type": "immersiveengineering:shaped_fluid",
   "category": "misc",
   "key": {
-    "w": {
-      "tag": "immersiveengineering:treated_wood"
-    }
+    "w": "#immersiveengineering:treated_wood"
   },
   "pattern": [
     "ww",

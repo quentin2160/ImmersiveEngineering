@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "immersiveengineering:reinforced_crate"
-    },
-    "C": {
-      "item": "minecraft:minecart"
-    }
+    "B": "immersiveengineering:reinforced_crate",
+    "C": "minecraft:minecart"
   },
   "pattern": [
     "B",

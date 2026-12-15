@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "tag": "immersiveengineering:connector_insulator"
-    },
-    "i": {
-      "tag": "c:nuggets/electrum"
-    },
-    "r": {
-      "tag": "c:dusts/redstone"
-    }
+    "b": "#immersiveengineering:connector_insulator",
+    "i": "#c:nuggets/electrum",
+    "r": "#c:dusts/redstone"
   },
   "pattern": [
     "iii",

@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:rose_bush"
-  },
+  "input": "minecraft:rose_bush",
   "render": {
     "type": "immersiveengineering:doubleflower",
     "block": "minecraft:rose_bush"
@@ -12,8 +10,6 @@
       "id": "minecraft:rose_bush"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 480
 }

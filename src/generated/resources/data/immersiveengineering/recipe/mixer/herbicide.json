@@ -2,16 +2,12 @@
   "type": "immersiveengineering:mixer",
   "energy": 3200,
   "fluid": {
-    "amount": 500,
-    "tag": "c:ethanol"
+    "ingredient": "#c:ethanol",
+    "amount": 500
   },
   "inputs": [
-    {
-      "tag": "c:dusts/sulfur"
-    },
-    {
-      "tag": "c:dusts/copper"
-    }
+    "#c:dusts/sulfur",
+    "#c:dusts/copper"
   ],
   "result": {
     "amount": 500,

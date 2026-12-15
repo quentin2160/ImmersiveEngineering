@@ -18,13 +18,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/ardite"
-  },
+  "input": "#c:dusts/ardite",
   "results": [
-    {
-      "tag": "c:ingots/ardite"
-    }
+    "#c:ingots/ardite"
   ],
   "time": 100
 }

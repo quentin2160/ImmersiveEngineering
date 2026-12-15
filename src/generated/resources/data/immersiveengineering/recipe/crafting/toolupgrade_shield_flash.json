@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "e": {
-      "item": "immersiveengineering:light_bulb"
-    },
-    "p": {
-      "tag": "c:plates/silver"
-    }
+    "e": "immersiveengineering:light_bulb",
+    "p": "#c:plates/silver"
   },
   "pattern": [
     " p ",

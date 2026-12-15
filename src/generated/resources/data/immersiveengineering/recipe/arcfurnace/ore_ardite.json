@@ -18,19 +18,13 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 102400,
-  "input": {
-    "tag": "c:ores/ardite"
-  },
+  "input": "#c:ores/ardite",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/ardite"
-      },
+      "basePredicate": "#c:ingots/ardite",
       "count": 2
     }
   ],
-  "slag": {
-    "tag": "c:slag"
-  },
+  "slag": "#c:slag",
   "time": 200
 }

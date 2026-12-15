@@ -13,9 +13,7 @@
   "ores": [
     {
       "chance": 0.3,
-      "output": {
-        "tag": "c:ores/emerald"
-      }
+      "output": "#c:ores/emerald"
     },
     {
       "chance": 0.7,
@@ -34,9 +32,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:gems/aquamarine"
-      }
+      "output": "#c:gems/aquamarine"
     }
   ],
   "spoils": [

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/nickel"
-    },
-    {
-      "item": "immersiveengineering:hammer"
-    }
+    "#c:ingots/nickel",
+    "immersiveengineering:hammer"
   ],
   "result": {
     "count": 1,

@@ -18,13 +18,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/platinum"
-  },
+  "input": "#c:dusts/platinum",
   "results": [
-    {
-      "tag": "c:ingots/platinum"
-    }
+    "#c:ingots/platinum"
   ],
   "time": 100
 }

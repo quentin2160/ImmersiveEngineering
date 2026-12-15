@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:storage_uranium"
-    }
+    "immersiveengineering:storage_uranium"
   ],
   "result": {
     "count": 9,

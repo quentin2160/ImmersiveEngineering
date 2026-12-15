@@ -88,12 +88,12 @@ public abstract class MultiblockRecipe extends IESerializableRecipe implements I
 		return fluidInputList;
 	}
 
-	protected List<FluidStack> fluidOutputList;
+	protected List<FluidOutput> fluidOutputList;
 
 	@Override
 	public List<FluidStack> getFluidOutputs()
 	{
-		return fluidOutputList;
+		return fluidOutputList==null?null: fluidOutputList.stream().map(FluidOutput::get).toList();
 	}
 
 	@Override

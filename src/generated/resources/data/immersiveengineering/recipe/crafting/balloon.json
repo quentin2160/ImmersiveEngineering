@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "f": {
-      "item": "immersiveengineering:hemp_fabric"
-    },
-    "s": {
-      "tag": "immersiveengineering:treated_wood_slab"
-    },
-    "t": {
-      "item": "minecraft:torch"
-    }
+    "f": "immersiveengineering:hemp_fabric",
+    "s": "#immersiveengineering:treated_wood_slab",
+    "t": "minecraft:torch"
   },
   "pattern": [
     " f ",

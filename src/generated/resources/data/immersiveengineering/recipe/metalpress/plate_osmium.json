@@ -17,11 +17,7 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/osmium"
-  },
+  "input": "#c:ingots/osmium",
   "mold": "immersiveengineering:mold_plate",
-  "result": {
-    "tag": "c:plates/osmium"
-  }
+  "result": "#c:plates/osmium"
 }

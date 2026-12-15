@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:red_tulip"
-  },
+  "input": "minecraft:red_tulip",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:red_tulip"
@@ -12,8 +10,6 @@
       "id": "minecraft:red_tulip"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 480
 }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "item": "immersiveengineering:slab_cokebrick"
-    }
+    "s": "immersiveengineering:slab_cokebrick"
   },
   "pattern": [
     "s",

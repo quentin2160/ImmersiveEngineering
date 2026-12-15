@@ -2,20 +2,14 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 25600,
-  "input": {
-    "tag": "c:raw_materials/lead"
-  },
+  "input": "#c:raw_materials/lead",
   "results": [
-    {
-      "tag": "c:ingots/lead"
-    }
+    "#c:ingots/lead"
   ],
   "secondaries": [
     {
       "chance": 0.5,
-      "output": {
-        "tag": "c:ingots/lead"
-      }
+      "output": "#c:ingots/lead"
     }
   ],
   "time": 100

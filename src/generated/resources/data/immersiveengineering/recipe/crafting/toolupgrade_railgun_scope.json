@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "tag": "c:rods/steel"
-    },
-    "p": {
-      "tag": "c:glass_panes"
-    },
-    "s": {
-      "item": "minecraft:spyglass"
-    }
+    "i": "#c:rods/steel",
+    "p": "#c:glass_panes",
+    "s": "minecraft:spyglass"
   },
   "pattern": [
     "  p",

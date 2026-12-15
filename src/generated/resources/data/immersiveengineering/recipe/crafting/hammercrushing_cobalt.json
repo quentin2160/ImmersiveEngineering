@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:ores/cobalt"
-  },
-  "result": {
-    "tag": "c:dusts/cobalt"
-  }
+  "input": "#c:ores/cobalt",
+  "result": "#c:dusts/cobalt"
 }

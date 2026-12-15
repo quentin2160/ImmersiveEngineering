@@ -2,23 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "a": {
-      "tag": "c:plates/aluminum"
-    },
-    "c": {
-      "tag": "c:plates/hop_graphite"
-    },
-    "e": {
-      "tag": "c:ingots/aluminum"
-    },
+    "a": "#c:plates/aluminum",
+    "c": "#c:plates/hop_graphite",
+    "e": "#c:ingots/aluminum",
     "r": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "c:redstone_acid"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#c:redstone_acid",
+        "amount": 1000
+      }
     },
-    "w": {
-      "item": "immersiveengineering:basic_engineering"
-    }
+    "w": "immersiveengineering:basic_engineering"
   },
   "pattern": [
     "ere",

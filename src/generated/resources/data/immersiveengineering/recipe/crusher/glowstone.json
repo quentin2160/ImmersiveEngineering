@@ -1,9 +1,7 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3200,
-  "input": {
-    "item": "minecraft:glowstone"
-  },
+  "input": "minecraft:glowstone",
   "result": {
     "count": 4,
     "id": "minecraft:glowstone_dust"

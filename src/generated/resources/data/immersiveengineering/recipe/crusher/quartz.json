@@ -1,9 +1,7 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3200,
-  "input": {
-    "item": "minecraft:quartz_block"
-  },
+  "input": "minecraft:quartz_block",
   "result": {
     "count": 4,
     "id": "minecraft:quartz"

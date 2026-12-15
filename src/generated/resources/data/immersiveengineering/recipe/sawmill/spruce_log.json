@@ -1,24 +1,18 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 1600,
-  "input": {
-    "item": "minecraft:spruce_log"
-  },
+  "input": "minecraft:spruce_log",
   "result": {
     "count": 6,
     "id": "minecraft:spruce_planks"
   },
   "secondaryOutputs": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ],
   "stripped": {
     "id": "minecraft:stripped_spruce_log"
   },
   "strippingSecondaries": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ]
 }

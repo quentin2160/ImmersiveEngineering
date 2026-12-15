@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:connector_redstone"
-    },
-    "g": {
-      "tag": "c:glass_panes"
-    },
-    "p": {
-      "item": "immersiveengineering:component_electronic"
-    }
+    "c": "immersiveengineering:connector_redstone",
+    "g": "#c:glass_panes",
+    "p": "immersiveengineering:component_electronic"
   },
   "pattern": [
     " c ",

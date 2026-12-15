@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:rods/wooden"
-    },
-    "w": {
-      "item": "immersiveengineering:wire_steel"
-    }
+    "s": "#c:rods/wooden",
+    "w": "immersiveengineering:wire_steel"
   },
   "pattern": [
     " w ",

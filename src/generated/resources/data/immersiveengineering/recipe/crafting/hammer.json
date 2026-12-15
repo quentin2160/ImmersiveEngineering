@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "f": {
-      "tag": "c:strings"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "f": "#c:strings",
+    "i": "#c:ingots/iron",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     " if",

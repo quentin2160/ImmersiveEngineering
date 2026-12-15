@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:connector_lv"
-    },
-    "l": {
-      "tag": "c:leathers"
-    },
-    "r": {
-      "tag": "c:rods/steel"
-    },
-    "s": {
-      "tag": "c:rods/treated_wood"
-    },
-    "w": {
-      "item": "immersiveengineering:wirecoil_copper_ins"
-    }
+    "c": "immersiveengineering:connector_lv",
+    "l": "#c:leathers",
+    "r": "#c:rods/steel",
+    "s": "#c:rods/treated_wood",
+    "w": "immersiveengineering:wirecoil_copper_ins"
   },
   "pattern": [
     "srs",

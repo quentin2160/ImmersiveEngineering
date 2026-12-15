@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:red_mushroom"
-  },
+  "input": "minecraft:red_mushroom",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:red_mushroom"
@@ -13,12 +11,8 @@
     }
   ],
   "soil": [
-    {
-      "item": "minecraft:mycelium"
-    },
-    {
-      "item": "minecraft:podzol"
-    }
+    "minecraft:mycelium",
+    "minecraft:podzol"
   ],
   "time": 480
 }

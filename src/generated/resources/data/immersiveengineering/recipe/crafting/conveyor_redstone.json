@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:conveyor_basic"
-    },
-    "r": {
-      "item": "minecraft:redstone_torch"
-    }
+    "c": "immersiveengineering:conveyor_basic",
+    "r": "minecraft:redstone_torch"
   },
   "pattern": [
     "c",

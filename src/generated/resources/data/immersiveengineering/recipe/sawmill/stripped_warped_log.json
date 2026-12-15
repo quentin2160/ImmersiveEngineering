@@ -2,21 +2,15 @@
   "type": "immersiveengineering:sawmill",
   "energy": 800,
   "input": [
-    {
-      "item": "minecraft:stripped_warped_stem"
-    },
-    {
-      "item": "minecraft:stripped_warped_hyphae"
-    }
+    "minecraft:stripped_warped_stem",
+    "minecraft:stripped_warped_hyphae"
   ],
   "result": {
     "count": 6,
     "id": "minecraft:warped_planks"
   },
   "secondaryOutputs": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ],
   "strippingSecondaries": []
 }

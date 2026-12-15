@@ -5,12 +5,8 @@
     0
   ],
   "key": {
-    "c": {
-      "item": "immersiveengineering:empty_shell"
-    },
-    "f": {
-      "item": "minecraft:firework_rocket"
-    }
+    "c": "immersiveengineering:empty_shell",
+    "f": "minecraft:firework_rocket"
   },
   "pattern": [
     "f",

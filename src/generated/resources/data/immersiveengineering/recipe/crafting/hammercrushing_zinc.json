@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:ores/zinc"
-  },
-  "result": {
-    "tag": "c:dusts/zinc"
-  }
+  "input": "#c:ores/zinc",
+  "result": "#c:dusts/zinc"
 }

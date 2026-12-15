@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "p": {
-      "tag": "c:plates/lead"
-    }
+    "p": "#c:plates/lead"
   },
   "pattern": [
     " p ",

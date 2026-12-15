@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "e": {
-      "tag": "c:plates/constantan"
-    },
-    "i": {
-      "tag": "c:ingots/steel"
-    },
-    "l": {
-      "item": "immersiveengineering:coil_lv"
-    }
+    "e": "#c:plates/constantan",
+    "i": "#c:ingots/steel",
+    "l": "immersiveengineering:coil_lv"
   },
   "pattern": [
     "iii",

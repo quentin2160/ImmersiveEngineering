@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 100,
   "experience": 1.0,
-  "ingredient": {
-    "item": "immersiveengineering:deepslate_ore_silver"
-  },
+  "ingredient": "immersiveengineering:deepslate_ore_silver",
   "result": {
     "count": 1,
     "id": "immersiveengineering:ingot_silver"

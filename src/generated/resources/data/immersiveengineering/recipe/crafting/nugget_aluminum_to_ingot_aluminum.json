@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:nugget_aluminum"
-    },
-    "s": {
-      "tag": "c:nuggets/aluminum"
-    }
+    "i": "immersiveengineering:nugget_aluminum",
+    "s": "#c:nuggets/aluminum"
   },
   "pattern": [
     "sss",

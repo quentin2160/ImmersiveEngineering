@@ -17,14 +17,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/tin"
-  },
+  "input": "#c:ingots/tin",
   "mold": "immersiveengineering:mold_rod",
   "result": {
-    "basePredicate": {
-      "tag": "c:rods/tin"
-    },
+    "basePredicate": "#c:rods/tin",
     "count": 2
   }
 }

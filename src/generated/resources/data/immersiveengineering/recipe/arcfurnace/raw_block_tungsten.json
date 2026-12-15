@@ -18,23 +18,17 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 230400,
-  "input": {
-    "tag": "c:storage_blocks/raw_tungsten"
-  },
+  "input": "#c:storage_blocks/raw_tungsten",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/tungsten"
-      },
+      "basePredicate": "#c:ingots/tungsten",
       "count": 13
     }
   ],
   "secondaries": [
     {
       "chance": 0.5,
-      "output": {
-        "tag": "c:ingots/tungsten"
-      }
+      "output": "#c:ingots/tungsten"
     }
   ],
   "time": 900

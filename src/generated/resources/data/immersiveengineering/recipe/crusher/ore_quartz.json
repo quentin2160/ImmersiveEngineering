@@ -1,13 +1,9 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/quartz"
-  },
+  "input": "#c:ores/quartz",
   "result": {
-    "basePredicate": {
-      "item": "minecraft:quartz"
-    },
+    "basePredicate": "minecraft:quartz",
     "count": 3
   },
   "secondaries": [
@@ -22,9 +18,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:dusts/sulfur"
-      }
+      "output": "#c:dusts/sulfur"
     }
   ]
 }

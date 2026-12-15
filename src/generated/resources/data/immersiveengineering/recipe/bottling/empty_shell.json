@@ -1,17 +1,13 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "amount": 250,
-    "tag": "c:phenolic_resin"
+    "ingredient": "#c:phenolic_resin",
+    "amount": 250
   },
   "inputs": [
+    "immersiveengineering:mold_bullet_casing",
     {
-      "item": "immersiveengineering:mold_bullet_casing"
-    },
-    {
-      "basePredicate": {
-        "tag": "c:nuggets/copper"
-      },
+      "basePredicate": "#c:nuggets/copper",
       "count": 3
     }
   ],

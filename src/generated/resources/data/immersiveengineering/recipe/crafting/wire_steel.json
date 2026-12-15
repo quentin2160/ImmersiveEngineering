@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:plates/steel"
-    },
-    {
-      "item": "immersiveengineering:wirecutter"
-    }
+    "#c:plates/steel",
+    "immersiveengineering:wirecutter"
   ],
   "result": {
     "count": 1,

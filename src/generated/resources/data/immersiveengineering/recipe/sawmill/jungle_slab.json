@@ -1,17 +1,13 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 800,
-  "input": {
-    "item": "minecraft:jungle_planks"
-  },
+  "input": "minecraft:jungle_planks",
   "result": {
     "count": 2,
     "id": "minecraft:jungle_slab"
   },
   "secondaryOutputs": [],
   "strippingSecondaries": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ]
 }

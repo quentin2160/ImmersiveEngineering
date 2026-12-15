@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:ingots/copper"
-    },
-    "p": {
-      "item": "minecraft:compass"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "c": "#c:ingots/copper",
+    "p": "minecraft:compass",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     " p ",

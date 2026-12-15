@@ -2,12 +2,8 @@
   "type": "immersiveengineering:shaped_fluid",
   "category": "misc",
   "key": {
-    "r": {
-      "tag": "c:rods/steel"
-    },
-    "s": {
-      "tag": "immersiveengineering:scaffolding_slabs/steel"
-    }
+    "r": "#c:rods/steel",
+    "s": "#immersiveengineering:scaffolding_slabs/steel"
   },
   "pattern": [
     "rrr",

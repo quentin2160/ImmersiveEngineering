@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:sheetmetals/steel"
-    }
+    "s": "#c:sheetmetals/steel"
   },
   "pattern": [
     "s s",

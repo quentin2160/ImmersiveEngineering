@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "item": "immersiveengineering:hammer"
-    }
+    "#c:ingots/iron",
+    "immersiveengineering:hammer"
   ],
   "result": {
     "count": 1,

@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:raw_materials/tungsten"
-  },
-  "result": {
-    "tag": "c:dusts/tungsten"
-  }
+  "input": "#c:raw_materials/tungsten",
+  "result": "#c:dusts/tungsten"
 }

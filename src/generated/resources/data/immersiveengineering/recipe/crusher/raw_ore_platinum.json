@@ -17,18 +17,12 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:raw_materials/platinum"
-  },
-  "result": {
-    "tag": "c:dusts/platinum"
-  },
+  "input": "#c:raw_materials/platinum",
+  "result": "#c:dusts/platinum",
   "secondaries": [
     {
       "chance": 0.33333334,
-      "output": {
-        "tag": "c:dusts/platinum"
-      }
+      "output": "#c:dusts/platinum"
     }
   ]
 }

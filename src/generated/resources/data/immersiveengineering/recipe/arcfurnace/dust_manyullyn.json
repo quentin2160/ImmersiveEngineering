@@ -18,13 +18,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/manyullyn"
-  },
+  "input": "#c:dusts/manyullyn",
   "results": [
-    {
-      "tag": "c:ingots/manyullyn"
-    }
+    "#c:ingots/manyullyn"
   ],
   "time": 100
 }

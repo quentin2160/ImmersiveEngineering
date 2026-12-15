@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:ingot_nickel"
-    },
-    "s": {
-      "tag": "c:ingots/nickel"
-    }
+    "i": "immersiveengineering:ingot_nickel",
+    "s": "#c:ingots/nickel"
   },
   "pattern": [
     "sss",

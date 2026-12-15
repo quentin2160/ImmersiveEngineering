@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "p": {
-      "tag": "c:plates/constantan"
-    }
+    "p": "#c:plates/constantan"
   },
   "pattern": [
     " p ",

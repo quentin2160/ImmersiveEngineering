@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "item": "immersiveengineering:metal_barrel"
-    },
-    "c": {
-      "item": "immersiveengineering:component_electronic_adv"
-    },
-    "e": {
-      "item": "immersiveengineering:rs_engineering"
-    },
-    "g": {
-      "item": "immersiveengineering:chemthrower"
-    },
-    "s": {
-      "item": "immersiveengineering:toolupgrade_railgun_scope"
-    },
-    "t": {
-      "item": "immersiveengineering:turntable"
-    }
+    "b": "immersiveengineering:metal_barrel",
+    "c": "immersiveengineering:component_electronic_adv",
+    "e": "immersiveengineering:rs_engineering",
+    "g": "immersiveengineering:chemthrower",
+    "s": "immersiveengineering:toolupgrade_railgun_scope",
+    "t": "immersiveengineering:turntable"
   },
   "pattern": [
     " s ",

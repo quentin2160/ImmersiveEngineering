@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:wheat_seeds"
-  },
+  "input": "minecraft:wheat_seeds",
   "render": {
     "type": "immersiveengineering:crop",
     "block": "minecraft:wheat"
@@ -19,8 +17,6 @@
       }
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 640
 }

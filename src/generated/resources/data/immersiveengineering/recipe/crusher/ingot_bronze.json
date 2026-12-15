@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/bronze"
-  },
-  "result": {
-    "tag": "c:dusts/bronze"
-  }
+  "input": "#c:ingots/bronze",
+  "result": "#c:dusts/bronze"
 }

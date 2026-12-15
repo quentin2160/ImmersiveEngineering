@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "f": {
-      "item": "immersiveengineering:alu_fence"
-    },
-    "s": {
-      "item": "minecraft:stone_bricks"
-    }
+    "f": "immersiveengineering:alu_fence",
+    "s": "minecraft:stone_bricks"
   },
   "pattern": [
     "f",

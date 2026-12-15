@@ -17,11 +17,7 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/invar"
-  },
+  "input": "#c:ingots/invar",
   "mold": "immersiveengineering:mold_plate",
-  "result": {
-    "tag": "c:plates/invar"
-  }
+  "result": "#c:plates/invar"
 }

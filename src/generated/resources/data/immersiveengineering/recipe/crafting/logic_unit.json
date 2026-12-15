@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "t": {
-      "item": "immersiveengineering:electron_tube"
-    },
-    "w": {
-      "item": "immersiveengineering:basic_engineering"
-    }
+    "t": "immersiveengineering:electron_tube",
+    "w": "immersiveengineering:basic_engineering"
   },
   "pattern": [
     " t ",

@@ -17,18 +17,12 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:raw_materials/zinc"
-  },
-  "result": {
-    "tag": "c:dusts/zinc"
-  },
+  "input": "#c:raw_materials/zinc",
+  "result": "#c:dusts/zinc",
   "secondaries": [
     {
       "chance": 0.33333334,
-      "output": {
-        "tag": "c:dusts/zinc"
-      }
+      "output": "#c:dusts/zinc"
     }
   ]
 }

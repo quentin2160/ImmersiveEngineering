@@ -17,19 +17,13 @@
   ],
   "type": "immersiveengineering:arc_furnace",
   "additives": [
-    {
-      "tag": "c:ingots/zinc"
-    }
+    "#c:ingots/zinc"
   ],
   "energy": 51200,
-  "input": {
-    "tag": "c:ingots/copper"
-  },
+  "input": "#c:ingots/copper",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/brass"
-      },
+      "basePredicate": "#c:ingots/brass",
       "count": 2
     }
   ],

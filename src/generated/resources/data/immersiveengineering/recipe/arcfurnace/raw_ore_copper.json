@@ -2,20 +2,14 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 25600,
-  "input": {
-    "tag": "c:raw_materials/copper"
-  },
+  "input": "#c:raw_materials/copper",
   "results": [
-    {
-      "tag": "c:ingots/copper"
-    }
+    "#c:ingots/copper"
   ],
   "secondaries": [
     {
       "chance": 0.5,
-      "output": {
-        "tag": "c:ingots/copper"
-      }
+      "output": "#c:ingots/copper"
     }
   ],
   "time": 100

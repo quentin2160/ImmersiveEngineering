@@ -1,9 +1,5 @@
 {
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:raw_materials/uranium"
-  },
-  "result": {
-    "tag": "c:dusts/uranium"
-  }
+  "input": "#c:raw_materials/uranium",
+  "result": "#c:dusts/uranium"
 }

@@ -13,6 +13,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition.Builder;
@@ -35,8 +36,8 @@ public class AddDropModifier extends LootModifier
 	private static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AddDropModifier>> GRASS_DROPS = REGISTER.register(
 			"add_drop", () -> RecordCodecBuilder.mapCodec(
 					inst -> codecStart(inst)
-							.and(ItemStack.CODEC.fieldOf("item").forGetter(m -> m.item.get()))
-							.apply(inst, (lootItemConditions, priority, itemStack) -> new AddDropModifier(lootItemConditions, priority, itemStack::copy))
+							.and(ItemStackTemplate.CODEC.fieldOf("item").forGetter(m -> ItemStackTemplate.fromNonEmptyStack(m.item.get())))
+							.apply(inst, (lootItemConditions, priority, itemStack) -> new AddDropModifier(lootItemConditions, priority, itemStack::create))
 			)
 	);
 

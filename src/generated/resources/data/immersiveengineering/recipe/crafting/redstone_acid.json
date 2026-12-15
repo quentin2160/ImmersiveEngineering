@@ -4,21 +4,11 @@
     "type": "minecraft:crafting_shapeless",
     "category": "misc",
     "ingredients": [
-      {
-        "tag": "c:dusts/redstone"
-      },
-      {
-        "tag": "c:dusts/redstone"
-      },
-      {
-        "tag": "c:dusts/redstone"
-      },
-      {
-        "tag": "c:dusts/redstone"
-      },
-      {
-        "item": "minecraft:water_bucket"
-      }
+      "#c:dusts/redstone",
+      "#c:dusts/redstone",
+      "#c:dusts/redstone",
+      "#c:dusts/redstone",
+      "minecraft:water_bucket"
     ],
     "result": {
       "count": 1,

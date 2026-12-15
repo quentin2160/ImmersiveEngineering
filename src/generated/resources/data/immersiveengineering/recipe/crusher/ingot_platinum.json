@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/platinum"
-  },
-  "result": {
-    "tag": "c:dusts/platinum"
-  }
+  "input": "#c:ingots/platinum",
+  "result": "#c:dusts/platinum"
 }

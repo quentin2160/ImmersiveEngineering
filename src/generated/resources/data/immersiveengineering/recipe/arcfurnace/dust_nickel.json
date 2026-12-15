@@ -2,13 +2,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/nickel"
-  },
+  "input": "#c:dusts/nickel",
   "results": [
-    {
-      "tag": "c:ingots/nickel"
-    }
+    "#c:ingots/nickel"
   ],
   "time": 100
 }

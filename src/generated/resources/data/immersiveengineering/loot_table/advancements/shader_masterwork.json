@@ -21,9 +21,7 @@
             },
             {
               "components": {
-                "minecraft:enchantments": {
-                  "levels": {}
-                }
+                "minecraft:enchantments": {}
               },
               "function": "minecraft:set_components"
             },
@@ -35,9 +33,7 @@
             },
             {
               "components": {
-                "minecraft:attribute_modifiers": {
-                  "modifiers": []
-                }
+                "minecraft:attribute_modifiers": []
               },
               "function": "minecraft:set_components"
             },

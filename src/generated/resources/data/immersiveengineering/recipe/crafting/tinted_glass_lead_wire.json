@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "minecraft:amethyst_shard"
-    },
-    "G": {
-      "tag": "c:glass_blocks/colorless"
-    },
-    "L": {
-      "item": "immersiveengineering:wire_lead"
-    }
+    "A": "minecraft:amethyst_shard",
+    "G": "#c:glass_blocks/colorless",
+    "L": "immersiveengineering:wire_lead"
   },
   "pattern": [
     "LAL",

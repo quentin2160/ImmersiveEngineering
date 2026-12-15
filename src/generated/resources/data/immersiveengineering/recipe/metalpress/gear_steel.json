@@ -11,13 +11,9 @@
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
   "input": {
-    "basePredicate": {
-      "tag": "c:ingots/steel"
-    },
+    "basePredicate": "#c:ingots/steel",
     "count": 4
   },
   "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "tag": "c:gears/steel"
-  }
+  "result": "#c:gears/steel"
 }

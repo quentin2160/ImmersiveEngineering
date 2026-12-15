@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:connector_redstone"
-    },
-    "e": {
-      "item": "immersiveengineering:component_electronic"
-    },
-    "t": {
-      "item": "immersiveengineering:electron_tube"
-    }
+    "c": "immersiveengineering:connector_redstone",
+    "e": "immersiveengineering:component_electronic",
+    "t": "immersiveengineering:electron_tube"
   },
   "pattern": [
     " t ",

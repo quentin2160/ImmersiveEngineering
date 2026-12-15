@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:coal_coke"
-    },
-    "s": {
-      "tag": "c:coal_coke"
-    }
+    "i": "immersiveengineering:coal_coke",
+    "s": "#c:coal_coke"
   },
   "pattern": [
     "sss",

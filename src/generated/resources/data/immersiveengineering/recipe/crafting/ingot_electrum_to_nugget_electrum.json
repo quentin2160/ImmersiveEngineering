@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:ingot_electrum"
-    }
+    "immersiveengineering:ingot_electrum"
   ],
   "result": {
     "count": 9,

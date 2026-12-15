@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "item": "minecraft:bucket"
-    },
-    "i": {
-      "tag": "c:plates/iron"
-    }
+    "b": "minecraft:bucket",
+    "i": "#c:plates/iron"
   },
   "pattern": [
     " ii",

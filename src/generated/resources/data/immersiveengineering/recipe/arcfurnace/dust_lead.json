@@ -2,13 +2,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/lead"
-  },
+  "input": "#c:dusts/lead",
   "results": [
-    {
-      "tag": "c:ingots/lead"
-    }
+    "#c:ingots/lead"
   ],
   "time": 100
 }

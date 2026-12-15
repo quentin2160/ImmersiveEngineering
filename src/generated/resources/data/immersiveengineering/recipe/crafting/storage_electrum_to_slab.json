@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "item": "immersiveengineering:storage_electrum"
-    }
+    "s": "immersiveengineering:storage_electrum"
   },
   "pattern": [
     "sss"

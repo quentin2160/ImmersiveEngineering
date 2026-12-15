@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:slag"
-    }
+    "s": "#c:slag"
   },
   "pattern": [
     "ss",

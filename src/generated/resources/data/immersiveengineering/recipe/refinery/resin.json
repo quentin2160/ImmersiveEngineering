@@ -2,12 +2,12 @@
   "type": "immersiveengineering:refinery",
   "energy": 240,
   "input0": {
-    "amount": 12,
-    "tag": "c:acetaldehyde"
+    "ingredient": "#c:acetaldehyde",
+    "amount": 12
   },
   "input1": {
-    "amount": 8,
-    "tag": "c:creosote"
+    "ingredient": "#c:creosote",
+    "amount": 8
   },
   "result": {
     "amount": 8,

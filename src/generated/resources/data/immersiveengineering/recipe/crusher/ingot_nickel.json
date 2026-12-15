@@ -1,10 +1,6 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/nickel"
-  },
-  "result": {
-    "tag": "c:dusts/nickel"
-  }
+  "input": "#c:ingots/nickel",
+  "result": "#c:dusts/nickel"
 }

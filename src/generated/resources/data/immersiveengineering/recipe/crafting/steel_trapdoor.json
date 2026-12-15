@@ -2,9 +2,7 @@
   "type": "immersiveengineering:shaped_fluid",
   "category": "misc",
   "key": {
-    "i": {
-      "tag": "c:ingots/steel"
-    }
+    "i": "#c:ingots/steel"
   },
   "pattern": [
     "iii",

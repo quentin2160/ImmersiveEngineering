@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.crafting;
 
+import blusunrize.immersiveengineering.api.crafting.FluidOutput;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.common.fluids.PotionFluid;
@@ -114,17 +115,17 @@ public class PotionRecipeGenerators
 			// base recipe
 			for(PotionBottleType bottle : PotionFluid.PotionBottleType.values())
 				existing.add(new MixerRecipe(
-						getFluidStackForType(Optional.of(output), FluidType.BUCKET_VOLUME, bottle),
+						new FluidOutput(getFluidStackForType(Optional.of(output), FluidType.BUCKET_VOLUME, bottle)),
 						getFluidIngredientForType(input, FluidType.BUCKET_VOLUME, bottle), List.of(reagent), 6400)
 				);
 			// bottle changes
 			existing.add(new MixerRecipe(
-					getFluidStackForType(Optional.of(output), FluidType.BUCKET_VOLUME, PotionFluid.PotionBottleType.SPLASH),
+					new FluidOutput(getFluidStackForType(Optional.of(output), FluidType.BUCKET_VOLUME, PotionFluid.PotionBottleType.SPLASH)),
 					getFluidIngredientForType(output, FluidType.BUCKET_VOLUME, PotionFluid.PotionBottleType.REGULAR),
 					List.of(new IngredientWithSize(Tags.Items.GUNPOWDERS)), 6400
 			));
 			existing.add(new MixerRecipe(
-					getFluidStackForType(Optional.of(output), FluidType.BUCKET_VOLUME, PotionFluid.PotionBottleType.LINGERING),
+					new FluidOutput(getFluidStackForType(Optional.of(output), FluidType.BUCKET_VOLUME, PotionFluid.PotionBottleType.LINGERING)),
 					getFluidIngredientForType(output, FluidType.BUCKET_VOLUME, PotionFluid.PotionBottleType.SPLASH),
 					List.of(IngredientWithSize.of(Items.DRAGON_BREATH.getDefaultInstance())), 6400
 			));

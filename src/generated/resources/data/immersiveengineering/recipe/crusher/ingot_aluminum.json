@@ -1,10 +1,6 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/aluminum"
-  },
-  "result": {
-    "tag": "c:dusts/aluminum"
-  }
+  "input": "#c:ingots/aluminum",
+  "result": "#c:dusts/aluminum"
 }

@@ -1,9 +1,5 @@
 {
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:raw_materials/lead"
-  },
-  "result": {
-    "tag": "c:dusts/lead"
-  }
+  "input": "#c:raw_materials/lead",
+  "result": "#c:dusts/lead"
 }

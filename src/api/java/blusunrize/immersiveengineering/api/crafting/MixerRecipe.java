@@ -35,10 +35,10 @@ public class MixerRecipe extends MultiblockRecipe
 
 	public final List<IngredientWithSize> itemInputs;
 	public final SizedFluidIngredient fluidInput;
-	public final FluidStack fluidOutput;
+	public final FluidOutput fluidOutput;
 	public final int fluidAmount;
 
-	public MixerRecipe(FluidStack fluidOutput, SizedFluidIngredient fluidInput, List<IngredientWithSize> itemInputs, int energy)
+	public MixerRecipe(FluidOutput fluidOutput, SizedFluidIngredient fluidInput, List<IngredientWithSize> itemInputs, int energy)
 	{
 		super(TagOutput.EMPTY, IERecipeTypes.MIXER, fluidOutput.getAmount(), energy, MULTIPLIERS);
 		this.fluidOutput = fluidOutput;
@@ -69,7 +69,7 @@ public class MixerRecipe extends MultiblockRecipe
 
 	public FluidStack getFluidOutput(FluidStack input, NonNullList<ItemStack> components)
 	{
-		return this.fluidOutput;
+		return this.fluidOutput.get();
 	}
 
 	public boolean matches(FluidStack fluid, NonNullList<ItemStack> components)

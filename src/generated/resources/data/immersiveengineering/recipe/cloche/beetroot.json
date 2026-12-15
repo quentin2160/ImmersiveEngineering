@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:beetroot_seeds"
-  },
+  "input": "minecraft:beetroot_seeds",
   "render": {
     "type": "immersiveengineering:crop",
     "block": "minecraft:beetroots"
@@ -19,8 +17,6 @@
       }
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 800
 }

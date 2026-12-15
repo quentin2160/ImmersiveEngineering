@@ -1,11 +1,7 @@
 {
   "type": "immersiveengineering:cloche",
-  "fluid": {
-    "fluid": "minecraft:lava"
-  },
-  "input": {
-    "item": "minecraft:warped_fungus"
-  },
+  "fluid": "minecraft:lava",
+  "input": "minecraft:warped_fungus",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:warped_fungus"
@@ -15,8 +11,6 @@
       "id": "minecraft:warped_fungus"
     }
   ],
-  "soil": {
-    "item": "minecraft:warped_nylium"
-  },
+  "soil": "minecraft:warped_nylium",
   "time": 560
 }

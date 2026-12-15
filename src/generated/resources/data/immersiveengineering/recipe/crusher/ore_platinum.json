@@ -17,13 +17,9 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/platinum"
-  },
+  "input": "#c:ores/platinum",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/platinum"
-    },
+    "basePredicate": "#c:dusts/platinum",
     "count": 2
   },
   "secondaries": [
@@ -38,9 +34,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:dusts/nickel"
-      }
+      "output": "#c:dusts/nickel"
     }
   ]
 }

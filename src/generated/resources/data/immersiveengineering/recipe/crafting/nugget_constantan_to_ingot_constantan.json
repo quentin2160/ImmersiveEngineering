@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:nugget_constantan"
-    },
-    "s": {
-      "tag": "c:nuggets/constantan"
-    }
+    "i": "immersiveengineering:nugget_constantan",
+    "s": "#c:nuggets/constantan"
   },
   "pattern": [
     "sss",

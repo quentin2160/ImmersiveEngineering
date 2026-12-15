@@ -5,7 +5,5 @@
     "amount": 120,
     "id": "immersiveengineering:plantoil"
   },
-  "input": {
-    "item": "immersiveengineering:seed"
-  }
+  "input": "immersiveengineering:seed"
 }

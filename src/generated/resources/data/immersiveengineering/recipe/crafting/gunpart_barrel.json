@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "h": {
-      "tag": "immersiveengineering:tools/hammers"
-    },
-    "i": {
-      "tag": "c:ingots/steel"
-    },
-    "s": {
-      "tag": "c:rods/steel"
-    }
+    "h": "#immersiveengineering:tools/hammers",
+    "i": "#c:ingots/steel",
+    "s": "#c:rods/steel"
   },
   "pattern": [
     "  h",

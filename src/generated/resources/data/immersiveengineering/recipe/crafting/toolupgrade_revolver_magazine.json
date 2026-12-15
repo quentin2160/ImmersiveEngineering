@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "i": {
-      "tag": "c:plates/steel"
-    },
-    "w": {
-      "tag": "c:wires/copper"
-    }
+    "c": "immersiveengineering:component_iron",
+    "i": "#c:plates/steel",
+    "w": "#c:wires/copper"
   },
   "pattern": [
     " wi",

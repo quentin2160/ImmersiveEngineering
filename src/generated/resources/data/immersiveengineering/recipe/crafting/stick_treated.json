@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "sticks",
   "key": {
-    "w": {
-      "tag": "immersiveengineering:treated_wood"
-    }
+    "w": "#immersiveengineering:treated_wood"
   },
   "pattern": [
     "w",

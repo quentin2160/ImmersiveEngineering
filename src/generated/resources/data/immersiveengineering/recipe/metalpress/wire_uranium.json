@@ -10,14 +10,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/uranium"
-  },
+  "input": "#c:ingots/uranium",
   "mold": "immersiveengineering:mold_wire",
   "result": {
-    "basePredicate": {
-      "tag": "c:wires/uranium"
-    },
+    "basePredicate": "#c:wires/uranium",
     "count": 2
   }
 }

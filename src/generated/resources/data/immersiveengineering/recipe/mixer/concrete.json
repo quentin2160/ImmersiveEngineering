@@ -2,22 +2,16 @@
   "type": "immersiveengineering:mixer",
   "energy": 3200,
   "fluid": {
-    "amount": 500,
-    "tag": "minecraft:water"
+    "ingredient": "#minecraft:water",
+    "amount": 500
   },
   "inputs": [
     {
-      "basePredicate": {
-        "tag": "c:sands"
-      },
+      "basePredicate": "#c:sands",
       "count": 2
     },
-    {
-      "tag": "c:gravels"
-    },
-    {
-      "tag": "c:clay"
-    }
+    "#c:gravels",
+    "#c:clay"
   ],
   "result": {
     "amount": 500,

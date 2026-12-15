@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:peony"
-  },
+  "input": "minecraft:peony",
   "render": {
     "type": "immersiveengineering:doubleflower",
     "block": "minecraft:peony"
@@ -12,8 +10,6 @@
       "id": "minecraft:peony"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 480
 }

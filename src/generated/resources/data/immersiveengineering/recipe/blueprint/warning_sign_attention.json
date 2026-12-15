@@ -2,12 +2,8 @@
   "type": "immersiveengineering:blueprint",
   "category": "warning_sign",
   "inputs": [
-    {
-      "tag": "c:plates"
-    },
-    {
-      "tag": "c:dyes/yellow"
-    }
+    "#c:plates",
+    "#c:dyes/yellow"
   ],
   "result": {
     "id": "immersiveengineering:warning_sign_attention"

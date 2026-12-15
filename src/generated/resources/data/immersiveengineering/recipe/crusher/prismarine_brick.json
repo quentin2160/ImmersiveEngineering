@@ -1,9 +1,7 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3200,
-  "input": {
-    "item": "minecraft:prismarine_bricks"
-  },
+  "input": "minecraft:prismarine_bricks",
   "result": {
     "count": 9,
     "id": "minecraft:prismarine_shard"

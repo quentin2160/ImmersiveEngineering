@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:connector_lv"
-    },
-    "r": {
-      "tag": "c:rods/iron"
-    }
+    "c": "immersiveengineering:connector_lv",
+    "r": "#c:rods/iron"
   },
   "pattern": [
     "crc",

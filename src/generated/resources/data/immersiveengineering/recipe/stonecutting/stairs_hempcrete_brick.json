@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:hempcrete_brick"
-  },
+  "ingredient": "immersiveengineering:hempcrete_brick",
   "result": {
     "count": 1,
     "id": "immersiveengineering:stairs_hempcrete_brick"

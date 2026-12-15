@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_electronic"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    },
-    "p": {
-      "tag": "c:rods/steel"
-    },
-    "w": {
-      "item": "immersiveengineering:wirecoil_copper"
-    }
+    "c": "immersiveengineering:component_electronic",
+    "i": "#c:ingots/iron",
+    "p": "#c:rods/steel",
+    "w": "immersiveengineering:wirecoil_copper"
   },
   "pattern": [
     "pcp",

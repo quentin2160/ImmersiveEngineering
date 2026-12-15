@@ -1,15 +1,11 @@
 {
   "type": "immersiveengineering:arc_furnace",
   "additives": [
-    {
-      "tag": "c:dusts/iron"
-    }
+    "#c:dusts/iron"
   ],
   "energy": 51200,
   "input": {
-    "basePredicate": {
-      "tag": "c:glass_blocks"
-    },
+    "basePredicate": "#c:glass_blocks",
     "count": 2
   },
   "results": [

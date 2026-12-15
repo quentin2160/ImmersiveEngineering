@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:ingots/copper"
-    },
-    "g": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "i": {
-      "tag": "c:sheetmetals/iron"
-    }
+    "c": "#c:ingots/copper",
+    "g": "immersiveengineering:component_iron",
+    "i": "#c:sheetmetals/iron"
   },
   "pattern": [
     "igi",

@@ -1,16 +1,12 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 800,
-  "input": {
-    "item": "minecraft:dark_oak_door"
-  },
+  "input": "minecraft:dark_oak_door",
   "result": {
     "id": "minecraft:dark_oak_planks"
   },
   "secondaryOutputs": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ],
   "strippingSecondaries": []
 }

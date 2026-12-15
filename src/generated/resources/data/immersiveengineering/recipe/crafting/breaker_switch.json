@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "immersiveengineering:connector_insulator"
-    },
-    "i": {
-      "tag": "c:ingots/copper"
-    },
-    "l": {
-      "item": "minecraft:lever"
-    }
+    "c": "#immersiveengineering:connector_insulator",
+    "i": "#c:ingots/copper",
+    "l": "minecraft:lever"
   },
   "pattern": [
     " l ",

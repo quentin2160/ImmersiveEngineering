@@ -10,18 +10,12 @@
   ],
   "type": "immersiveengineering:alloy",
   "input0": {
-    "basePredicate": {
-      "tag": "c:ingots/iron"
-    },
+    "basePredicate": "#c:ingots/iron",
     "count": 2
   },
-  "input1": {
-    "tag": "c:ingots/nickel"
-  },
+  "input1": "#c:ingots/nickel",
   "result": {
-    "basePredicate": {
-      "tag": "c:ingots/invar"
-    },
+    "basePredicate": "#c:ingots/invar",
     "count": 3
   }
 }

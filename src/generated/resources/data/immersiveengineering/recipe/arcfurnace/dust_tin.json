@@ -18,13 +18,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/tin"
-  },
+  "input": "#c:dusts/tin",
   "results": [
-    {
-      "tag": "c:ingots/tin"
-    }
+    "#c:ingots/tin"
   ],
   "time": 100
 }

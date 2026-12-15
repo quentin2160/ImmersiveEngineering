@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:rods/wooden"
-    },
-    "w": {
-      "item": "immersiveengineering:hemp_fiber"
-    }
+    "s": "#c:rods/wooden",
+    "w": "immersiveengineering:hemp_fiber"
   },
   "pattern": [
     " w ",

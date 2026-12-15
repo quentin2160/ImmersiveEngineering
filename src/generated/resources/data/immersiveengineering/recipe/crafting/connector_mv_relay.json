@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "immersiveengineering:connector_insulator"
-    },
-    "i": {
-      "tag": "c:ingots/electrum"
-    }
+    "c": "#immersiveengineering:connector_insulator",
+    "i": "#c:ingots/electrum"
   },
   "pattern": [
     " i ",

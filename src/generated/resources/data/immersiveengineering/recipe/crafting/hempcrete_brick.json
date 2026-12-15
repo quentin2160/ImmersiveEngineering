@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "h": {
-      "item": "immersiveengineering:hempcrete"
-    }
+    "h": "immersiveengineering:hempcrete"
   },
   "pattern": [
     "hh",

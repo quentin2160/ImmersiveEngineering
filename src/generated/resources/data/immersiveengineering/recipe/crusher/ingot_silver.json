@@ -1,10 +1,6 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/silver"
-  },
-  "result": {
-    "tag": "c:dusts/silver"
-  }
+  "input": "#c:ingots/silver",
+  "result": "#c:dusts/silver"
 }

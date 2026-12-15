@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "item": "immersiveengineering:alu_scaffolding_standard"
-    }
+    "s": "immersiveengineering:alu_scaffolding_standard"
   },
   "pattern": [
     "s  ",

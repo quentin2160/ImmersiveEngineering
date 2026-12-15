@@ -2,13 +2,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/aluminum"
-  },
+  "input": "#c:dusts/aluminum",
   "results": [
-    {
-      "tag": "c:ingots/aluminum"
-    }
+    "#c:ingots/aluminum"
   ],
   "time": 100
 }

@@ -1,16 +1,14 @@
 {
   "type": "immersiveengineering:refinery",
-  "catalyst": {
-    "tag": "c:dusts/saltpeter"
-  },
+  "catalyst": "#c:dusts/saltpeter",
   "energy": 80,
   "input0": {
-    "amount": 8,
-    "tag": "c:plantoil"
+    "ingredient": "#c:plantoil",
+    "amount": 8
   },
   "input1": {
-    "amount": 8,
-    "tag": "c:ethanol"
+    "ingredient": "#c:ethanol",
+    "amount": 8
   },
   "result": {
     "amount": 16,

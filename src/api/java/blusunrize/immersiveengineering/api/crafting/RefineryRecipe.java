@@ -35,7 +35,7 @@ public class RefineryRecipe extends MultiblockRecipe
 	public static final CachedRecipeList<RefineryRecipe> RECIPES = new CachedRecipeList<>(IERecipeTypes.REFINERY);
 	public static final SetRestrictedField<RecipeMultiplier> MULTIPLIERS = SetRestrictedField.common();
 
-	public final FluidStack output;
+	public final FluidOutput output;
 	public final SizedFluidIngredient input0;
 	@Nullable
 	public final SizedFluidIngredient input1;
@@ -43,12 +43,12 @@ public class RefineryRecipe extends MultiblockRecipe
 	@Nullable
 	public final Ingredient catalyst;
 
-	public RefineryRecipe(FluidStack output, SizedFluidIngredient input0, Optional<SizedFluidIngredient> input1, Optional<Ingredient> catalyst, int energy)
+	public RefineryRecipe(FluidOutput output, SizedFluidIngredient input0, Optional<SizedFluidIngredient> input1, Optional<Ingredient> catalyst, int energy)
 	{
 		this(output, input0, input1.orElse(null), catalyst.orElse(null), energy);
 	}
 
-	public RefineryRecipe(FluidStack output, SizedFluidIngredient input0, @Nullable SizedFluidIngredient input1, @Nullable Ingredient catalyst, int energy)
+	public RefineryRecipe(FluidOutput output, SizedFluidIngredient input0, @Nullable SizedFluidIngredient input1, @Nullable Ingredient catalyst, int energy)
 	{
 		super(TagOutput.EMPTY, IERecipeTypes.REFINERY, 1, energy, MULTIPLIERS);
 		this.output = output;

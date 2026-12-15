@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:plates/copper"
-    }
+    "c": "#c:plates/copper"
   },
   "pattern": [
     "c c",

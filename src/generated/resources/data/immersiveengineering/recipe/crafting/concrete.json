@@ -4,19 +4,15 @@
   "group": "ie_concrete",
   "key": {
     "b": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "minecraft:water"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#minecraft:water",
+        "amount": 1000
+      }
     },
-    "c": {
-      "tag": "c:clay"
-    },
-    "g": {
-      "tag": "c:gravels"
-    },
-    "s": {
-      "tag": "c:sands"
-    }
+    "c": "#c:clay",
+    "g": "#c:gravels",
+    "s": "#c:sands"
   },
   "pattern": [
     "scs",

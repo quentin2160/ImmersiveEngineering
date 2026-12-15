@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "minecraft:leather_chestplate"
-    },
-    "f": {
-      "tag": "c:fabric_hemp"
-    },
-    "r": {
-      "tag": "c:rods/aluminum"
-    }
+    "c": "minecraft:leather_chestplate",
+    "f": "#c:fabric_hemp",
+    "r": "#c:rods/aluminum"
   },
   "pattern": [
     " f ",

@@ -1,9 +1,5 @@
 {
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:ores/uranium"
-  },
-  "result": {
-    "tag": "c:dusts/uranium"
-  }
+  "input": "#c:ores/uranium",
+  "result": "#c:dusts/uranium"
 }

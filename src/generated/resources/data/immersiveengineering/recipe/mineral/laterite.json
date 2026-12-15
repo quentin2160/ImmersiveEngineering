@@ -9,21 +9,15 @@
   "ores": [
     {
       "chance": 0.6,
-      "output": {
-        "tag": "c:ores/aluminum"
-      }
+      "output": "#c:ores/aluminum"
     },
     {
       "chance": 0.3,
-      "output": {
-        "tag": "c:ores/iron"
-      }
+      "output": "#c:ores/iron"
     },
     {
       "chance": 0.1,
-      "output": {
-        "tag": "c:ores/nickel"
-      }
+      "output": "#c:ores/nickel"
     },
     {
       "chance": 0.1,
@@ -36,9 +30,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:ores/titanium"
-      }
+      "output": "#c:ores/titanium"
     }
   ],
   "spoils": [

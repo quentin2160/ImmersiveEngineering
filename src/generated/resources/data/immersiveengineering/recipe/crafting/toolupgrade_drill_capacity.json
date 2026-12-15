@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "d": {
-      "tag": "c:dyes/red"
-    },
-    "i": {
-      "tag": "c:plates/steel"
-    },
-    "p": {
-      "item": "immersiveengineering:fluid_pipe"
-    }
+    "d": "#c:dyes/red",
+    "i": "#c:plates/steel",
+    "p": "immersiveengineering:fluid_pipe"
   },
   "pattern": [
     "pi ",

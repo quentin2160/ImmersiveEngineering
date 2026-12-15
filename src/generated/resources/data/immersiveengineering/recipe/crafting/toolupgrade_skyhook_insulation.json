@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "d": {
-      "tag": "c:plates/plastic"
-    },
-    "g": {
-      "item": "immersiveengineering:wooden_grip"
-    },
-    "r": {
-      "tag": "c:rods/aluminum"
-    }
+    "d": "#c:plates/plastic",
+    "g": "immersiveengineering:wooden_grip",
+    "r": "#c:rods/aluminum"
   },
   "pattern": [
     "rrd",

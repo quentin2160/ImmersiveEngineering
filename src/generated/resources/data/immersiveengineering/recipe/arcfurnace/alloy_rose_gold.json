@@ -10,22 +10,16 @@
   ],
   "type": "immersiveengineering:arc_furnace",
   "additives": [
-    {
-      "tag": "c:ingots/gold"
-    }
+    "#c:ingots/gold"
   ],
   "energy": 51200,
   "input": {
-    "basePredicate": {
-      "tag": "c:ingots/copper"
-    },
+    "basePredicate": "#c:ingots/copper",
     "count": 3
   },
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/rose_gold"
-      },
+      "basePredicate": "#c:ingots/rose_gold",
       "count": 4
     }
   ],

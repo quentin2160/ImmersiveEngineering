@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "tag": "c:storage_blocks/iron"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    }
+    "b": "#c:storage_blocks/iron",
+    "i": "#c:ingots/iron"
   },
   "pattern": [
     "  i",

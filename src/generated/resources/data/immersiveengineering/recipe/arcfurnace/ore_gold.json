@@ -2,19 +2,13 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 102400,
-  "input": {
-    "tag": "c:ores/gold"
-  },
+  "input": "#c:ores/gold",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/gold"
-      },
+      "basePredicate": "#c:ingots/gold",
       "count": 2
     }
   ],
-  "slag": {
-    "tag": "c:slag"
-  },
+  "slag": "#c:slag",
   "time": 200
 }

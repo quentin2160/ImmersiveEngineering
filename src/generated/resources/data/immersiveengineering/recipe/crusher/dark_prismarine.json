@@ -1,9 +1,7 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3200,
-  "input": {
-    "item": "minecraft:dark_prismarine"
-  },
+  "input": "minecraft:dark_prismarine",
   "result": {
     "count": 8,
     "id": "minecraft:prismarine_shard"

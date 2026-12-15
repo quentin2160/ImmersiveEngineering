@@ -1,19 +1,13 @@
 {
   "type": "immersiveengineering:arc_furnace",
   "additives": [
-    {
-      "tag": "c:ingots/nickel"
-    }
+    "#c:ingots/nickel"
   ],
   "energy": 51200,
-  "input": {
-    "tag": "c:ingots/copper"
-  },
+  "input": "#c:ingots/copper",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/constantan"
-      },
+      "basePredicate": "#c:ingots/constantan",
       "count": 2
     }
   ],

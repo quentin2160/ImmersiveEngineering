@@ -1,23 +1,17 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "amount": 500,
-    "tag": "c:phenolic_resin"
+    "ingredient": "#c:phenolic_resin",
+    "amount": 500
   },
   "inputs": [
+    "immersiveengineering:mold_gear",
     {
-      "item": "immersiveengineering:mold_gear"
-    },
-    {
-      "basePredicate": {
-        "tag": "c:dusts/aluminum"
-      },
+      "basePredicate": "#c:dusts/aluminum",
       "count": 6
     },
     {
-      "basePredicate": {
-        "tag": "c:fiber_hemp"
-      },
+      "basePredicate": "#c:fiber_hemp",
       "count": 8
     }
   ],

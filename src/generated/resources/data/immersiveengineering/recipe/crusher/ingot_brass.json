@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/brass"
-  },
-  "result": {
-    "tag": "c:dusts/brass"
-  }
+  "input": "#c:ingots/brass",
+  "result": "#c:dusts/brass"
 }

@@ -4,18 +4,10 @@
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "b": {
-        "item": "minecraft:glass_bottle"
-      },
-      "c": {
-        "item": "minecraft:writable_book"
-      },
-      "f": {
-        "tag": "c:fabric_hemp"
-      },
-      "h": {
-        "item": "immersiveengineering:hammer"
-      }
+      "b": "minecraft:glass_bottle",
+      "c": "minecraft:writable_book",
+      "f": "#c:fabric_hemp",
+      "h": "immersiveengineering:hammer"
     },
     "pattern": [
       "cbh",

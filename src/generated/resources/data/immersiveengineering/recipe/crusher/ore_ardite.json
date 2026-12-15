@@ -17,13 +17,9 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/ardite"
-  },
+  "input": "#c:ores/ardite",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/ardite"
-    },
+    "basePredicate": "#c:dusts/ardite",
     "count": 2
   }
 }

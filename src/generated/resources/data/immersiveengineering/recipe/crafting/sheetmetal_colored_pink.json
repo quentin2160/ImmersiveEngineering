@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "d": {
-      "tag": "c:dyes/pink"
-    },
-    "s": {
-      "tag": "c:sheetmetals"
-    }
+    "d": "#c:dyes/pink",
+    "s": "#c:sheetmetals"
   },
   "pattern": [
     "sss",

@@ -2,22 +2,16 @@
   "type": "immersiveengineering:shapeless_fluid",
   "category": "misc",
   "ingredients": [
+    "#c:dusts/wood",
+    "#c:dusts/wood",
+    "#c:dusts/wood",
+    "#c:dusts/wood",
     {
-      "tag": "c:dusts/wood"
-    },
-    {
-      "tag": "c:dusts/wood"
-    },
-    {
-      "tag": "c:dusts/wood"
-    },
-    {
-      "tag": "c:dusts/wood"
-    },
-    {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "minecraft:water"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#minecraft:water",
+        "amount": 1000
+      }
     }
   ],
   "result": {

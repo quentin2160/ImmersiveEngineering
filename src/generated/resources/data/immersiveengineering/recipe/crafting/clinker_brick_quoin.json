@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "item": "immersiveengineering:clinker_brick"
-    },
-    "t": {
-      "item": "minecraft:white_terracotta"
-    }
+    "b": "immersiveengineering:clinker_brick",
+    "t": "minecraft:white_terracotta"
   },
   "pattern": [
     "tb",

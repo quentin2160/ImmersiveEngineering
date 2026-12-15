@@ -1,18 +1,12 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:raw_materials/iron"
-  },
-  "result": {
-    "tag": "c:dusts/iron"
-  },
+  "input": "#c:raw_materials/iron",
+  "result": "#c:dusts/iron",
   "secondaries": [
     {
       "chance": 0.33333334,
-      "output": {
-        "tag": "c:dusts/iron"
-      }
+      "output": "#c:dusts/iron"
     }
   ]
 }

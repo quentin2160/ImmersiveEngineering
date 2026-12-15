@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "b": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "c:phenolic_resin"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#c:phenolic_resin",
+        "amount": 1000
+      }
     },
-    "w": {
-      "tag": "c:dusts/wood"
-    }
+    "w": "#c:dusts/wood"
   },
   "pattern": [
     "www",

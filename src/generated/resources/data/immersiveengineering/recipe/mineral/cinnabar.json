@@ -9,15 +9,11 @@
   "ores": [
     {
       "chance": 0.6,
-      "output": {
-        "tag": "c:ores/redstone"
-      }
+      "output": "#c:ores/redstone"
     },
     {
       "chance": 0.4,
-      "output": {
-        "tag": "c:dusts/sulfur"
-      }
+      "output": "#c:dusts/sulfur"
     },
     {
       "chance": 0.3,
@@ -30,9 +26,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:ores/mercury"
-      }
+      "output": "#c:ores/mercury"
     }
   ],
   "spoils": [

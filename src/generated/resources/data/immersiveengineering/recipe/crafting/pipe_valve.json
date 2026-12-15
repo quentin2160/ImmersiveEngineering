@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "p": {
-      "item": "immersiveengineering:fluid_pipe"
-    },
-    "r": {
-      "tag": "c:dusts/redstone"
-    },
-    "s": {
-      "tag": "c:rods/iron"
-    }
+    "c": "immersiveengineering:component_iron",
+    "p": "immersiveengineering:fluid_pipe",
+    "r": "#c:dusts/redstone",
+    "s": "#c:rods/iron"
   },
   "pattern": [
     "pc",

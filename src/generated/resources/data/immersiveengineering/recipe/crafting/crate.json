@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "p": {
-      "tag": "immersiveengineering:treated_wood"
-    }
+    "p": "#immersiveengineering:treated_wood"
   },
   "pattern": [
     "ppp",

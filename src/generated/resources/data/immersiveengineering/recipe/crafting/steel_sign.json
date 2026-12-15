@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:rods/steel"
-    },
-    "w": {
-      "tag": "c:ingots/steel"
-    }
+    "s": "#c:rods/steel",
+    "w": "#c:ingots/steel"
   },
   "pattern": [
     "www",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:plates/aluminum"
-    },
-    {
-      "item": "immersiveengineering:wirecutter"
-    }
+    "#c:plates/aluminum",
+    "immersiveengineering:wirecutter"
   ],
   "result": {
     "count": 1,

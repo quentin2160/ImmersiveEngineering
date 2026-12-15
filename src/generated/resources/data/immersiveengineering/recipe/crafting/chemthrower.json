@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "item": "minecraft:bucket"
-    },
-    "g": {
-      "item": "immersiveengineering:wooden_grip"
-    },
-    "h": {
-      "item": "immersiveengineering:heavy_engineering"
-    },
-    "p": {
-      "item": "immersiveengineering:fluid_pipe"
-    },
-    "t": {
-      "item": "immersiveengineering:toolupgrade_drill_waterproof"
-    }
+    "b": "minecraft:bucket",
+    "g": "immersiveengineering:wooden_grip",
+    "h": "immersiveengineering:heavy_engineering",
+    "p": "immersiveengineering:fluid_pipe",
+    "t": "immersiveengineering:toolupgrade_drill_waterproof"
   },
   "pattern": [
     " tg",

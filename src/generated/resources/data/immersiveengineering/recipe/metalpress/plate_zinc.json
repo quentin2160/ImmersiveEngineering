@@ -17,11 +17,7 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/zinc"
-  },
+  "input": "#c:ingots/zinc",
   "mold": "immersiveengineering:mold_plate",
-  "result": {
-    "tag": "c:plates/zinc"
-  }
+  "result": "#c:plates/zinc"
 }

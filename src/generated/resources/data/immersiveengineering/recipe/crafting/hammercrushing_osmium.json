@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:ores/osmium"
-  },
-  "result": {
-    "tag": "c:dusts/osmium"
-  }
+  "input": "#c:ores/osmium",
+  "result": "#c:dusts/osmium"
 }

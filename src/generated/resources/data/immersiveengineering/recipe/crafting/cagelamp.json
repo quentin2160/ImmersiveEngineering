@@ -2,24 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:wires/copper"
-    },
-    "g": {
-      "tag": "c:dusts/glowstone"
-    },
-    "i": {
-      "tag": "c:nuggets/iron"
-    },
+    "c": "#c:wires/copper",
+    "g": "#c:dusts/glowstone",
+    "i": "#c:nuggets/iron",
     "r": {
-      "type": "neoforge:intersection",
+      "neoforge:ingredient_type": "neoforge:intersection",
       "children": [
-        {
-          "tag": "c:glass_blocks"
-        },
-        {
-          "tag": "c:dyed/red"
-        }
+        "#c:glass_blocks",
+        "#c:dyed/red"
       ]
     }
   },

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:coil_lv"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    },
-    "l": {
-      "tag": "c:leathers"
-    }
+    "c": "immersiveengineering:coil_lv",
+    "i": "#c:ingots/iron",
+    "l": "#c:leathers"
   },
   "pattern": [
     "  l",

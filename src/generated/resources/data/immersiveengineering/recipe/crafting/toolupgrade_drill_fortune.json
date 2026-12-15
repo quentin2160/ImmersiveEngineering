@@ -3,19 +3,15 @@
   "category": "misc",
   "key": {
     "a": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "c:redstone_acid"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#c:redstone_acid",
+        "amount": 1000
+      }
     },
-    "c": {
-      "item": "immersiveengineering:component_steel"
-    },
-    "i": {
-      "tag": "c:plates/steel"
-    },
-    "p": {
-      "item": "immersiveengineering:fluid_pipe"
-    }
+    "c": "immersiveengineering:component_steel",
+    "i": "#c:plates/steel",
+    "p": "immersiveengineering:fluid_pipe"
   },
   "pattern": [
     "ai ",

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "h": {
-      "tag": "c:fiber_hemp"
-    },
-    "r": {
-      "tag": "c:rods/iron"
-    },
-    "t": {
-      "tag": "immersiveengineering:treated_wood"
-    }
+    "h": "#c:fiber_hemp",
+    "r": "#c:rods/iron",
+    "t": "#immersiveengineering:treated_wood"
   },
   "pattern": [
     "rht",

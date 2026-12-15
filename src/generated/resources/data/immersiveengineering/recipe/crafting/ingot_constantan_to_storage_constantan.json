@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:ingot_constantan"
-    },
-    "s": {
-      "tag": "c:ingots/constantan"
-    }
+    "i": "immersiveengineering:ingot_constantan",
+    "s": "#c:ingots/constantan"
   },
   "pattern": [
     "sss",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:concrete"
-    },
-    {
-      "tag": "c:plates/lead"
-    }
+    "immersiveengineering:concrete",
+    "#c:plates/lead"
   ],
   "result": {
     "count": 1,

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:conveyor_basic"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    }
+    "c": "immersiveengineering:conveyor_basic",
+    "i": "#c:ingots/iron"
   },
   "pattern": [
     "cic",

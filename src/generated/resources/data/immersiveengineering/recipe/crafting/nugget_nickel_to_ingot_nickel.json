@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:nugget_nickel"
-    },
-    "s": {
-      "tag": "c:nuggets/nickel"
-    }
+    "i": "immersiveengineering:nugget_nickel",
+    "s": "#c:nuggets/nickel"
   },
   "pattern": [
     "sss",

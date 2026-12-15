@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "h": {
-      "item": "immersiveengineering:furnace_heater"
-    },
-    "p": {
-      "item": "immersiveengineering:fluid_pipe"
-    },
-    "s": {
-      "tag": "c:sheetmetals/iron"
-    }
+    "h": "immersiveengineering:furnace_heater",
+    "p": "immersiveengineering:fluid_pipe",
+    "s": "#c:sheetmetals/iron"
   },
   "pattern": [
     "ss",

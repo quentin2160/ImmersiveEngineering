@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:nugget_uranium"
-    },
-    "s": {
-      "tag": "c:nuggets/uranium"
-    }
+    "i": "immersiveengineering:nugget_uranium",
+    "s": "#c:nuggets/uranium"
   },
   "pattern": [
     "sss",

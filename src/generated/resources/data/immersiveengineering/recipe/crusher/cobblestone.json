@@ -1,9 +1,7 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 1600,
-  "input": {
-    "tag": "c:cobblestones"
-  },
+  "input": "#c:cobblestones",
   "result": {
     "id": "minecraft:gravel"
   }

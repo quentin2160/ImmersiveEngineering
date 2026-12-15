@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:conveyor_basic"
-    },
-    "s": {
-      "item": "immersiveengineering:strip_curtain"
-    },
-    "w": {
-      "item": "immersiveengineering:basic_engineering"
-    }
+    "c": "immersiveengineering:conveyor_basic",
+    "s": "immersiveengineering:strip_curtain",
+    "w": "immersiveengineering:basic_engineering"
   },
   "pattern": [
     " s",

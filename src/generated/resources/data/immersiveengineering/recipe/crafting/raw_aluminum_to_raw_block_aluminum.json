@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:raw_aluminum"
-    },
-    "s": {
-      "tag": "c:raw_materials/aluminum"
-    }
+    "i": "immersiveengineering:raw_aluminum",
+    "s": "#c:raw_materials/aluminum"
   },
   "pattern": [
     "sss",

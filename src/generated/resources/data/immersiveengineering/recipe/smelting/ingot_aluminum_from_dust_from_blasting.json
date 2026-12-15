@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 100,
   "experience": 0.0,
-  "ingredient": {
-    "item": "immersiveengineering:dust_aluminum"
-  },
+  "ingredient": "immersiveengineering:dust_aluminum",
   "result": {
     "count": 1,
     "id": "immersiveengineering:ingot_aluminum"

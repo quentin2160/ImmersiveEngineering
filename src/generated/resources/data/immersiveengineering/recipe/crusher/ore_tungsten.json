@@ -17,13 +17,9 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/tungsten"
-  },
+  "input": "#c:ores/tungsten",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/tungsten"
-    },
+    "basePredicate": "#c:dusts/tungsten",
     "count": 2
   }
 }

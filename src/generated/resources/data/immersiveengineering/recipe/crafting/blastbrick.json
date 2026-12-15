@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:bricks/nether"
-    },
-    "m": {
-      "item": "minecraft:magma_block"
-    },
-    "s": {
-      "tag": "c:bricks"
-    }
+    "c": "#c:bricks/nether",
+    "m": "minecraft:magma_block",
+    "s": "#c:bricks"
   },
   "pattern": [
     "csc",

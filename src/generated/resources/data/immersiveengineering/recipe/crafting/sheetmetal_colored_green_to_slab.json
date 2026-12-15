@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "item": "immersiveengineering:sheetmetal_colored_green"
-    }
+    "s": "immersiveengineering:sheetmetal_colored_green"
   },
   "pattern": [
     "sss"

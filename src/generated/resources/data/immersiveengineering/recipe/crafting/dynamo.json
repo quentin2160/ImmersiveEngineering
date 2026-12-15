@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    },
-    "l": {
-      "item": "immersiveengineering:coil_lv"
-    },
-    "r": {
-      "tag": "c:dusts/redstone"
-    }
+    "c": "immersiveengineering:component_iron",
+    "i": "#c:ingots/iron",
+    "l": "immersiveengineering:coil_lv",
+    "r": "#c:dusts/redstone"
   },
   "pattern": [
     "rcr",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:ingot_aluminum"
-    },
-    "s": {
-      "tag": "c:ingots/aluminum"
-    }
+    "i": "immersiveengineering:ingot_aluminum",
+    "s": "#c:ingots/aluminum"
   },
   "pattern": [
     "sss",

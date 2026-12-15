@@ -17,6 +17,7 @@ import blusunrize.immersiveengineering.common.crafting.fluidaware.AbstractFluidA
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
+import blusunrize.immersiveengineering.mixin.accessors.ShapedRecipeAccess;
 import net.minecraft.world.item.crafting.*;
 
 import javax.annotation.Nonnull;
@@ -25,7 +26,7 @@ import javax.annotation.Nonnull;
 public abstract class AbstractShapedRecipe<MatchLocation extends IMatchLocation>
 		extends ShapedRecipe implements IFluidAwareRecipe<MatchLocation>
 {
-	private final ItemStack result;
+	private final ItemStackTemplate result;
 
 	public AbstractShapedRecipe(ShapedRecipe vanilla)
 	{
@@ -33,9 +34,9 @@ public abstract class AbstractShapedRecipe<MatchLocation extends IMatchLocation>
 				new CommonInfo(vanilla.showNotification()),
 				new CraftingBookInfo(vanilla.category(), vanilla.group()),
 				vanilla.pattern,
-				ItemStackTemplate.fromNonEmptyStack(vanilla.assemble(CraftingInput.EMPTY))
+				((ShapedRecipeAccess)vanilla).getResult()
 		);
-		this.result = vanilla.assemble(CraftingInput.EMPTY);
+		this.result = ((ShapedRecipeAccess)vanilla).getResult();
 	}
 
 	public boolean canCraftInDimensions(int width, int height)
@@ -56,7 +57,7 @@ public abstract class AbstractShapedRecipe<MatchLocation extends IMatchLocation>
 	{
 		return new ShapedRecipe(
 				new CommonInfo(showNotification()), new CraftingBookInfo(category(), group()), pattern,
-				ItemStackTemplate.fromNonEmptyStack(result)
+				result
 		);
 	}
 
@@ -69,7 +70,7 @@ public abstract class AbstractShapedRecipe<MatchLocation extends IMatchLocation>
 	@Override
 	public ItemStack getResultStack()
 	{
-		return result;
+		return result.create();
 	}
 
 	@Nonnull

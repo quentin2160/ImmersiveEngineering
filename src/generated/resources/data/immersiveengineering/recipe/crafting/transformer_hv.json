@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "item": "immersiveengineering:coil_hv"
-    },
-    "e": {
-      "item": "immersiveengineering:component_electronic"
-    },
-    "h": {
-      "item": "immersiveengineering:connector_hv"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    },
-    "m": {
-      "item": "immersiveengineering:connector_mv"
-    }
+    "b": "immersiveengineering:coil_hv",
+    "e": "immersiveengineering:component_electronic",
+    "h": "immersiveengineering:connector_hv",
+    "i": "#c:ingots/iron",
+    "m": "immersiveengineering:connector_mv"
   },
   "pattern": [
     "mh",

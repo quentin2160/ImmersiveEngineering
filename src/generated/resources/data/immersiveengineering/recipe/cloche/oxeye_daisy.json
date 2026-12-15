@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:oxeye_daisy"
-  },
+  "input": "minecraft:oxeye_daisy",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:oxeye_daisy"
@@ -12,8 +10,6 @@
       "id": "minecraft:oxeye_daisy"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 480
 }

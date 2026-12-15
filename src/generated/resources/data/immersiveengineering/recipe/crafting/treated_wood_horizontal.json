@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "b": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "c:creosote"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#c:creosote",
+        "amount": 1000
+      }
     },
-    "w": {
-      "tag": "minecraft:planks"
-    }
+    "w": "#minecraft:planks"
   },
   "pattern": [
     "www",

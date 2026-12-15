@@ -18,13 +18,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/zinc"
-  },
+  "input": "#c:dusts/zinc",
   "results": [
-    {
-      "tag": "c:ingots/zinc"
-    }
+    "#c:ingots/zinc"
   ],
   "time": 100
 }

@@ -2,9 +2,7 @@
   "type": "immersiveengineering:metal_press",
   "energy": 3200,
   "input": {
-    "basePredicate": {
-      "item": "minecraft:blaze_powder"
-    },
+    "basePredicate": "minecraft:blaze_powder",
     "count": 5
   },
   "mold": "immersiveengineering:mold_rod",

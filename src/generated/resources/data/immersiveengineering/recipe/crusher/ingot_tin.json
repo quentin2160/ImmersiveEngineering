@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/tin"
-  },
-  "result": {
-    "tag": "c:dusts/tin"
-  }
+  "input": "#c:ingots/tin",
+  "result": "#c:dusts/tin"
 }

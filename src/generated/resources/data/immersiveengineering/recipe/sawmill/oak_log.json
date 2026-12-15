@@ -1,24 +1,18 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 1600,
-  "input": {
-    "item": "minecraft:oak_log"
-  },
+  "input": "minecraft:oak_log",
   "result": {
     "count": 6,
     "id": "minecraft:oak_planks"
   },
   "secondaryOutputs": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ],
   "stripped": {
     "id": "minecraft:stripped_oak_log"
   },
   "strippingSecondaries": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ]
 }

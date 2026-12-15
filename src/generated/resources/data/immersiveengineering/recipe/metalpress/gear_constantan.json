@@ -11,13 +11,9 @@
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
   "input": {
-    "basePredicate": {
-      "tag": "c:ingots/constantan"
-    },
+    "basePredicate": "#c:ingots/constantan",
     "count": 4
   },
   "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "tag": "c:gears/constantan"
-  }
+  "result": "#c:gears/constantan"
 }

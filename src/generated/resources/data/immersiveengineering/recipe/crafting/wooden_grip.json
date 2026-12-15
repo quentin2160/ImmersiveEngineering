@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:nuggets/copper"
-    },
-    "s": {
-      "tag": "c:rods/treated_wood"
-    }
+    "c": "#c:nuggets/copper",
+    "s": "#c:rods/treated_wood"
   },
   "pattern": [
     "ss",

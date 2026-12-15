@@ -24,16 +24,16 @@ import java.util.List;
 public class DamageToolRecipe extends ShapelessRecipe
 {
 	private final List<Ingredient> ingredients;
-	private final ItemStack result;
+	private final ItemStackTemplate result;
 
-	public DamageToolRecipe(String group, ItemStack result, Ingredient tool, List<Ingredient> input)
+	public DamageToolRecipe(String group, ItemStackTemplate result, Ingredient tool, List<Ingredient> input)
 	{
 		this(group, result, addTo(tool, input));
 	}
 
-	private DamageToolRecipe(String group, ItemStack result, List<Ingredient> allIngredients)
+	private DamageToolRecipe(String group, ItemStackTemplate result, List<Ingredient> allIngredients)
 	{
-		super(new CommonInfo(true), new CraftingBookInfo(CraftingBookCategory.MISC, group), ItemStackTemplate.fromNonEmptyStack(result), allIngredients);
+		super(new CommonInfo(true), new CraftingBookInfo(CraftingBookCategory.MISC, group), result, allIngredients);
 		this.ingredients = allIngredients;
 		this.result = result;
 	}
@@ -50,7 +50,7 @@ public class DamageToolRecipe extends ShapelessRecipe
 		return ingredients;
 	}
 
-	public ItemStack getResult()
+	public ItemStackTemplate getResult()
 	{
 		return result;
 	}

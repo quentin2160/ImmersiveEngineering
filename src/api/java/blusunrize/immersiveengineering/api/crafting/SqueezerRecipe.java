@@ -38,11 +38,11 @@ public class SqueezerRecipe extends MultiblockRecipe
 	public static final SetRestrictedField<RecipeMultiplier> MULTIPLIERS = SetRestrictedField.common();
 
 	public IngredientWithSize input;
-	public final FluidStack fluidOutput;
+	public final FluidOutput fluidOutput;
 	@Nonnull
 	public final TagOutput itemOutput;
 
-	public SqueezerRecipe(FluidStack fluidOutput, @Nonnull TagOutput itemOutput, IngredientWithSize input, int energy)
+	public SqueezerRecipe(FluidOutput fluidOutput, @Nonnull TagOutput itemOutput, IngredientWithSize input, int energy)
 	{
 		super(itemOutput, IERecipeTypes.SQUEEZER, 80, energy, MULTIPLIERS);
 		this.fluidOutput = fluidOutput;
@@ -93,7 +93,7 @@ public class SqueezerRecipe extends MultiblockRecipe
 		for(RecipeHolder<SqueezerRecipe> holder : RECIPES.getRecipes(level))
 		{
 			SqueezerRecipe recipe = holder.value();
-			if(recipe.fluidOutput!=null&&recipe.fluidOutput.getFluid()==f&&!recipe.input.hasNoMatchingItems())
+			if(recipe.fluidOutput!=null&&!recipe.fluidOutput.isEmpty()&&recipe.fluidOutput.get().getFluid()==f&&!recipe.input.hasNoMatchingItems())
 			{
 				ItemStack is = recipe.input.getMatchingStacks()[0];
 				map.put(is.getHoverName(), recipe.fluidOutput.getAmount());

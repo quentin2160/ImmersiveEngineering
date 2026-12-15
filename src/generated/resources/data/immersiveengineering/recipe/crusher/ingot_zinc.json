@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/zinc"
-  },
-  "result": {
-    "tag": "c:dusts/zinc"
-  }
+  "input": "#c:ingots/zinc",
+  "result": "#c:dusts/zinc"
 }

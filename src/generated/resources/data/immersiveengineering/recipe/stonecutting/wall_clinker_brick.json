@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:clinker_brick"
-  },
+  "ingredient": "immersiveengineering:clinker_brick",
   "result": {
     "count": 1,
     "id": "immersiveengineering:wall_clinker_brick"

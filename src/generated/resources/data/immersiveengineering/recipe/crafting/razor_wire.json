@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "f": {
-      "item": "immersiveengineering:treated_fence"
-    },
-    "p": {
-      "tag": "c:plates/steel"
-    },
-    "s": {
-      "item": "immersiveengineering:wire_steel"
-    }
+    "f": "immersiveengineering:treated_fence",
+    "p": "#c:plates/steel",
+    "s": "immersiveengineering:wire_steel"
   },
   "pattern": [
     "sps",

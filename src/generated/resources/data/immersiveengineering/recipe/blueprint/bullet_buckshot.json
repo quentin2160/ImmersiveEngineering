@@ -3,17 +3,11 @@
   "category": "bullet",
   "inputs": [
     {
-      "basePredicate": {
-        "item": "immersiveengineering:empty_shell"
-      },
+      "basePredicate": "immersiveengineering:empty_shell",
       "count": 4
     },
-    {
-      "tag": "c:gunpowders"
-    },
-    {
-      "tag": "c:dusts/steel"
-    }
+    "#c:gunpowders",
+    "#c:dusts/steel"
   ],
   "result": {
     "count": 4,

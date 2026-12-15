@@ -1,12 +1,10 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "amount": 250,
-    "tag": "minecraft:water"
+    "ingredient": "#minecraft:water",
+    "amount": 250
   },
-  "input": {
-    "item": "minecraft:dirt"
-  },
+  "input": "minecraft:dirt",
   "results": [
     {
       "id": "minecraft:mud"

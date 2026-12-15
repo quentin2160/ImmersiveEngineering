@@ -1,9 +1,5 @@
 {
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:ores/silver"
-  },
-  "result": {
-    "tag": "c:dusts/silver"
-  }
+  "input": "#c:ores/silver",
+  "result": "#c:dusts/silver"
 }

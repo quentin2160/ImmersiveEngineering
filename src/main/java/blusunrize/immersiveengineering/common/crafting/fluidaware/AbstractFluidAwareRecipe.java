@@ -15,6 +15,7 @@ import blusunrize.immersiveengineering.common.crafting.fluidaware.AbstractFluidA
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -25,11 +26,11 @@ public abstract class AbstractFluidAwareRecipe<MatchLocation extends IMatchLocat
 	protected final static boolean[] BOOLEANS = {true, false};
 
 	private final List<Ingredient> recipeItems;
-	private final ItemStack recipeOutput;
+	private final ItemStackTemplate recipeOutput;
 	private final String group;
 
 	public AbstractFluidAwareRecipe(
-			String groupIn, List<Ingredient> recipeItemsIn, ItemStack recipeOutputIn
+			String groupIn, List<Ingredient> recipeItemsIn, ItemStackTemplate recipeOutputIn
 	)
 	{
 		this.group = groupIn;
@@ -59,6 +60,11 @@ public abstract class AbstractFluidAwareRecipe<MatchLocation extends IMatchLocat
 	@Nonnull
 	@Override
 	public ItemStack getResultStack()
+	{
+		return this.recipeOutput.create();
+	}
+
+	public ItemStackTemplate getResultTemplate()
 	{
 		return this.recipeOutput;
 	}

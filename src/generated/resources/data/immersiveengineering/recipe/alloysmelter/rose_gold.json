@@ -10,18 +10,12 @@
   ],
   "type": "immersiveengineering:alloy",
   "input0": {
-    "basePredicate": {
-      "tag": "c:ingots/copper"
-    },
+    "basePredicate": "#c:ingots/copper",
     "count": 3
   },
-  "input1": {
-    "tag": "c:ingots/gold"
-  },
+  "input1": "#c:ingots/gold",
   "result": {
-    "basePredicate": {
-      "tag": "c:ingots/rose_gold"
-    },
+    "basePredicate": "#c:ingots/rose_gold",
     "count": 4
   }
 }

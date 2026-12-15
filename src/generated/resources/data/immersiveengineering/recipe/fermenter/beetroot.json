@@ -5,7 +5,5 @@
     "amount": 40,
     "id": "immersiveengineering:ethanol"
   },
-  "input": {
-    "tag": "c:crops/beetroot"
-  }
+  "input": "#c:crops/beetroot"
 }

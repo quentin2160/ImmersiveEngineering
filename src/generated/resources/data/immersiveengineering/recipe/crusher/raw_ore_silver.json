@@ -1,18 +1,12 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:raw_materials/silver"
-  },
-  "result": {
-    "tag": "c:dusts/silver"
-  },
+  "input": "#c:raw_materials/silver",
+  "result": "#c:dusts/silver",
   "secondaries": [
     {
       "chance": 0.33333334,
-      "output": {
-        "tag": "c:dusts/silver"
-      }
+      "output": "#c:dusts/silver"
     }
   ]
 }

@@ -2,16 +2,10 @@
   "type": "immersiveengineering:blueprint",
   "category": "specialBullet",
   "inputs": [
+    "immersiveengineering:empty_shell",
+    "#c:gunpowders",
     {
-      "item": "immersiveengineering:empty_shell"
-    },
-    {
-      "tag": "c:gunpowders"
-    },
-    {
-      "basePredicate": {
-        "item": "immersiveengineering:bullet_homing"
-      },
+      "basePredicate": "immersiveengineering:bullet_homing",
       "count": 4
     }
   ],

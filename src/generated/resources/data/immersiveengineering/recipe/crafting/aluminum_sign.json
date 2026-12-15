@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:rods/aluminum"
-    },
-    "w": {
-      "tag": "c:ingots/aluminum"
-    }
+    "s": "#c:rods/aluminum",
+    "w": "#c:ingots/aluminum"
   },
   "pattern": [
     "www",

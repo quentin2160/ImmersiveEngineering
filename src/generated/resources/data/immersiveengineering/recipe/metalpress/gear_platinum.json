@@ -18,13 +18,9 @@
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
   "input": {
-    "basePredicate": {
-      "tag": "c:ingots/platinum"
-    },
+    "basePredicate": "#c:ingots/platinum",
     "count": 4
   },
   "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "tag": "c:gears/platinum"
-  }
+  "result": "#c:gears/platinum"
 }

@@ -1,16 +1,12 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 800,
-  "input": {
-    "item": "minecraft:bamboo_door"
-  },
+  "input": "minecraft:bamboo_door",
   "result": {
     "id": "minecraft:bamboo_planks"
   },
   "secondaryOutputs": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ],
   "strippingSecondaries": []
 }

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:nugget_lead"
-    },
-    "s": {
-      "tag": "c:nuggets/lead"
-    }
+    "i": "immersiveengineering:nugget_lead",
+    "s": "#c:nuggets/lead"
   },
   "pattern": [
     "sss",

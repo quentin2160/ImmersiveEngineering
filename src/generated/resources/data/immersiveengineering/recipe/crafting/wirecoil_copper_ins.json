@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:fabric_hemp"
-    },
-    "m": {
-      "tag": "c:fabric_hemp"
-    },
-    "s": {
-      "item": "immersiveengineering:wirecoil_copper"
-    }
+    "c": "#c:fabric_hemp",
+    "m": "#c:fabric_hemp",
+    "s": "immersiveengineering:wirecoil_copper"
   },
   "pattern": [
     "csc",

@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:raw_materials/osmium"
-  },
-  "result": {
-    "tag": "c:dusts/osmium"
-  }
+  "input": "#c:raw_materials/osmium",
+  "result": "#c:dusts/osmium"
 }

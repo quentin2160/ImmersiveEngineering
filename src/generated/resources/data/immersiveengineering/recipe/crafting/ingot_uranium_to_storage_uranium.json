@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:ingot_uranium"
-    },
-    "s": {
-      "tag": "c:ingots/uranium"
-    }
+    "i": "immersiveengineering:ingot_uranium",
+    "s": "#c:ingots/uranium"
   },
   "pattern": [
     "sss",

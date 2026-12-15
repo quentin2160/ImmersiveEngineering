@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:storage_electrum"
-    }
+    "immersiveengineering:storage_electrum"
   ],
   "result": {
     "count": 9,

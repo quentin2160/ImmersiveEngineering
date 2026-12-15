@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:raw_materials/ardite"
-  },
-  "result": {
-    "tag": "c:dusts/ardite"
-  }
+  "input": "#c:raw_materials/ardite",
+  "result": "#c:dusts/ardite"
 }

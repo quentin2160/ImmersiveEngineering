@@ -9,9 +9,7 @@
   "ores": [
     {
       "chance": 0.8,
-      "output": {
-        "tag": "c:ores/iron"
-      }
+      "output": "#c:ores/iron"
     },
     {
       "chance": 0.2,

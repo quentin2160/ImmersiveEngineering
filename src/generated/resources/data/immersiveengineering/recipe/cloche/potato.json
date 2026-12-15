@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:potato"
-  },
+  "input": "minecraft:potato",
   "render": {
     "type": "immersiveengineering:crop",
     "block": "minecraft:potatoes"
@@ -13,8 +11,6 @@
       "id": "minecraft:potato"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 800
 }

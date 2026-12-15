@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "d": {
-      "tag": "c:plates/plastic"
-    },
-    "s": {
-      "tag": "c:rods/iron"
-    }
+    "c": "immersiveengineering:component_iron",
+    "d": "#c:plates/plastic",
+    "s": "#c:rods/iron"
   },
   "pattern": [
     "sd",

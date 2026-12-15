@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:rods/treated_wood"
-    },
-    "w": {
-      "tag": "immersiveengineering:treated_wood"
-    }
+    "s": "#c:rods/treated_wood",
+    "w": "#immersiveengineering:treated_wood"
   },
   "pattern": [
     "ww",

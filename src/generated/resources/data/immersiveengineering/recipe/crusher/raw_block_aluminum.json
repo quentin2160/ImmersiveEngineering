@@ -1,13 +1,9 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 54000,
-  "input": {
-    "tag": "c:storage_blocks/raw_aluminum"
-  },
+  "input": "#c:storage_blocks/raw_aluminum",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/aluminum"
-    },
+    "basePredicate": "#c:dusts/aluminum",
     "count": 12
   }
 }

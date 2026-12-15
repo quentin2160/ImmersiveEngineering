@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:raw_materials/zinc"
-  },
-  "result": {
-    "tag": "c:dusts/zinc"
-  }
+  "input": "#c:raw_materials/zinc",
+  "result": "#c:dusts/zinc"
 }

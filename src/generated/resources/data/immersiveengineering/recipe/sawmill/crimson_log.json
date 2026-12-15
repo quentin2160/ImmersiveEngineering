@@ -1,24 +1,18 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 1600,
-  "input": {
-    "item": "minecraft:crimson_stem"
-  },
+  "input": "minecraft:crimson_stem",
   "result": {
     "count": 6,
     "id": "minecraft:crimson_planks"
   },
   "secondaryOutputs": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ],
   "stripped": {
     "id": "minecraft:stripped_crimson_stem"
   },
   "strippingSecondaries": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ]
 }

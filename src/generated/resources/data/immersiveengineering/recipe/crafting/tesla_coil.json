@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "e": {
-      "item": "immersiveengineering:component_electronic_adv"
-    },
-    "h": {
-      "item": "immersiveengineering:capacitor_hv"
-    },
-    "i": {
-      "tag": "c:plates/aluminum"
-    },
-    "l": {
-      "item": "immersiveengineering:coil_mv"
-    }
+    "c": "immersiveengineering:component_iron",
+    "e": "immersiveengineering:component_electronic_adv",
+    "h": "immersiveengineering:capacitor_hv",
+    "i": "#c:plates/aluminum",
+    "l": "immersiveengineering:coil_mv"
   },
   "pattern": [
     "iii",

@@ -2,17 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:conveyor_basic"
-    },
-    "t": [
-      {
-        "tag": "c:plates/iron"
-      },
-      {
-        "tag": "c:plates/steel"
-      }
-    ]
+    "c": "immersiveengineering:conveyor_basic",
+    "t": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        "#c:plates/iron",
+        "#c:plates/steel"
+      ]
+    }
   },
   "pattern": [
     "c",

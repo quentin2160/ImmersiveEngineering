@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:fiber_hemp"
-    },
-    {
-      "tag": "c:fiber_hemp"
-    },
-    {
-      "tag": "c:fiber_hemp"
-    }
+    "#c:fiber_hemp",
+    "#c:fiber_hemp",
+    "#c:fiber_hemp"
   ],
   "result": {
     "count": 1,

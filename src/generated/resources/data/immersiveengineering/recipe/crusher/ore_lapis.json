@@ -1,13 +1,9 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/lapis"
-  },
+  "input": "#c:ores/lapis",
   "result": {
-    "basePredicate": {
-      "item": "minecraft:lapis_lazuli"
-    },
+    "basePredicate": "minecraft:lapis_lazuli",
     "count": 9
   },
   "secondaries": [
@@ -22,9 +18,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:dusts/sulfur"
-      }
+      "output": "#c:dusts/sulfur"
     }
   ]
 }

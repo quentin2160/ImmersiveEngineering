@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:azure_bluet"
-  },
+  "input": "minecraft:azure_bluet",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:azure_bluet"
@@ -12,8 +10,6 @@
       "id": "minecraft:azure_bluet"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 480
 }

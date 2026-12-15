@@ -2,13 +2,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/electrum"
-  },
+  "input": "#c:dusts/electrum",
   "results": [
-    {
-      "tag": "c:ingots/electrum"
-    }
+    "#c:ingots/electrum"
   ],
   "time": 100
 }

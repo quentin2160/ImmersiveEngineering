@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "g": {
-      "tag": "c:glass_blocks"
-    },
-    "i": {
-      "tag": "c:plates/iron"
-    },
-    "l": {
-      "item": "immersiveengineering:coil_lv"
-    },
-    "t": {
-      "item": "immersiveengineering:electron_tube"
-    },
-    "w": {
-      "tag": "immersiveengineering:treated_wood"
-    }
+    "g": "#c:glass_blocks",
+    "i": "#c:plates/iron",
+    "l": "immersiveengineering:coil_lv",
+    "t": "immersiveengineering:electron_tube",
+    "w": "#immersiveengineering:treated_wood"
   },
   "pattern": [
     "gig",

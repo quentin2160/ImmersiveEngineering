@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/tungsten"
-  },
-  "result": {
-    "tag": "c:dusts/tungsten"
-  }
+  "input": "#c:ingots/tungsten",
+  "result": "#c:dusts/tungsten"
 }

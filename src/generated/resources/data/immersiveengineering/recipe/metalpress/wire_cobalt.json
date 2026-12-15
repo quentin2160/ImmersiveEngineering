@@ -17,14 +17,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/cobalt"
-  },
+  "input": "#c:ingots/cobalt",
   "mold": "immersiveengineering:mold_wire",
   "result": {
-    "basePredicate": {
-      "tag": "c:wires/cobalt"
-    },
+    "basePredicate": "#c:wires/cobalt",
     "count": 2
   }
 }

@@ -41,7 +41,7 @@ public class ManualElementMixer extends ManualElementIECrafting
 		{
 			MixerRecipe recipe = holder.value();
 			for(int iFluid = 0; iFluid < fluids.length; iFluid++)
-				if(recipe.fluidOutput.getFluid()==fluids[iFluid])
+				if(recipe.fluidOutput.get().getFluid()==fluids[iFluid])
 				{
 					int h = (int)Math.ceil(recipe.itemInputs.size()/2f);
 					int middle = (int)(h/2f*18);
@@ -64,7 +64,7 @@ public class ManualElementMixer extends ManualElementIECrafting
 						);
 
 					// Fluid output
-					ItemStack outputBucket = recipe.fluidOutput.getFluid().getBucket().getDefaultInstance();
+					ItemStack outputBucket = recipe.fluidOutput.get().getFluid().getBucket().getDefaultInstance();
 					String outputFraction = FluidUtils.getBucketFraction(recipe.fluidOutput.getAmount());
 					pIngredients[++i] = new PositionedItemStack(outputBucket, 86, middle-9, outputFraction);
 

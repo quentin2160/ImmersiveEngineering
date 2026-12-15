@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/constantan"
-    },
-    {
-      "item": "immersiveengineering:hammer"
-    }
+    "#c:ingots/constantan",
+    "immersiveengineering:hammer"
   ],
   "result": {
     "count": 1,

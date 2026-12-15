@@ -4,15 +4,9 @@
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "c": {
-        "item": "immersiveengineering:wirecutter"
-      },
-      "f": {
-        "tag": "c:fabric_hemp"
-      },
-      "s": {
-        "item": "immersiveengineering:screwdriver"
-      }
+      "c": "immersiveengineering:wirecutter",
+      "f": "#c:fabric_hemp",
+      "s": "immersiveengineering:screwdriver"
     },
     "pattern": [
       "sc ",

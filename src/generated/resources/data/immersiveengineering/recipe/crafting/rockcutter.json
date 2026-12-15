@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "tag": "c:gems/diamond"
-    },
-    "p": {
-      "tag": "c:plates/steel"
-    }
+    "i": "#c:gems/diamond",
+    "p": "#c:plates/steel"
   },
   "pattern": [
     "ipi",

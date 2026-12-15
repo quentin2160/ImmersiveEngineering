@@ -2,23 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "a": {
-      "tag": "c:plates/nickel"
-    },
-    "c": {
-      "tag": "c:plates/iron"
-    },
-    "e": {
-      "tag": "c:ingots/electrum"
-    },
+    "a": "#c:plates/nickel",
+    "c": "#c:plates/iron",
+    "e": "#c:ingots/electrum",
     "r": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "c:redstone_acid"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#c:redstone_acid",
+        "amount": 1000
+      }
     },
-    "w": {
-      "item": "immersiveengineering:basic_engineering"
-    }
+    "w": "immersiveengineering:basic_engineering"
   },
   "pattern": [
     "ere",

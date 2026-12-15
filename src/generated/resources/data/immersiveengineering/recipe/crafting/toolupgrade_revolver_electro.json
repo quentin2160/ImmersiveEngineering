@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "e": {
-      "item": "immersiveengineering:electron_tube"
-    },
-    "r": {
-      "tag": "c:rods/steel"
-    },
-    "w": {
-      "item": "immersiveengineering:wire_copper"
-    }
+    "e": "immersiveengineering:electron_tube",
+    "r": "#c:rods/steel",
+    "w": "immersiveengineering:wire_copper"
   },
   "pattern": [
     "eee",

@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:slag_brick"
-  },
+  "ingredient": "immersiveengineering:slag_brick",
   "result": {
     "count": 2,
     "id": "immersiveengineering:slab_slag_brick"

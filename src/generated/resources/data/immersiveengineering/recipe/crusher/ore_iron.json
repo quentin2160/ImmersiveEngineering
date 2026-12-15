@@ -1,13 +1,9 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/iron"
-  },
+  "input": "#c:ores/iron",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/iron"
-    },
+    "basePredicate": "#c:dusts/iron",
     "count": 2
   },
   "secondaries": [
@@ -22,9 +18,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:dusts/nickel"
-      }
+      "output": "#c:dusts/nickel"
     }
   ]
 }

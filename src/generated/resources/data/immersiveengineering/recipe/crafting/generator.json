@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:coil_mv"
-    },
-    "g": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "i": {
-      "tag": "c:sheetmetals/steel"
-    }
+    "c": "immersiveengineering:coil_mv",
+    "g": "immersiveengineering:component_iron",
+    "i": "#c:sheetmetals/steel"
   },
   "pattern": [
     "ici",

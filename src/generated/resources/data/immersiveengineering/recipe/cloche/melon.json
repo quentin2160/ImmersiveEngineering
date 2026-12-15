@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:melon_seeds"
-  },
+  "input": "minecraft:melon_seeds",
   "render": {
     "type": "immersiveengineering:stem",
     "attachedStem": "minecraft:attached_melon_stem",
@@ -14,8 +12,6 @@
       "id": "minecraft:melon"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 800
 }

@@ -10,10 +10,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 2400,
-  "input": {
-    "item": "minecraft:coal"
-  },
-  "result": {
-    "tag": "c:dusts/coal"
-  }
+  "input": "minecraft:coal",
+  "result": "#c:dusts/coal"
 }

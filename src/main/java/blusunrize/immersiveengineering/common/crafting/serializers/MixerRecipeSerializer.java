@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.crafting.serializers;
 
+import blusunrize.immersiveengineering.api.crafting.FluidOutput;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.api.utils.codec.IEDualCodecs;
 import malte0811.dualcodecs.DualCodecs;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 public class MixerRecipeSerializer extends IERecipeSerializer<MixerRecipe>
 {
 	public static final DualMapCodec<RegistryFriendlyByteBuf, MixerRecipe> CODECS = DualCompositeMapCodecs.composite(
-			IEDualCodecs.FLUID_STACK.fieldOf("result"), r -> r.fluidOutput,
+			FluidOutput.CODECS.fieldOf("result"), r -> r.fluidOutput,
 			IEDualCodecs.SIZED_FLUID_INGREDIENT.fieldOf("fluid"), r -> r.fluidInput,
 			IngredientWithSize.CODECS.listOf().fieldOf("inputs"), r -> r.itemInputs,
 			DualCodecs.INT.fieldOf("energy"), MultiblockRecipe::getBaseEnergy,

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "item": "immersiveengineering:slab_sheetmetal_steel"
-    }
+    "s": "immersiveengineering:slab_sheetmetal_steel"
   },
   "pattern": [
     "s",

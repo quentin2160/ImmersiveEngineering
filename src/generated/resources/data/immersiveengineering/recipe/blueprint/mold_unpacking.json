@@ -3,14 +3,10 @@
   "category": "molds",
   "inputs": [
     {
-      "basePredicate": {
-        "tag": "c:plates/steel"
-      },
+      "basePredicate": "#c:plates/steel",
       "count": 3
     },
-    {
-      "item": "immersiveengineering:wirecutter"
-    }
+    "immersiveengineering:wirecutter"
   ],
   "result": {
     "id": "immersiveengineering:mold_unpacking"

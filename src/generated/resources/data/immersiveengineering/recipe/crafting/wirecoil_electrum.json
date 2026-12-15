@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:rods/wooden"
-    },
-    "w": {
-      "tag": "c:wires/electrum"
-    }
+    "s": "#c:rods/wooden",
+    "w": "#c:wires/electrum"
   },
   "pattern": [
     " w ",

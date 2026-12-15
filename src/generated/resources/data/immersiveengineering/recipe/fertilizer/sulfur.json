@@ -1,7 +1,5 @@
 {
   "type": "immersiveengineering:fertilizer",
   "growthModifier": 1.1,
-  "input": {
-    "tag": "c:dusts/sulfur"
-  }
+  "input": "#c:dusts/sulfur"
 }

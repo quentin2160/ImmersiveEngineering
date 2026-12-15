@@ -2,12 +2,8 @@
   "type": "immersiveengineering:shaped_fluid",
   "category": "misc",
   "key": {
-    "g": {
-      "tag": "c:glass_panes"
-    },
-    "w": {
-      "tag": "immersiveengineering:treated_wood_slab"
-    }
+    "g": "#c:glass_panes",
+    "w": "#immersiveengineering:treated_wood_slab"
   },
   "pattern": [
     "wgw",

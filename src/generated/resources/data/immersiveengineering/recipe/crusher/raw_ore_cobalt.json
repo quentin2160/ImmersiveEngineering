@@ -17,18 +17,12 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:raw_materials/cobalt"
-  },
-  "result": {
-    "tag": "c:dusts/cobalt"
-  },
+  "input": "#c:raw_materials/cobalt",
+  "result": "#c:dusts/cobalt",
   "secondaries": [
     {
       "chance": 0.33333334,
-      "output": {
-        "tag": "c:dusts/cobalt"
-      }
+      "output": "#c:dusts/cobalt"
     }
   ]
 }

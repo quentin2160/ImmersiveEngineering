@@ -3,14 +3,10 @@
   "category": "components",
   "inputs": [
     {
-      "basePredicate": {
-        "tag": "c:plates/iron"
-      },
+      "basePredicate": "#c:plates/iron",
       "count": 2
     },
-    {
-      "tag": "c:ingots/copper"
-    }
+    "#c:ingots/copper"
   ],
   "result": {
     "id": "immersiveengineering:component_iron"

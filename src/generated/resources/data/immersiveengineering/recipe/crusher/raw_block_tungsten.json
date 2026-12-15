@@ -17,13 +17,9 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 54000,
-  "input": {
-    "tag": "c:storage_blocks/raw_tungsten"
-  },
+  "input": "#c:storage_blocks/raw_tungsten",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/tungsten"
-    },
+    "basePredicate": "#c:dusts/tungsten",
     "count": 12
   }
 }

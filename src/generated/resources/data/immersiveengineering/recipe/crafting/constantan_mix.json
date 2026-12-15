@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:dusts/copper"
-    },
-    {
-      "tag": "c:dusts/nickel"
-    }
+    "#c:dusts/copper",
+    "#c:dusts/nickel"
   ],
   "result": {
     "count": 2,

@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:carrot"
-  },
+  "input": "minecraft:carrot",
   "render": {
     "type": "immersiveengineering:crop",
     "block": "minecraft:carrots"
@@ -13,8 +11,6 @@
       "id": "minecraft:carrot"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 800
 }

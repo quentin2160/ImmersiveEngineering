@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:wirecoil_copper_ins"
-    },
-    {
-      "item": "immersiveengineering:wirecutter"
-    }
+    "immersiveengineering:wirecoil_copper_ins",
+    "immersiveengineering:wirecutter"
   ],
   "result": {
     "count": 1,

@@ -13,6 +13,8 @@ import blusunrize.immersiveengineering.common.crafting.fluidaware.IngredientFlui
 import net.minecraft.core.Holder;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredientType;
+import blusunrize.immersiveengineering.common.crafting.fluidaware.LazyComponentsFluidIngredient;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;
 
 public class IEIngredients
@@ -24,5 +26,13 @@ public class IEIngredients
 	public static final Holder<IngredientType<?>> FLUID_STACK = REGISTER.register(
 			"fluid_stack",
 			() -> new IngredientType<>(IngredientFluidStack.MAP_CODEC, IngredientFluidStack.STREAM_CODEC)
+	);
+
+	public static final DeferredRegister<FluidIngredientType<?>> FLUID_REGISTER = DeferredRegister.create(
+			Keys.FLUID_INGREDIENT_TYPES, ImmersiveEngineering.MODID
+	);
+
+	public static final Holder<FluidIngredientType<?>> LAZY_COMPONENTS_FLUID = FLUID_REGISTER.register(
+			"components", () -> LazyComponentsFluidIngredient.TYPE
 	);
 }

@@ -17,13 +17,9 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/cobalt"
-  },
+  "input": "#c:ores/cobalt",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/cobalt"
-    },
+    "basePredicate": "#c:dusts/cobalt",
     "count": 2
   }
 }

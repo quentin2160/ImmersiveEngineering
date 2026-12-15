@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import blusunrize.immersiveengineering.mixin.accessors.ShapelessRecipeAccess;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -31,7 +32,7 @@ import java.util.List;
 public class ShapelessFluidAwareRecipe extends AbstractFluidAwareRecipe<MatchLocation>
 {
 	public ShapelessFluidAwareRecipe(
-			String groupIn, List<Ingredient> recipeItemsIn, ItemStack recipeOutputIn
+			String groupIn, List<Ingredient> recipeItemsIn, ItemStackTemplate recipeOutputIn
 	)
 	{
 		super(groupIn, recipeItemsIn, recipeOutputIn);
@@ -39,7 +40,7 @@ public class ShapelessFluidAwareRecipe extends AbstractFluidAwareRecipe<MatchLoc
 
 	public ShapelessFluidAwareRecipe(ShapelessRecipe in)
 	{
-		this(in.group(), in.placementInfo().ingredients(), in.assemble(CraftingInput.EMPTY));
+		this(in.group(), ((ShapelessRecipeAccess)in).getIngredients(), in.result());
 	}
 
 	@Nullable
@@ -81,7 +82,7 @@ public class ShapelessFluidAwareRecipe extends AbstractFluidAwareRecipe<MatchLoc
 
 	public ShapelessRecipe toVanilla()
 	{
-		return new ShapelessRecipe(new Recipe.CommonInfo(showNotification()), new CraftingRecipe.CraftingBookInfo(category(), group()), ItemStackTemplate.fromNonEmptyStack(getResultStack()), getIngredientList());
+		return new ShapelessRecipe(new Recipe.CommonInfo(showNotification()), new CraftingRecipe.CraftingBookInfo(category(), group()), getResultTemplate(), getIngredientList());
 	}
 
 	

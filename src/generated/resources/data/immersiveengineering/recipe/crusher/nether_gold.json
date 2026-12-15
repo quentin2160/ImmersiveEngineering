@@ -1,13 +1,9 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 4200,
-  "input": {
-    "item": "minecraft:nether_gold_ore"
-  },
+  "input": "minecraft:nether_gold_ore",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/gold"
-    },
+    "basePredicate": "#c:dusts/gold",
     "count": 2
   }
 }

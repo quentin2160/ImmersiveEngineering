@@ -1,17 +1,13 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 800,
-  "input": {
-    "item": "minecraft:birch_planks"
-  },
+  "input": "minecraft:birch_planks",
   "result": {
     "count": 2,
     "id": "minecraft:birch_slab"
   },
   "secondaryOutputs": [],
   "strippingSecondaries": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ]
 }

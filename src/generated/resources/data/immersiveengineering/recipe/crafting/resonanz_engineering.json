@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "e": {
-      "item": "minecraft:echo_shard"
-    },
-    "g": {
-      "item": "immersiveengineering:component_electronic_adv"
-    },
-    "i": {
-      "tag": "c:sheetmetals/lead"
-    }
+    "e": "minecraft:echo_shard",
+    "g": "immersiveengineering:component_electronic_adv",
+    "i": "#c:sheetmetals/lead"
   },
   "pattern": [
     "igi",

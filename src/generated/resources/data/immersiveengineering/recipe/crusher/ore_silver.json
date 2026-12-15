@@ -1,13 +1,9 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/silver"
-  },
+  "input": "#c:ores/silver",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/silver"
-    },
+    "basePredicate": "#c:dusts/silver",
     "count": 2
   },
   "secondaries": [
@@ -22,9 +18,7 @@
           }
         }
       ],
-      "output": {
-        "tag": "c:dusts/lead"
-      }
+      "output": "#c:dusts/lead"
     }
   ]
 }

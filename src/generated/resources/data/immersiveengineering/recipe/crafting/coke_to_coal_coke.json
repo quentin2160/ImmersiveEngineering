@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:coke"
-    }
+    "immersiveengineering:coke"
   ],
   "result": {
     "count": 9,

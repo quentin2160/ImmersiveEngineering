@@ -2,12 +2,8 @@
   "type": "immersiveengineering:shaped_fluid",
   "category": "misc",
   "key": {
-    "r": {
-      "tag": "c:rods/aluminum"
-    },
-    "s": {
-      "tag": "immersiveengineering:scaffolding_slabs/aluminum"
-    }
+    "r": "#c:rods/aluminum",
+    "s": "#immersiveengineering:scaffolding_slabs/aluminum"
   },
   "pattern": [
     "rrr",

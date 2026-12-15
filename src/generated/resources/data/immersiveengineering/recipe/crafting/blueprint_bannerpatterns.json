@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "tag": "minecraft:banners"
-    },
-    "d": {
-      "tag": "c:dyes/blue"
-    },
-    "p": {
-      "tag": "c:paper"
-    }
+    "b": "#minecraft:banners",
+    "d": "#c:dyes/blue",
+    "p": "#c:paper"
   },
   "pattern": [
     " b ",

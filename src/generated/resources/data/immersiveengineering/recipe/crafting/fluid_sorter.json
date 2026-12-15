@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "item": "immersiveengineering:fluid_pipe"
-    },
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "w": {
-      "item": "immersiveengineering:basic_engineering"
-    }
+    "b": "immersiveengineering:fluid_pipe",
+    "c": "immersiveengineering:component_iron",
+    "w": "immersiveengineering:basic_engineering"
   },
   "pattern": [
     "c",

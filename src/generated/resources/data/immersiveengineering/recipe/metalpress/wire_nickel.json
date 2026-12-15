@@ -10,14 +10,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/nickel"
-  },
+  "input": "#c:ingots/nickel",
   "mold": "immersiveengineering:mold_wire",
   "result": {
-    "basePredicate": {
-      "tag": "c:wires/nickel"
-    },
+    "basePredicate": "#c:wires/nickel",
     "count": 2
   }
 }

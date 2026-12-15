@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:connector_redstone"
-    },
-    "m": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "p": {
-      "tag": "c:plates/iron"
-    }
+    "c": "immersiveengineering:connector_redstone",
+    "m": "immersiveengineering:component_iron",
+    "p": "#c:plates/iron"
   },
   "pattern": [
     " c ",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:connector_redstone"
-    },
-    "w": {
-      "tag": "c:wires/aluminum"
-    }
+    "c": "immersiveengineering:connector_redstone",
+    "w": "#c:wires/aluminum"
   },
   "pattern": [
     " w ",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "tag": "c:bricks"
-    },
-    "s": {
-      "tag": "c:sandstone/blocks"
-    }
+    "b": "#c:bricks",
+    "s": "#c:sandstone/blocks"
   },
   "pattern": [
     "sb",

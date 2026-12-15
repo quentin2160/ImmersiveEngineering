@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:crate"
-    },
-    "p": {
-      "tag": "c:plates/aluminum"
-    },
-    "r": {
-      "tag": "c:dyes/red"
-    }
+    "c": "immersiveengineering:crate",
+    "p": "#c:plates/aluminum",
+    "r": "#c:dyes/red"
   },
   "pattern": [
     "ppp",

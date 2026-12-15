@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "i": {
-      "tag": "c:ingots/steel"
-    }
+    "c": "immersiveengineering:component_iron",
+    "i": "#c:ingots/steel"
   },
   "pattern": [
     " i",

@@ -17,10 +17,6 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/osmium"
-  },
-  "result": {
-    "tag": "c:dusts/osmium"
-  }
+  "input": "#c:ingots/osmium",
+  "result": "#c:dusts/osmium"
 }

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "e": {
-      "item": "immersiveengineering:light_engineering"
-    },
-    "f": {
-      "item": "immersiveengineering:steel_fence"
-    },
-    "s": {
-      "item": "immersiveengineering:steel_scaffolding_standard"
-    }
+    "e": "immersiveengineering:light_engineering",
+    "f": "immersiveengineering:steel_fence",
+    "s": "immersiveengineering:steel_scaffolding_standard"
   },
   "pattern": [
     "sfs",

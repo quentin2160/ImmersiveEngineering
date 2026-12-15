@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "tag": "c:ingots/steel"
-    },
-    "p": {
-      "item": "immersiveengineering:waterwheel_segment"
-    }
+    "i": "#c:ingots/steel",
+    "p": "immersiveengineering:waterwheel_segment"
   },
   "pattern": [
     " p ",

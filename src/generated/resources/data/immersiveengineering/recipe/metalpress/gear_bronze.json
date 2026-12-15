@@ -18,13 +18,9 @@
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
   "input": {
-    "basePredicate": {
-      "tag": "c:ingots/bronze"
-    },
+    "basePredicate": "#c:ingots/bronze",
     "count": 4
   },
   "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "tag": "c:gears/bronze"
-  }
+  "result": "#c:gears/bronze"
 }

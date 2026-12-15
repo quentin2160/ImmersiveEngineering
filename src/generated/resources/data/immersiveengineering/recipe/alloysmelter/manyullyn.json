@@ -17,18 +17,12 @@
   ],
   "type": "immersiveengineering:alloy",
   "input0": {
-    "basePredicate": {
-      "tag": "c:ingots/cobalt"
-    },
+    "basePredicate": "#c:ingots/cobalt",
     "count": 3
   },
-  "input1": {
-    "item": "minecraft:netherite_scrap"
-  },
+  "input1": "minecraft:netherite_scrap",
   "result": {
-    "basePredicate": {
-      "tag": "c:ingots/manyullyn"
-    },
+    "basePredicate": "#c:ingots/manyullyn",
     "count": 4
   }
 }

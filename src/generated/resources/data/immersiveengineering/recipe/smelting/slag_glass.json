@@ -3,9 +3,7 @@
   "category": "blocks",
   "cookingtime": 200,
   "experience": 0.1,
-  "ingredient": {
-    "tag": "c:slag"
-  },
+  "ingredient": "#c:slag",
   "result": {
     "count": 1,
     "id": "immersiveengineering:slag_glass"

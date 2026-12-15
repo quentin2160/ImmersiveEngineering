@@ -1,9 +1,7 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3200,
-  "input": {
-    "tag": "minecraft:wool"
-  },
+  "input": "#minecraft:wool",
   "result": {
     "count": 4,
     "id": "minecraft:string"

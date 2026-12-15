@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:bamboo"
-  },
+  "input": "minecraft:bamboo",
   "render": {
     "type": "immersiveengineering:stacking",
     "block": "minecraft:bamboo"
@@ -12,8 +10,6 @@
       "id": "minecraft:bamboo"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 560
 }

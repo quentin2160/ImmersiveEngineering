@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:poppy"
-  },
+  "input": "minecraft:poppy",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:poppy"
@@ -12,8 +10,6 @@
       "id": "minecraft:poppy"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 480
 }

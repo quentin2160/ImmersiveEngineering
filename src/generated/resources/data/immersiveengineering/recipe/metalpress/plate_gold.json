@@ -1,11 +1,7 @@
 {
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/gold"
-  },
+  "input": "#c:ingots/gold",
   "mold": "immersiveengineering:mold_plate",
-  "result": {
-    "tag": "c:plates/gold"
-  }
+  "result": "#c:plates/gold"
 }

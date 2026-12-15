@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:rods/all_metal"
-    }
+    "s": "#c:rods/all_metal"
   },
   "pattern": [
     "s s",

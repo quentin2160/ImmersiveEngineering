@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:conveyor_vertical"
-    },
-    "s": {
-      "tag": "immersiveengineering:scaffoldings/steel"
-    }
+    "c": "immersiveengineering:conveyor_vertical",
+    "s": "#immersiveengineering:scaffoldings/steel"
   },
   "pattern": [
     "s",

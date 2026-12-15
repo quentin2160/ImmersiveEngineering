@@ -10,14 +10,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/silver"
-  },
+  "input": "#c:ingots/silver",
   "mold": "immersiveengineering:mold_rod",
   "result": {
-    "basePredicate": {
-      "tag": "c:rods/silver"
-    },
+    "basePredicate": "#c:rods/silver",
     "count": 2
   }
 }

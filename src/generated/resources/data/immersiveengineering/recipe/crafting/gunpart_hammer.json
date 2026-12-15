@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "f": {
-      "item": "minecraft:flint"
-    },
-    "i": {
-      "tag": "c:ingots/steel"
-    },
-    "s": {
-      "tag": "c:rods/steel"
-    }
+    "f": "minecraft:flint",
+    "i": "#c:ingots/steel",
+    "s": "#c:rods/steel"
   },
   "pattern": [
     "iif",

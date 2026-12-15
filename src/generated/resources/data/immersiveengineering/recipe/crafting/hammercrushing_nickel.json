@@ -1,9 +1,5 @@
 {
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:ores/nickel"
-  },
-  "result": {
-    "tag": "c:dusts/nickel"
-  }
+  "input": "#c:ores/nickel",
+  "result": "#c:dusts/nickel"
 }

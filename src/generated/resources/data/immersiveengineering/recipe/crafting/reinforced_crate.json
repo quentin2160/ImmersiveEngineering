@@ -5,18 +5,10 @@
     4
   ],
   "key": {
-    "c": {
-      "item": "immersiveengineering:crate"
-    },
-    "p": {
-      "tag": "c:plates/steel"
-    },
-    "r": {
-      "tag": "c:rods/steel"
-    },
-    "w": {
-      "tag": "immersiveengineering:treated_wood"
-    }
+    "c": "immersiveengineering:crate",
+    "p": "#c:plates/steel",
+    "r": "#c:rods/steel",
+    "w": "#immersiveengineering:treated_wood"
   },
   "pattern": [
     "wpw",

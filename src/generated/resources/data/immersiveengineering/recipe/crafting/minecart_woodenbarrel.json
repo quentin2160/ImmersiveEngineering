@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "immersiveengineering:wooden_barrel"
-    },
-    "C": {
-      "item": "minecraft:minecart"
-    }
+    "B": "immersiveengineering:wooden_barrel",
+    "C": "minecraft:minecart"
   },
   "pattern": [
     "B",

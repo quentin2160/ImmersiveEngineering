@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:conveyor_dropper"
-    },
-    "s": {
-      "tag": "immersiveengineering:scaffoldings/steel"
-    }
+    "c": "immersiveengineering:conveyor_dropper",
+    "s": "#immersiveengineering:scaffoldings/steel"
   },
   "pattern": [
     "s",

@@ -10,14 +10,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/electrum"
-  },
+  "input": "#c:ingots/electrum",
   "mold": "immersiveengineering:mold_rod",
   "result": {
-    "basePredicate": {
-      "tag": "c:rods/electrum"
-    },
+    "basePredicate": "#c:rods/electrum",
     "count": 2
   }
 }

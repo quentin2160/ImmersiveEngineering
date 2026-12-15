@@ -1,9 +1,7 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 1600,
-  "input": {
-    "tag": "c:gems/lapis"
-  },
+  "input": "#c:gems/lapis",
   "result": {
     "count": 2,
     "id": "minecraft:blue_dye"
@@ -11,9 +9,7 @@
   "secondaries": [
     {
       "chance": 0.1,
-      "output": {
-        "item": "minecraft:light_gray_dye"
-      }
+      "output": "minecraft:light_gray_dye"
     }
   ]
 }

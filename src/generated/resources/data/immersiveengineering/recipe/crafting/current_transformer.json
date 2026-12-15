@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "tag": "immersiveengineering:connector_insulator"
-    },
-    "e": {
-      "item": "immersiveengineering:component_electronic"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    },
-    "m": {
-      "item": "immersiveengineering:voltmeter"
-    }
+    "b": "#immersiveengineering:connector_insulator",
+    "e": "immersiveengineering:component_electronic",
+    "i": "#c:ingots/iron",
+    "m": "immersiveengineering:voltmeter"
   },
   "pattern": [
     " m ",

@@ -1,7 +1,5 @@
 {
   "type": "immersiveengineering:fertilizer",
   "growthModifier": 1.2,
-  "input": {
-    "tag": "c:dusts/saltpeter"
-  }
+  "input": "#c:dusts/saltpeter"
 }

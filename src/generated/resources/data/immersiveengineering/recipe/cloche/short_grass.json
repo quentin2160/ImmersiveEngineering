@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:short_grass"
-  },
+  "input": "minecraft:short_grass",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:short_grass"
@@ -12,8 +10,6 @@
       "id": "minecraft:short_grass"
     }
   ],
-  "soil": {
-    "item": "minecraft:coarse_dirt"
-  },
+  "soil": "minecraft:coarse_dirt",
   "time": 480
 }

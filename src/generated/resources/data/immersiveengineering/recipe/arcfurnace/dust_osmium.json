@@ -18,13 +18,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/osmium"
-  },
+  "input": "#c:dusts/osmium",
   "results": [
-    {
-      "tag": "c:ingots/osmium"
-    }
+    "#c:ingots/osmium"
   ],
   "time": 100
 }

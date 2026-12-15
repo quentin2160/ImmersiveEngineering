@@ -1,15 +1,9 @@
 {
   "type": "immersiveengineering:alloy",
-  "input0": {
-    "tag": "c:ingots/copper"
-  },
-  "input1": {
-    "tag": "c:ingots/nickel"
-  },
+  "input0": "#c:ingots/copper",
+  "input1": "#c:ingots/nickel",
   "result": {
-    "basePredicate": {
-      "tag": "c:ingots/constantan"
-    },
+    "basePredicate": "#c:ingots/constantan",
     "count": 2
   }
 }

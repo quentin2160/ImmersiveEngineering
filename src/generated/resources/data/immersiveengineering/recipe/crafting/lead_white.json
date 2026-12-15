@@ -3,22 +3,16 @@
   "category": "misc",
   "ingredients": [
     {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "c:ethanol"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#c:ethanol",
+        "amount": 1000
+      }
     },
-    {
-      "item": "minecraft:rotten_flesh"
-    },
-    {
-      "item": "minecraft:rotten_flesh"
-    },
-    {
-      "item": "minecraft:rotten_flesh"
-    },
-    {
-      "tag": "c:dusts/lead"
-    }
+    "minecraft:rotten_flesh",
+    "minecraft:rotten_flesh",
+    "minecraft:rotten_flesh",
+    "#c:dusts/lead"
   ],
   "result": {
     "count": 16,

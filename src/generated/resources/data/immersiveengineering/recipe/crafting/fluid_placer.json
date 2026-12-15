@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "item": "minecraft:iron_bars"
-    },
-    "i": {
-      "tag": "c:plates/iron"
-    }
+    "b": "minecraft:iron_bars",
+    "i": "#c:plates/iron"
   },
   "pattern": [
     "ibi",

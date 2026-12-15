@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 100,
   "experience": 1.0,
-  "ingredient": {
-    "item": "immersiveengineering:ore_nickel"
-  },
+  "ingredient": "immersiveengineering:ore_nickel",
   "result": {
     "count": 1,
     "id": "immersiveengineering:ingot_nickel"

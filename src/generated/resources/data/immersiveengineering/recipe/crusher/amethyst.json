@@ -1,9 +1,7 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3200,
-  "input": {
-    "item": "minecraft:amethyst_block"
-  },
+  "input": "minecraft:amethyst_block",
   "result": {
     "count": 4,
     "id": "minecraft:amethyst_shard"

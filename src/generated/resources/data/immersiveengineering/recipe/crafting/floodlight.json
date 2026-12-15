@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "e": {
-      "item": "immersiveengineering:light_bulb"
-    },
-    "i": {
-      "tag": "c:ingots/iron"
-    },
-    "p": {
-      "tag": "c:glass_panes"
-    },
-    "s": {
-      "tag": "c:plates/silver"
-    }
+    "c": "immersiveengineering:component_iron",
+    "e": "immersiveengineering:light_bulb",
+    "i": "#c:ingots/iron",
+    "p": "#c:glass_panes",
+    "s": "#c:plates/silver"
   },
   "pattern": [
     "sii",

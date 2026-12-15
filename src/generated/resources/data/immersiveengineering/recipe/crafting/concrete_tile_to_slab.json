@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "item": "immersiveengineering:concrete_tile"
-    }
+    "s": "immersiveengineering:concrete_tile"
   },
   "pattern": [
     "sss"

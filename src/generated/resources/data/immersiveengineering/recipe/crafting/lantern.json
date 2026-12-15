@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "g": {
-      "tag": "c:dusts/glowstone"
-    },
-    "i": {
-      "tag": "c:nuggets/iron"
-    },
-    "p": {
-      "item": "minecraft:glass_pane"
-    }
+    "g": "#c:dusts/glowstone",
+    "i": "#c:nuggets/iron",
+    "p": "minecraft:glass_pane"
   },
   "pattern": [
     "iii",

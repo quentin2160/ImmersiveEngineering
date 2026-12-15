@@ -2,17 +2,13 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 512000,
-  "input": {
-    "item": "minecraft:ancient_debris"
-  },
+  "input": "minecraft:ancient_debris",
   "results": [
     {
       "count": 2,
       "id": "minecraft:netherite_scrap"
     }
   ],
-  "slag": {
-    "tag": "c:slag"
-  },
+  "slag": "#c:slag",
   "time": 100
 }

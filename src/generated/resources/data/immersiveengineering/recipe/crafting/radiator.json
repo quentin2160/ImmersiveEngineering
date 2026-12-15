@@ -3,16 +3,14 @@
   "category": "misc",
   "key": {
     "b": {
-      "type": "immersiveengineering:fluid_stack",
-      "amount": 1000,
-      "tag": "minecraft:water"
+      "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
+      "ingredient": {
+        "ingredient": "#minecraft:water",
+        "amount": 1000
+      }
     },
-    "c": {
-      "tag": "c:plates/constantan"
-    },
-    "i": {
-      "tag": "c:sheetmetals/steel"
-    }
+    "c": "#c:plates/constantan",
+    "i": "#c:sheetmetals/steel"
   },
   "pattern": [
     "ici",

@@ -2,31 +2,19 @@
   "type": "immersiveengineering:blueprint",
   "category": "automatons",
   "inputs": [
+    "immersiveengineering:thermoelectric_generator",
+    "immersiveengineering:radiator",
     {
-      "item": "immersiveengineering:thermoelectric_generator"
-    },
-    {
-      "item": "immersiveengineering:radiator"
-    },
-    {
-      "basePredicate": {
-        "tag": "c:ingots/uranium"
-      },
+      "basePredicate": "#c:ingots/uranium",
       "count": 3
     },
     {
-      "basePredicate": {
-        "tag": "c:plates/steel"
-      },
+      "basePredicate": "#c:plates/steel",
       "count": 2
     },
+    "immersiveengineering:component_electronic_adv",
     {
-      "item": "immersiveengineering:component_electronic_adv"
-    },
-    {
-      "basePredicate": {
-        "item": "immersiveengineering:component_steel"
-      },
+      "basePredicate": "immersiveengineering:component_steel",
       "count": 2
     }
   ],

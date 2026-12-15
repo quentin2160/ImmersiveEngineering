@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:blastbrick"
-    },
-    {
-      "tag": "c:plates/steel"
-    }
+    "immersiveengineering:blastbrick",
+    "#c:plates/steel"
   ],
   "result": {
     "count": 1,

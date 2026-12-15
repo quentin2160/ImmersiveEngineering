@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:gravels"
-    },
-    {
-      "tag": "c:sands/colorless"
-    },
-    {
-      "tag": "c:sands/colorless"
-    },
-    {
-      "tag": "c:sands/colorless"
-    },
-    {
-      "tag": "c:sands/colorless"
-    }
+    "#c:gravels",
+    "#c:sands/colorless",
+    "#c:sands/colorless",
+    "#c:sands/colorless",
+    "#c:sands/colorless"
   ],
   "result": {
     "count": 5,

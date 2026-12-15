@@ -18,19 +18,13 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 102400,
-  "input": {
-    "tag": "c:ores/platinum"
-  },
+  "input": "#c:ores/platinum",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/platinum"
-      },
+      "basePredicate": "#c:ingots/platinum",
       "count": 2
     }
   ],
-  "slag": {
-    "tag": "c:slag"
-  },
+  "slag": "#c:slag",
   "time": 200
 }

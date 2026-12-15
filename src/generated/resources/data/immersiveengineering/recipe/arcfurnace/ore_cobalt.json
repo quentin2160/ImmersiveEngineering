@@ -18,19 +18,13 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 102400,
-  "input": {
-    "tag": "c:ores/cobalt"
-  },
+  "input": "#c:ores/cobalt",
   "results": [
     {
-      "basePredicate": {
-        "tag": "c:ingots/cobalt"
-      },
+      "basePredicate": "#c:ingots/cobalt",
       "count": 2
     }
   ],
-  "slag": {
-    "tag": "c:slag"
-  },
+  "slag": "#c:slag",
   "time": 200
 }

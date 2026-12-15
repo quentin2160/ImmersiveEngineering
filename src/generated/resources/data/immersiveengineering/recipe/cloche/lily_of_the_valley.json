@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "minecraft:lily_of_the_valley"
-  },
+  "input": "minecraft:lily_of_the_valley",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:lily_of_the_valley"
@@ -12,8 +10,6 @@
       "id": "minecraft:lily_of_the_valley"
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 480
 }

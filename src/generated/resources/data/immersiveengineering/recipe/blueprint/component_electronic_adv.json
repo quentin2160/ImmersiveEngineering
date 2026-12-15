@@ -2,18 +2,12 @@
   "type": "immersiveengineering:blueprint",
   "category": "components",
   "inputs": [
+    "#c:plates/plastic",
     {
-      "tag": "c:plates/plastic"
-    },
-    {
-      "basePredicate": {
-        "item": "immersiveengineering:electron_tube"
-      },
+      "basePredicate": "immersiveengineering:electron_tube",
       "count": 2
     },
-    {
-      "tag": "c:wires/aluminum"
-    }
+    "#c:wires/aluminum"
   ],
   "result": {
     "id": "immersiveengineering:component_electronic_adv"

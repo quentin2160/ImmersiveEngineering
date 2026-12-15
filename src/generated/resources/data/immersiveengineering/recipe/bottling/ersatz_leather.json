@@ -1,16 +1,12 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "amount": 125,
-    "tag": "c:plantoil"
+    "ingredient": "#c:plantoil",
+    "amount": 125
   },
   "inputs": [
-    {
-      "item": "immersiveengineering:mold_plate"
-    },
-    {
-      "tag": "c:fabric_hemp"
-    }
+    "immersiveengineering:mold_plate",
+    "#c:fabric_hemp"
   ],
   "results": [
     {

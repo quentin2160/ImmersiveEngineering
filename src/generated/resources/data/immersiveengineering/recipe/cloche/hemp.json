@@ -1,8 +1,6 @@
 {
   "type": "immersiveengineering:cloche",
-  "input": {
-    "item": "immersiveengineering:seed"
-  },
+  "input": "immersiveengineering:seed",
   "render": {
     "type": "immersiveengineering:doublecrop",
     "block": "immersiveengineering:hemp",
@@ -19,8 +17,6 @@
       }
     }
   ],
-  "soil": {
-    "item": "minecraft:dirt"
-  },
+  "soil": "minecraft:dirt",
   "time": 800
 }

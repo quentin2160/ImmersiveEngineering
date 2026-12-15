@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "ie_concrete",
   "key": {
-    "c": {
-      "item": "immersiveengineering:concrete"
-    }
+    "c": "immersiveengineering:concrete"
   },
   "pattern": [
     "cc",

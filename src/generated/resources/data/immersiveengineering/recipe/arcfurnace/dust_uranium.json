@@ -2,13 +2,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/uranium"
-  },
+  "input": "#c:dusts/uranium",
   "results": [
-    {
-      "tag": "c:ingots/uranium"
-    }
+    "#c:ingots/uranium"
   ],
   "time": 100
 }

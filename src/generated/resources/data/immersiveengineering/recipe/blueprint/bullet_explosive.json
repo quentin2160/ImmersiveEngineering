@@ -3,17 +3,11 @@
   "category": "specialBullet",
   "inputs": [
     {
-      "basePredicate": {
-        "item": "immersiveengineering:empty_casing"
-      },
+      "basePredicate": "immersiveengineering:empty_casing",
       "count": 4
     },
-    {
-      "tag": "c:gunpowders"
-    },
-    {
-      "item": "minecraft:tnt"
-    }
+    "#c:gunpowders",
+    "minecraft:tnt"
   ],
   "result": {
     "count": 4,

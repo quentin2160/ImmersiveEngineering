@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "tag": "c:sheetmetals/aluminum"
-    }
+    "s": "#c:sheetmetals/aluminum"
   },
   "pattern": [
     "s s",

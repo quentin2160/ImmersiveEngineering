@@ -1,16 +1,12 @@
 {
   "type": "immersiveengineering:sawmill",
   "energy": 1600,
-  "input": {
-    "item": "minecraft:spruce_stairs"
-  },
+  "input": "minecraft:spruce_stairs",
   "result": {
     "id": "minecraft:spruce_planks"
   },
   "secondaryOutputs": [],
   "strippingSecondaries": [
-    {
-      "tag": "c:dusts/wood"
-    }
+    "#c:dusts/wood"
   ]
 }

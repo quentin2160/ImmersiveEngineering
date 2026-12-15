@@ -16,10 +16,6 @@
     }
   ],
   "type": "immersiveengineering:hammer_crushing",
-  "input": {
-    "tag": "c:raw_materials/tin"
-  },
-  "result": {
-    "tag": "c:dusts/tin"
-  }
+  "input": "#c:raw_materials/tin",
+  "result": "#c:dusts/tin"
 }

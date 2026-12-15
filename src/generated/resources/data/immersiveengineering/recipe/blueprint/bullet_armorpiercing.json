@@ -3,21 +3,13 @@
   "category": "bullet",
   "inputs": [
     {
-      "basePredicate": {
-        "item": "immersiveengineering:empty_casing"
-      },
+      "basePredicate": "immersiveengineering:empty_casing",
       "count": 4
     },
+    "#c:gunpowders",
+    "#c:nuggets/steel",
     {
-      "tag": "c:gunpowders"
-    },
-    {
-      "tag": "c:nuggets/steel"
-    },
-    {
-      "basePredicate": {
-        "tag": "c:nuggets/constantan"
-      },
+      "basePredicate": "#c:nuggets/constantan",
       "count": 2
     }
   ],

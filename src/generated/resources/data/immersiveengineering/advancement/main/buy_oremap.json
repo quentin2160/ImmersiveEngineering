@@ -5,7 +5,9 @@
       "conditions": {
         "item": {
           "components": {
-            "minecraft:item_name": "{\"translate\":\"item.immersiveengineering.map_orevein\"}"
+            "minecraft:item_name": {
+              "translate": "item.immersiveengineering.map_orevein"
+            }
           },
           "items": "minecraft:filled_map"
         }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:treated_trapdoor_framed"
-    }
+    "immersiveengineering:treated_trapdoor_framed"
   ],
   "result": {
     "count": 1,

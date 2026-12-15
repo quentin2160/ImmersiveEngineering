@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:steel_scaffolding_standard"
-    }
+    "immersiveengineering:steel_scaffolding_standard"
   ],
   "result": {
     "count": 1,

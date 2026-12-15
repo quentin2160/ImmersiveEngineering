@@ -1,11 +1,7 @@
 {
   "type": "immersiveengineering:cloche",
-  "fluid": {
-    "fluid": "minecraft:lava"
-  },
-  "input": {
-    "item": "minecraft:crimson_fungus"
-  },
+  "fluid": "minecraft:lava",
+  "input": "minecraft:crimson_fungus",
   "render": {
     "type": "immersiveengineering:generic",
     "block": "minecraft:crimson_fungus"
@@ -15,8 +11,6 @@
       "id": "minecraft:crimson_fungus"
     }
   ],
-  "soil": {
-    "item": "minecraft:crimson_nylium"
-  },
+  "soil": "minecraft:crimson_nylium",
   "time": 560
 }

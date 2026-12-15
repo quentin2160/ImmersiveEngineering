@@ -1,17 +1,13 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "amount": 1000,
-    "tag": "c:creosote"
+    "ingredient": "#c:creosote",
+    "amount": 1000
   },
   "inputs": [
+    "immersiveengineering:mold_rod",
     {
-      "item": "immersiveengineering:mold_rod"
-    },
-    {
-      "basePredicate": {
-        "tag": "c:dusts/hop_graphite"
-      },
+      "basePredicate": "#c:dusts/hop_graphite",
       "count": 4
     }
   ],

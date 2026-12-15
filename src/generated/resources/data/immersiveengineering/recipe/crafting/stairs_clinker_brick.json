@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "s": {
-      "item": "immersiveengineering:clinker_brick"
-    }
+    "s": "immersiveengineering:clinker_brick"
   },
   "pattern": [
     "s  ",

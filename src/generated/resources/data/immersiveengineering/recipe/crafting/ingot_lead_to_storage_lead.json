@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "immersiveengineering:ingot_lead"
-    },
-    "s": {
-      "tag": "c:ingots/lead"
-    }
+    "i": "immersiveengineering:ingot_lead",
+    "s": "#c:ingots/lead"
   },
   "pattern": [
     "sss",

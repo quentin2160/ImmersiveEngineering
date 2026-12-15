@@ -26,7 +26,7 @@ public class DamageToolRecipeSerializer implements CodecRecipeSerializer<DamageT
 {
 	public static final DualMapCodec<RegistryFriendlyByteBuf, DamageToolRecipe> CODECS = DualCompositeMapCodecs.composite(
 			DualCodecs.STRING.fieldOf("group"), ShapelessRecipe::group,
-			DualCodecs.ITEM_STACK.fieldOf("result"), DamageToolRecipe::getResult,
+			IEDualCodecs.ITEM_STACK_TEMPLATE.fieldOf("result"), DamageToolRecipe::getResult,
 			DualCodecs.INGREDIENT.fieldOf("tool"), DamageToolRecipe::getTool,
 			IEDualCodecs.NONNULL_INGREDIENTS.fieldOf("ingredients"), r -> {
 				NonNullList<Ingredient> withoutTool = NonNullList.create();

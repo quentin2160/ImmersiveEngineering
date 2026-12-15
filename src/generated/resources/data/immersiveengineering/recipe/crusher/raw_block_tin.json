@@ -17,13 +17,9 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 54000,
-  "input": {
-    "tag": "c:storage_blocks/raw_tin"
-  },
+  "input": "#c:storage_blocks/raw_tin",
   "result": {
-    "basePredicate": {
-      "tag": "c:dusts/tin"
-    },
+    "basePredicate": "#c:dusts/tin",
     "count": 12
   }
 }

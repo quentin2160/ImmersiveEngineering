@@ -9,15 +9,11 @@
   "ores": [
     {
       "chance": 0.7,
-      "output": {
-        "tag": "c:ores/copper"
-      }
+      "output": "#c:ores/copper"
     },
     {
       "chance": 0.3,
-      "output": {
-        "tag": "c:ores/gold"
-      }
+      "output": "#c:ores/gold"
     }
   ],
   "spoils": [

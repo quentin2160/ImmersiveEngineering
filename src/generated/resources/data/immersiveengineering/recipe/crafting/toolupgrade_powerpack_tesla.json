@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "e": {
-      "item": "immersiveengineering:component_electronic_adv"
-    },
-    "f": {
-      "item": "immersiveengineering:treated_fence"
-    },
-    "i": {
-      "tag": "c:plates/aluminum"
-    },
-    "w": {
-      "item": "immersiveengineering:wirecoil_electrum"
-    }
+    "e": "immersiveengineering:component_electronic_adv",
+    "f": "immersiveengineering:treated_fence",
+    "i": "#c:plates/aluminum",
+    "w": "immersiveengineering:wirecoil_electrum"
   },
   "pattern": [
     "iii",

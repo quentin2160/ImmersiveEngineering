@@ -15,6 +15,7 @@ import malte0811.dualcodecs.DualCompositeCodecs;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Registry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -35,6 +36,9 @@ public class IEDualCodecs
 			FluidStack.OPTIONAL_CODEC, FluidStack.OPTIONAL_STREAM_CODEC
 	);
 
+	public static final DualCodec<RegistryFriendlyByteBuf, ItemStackTemplate> ITEM_STACK_TEMPLATE = new DualCodec<>(
+			ItemStackTemplate.CODEC, ItemStackTemplate.STREAM_CODEC
+	);
 	public static final DualCodec<RegistryFriendlyByteBuf, SizedFluidIngredient> SIZED_FLUID_INGREDIENT = new DualCodec<>(
 			SizedFluidIngredient.CODEC,
 			SizedFluidIngredient.STREAM_CODEC

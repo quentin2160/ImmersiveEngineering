@@ -17,14 +17,10 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/invar"
-  },
+  "input": "#c:ingots/invar",
   "mold": "immersiveengineering:mold_wire",
   "result": {
-    "basePredicate": {
-      "tag": "c:wires/invar"
-    },
+    "basePredicate": "#c:wires/invar",
     "count": 2
   }
 }

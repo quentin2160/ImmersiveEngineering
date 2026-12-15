@@ -2,15 +2,9 @@
   "type": "immersiveengineering:turn_and_copy",
   "category": "misc",
   "key": {
-    "a": {
-      "tag": "c:dusts/redstone"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    },
-    "w": {
-      "tag": "c:wires/aluminum"
-    }
+    "a": "#c:dusts/redstone",
+    "s": "#c:rods/wooden",
+    "w": "#c:wires/aluminum"
   },
   "pattern": [
     " w ",

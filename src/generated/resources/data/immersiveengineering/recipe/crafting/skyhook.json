@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "g": {
-      "item": "immersiveengineering:wooden_grip"
-    },
-    "i": {
-      "tag": "c:ingots/steel"
-    }
+    "c": "immersiveengineering:component_iron",
+    "g": "immersiveengineering:wooden_grip",
+    "i": "#c:ingots/steel"
   },
   "pattern": [
     "ii ",

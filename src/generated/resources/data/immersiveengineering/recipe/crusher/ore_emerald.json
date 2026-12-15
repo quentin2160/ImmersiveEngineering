@@ -1,13 +1,9 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:ores/emerald"
-  },
+  "input": "#c:ores/emerald",
   "result": {
-    "basePredicate": {
-      "item": "minecraft:emerald"
-    },
+    "basePredicate": "minecraft:emerald",
     "count": 2
   }
 }

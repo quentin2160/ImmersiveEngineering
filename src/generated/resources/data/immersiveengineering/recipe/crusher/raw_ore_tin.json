@@ -17,18 +17,12 @@
   ],
   "type": "immersiveengineering:crusher",
   "energy": 6000,
-  "input": {
-    "tag": "c:raw_materials/tin"
-  },
-  "result": {
-    "tag": "c:dusts/tin"
-  },
+  "input": "#c:raw_materials/tin",
+  "result": "#c:dusts/tin",
   "secondaries": [
     {
       "chance": 0.33333334,
-      "output": {
-        "tag": "c:dusts/tin"
-      }
+      "output": "#c:dusts/tin"
     }
   ]
 }

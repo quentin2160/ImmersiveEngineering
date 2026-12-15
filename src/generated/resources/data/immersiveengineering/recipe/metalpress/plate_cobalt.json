@@ -17,11 +17,7 @@
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
-  "input": {
-    "tag": "c:ingots/cobalt"
-  },
+  "input": "#c:ingots/cobalt",
   "mold": "immersiveengineering:mold_plate",
-  "result": {
-    "tag": "c:plates/cobalt"
-  }
+  "result": "#c:plates/cobalt"
 }

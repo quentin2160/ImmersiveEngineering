@@ -2,12 +2,8 @@
   "type": "immersiveengineering:shaped_fluid",
   "category": "misc",
   "key": {
-    "r": {
-      "tag": "c:rods/treated_wood"
-    },
-    "s": {
-      "tag": "immersiveengineering:treated_wood_slab"
-    }
+    "r": "#c:rods/treated_wood",
+    "s": "#immersiveengineering:treated_wood_slab"
   },
   "pattern": [
     "s  ",

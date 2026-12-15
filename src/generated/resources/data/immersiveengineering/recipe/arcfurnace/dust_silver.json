@@ -2,13 +2,9 @@
   "type": "immersiveengineering:arc_furnace",
   "additives": [],
   "energy": 51200,
-  "input": {
-    "tag": "c:dusts/silver"
-  },
+  "input": "#c:dusts/silver",
   "results": [
-    {
-      "tag": "c:ingots/silver"
-    }
+    "#c:ingots/silver"
   ],
   "time": 100
 }

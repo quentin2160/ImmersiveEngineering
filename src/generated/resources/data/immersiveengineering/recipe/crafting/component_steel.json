@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:ingots/copper"
-    },
-    "i": {
-      "tag": "c:plates/steel"
-    }
+    "c": "#c:ingots/copper",
+    "i": "#c:plates/steel"
   },
   "pattern": [
     "i i",

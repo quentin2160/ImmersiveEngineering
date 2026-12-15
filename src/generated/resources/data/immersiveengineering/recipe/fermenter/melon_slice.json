@@ -5,7 +5,5 @@
     "amount": 20,
     "id": "immersiveengineering:ethanol"
   },
-  "input": {
-    "item": "minecraft:melon_slice"
-  }
+  "input": "minecraft:melon_slice"
 }

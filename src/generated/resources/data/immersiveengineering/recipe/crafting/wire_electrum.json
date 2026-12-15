@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:plates/electrum"
-    },
-    {
-      "item": "immersiveengineering:wirecutter"
-    }
+    "#c:plates/electrum",
+    "immersiveengineering:wirecutter"
   ],
   "result": {
     "count": 1,

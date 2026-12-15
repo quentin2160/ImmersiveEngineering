@@ -1,10 +1,6 @@
 {
   "type": "immersiveengineering:crusher",
   "energy": 3000,
-  "input": {
-    "tag": "c:ingots/copper"
-  },
-  "result": {
-    "tag": "c:dusts/copper"
-  }
+  "input": "#c:ingots/copper",
+  "result": "#c:dusts/copper"
 }

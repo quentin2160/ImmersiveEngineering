@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "immersiveengineering:component_iron"
-    },
-    "g": {
-      "item": "immersiveengineering:wooden_grip"
-    },
-    "h": {
-      "item": "immersiveengineering:heavy_engineering"
-    }
+    "c": "immersiveengineering:component_iron",
+    "g": "immersiveengineering:wooden_grip",
+    "h": "immersiveengineering:heavy_engineering"
   },
   "pattern": [
     "  g",

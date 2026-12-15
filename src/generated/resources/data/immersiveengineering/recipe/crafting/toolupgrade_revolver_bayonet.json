@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "tag": "c:ingots/steel"
-    },
-    "s": {
-      "item": "immersiveengineering:sword_steel"
-    },
-    "w": {
-      "tag": "c:wires/copper"
-    }
+    "i": "#c:ingots/steel",
+    "s": "immersiveengineering:sword_steel",
+    "w": "#c:wires/copper"
   },
   "pattern": [
     "ws",

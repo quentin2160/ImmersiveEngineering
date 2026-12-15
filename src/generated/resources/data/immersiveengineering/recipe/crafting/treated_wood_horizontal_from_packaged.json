@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "immersiveengineering:treated_wood_packaged"
-    }
+    "immersiveengineering:treated_wood_packaged"
   ],
   "result": {
     "count": 1,
