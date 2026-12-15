@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.Lib;
@@ -44,7 +45,12 @@ public abstract class IEContainerScreen<C extends AbstractContainerMenu> extends
 
 	public IEContainerScreen(C inventorySlotsIn, Inventory inv, Component title, Identifier background)
 	{
-		super(inventorySlotsIn, inv, title);
+		this(inventorySlotsIn, inv, title, background, 176, 166);
+	}
+
+	public IEContainerScreen(C inventorySlotsIn, Inventory inv, Component title, Identifier background, int imageWidth, int imageHeight)
+	{
+		super(inventorySlotsIn, inv, title, imageWidth, imageHeight);
 		this.background = background;
 		this.infoAreas = new ResettableLazy<>(this::makeInfoAreas);
 	}
@@ -85,8 +91,6 @@ public abstract class IEContainerScreen<C extends AbstractContainerMenu> extends
 		);
 		if(!tooltip.isEmpty())
 			graphics.setTooltipForNextFrame(font, tooltip, Optional.empty(), mouseX, mouseY);
-		else
-			this.renderTooltip(graphics, mouseX, mouseY);
 	}
 
 	protected boolean isMouseIn(int mouseX, int mouseY, int x, int y, int w, int h)
@@ -97,12 +101,13 @@ public abstract class IEContainerScreen<C extends AbstractContainerMenu> extends
 
 	public void fullInit()
 	{
-		super.init(minecraft, width, height);
+		super.init(width, height);
 	}
 
 	@Override
-	protected final void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int x, int y)
+	public final void extractBackground(@Nonnull GuiGraphicsExtractor graphics, int x, int y, float partialTicks)
 	{
+		super.extractBackground(graphics, x, y, partialTicks);
 		drawBackgroundTexture(graphics);
 		drawContainerBackgroundPre(graphics, partialTicks, x, y);
 		for(InfoArea area : infoAreas.get())
@@ -131,6 +136,6 @@ public abstract class IEContainerScreen<C extends AbstractContainerMenu> extends
 
 	protected void sendUpdateToServer(CompoundTag message)
 	{
-		PacketDistributor.sendToServer(new MessageContainerUpdate(menu.containerId, message));
+		ClientPacketDistributor.sendToServer(new MessageContainerUpdate(menu.containerId, message));
 	}
 }

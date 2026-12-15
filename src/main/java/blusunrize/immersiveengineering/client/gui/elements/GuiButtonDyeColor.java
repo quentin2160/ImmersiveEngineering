@@ -46,9 +46,9 @@ public class GuiButtonDyeColor extends GuiButtonState<DyeColor>
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 	{
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractContents(graphics, mouseX, mouseY, partialTicks);
 		GuiHelper.drawColouredRect(graphics, getX()+2, getY()+2, width-4, height-4, getState());
 	}
 }

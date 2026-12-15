@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.input.KeyEvent;
 
 import blusunrize.immersiveengineering.api.Lib;
@@ -70,7 +71,7 @@ public class SirenScreen extends ClientBlockEntityScreen<SirenBlockEntity>
 		// clientside
 		blockEntity.receiveMessageFromClient(message);
 		// serverside
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
 	}
 
 	@Override

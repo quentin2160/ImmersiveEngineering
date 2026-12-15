@@ -18,15 +18,14 @@ public class CraftingTableScreen extends IEContainerScreen<CraftingTableMenu>
 {
 	public CraftingTableScreen(CraftingTableMenu container, Inventory inventoryPlayer, Component title)
 	{
-		super(container, inventoryPlayer, title, makeTextureLocation("craftingtable"));
-		this.imageHeight = 210;
+		super(container, inventoryPlayer, title, makeTextureLocation("craftingtable"), 176, 210);
 		this.inventoryLabelY = this.imageHeight-91;
 	}
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
-		super.renderLabels(graphics, mouseX, mouseY);
+		super.extractLabels(graphics, mouseX, mouseY);
 		graphics.text(this.font, title, 8, 6, Lib.COLOUR_I_ImmersiveOrange, true);
 	}
 }

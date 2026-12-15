@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.input.KeyEvent;
 
 import blusunrize.immersiveengineering.api.IEEnums.IOSideConfig;
@@ -82,7 +83,7 @@ public class RedstoneConnectorScreen extends ClientBlockEntityScreen<ConnectorRe
 	{
 		CompoundTag message = new CompoundTag();
 		message.putInt(key, value);
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity.getBlockPos(), message));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity.getBlockPos(), message));
 	}
 
 	@Override
@@ -149,9 +150,9 @@ public class RedstoneConnectorScreen extends ClientBlockEntityScreen<ConnectorRe
 			}
 
 			@Override
-			protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+			protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 			{
-				super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+				super.extractContents(graphics, mouseX, mouseY, partialTicks);
 				int col = color.getTextColor();
 				if(!getState())
 					col = ClientUtils.getDarkenedTextColour(col);

@@ -68,9 +68,9 @@ public class GuiButtonLogicCircuitRegister extends GuiButtonState<LogicCircuitRe
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 	{
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractContents(graphics, mouseX, mouseY, partialTicks);
 		LogicCircuitRegister state = getState();
 		if(state.ordinal() < 16)
 			GuiHelper.drawColouredRect(graphics, getX()+3, getY()+3, 12, 12, DyeColor.byId(state.ordinal()));

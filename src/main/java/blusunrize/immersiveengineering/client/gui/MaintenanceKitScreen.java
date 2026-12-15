@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.client.utils.GuiHelper;
 import blusunrize.immersiveengineering.common.gui.IESlot.AlwaysEmptySlot;
 import blusunrize.immersiveengineering.common.gui.MaintenanceKitContainer;
@@ -25,14 +26,13 @@ public class MaintenanceKitScreen extends ToolModificationScreen<MaintenanceKitC
 {
 	public MaintenanceKitScreen(MaintenanceKitContainer container, Inventory inventoryPlayer, Component title)
 	{
-		super(container, inventoryPlayer, title, makeTextureLocation("maintenance_kit"));
-		this.imageWidth = 195;
+		super(container, inventoryPlayer, title, makeTextureLocation("maintenance_kit"), 195, 166);
 	}
 
 	@Override
 	protected void sendMessage(CompoundTag data)
 	{
-		PacketDistributor.sendToServer(new MessageMaintenanceKit(menu.getEquipmentSlot(), data));
+		ClientPacketDistributor.sendToServer(new MessageMaintenanceKit(menu.getEquipmentSlot(), data));
 	}
 
 	@Override

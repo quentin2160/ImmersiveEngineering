@@ -28,9 +28,9 @@ public class GuiSelectingList extends GuiReactiveList<String>
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mx, int my, float partialTicks)
+	protected void extractContents(GuiGraphicsExtractor graphics, int mx, int my, float partialTicks)
 	{
-		super.extractWidgetRenderState(graphics, mx, my, partialTicks);
+		super.extractContents(graphics, mx, my, partialTicks);
 		if(selectedOption >= offset&&selectedOption-offset < perPage)
 		{
 			Font fr = ClientUtils.mc().font;

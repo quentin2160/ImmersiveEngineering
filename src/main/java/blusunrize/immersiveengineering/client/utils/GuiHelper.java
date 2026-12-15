@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import net.minecraft.util.ARGB;
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.common.util.Utils;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -38,28 +40,16 @@ public class GuiHelper
 {
 	public static void drawColouredRect(GuiGraphicsExtractor graphics, int x, int y, int w, int h, DyeColor dyeColor)
 	{
-		Matrix4f mat = graphics.pose().last().pose();
-		var bufferbuilder = graphics.bufferSource().getBuffer(IERenderTypes.TRANSLUCENT_POSITION_COLOR);
-		var color = Utils.vec4fFromDye(dyeColor);
-		bufferbuilder.addVertex(mat, x, y+h, 0).setColor(color.x, color.y, color.z, 1);
-		bufferbuilder.addVertex(mat, x+w, y+h, 0).setColor(color.x, color.y, color.z, 1);
-		bufferbuilder.addVertex(mat, x+w, y, 0).setColor(color.x, color.y, color.z, 1);
-		bufferbuilder.addVertex(mat, x, y, 0).setColor(color.x, color.y, color.z, 1);
+		graphics.fill(x, y, x+w, y+h, dyeColor.getTextureDiffuseColor()|0xff000000);
 	}
 
 	public static void colouredBlit(GuiGraphicsExtractor graphics, Identifier atlasLocation, int x, int y, int blitOffset, int width, int height, int u, int v, float red, float green, float blue, float alpha)
 	{
-		RenderSystem.setShaderTexture(0, atlasLocation);
-		RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-		Matrix4f matrix4f = graphics.pose().last().pose();
-		BufferBuilder bufferbuilder = Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-		bufferbuilder.addVertex(matrix4f, x, y, blitOffset).setUv(u/256f, v/256f).setColor(red, green, blue, alpha);
-		bufferbuilder.addVertex(matrix4f, x, y+height, blitOffset).setUv(u/256f, (v+height)/256f).setColor(red, green, blue, alpha);
-		bufferbuilder.addVertex(matrix4f, x+width, y+height, blitOffset).setUv((u+width)/256f, (v+height)/256f).setColor(red, green, blue, alpha);
-		bufferbuilder.addVertex(matrix4f, x+width, y, blitOffset).setUv((u+width)/256f, v/256f).setColor(red, green, blue, alpha);
-		BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
+		graphics.blit(
+				RenderPipelines.GUI_TEXTURED, atlasLocation, x, y, u, v, width, height, 256, 256,
+				ARGB.colorFromFloat(alpha, red, green, blue)
+		);
 	}
-
 
 	public static void drawTexturedColoredRect(
 			VertexConsumer builder, PoseStack transform,
@@ -86,10 +76,31 @@ public class GuiHelper
 		drawTexturedColoredRect(builder, transform, x, y, w, h, 1, 1, 1, 1, u0/picSize, u1/picSize, v0/picSize, v1/picSize);
 	}
 
-	public static void drawRepeatedFluidSpriteGui(MultiBufferSource buffer, PoseStack transform, FluidStack fluid, float x, float y, float w, float h)
+	public static void drawRepeatedFluidSpriteGui(GuiGraphicsExtractor graphics, FluidStack fluid, float x, float y, float w, float h)
 	{
-		VertexConsumer builder = buffer.getBuffer(RenderType.TRANSLUCENT);
-		drawRepeatedFluidSprite(builder, transform, fluid, x, y, w, h);
+		TextureAtlasSprite sprite = FluidRenderUtils.getStillSprite(fluid);
+		int col = FluidRenderUtils.getTint(fluid);
+		int iW = sprite.contents().width();
+		int iH = sprite.contents().height();
+		if(iW <= 0||iH <= 0)
+			return;
+		GuiDrawing.texturedQuads(graphics, sprite.atlasLocation(), sink -> {
+			for(float xx = 0; xx < w; xx += iW)
+				for(float yy = 0; yy < h; yy += iH)
+				{
+					float tileW = Math.min(iW, w-xx);
+					float tileH = Math.min(iH, h-yy);
+					float u0 = sprite.getU0();
+					float u1 = u0+(sprite.getU1()-sprite.getU0())*tileW/iW;
+					float v0 = sprite.getV0();
+					float v1 = v0+(sprite.getV1()-sprite.getV0())*tileH/iH;
+					float x0 = x+xx, y0 = y+yy;
+					sink.vertex(x0, y0, u0, v0, col);
+					sink.vertex(x0, y0+tileH, u0, v1, col);
+					sink.vertex(x0+tileW, y0+tileH, u1, v1, col);
+					sink.vertex(x0+tileW, y0, u1, v0, col);
+				}
+		});
 	}
 
 	public static void drawRepeatedFluidSprite(VertexConsumer builder, PoseStack transform, FluidStack fluid, float x, float y, float w, float h)
@@ -164,49 +175,7 @@ public class GuiHelper
 
 	public static void renderItemWithOverlayIntoGUI(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, Level level)
 	{
-		ItemRenderer itemRenderer = mc().getItemRenderer();
-		BakedModel bakedModel = itemRenderer.getModel(stack, null, mc().player, 0);
-		if(!bakedModel.usesBlockLight())
-			Lighting.setupForFlatItems();
-		var transform = graphics.pose();
-		transform.pushPose();
-		transform.translate(x, y, 100);
-		transform.pushPose();
-		transform.translate(8, 8, 0);
-		transform.scale(1, -1, 1);
-		transform.scale(16, 16, 16);
-		BatchingRenderTypeBuffer batchBuffer = new BatchingRenderTypeBuffer();
-		itemRenderer.renderStatic(
-				stack, ItemDisplayContext.GUI, 0xf000f0, OverlayTexture.NO_OVERLAY, transform, batchBuffer, level, 0
-		);
-		var buffer = graphics.bufferSource();
-		batchBuffer.pipe(buffer);
-		transform.popPose();
-		renderDurabilityBar(stack, buffer, transform);
-		transform.popPose();
-	}
-
-	public static void renderDurabilityBar(ItemStack stack, MultiBufferSource buffer, PoseStack transform)
-	{
-		if(!stack.isEmpty()&&stack.getItem().isBarVisible(stack))
-		{
-			int width = stack.getItem().getBarWidth(stack);
-			int color = stack.getItem().getBarColor(stack);
-			draw(transform, buffer, 2, 13, 13, 2, 0, 0, 0);
-			draw(transform, buffer, 2, 13, width, 1, (color>>16)&255, (color>>8)&255, color&255);
-		}
-	}
-
-	private static void draw(PoseStack transform, MultiBufferSource buffer, int x, int y, int width, int height, int red, int green, int blue)
-	{
-		VertexConsumer builder = buffer.getBuffer(IERenderTypes.ITEM_DAMAGE_BAR);
-		transform.pushPose();
-		transform.translate(x, y, 0);
-		Matrix4f mat = transform.last().pose();
-		builder.addVertex(mat, 0, 0, 0).setColor(red, green, blue, 255);
-		builder.addVertex(mat, 0, height, 0).setColor(red, green, blue, 255);
-		builder.addVertex(mat, width, height, 0).setColor(red, green, blue, 255);
-		builder.addVertex(mat, width, 0, 0).setColor(red, green, blue, 255);
-		transform.popPose();
+		graphics.item(stack, x, y);
+		graphics.itemDecorations(mc().font, stack, x, y);
 	}
 }

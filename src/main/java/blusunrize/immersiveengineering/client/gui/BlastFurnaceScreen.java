@@ -27,7 +27,12 @@ public class BlastFurnaceScreen extends IEContainerScreen<BlastFurnaceMenu>
 
 	public BlastFurnaceScreen(BlastFurnaceMenu container, Inventory inventoryPlayer, Component title)
 	{
-		super(container, inventoryPlayer, title, TEXTURE);
+		this(container, inventoryPlayer, title, 176);
+	}
+
+	protected BlastFurnaceScreen(BlastFurnaceMenu container, Inventory inventoryPlayer, Component title, int width)
+	{
+		super(container, inventoryPlayer, title, TEXTURE, width, 166);
 	}
 
 	public static void drawFlameAndArrow(
@@ -62,8 +67,7 @@ public class BlastFurnaceScreen extends IEContainerScreen<BlastFurnaceMenu>
 	{
 		public Advanced(BlastFurnaceMenu container, Inventory inventoryPlayer, Component title)
 		{
-			super(container, inventoryPlayer, title);
-			this.imageWidth = 210;
+			super(container, inventoryPlayer, title, 210);
 		}
 
 		@Override

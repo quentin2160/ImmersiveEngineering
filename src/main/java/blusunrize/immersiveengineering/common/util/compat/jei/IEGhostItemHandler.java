@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util.compat.jei;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.client.gui.IEContainerScreen;
 import blusunrize.immersiveengineering.common.gui.IESlot.ItemHandlerGhost;
 import blusunrize.immersiveengineering.common.network.MessageSetGhostSlots;
@@ -80,7 +81,7 @@ public class IEGhostItemHandler implements IGhostIngredientHandler<IEContainerSc
 		{
 			Int2ObjectMap<ItemStack> change = new Int2ObjectOpenHashMap<>();
 			change.put(((Slot)slot).index, ingredient);
-			PacketDistributor.sendToServer(new MessageSetGhostSlots(change));
+			ClientPacketDistributor.sendToServer(new MessageSetGhostSlots(change));
 		}
 	}
 }

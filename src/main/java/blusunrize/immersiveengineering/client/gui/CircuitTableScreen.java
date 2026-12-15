@@ -82,9 +82,7 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 
 	public CircuitTableScreen(CircuitTableMenu container, Inventory inventoryPlayer, Component title)
 	{
-		super(container, inventoryPlayer, title, TEXTURE);
-		this.imageWidth = 234;
-		this.imageHeight = 182;
+		super(container, inventoryPlayer, title, TEXTURE, 234, 182);
 		this.copyArea = new Rect2i(52, 7, 48, 63);
 	}
 
@@ -109,14 +107,14 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 		super.init();
 
 		this.operatorList = (GuiSelectingList)this.addRenderableWidget(new GuiSelectingList(leftPos+58, topPos+16, 36, 56, btn -> {
-			this.minecraft.tell(this::updateButtons);
-			this.minecraft.tell(this::updateInstruction);
+			this.minecraft.execute(this::updateButtons);
+			this.minecraft.execute(this::updateInstruction);
 		}, Arrays.stream(LogicCircuitOperator.values()).map(Enum::name).toArray(String[]::new)).setPadding(1, 1, 2, 0));
 
 		this.outputButton = this.addRenderableWidget(GuiButtonLogicCircuitRegister.create(
 				leftPos+121, topPos+56,
 				Component.translatable(Lib.DESC_INFO+"circuit_table.btn.output"),
-				btn -> this.minecraft.tell(this::updateInstruction))
+				btn -> this.minecraft.execute(this::updateInstruction))
 		);
 
 		this.name = new EditBox(this.font, leftPos+172, topPos+10, 54, 12, Component.translatable(Lib.DESC_INFO+"circuit_table.field.name"));
@@ -179,8 +177,8 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 		ItemStack circuitStack = this.menu.slots.get(CircuitTableBlockEntity.getEditSlot()).getItem();
 		if(!circuitStack.isEmpty())
 		{
-			this.minecraft.tell(this::updateButtons);
-			this.minecraft.tell(this::updateInstruction);
+			this.minecraft.execute(this::updateButtons);
+			this.minecraft.execute(this::updateInstruction);
 			if(pSlot.getItem().has(DataComponents.CUSTOM_NAME))
 				this.name.setValue(pSlot.getItem().get(DataComponents.CUSTOM_NAME).getString());
 		}
@@ -199,7 +197,7 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 				this.inputButtons.add(this.addRenderableWidget(GuiButtonLogicCircuitRegister.create(
 						leftPos+inputStart+20*i, topPos+18,
 						Component.translatable(Lib.DESC_INFO+"circuit_table.btn.input_num", (i+1)),
-						btn -> this.minecraft.tell(this::updateInstruction))
+						btn -> this.minecraft.execute(this::updateInstruction))
 				));
 		}
 		LogicCircuitInstruction editInstr = getEditInstruction();

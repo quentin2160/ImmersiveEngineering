@@ -48,9 +48,8 @@ public class MultitankArea extends InfoArea
 	@Override
 	public void draw(GuiGraphicsExtractor graphics)
 	{
-		MultiBufferSource.BufferSource buffers = graphics.bufferSource();
 		forEachFluid((fluid, lastY, newY) -> GuiHelper.drawRepeatedFluidSpriteGui(
-				buffers, graphics.pose(), fluid, area.getX(), area.getY()+area.getHeight()-newY, area.getWidth(), newY-lastY
+				graphics, fluid, area.getX(), area.getY()+area.getHeight()-newY, area.getWidth(), newY-lastY
 		));
 	}
 

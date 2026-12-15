@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.input.MouseButtonEvent;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -143,7 +144,7 @@ public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneS
 		// create new widget
 		addConnectionWidget(newSetting);
 		// send to server
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, newSetting.writeToNBT()));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, newSetting.writeToNBT()));
 	}
 
 	private void removeSetting(DyeColor output, boolean selectInput)
@@ -159,7 +160,7 @@ public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneS
 		// send to server
 		CompoundTag msg = new CompoundTag();
 		msg.putInt("remove", output.getId());
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, msg));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, msg));
 	}
 
 

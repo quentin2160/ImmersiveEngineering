@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonBoolean;
@@ -81,14 +82,14 @@ public class RedstoneTimerScreen extends ClientBlockEntityScreen<RedstoneTimerBl
 	{
 		CompoundTag message = new CompoundTag();
 		message.putInt(key, value);
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
 	}
 
 	private void sendConfig(String key, boolean value)
 	{
 		CompoundTag message = new CompoundTag();
 		message.putBoolean(key, value);
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
 	}
 
 	@Override

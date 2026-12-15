@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import com.google.common.base.Preconditions;
@@ -53,7 +54,7 @@ public class GuiButtonIE extends Button
 	}
 
 	@Override
-	public void onPress()
+	public void onPress(InputWithModifiers input)
 	{
 		this.onPress.onPress(this);
 	}

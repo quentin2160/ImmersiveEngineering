@@ -104,9 +104,9 @@ public class LevelStageRenders
 			return;
 		// Default <=> shift is sneak, use ctrl instead
 		if(Minecraft.getInstance().options.keyShift.isDefault())
-			show = Screen.hasControlDown();
+			show = Minecraft.getInstance().hasControlDown();
 		else
-			show = Screen.hasShiftDown();
+			show = Minecraft.getInstance().hasShiftDown();
 		if(!show)
 			return;
 		final Pair<PoseStack, BufferSource> context = prepare(event);

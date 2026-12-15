@@ -50,7 +50,7 @@ public class GuiSliderIE extends ExtendedSlider
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, float pPartialTick)
+	public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, float pPartialTick)
 	{
 		Font fontrenderer = Minecraft.getInstance().font;
 		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LEFT, getX(), getY(), 4, height);

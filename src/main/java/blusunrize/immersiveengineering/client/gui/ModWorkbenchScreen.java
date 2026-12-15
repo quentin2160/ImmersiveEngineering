@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE;
@@ -48,15 +49,14 @@ public class ModWorkbenchScreen extends ToolModificationScreen<ModWorkbenchConta
 
 	public ModWorkbenchScreen(ModWorkbenchContainer container, Inventory inventoryPlayer, Component title)
 	{
-		super(container, inventoryPlayer, title, TEXTURE);
+		super(container, inventoryPlayer, title, TEXTURE, 176, 168);
 		workbench = container.tile;
-		this.imageHeight = 168;
 	}
 
 	@Override
 	protected void sendMessage(CompoundTag data)
 	{
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(this.workbench.getBlockPos(), data));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(this.workbench.getBlockPos(), data));
 	}
 
 	@Override

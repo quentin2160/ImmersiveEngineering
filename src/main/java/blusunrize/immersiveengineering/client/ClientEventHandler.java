@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import org.joml.Matrix3x2fStack;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -146,7 +147,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				if(!held.isEmpty()&&held.getItem() instanceof IEShieldItem)
 				{
 					if(UpgradeableToolItem.getUpgradesStatic(held).get(UpgradeEffect.MAGNET).prevSlot().isPresent())
-						PacketDistributor.sendToServer(new MessageMagnetEquip(-1));
+						ClientPacketDistributor.sendToServer(new MessageMagnetEquip(-1));
 				}
 				else
 				{
@@ -154,7 +155,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 					{
 						ItemStack s = player.getInventory().getNonEquipmentItems().get(i);
 						if(!s.isEmpty()&&s.getItem() instanceof IEShieldItem&&((IEShieldItem)s.getItem()).getUpgrades(s).has(UpgradeEffect.MAGNET))
-							PacketDistributor.sendToServer(new MessageMagnetEquip(i));
+							ClientPacketDistributor.sendToServer(new MessageMagnetEquip(i));
 					}
 				}
 			}
@@ -166,7 +167,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 		{
 			ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
 			if(held.getItem() instanceof IScrollwheel)
-				PacketDistributor.sendToServer(new MessageScrollwheelItem(true));
+				ClientPacketDistributor.sendToServer(new MessageScrollwheelItem(true));
 		}
 
 		if(!IEKeybinds.keybind_railgunZoom.isUnbound()&&IEKeybinds.keybind_railgunZoom.consumeClick())
@@ -521,12 +522,12 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				{
 					if(IEServerConfig.TOOLS.chemthrower_scroll.get()&&equipped.getItem() instanceof IScrollwheel)
 					{
-						PacketDistributor.sendToServer(new MessageScrollwheelItem(event.getScrollDeltaY() < 0));
+						ClientPacketDistributor.sendToServer(new MessageScrollwheelItem(event.getScrollDeltaY() < 0));
 						event.setCanceled(true);
 					}
 					if(equipped.getItem() instanceof RevolverItem)
 					{
-						PacketDistributor.sendToServer(new MessageRevolverRotate(event.getScrollDeltaY() < 0));
+						ClientPacketDistributor.sendToServer(new MessageRevolverRotate(event.getScrollDeltaY() < 0));
 						event.setCanceled(true);
 					}
 				}
@@ -706,7 +707,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 	public void onEntityJoiningWorld(EntityJoinLevelEvent event)
 	{
 		if(event.getEntity().level().isClientSide()&&event.getEntity() instanceof AbstractMinecart)
-			PacketDistributor.sendToServer(new MessageMinecartShaderSync(event.getEntity().getId(), Optional.empty()));
+			ClientPacketDistributor.sendToServer(new MessageMinecartShaderSync(event.getEntity().getId(), Optional.empty()));
 	}
 
 	@SubscribeEvent

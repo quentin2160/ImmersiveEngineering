@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui.info;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.utils.GuiHelper;
@@ -69,7 +70,7 @@ public class FluidInfoArea extends InfoArea
 
 		if(mc().options.advancedItemTooltips&&!fluid.isEmpty())
 		{
-			if(!Screen.hasShiftDown())
+			if(!Minecraft.getInstance().hasShiftDown())
 				tooltip.accept(Component.translatable(Lib.DESC_INFO+"holdShiftForInfo"));
 			else
 			{
@@ -94,12 +95,11 @@ public class FluidInfoArea extends InfoArea
 		FluidStack fluid = tank.getFluid();
 		float capacity = tank.getCapacity();
 		graphics.pose().pushMatrix();
-		MultiBufferSource.BufferSource buffer = graphics.bufferSource();
 		if(!fluid.isEmpty())
 		{
 			int fluidHeight = (int)(area.getHeight()*(fluid.getAmount()/capacity));
 			// TODO broken?
-			GuiHelper.drawRepeatedFluidSpriteGui(buffer, graphics.pose(), fluid, area.getX(), area.getY()+area.getHeight()-fluidHeight, area.getWidth(), fluidHeight);
+			GuiHelper.drawRepeatedFluidSpriteGui(graphics, fluid, area.getX(), area.getY()+area.getHeight()-fluidHeight, area.getWidth(), fluidHeight);
 		}
 		int xOff = (area.getWidth()-overlayWidth)/2;
 		int yOff = (area.getHeight()-overlayHeight)/2;

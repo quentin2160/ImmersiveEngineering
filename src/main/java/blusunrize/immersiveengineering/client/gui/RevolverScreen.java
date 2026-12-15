@@ -36,7 +36,7 @@ public class RevolverScreen extends IEContainerScreen<RevolverContainer>
 
 	public RevolverScreen(RevolverContainer container, Inventory inventoryPlayer, Component title)
 	{
-		super(container, inventoryPlayer, title, TEXTURE);
+		super(container, inventoryPlayer, title, TEXTURE, computeWidth(container, inventoryPlayer), 166);
 		ItemStack revolver = inventoryPlayer.player.getItemBySlot(container.entityEquipmentSlot);
 		if(!revolver.isEmpty()&&revolver.getItem() instanceof IBulletContainer)
 			this.bullets[0] = ((IBulletContainer)revolver.getItem()).getBulletCount(revolver);
@@ -45,11 +45,21 @@ public class RevolverScreen extends IEContainerScreen<RevolverContainer>
 		{
 			this.bullets[1] = ((IBulletContainer)this.menu.secondRevolver.getItem()).getBulletCount(this.menu.secondRevolver);
 			this.offset = ((bullets[0] >= 18?150: bullets[0] > 8?136: 74)+(bullets[1] >= 18?150: bullets[1] > 8?136: 74)+4-176)/2;
-			if(this.offset > 0)
-				this.imageWidth += this.offset*2;
+
 		}
 		else
 			this.offset = ((bullets[0] >= 18?150: bullets[0] > 8?136: 74)-176)/2;
+	}
+
+	private static int computeWidth(RevolverContainer container, Inventory inventoryPlayer)
+	{
+		if(container.secondRevolver.isEmpty())
+			return 176;
+		ItemStack revolver = inventoryPlayer.player.getItemBySlot(container.entityEquipmentSlot);
+		int bullets0 = !revolver.isEmpty()&&revolver.getItem() instanceof IBulletContainer bc?bc.getBulletCount(revolver): 0;
+		int bullets1 = ((IBulletContainer)container.secondRevolver.getItem()).getBulletCount(container.secondRevolver);
+		int offset = ((bullets0 >= 18?150: bullets0 > 8?136: 74)+(bullets1 >= 18?150: bullets1 > 8?136: 74)+4-176)/2;
+		return offset > 0?176+offset*2: 176;
 	}
 
 	@Override

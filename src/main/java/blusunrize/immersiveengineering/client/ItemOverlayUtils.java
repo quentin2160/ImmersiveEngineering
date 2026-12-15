@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import org.joml.Matrix3x2fStack;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -361,7 +362,7 @@ public class ItemOverlayUtils
 		boolean matches = VoltmeterItem.lastEnergyUpdate.pos().equals(pos);
 		long sinceLast = player.level().getGameTime()-VoltmeterItem.lastEnergyUpdate.measuredInTick();
 		if(!matches||sinceLast > 20)
-			PacketDistributor.sendToServer(new MessageRequestEnergyUpdate(pos));
+			ClientPacketDistributor.sendToServer(new MessageRequestEnergyUpdate(pos));
 
 		if(VoltmeterItem.lastEnergyUpdate.isValid()&&matches)
 		{
@@ -377,7 +378,7 @@ public class ItemOverlayUtils
 			matches = VoltmeterItem.lastRedstoneUpdate.pos().equals(mop.getBlockPos());
 			sinceLast = player.level().getGameTime()-VoltmeterItem.lastRedstoneUpdate.measuredInTick();
 			if(!matches||sinceLast > 20)
-				PacketDistributor.sendToServer(new MessageRequestRedstoneUpdate(mop.getBlockPos()));
+				ClientPacketDistributor.sendToServer(new MessageRequestRedstoneUpdate(mop.getBlockPos()));
 
 			if(VoltmeterItem.lastRedstoneUpdate.isSignalSource()&&matches)
 				VoltmeterItem.lastRedstoneUpdate.rsLevels().consume(

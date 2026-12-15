@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.KeyEvent;
 
@@ -32,8 +33,7 @@ public abstract class CrateScreen<C extends CrateMenu> extends IEContainerScreen
 
 	public CrateScreen(C container, Inventory inventoryPlayer, Component title)
 	{
-		super(container, inventoryPlayer, title, makeTextureLocation("crate"));
-		this.imageHeight = 168;
+		super(container, inventoryPlayer, title, makeTextureLocation("crate"), 176, 168);
 	}
 
 	@Override
@@ -49,7 +49,7 @@ public abstract class CrateScreen<C extends CrateMenu> extends IEContainerScreen
 			{
 				CompoundTag message = new CompoundTag();
 				message.putString("name", s);
-				PacketDistributor.sendToServer(new MessageContainerUpdate(getMenu().containerId, message));
+				ClientPacketDistributor.sendToServer(new MessageContainerUpdate(getMenu().containerId, message));
 			}
 		});
 		this.nameField.setValue(this.title.getString());

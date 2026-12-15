@@ -59,9 +59,7 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 
 	public RadioTowerScreen(RadioTowerMenu container, Inventory inventoryPlayer, Component title)
 	{
-		super(container, inventoryPlayer, title, TEXTURE);
-		this.imageWidth = 240;
-		this.imageHeight = 150;
+		super(container, inventoryPlayer, title, TEXTURE, 240, 150);
 		this.inventoryLabelY = 116;
 	}
 
@@ -151,7 +149,7 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 					() -> this.menu.savedFrequencies.get()[ordinal],
 					button -> {
 						int[] saved = this.menu.savedFrequencies.get();
-						if(Screen.hasShiftDown())
+						if(Minecraft.getInstance().hasShiftDown())
 						{
 							this.menu.frequency.set(saved[ordinal]);
 							sendFrequencyToServer(saved[ordinal]);
@@ -304,9 +302,9 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 		}
 
 		@Override
-		protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+		protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 		{
-			super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+			super.extractContents(graphics, mouseX, mouseY, partialTicks);
 			var rgb = Utils.vec4fFromDye(this.color);
 			graphics.setColor(rgb.x, rgb.y, rgb.z, 1);
 			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SAVE_COLOR, getX(), getY(), width, height);

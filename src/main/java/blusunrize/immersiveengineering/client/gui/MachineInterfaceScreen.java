@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.tool.MachineInterfaceHandler.CheckOption;
@@ -216,7 +217,7 @@ public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInter
 			message.put("configuration", config.writeToNBT());
 		else
 			message.putBoolean("delete", true);
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
 	}
 
 	private void sendInputColor(DyeColor col)
@@ -226,7 +227,7 @@ public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInter
 		//update server
 		CompoundTag message = new CompoundTag();
 		message.putInt("inputColor", col.getId());
-		PacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
+		ClientPacketDistributor.sendToServer(new MessageBlockEntitySync(blockEntity, message));
 	}
 
 	@Override

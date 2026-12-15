@@ -331,7 +331,7 @@ public class ClientProxy extends CommonProxy
 	{
 		Screen currentScreen = mc().screen;
 		if(currentScreen instanceof IEContainerScreen)
-			currentScreen.init(mc(), currentScreen.width, currentScreen.height);
+			currentScreen.init(currentScreen.width, currentScreen.height);
 	}
 
 	@Override

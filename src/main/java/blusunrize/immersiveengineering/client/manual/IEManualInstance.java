@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.manual;
 
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.ManualHelper;
@@ -276,7 +277,7 @@ public class IEManualInstance extends ManualInstance
 	public void openEntry(ManualEntry entry)
 	{
 		if(SHADER_ENTRY.equals(entry.getLocation()))
-			PacketDistributor.sendToServer(new MessageShaderManual(MessageType.SYNC));
+			ClientPacketDistributor.sendToServer(new MessageShaderManual(MessageType.SYNC));
 	}
 
 	@Override

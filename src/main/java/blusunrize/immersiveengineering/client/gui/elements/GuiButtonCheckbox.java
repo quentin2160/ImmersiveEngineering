@@ -29,9 +29,9 @@ public class GuiButtonCheckbox extends GuiButtonBoolean
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 	{
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractContents(graphics, mouseX, mouseY, partialTicks);
 		if(this.visible&&getState())
 		{
 			int color;
