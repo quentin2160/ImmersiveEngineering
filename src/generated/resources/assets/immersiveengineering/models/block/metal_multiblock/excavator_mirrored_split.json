@@ -9,7 +9,8 @@
       "loader": "neoforge:obj",
       "model": "immersiveengineering:models/block/metal_multiblock/excavator.obj",
       "textures": {
-        "particle": "immersiveengineering:block/multiblocks/excavator"
+        "particle": "immersiveengineering:block/multiblocks/excavator",
+        "immersiveengineering:block/multiblocks/excavator": "immersiveengineering:block/multiblocks/excavator"
       }
     },
     "loader": "immersiveengineering:mirror"

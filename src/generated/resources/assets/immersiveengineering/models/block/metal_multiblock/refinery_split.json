@@ -8,7 +8,10 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/metal_multiblock/refinery.obj",
     "textures": {
-      "particle": "immersiveengineering:block/multiblocks/refinery"
+      "particle": "immersiveengineering:block/multiblocks/refinery",
+      "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+      "immersiveengineering:block/multiblocks/refinery": "immersiveengineering:block/multiblocks/refinery",
+      "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components"
     }
   },
   "loader": "immersiveengineering:basic_split",

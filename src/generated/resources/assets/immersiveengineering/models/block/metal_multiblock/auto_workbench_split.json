@@ -8,7 +8,11 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/metal_multiblock/auto_workbench.obj",
     "textures": {
-      "particle": "immersiveengineering:block/conveyor/conveyor"
+      "particle": "immersiveengineering:block/conveyor/conveyor",
+      "immersiveengineering:block/conveyor/conveyor": "immersiveengineering:block/conveyor/conveyor",
+      "immersiveengineering:block/multiblocks/autoworkbench": "immersiveengineering:block/multiblocks/autoworkbench",
+      "immersiveengineering:block/multiblocks/autoworkbench_blueprint": "immersiveengineering:block/multiblocks/autoworkbench_blueprint",
+      "immersiveengineering:block/multiblocks/assembler": "immersiveengineering:block/multiblocks/assembler"
     }
   },
   "loader": "immersiveengineering:basic_split",

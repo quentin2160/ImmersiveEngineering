@@ -8,7 +8,8 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/metal_multiblock/lightningrod.obj",
     "textures": {
-      "particle": "immersiveengineering:block/multiblocks/lightningrod"
+      "particle": "immersiveengineering:block/multiblocks/lightningrod",
+      "immersiveengineering:block/multiblocks/lightningrod": "immersiveengineering:block/multiblocks/lightningrod"
     }
   },
   "loader": "immersiveengineering:basic_split",

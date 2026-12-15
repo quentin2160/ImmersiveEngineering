@@ -8,7 +8,8 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/metal_device/teslacoil.obj",
     "textures": {
-      "particle": "immersiveengineering:block/metal_device/teslacoil"
+      "particle": "immersiveengineering:block/metal_device/teslacoil",
+      "immersiveengineering:block/metal_device/teslacoil": "immersiveengineering:block/metal_device/teslacoil"
     }
   },
   "loader": "immersiveengineering:basic_split",

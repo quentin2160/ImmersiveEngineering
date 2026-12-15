@@ -8,7 +8,10 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/metal_multiblock/fermenter.obj",
     "textures": {
-      "particle": "immersiveengineering:block/multiblocks/fermenter"
+      "particle": "immersiveengineering:block/multiblocks/fermenter",
+      "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+      "immersiveengineering:block/multiblocks/fermenter": "immersiveengineering:block/multiblocks/fermenter",
+      "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components"
     }
   },
   "loader": "immersiveengineering:basic_split",

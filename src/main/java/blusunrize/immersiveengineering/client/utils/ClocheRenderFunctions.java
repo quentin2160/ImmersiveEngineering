@@ -116,7 +116,7 @@ public class ClocheRenderFunctions
 				state = crop.getStateForAge(age);
 			else
 				state = this.cropBlock.defaultBlockState().setValue(this.ageProperty, age);
-			return ImmutableList.of(Pair.of(state, new Transformation(null)));
+			return ImmutableList.of(Pair.of(state, Transformation.IDENTITY));
 		}
 
 		@Override
@@ -346,11 +346,11 @@ public class ClocheRenderFunctions
 			{
 				Transformation top = new Transformation(new Vector3f(0, 1, 0), null, null, null);
 				return ImmutableList.of(
-						Pair.of(cropBlock.defaultBlockState().setValue(ageProperty, age), new Transformation(null)),
+						Pair.of(cropBlock.defaultBlockState().setValue(ageProperty, age), Transformation.IDENTITY),
 						Pair.of(cropBlock.defaultBlockState().setValue(ageProperty, age).setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER), top)
 				);
 			}
-			return ImmutableList.of(Pair.of(cropBlock.defaultBlockState().setValue(ageProperty, age), new Transformation(null)));
+			return ImmutableList.of(Pair.of(cropBlock.defaultBlockState().setValue(ageProperty, age), Transformation.IDENTITY));
 		}
 
 		@Override

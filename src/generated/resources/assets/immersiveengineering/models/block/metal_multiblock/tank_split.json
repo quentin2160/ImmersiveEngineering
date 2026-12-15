@@ -9,7 +9,8 @@
     "model": "immersiveengineering:models/block/metal_multiblock/tank.obj",
     "render_type": "minecraft:cutout_mipped",
     "textures": {
-      "particle": "immersiveengineering:block/multiblocks/tank"
+      "particle": "immersiveengineering:block/multiblocks/tank",
+      "immersiveengineering:block/multiblocks/tank": "immersiveengineering:block/multiblocks/tank"
     }
   },
   "loader": "immersiveengineering:basic_split",

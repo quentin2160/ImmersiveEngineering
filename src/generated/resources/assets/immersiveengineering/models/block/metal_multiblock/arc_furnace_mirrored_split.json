@@ -9,7 +9,8 @@
       "loader": "neoforge:obj",
       "model": "immersiveengineering:models/block/metal_multiblock/arc_furnace.obj",
       "textures": {
-        "particle": "immersiveengineering:block/multiblocks/arc_furnace"
+        "particle": "immersiveengineering:block/multiblocks/arc_furnace",
+        "immersiveengineering:block/multiblocks/arc_furnace": "immersiveengineering:block/multiblocks/arc_furnace"
       }
     },
     "loader": "immersiveengineering:mirror"

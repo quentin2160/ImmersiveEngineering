@@ -250,10 +250,10 @@ public class ClientProxy extends CommonProxy
 	@SubscribeEvent
 	public static void textureStichPost(TextureAtlasStitchedEvent event)
 	{
-		if(!event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS))
-			return;
-		ImmersiveEngineering.proxy.clearRenderCaches();
-		RevolverCallbacks.retrieveRevolverTextures(event.getAtlas());
+		if(event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS))
+			ImmersiveEngineering.proxy.clearRenderCaches();
+		else if(event.getAtlas().location().equals(TextureAtlas.LOCATION_ITEMS))
+			RevolverCallbacks.retrieveRevolverTextures(event.getAtlas());
 	}
 
 	private final Map<BlockPos, IEBlockEntitySound> tileSoundMap = new HashMap<>();

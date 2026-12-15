@@ -9,7 +9,12 @@
       "loader": "neoforge:obj",
       "model": "immersiveengineering:models/block/metal_multiblock/sawmill.obj",
       "textures": {
-        "particle": "immersiveengineering:block/conveyor/conveyor"
+        "particle": "immersiveengineering:block/conveyor/conveyor",
+        "immersiveengineering:block/multiblocks/sawmill": "immersiveengineering:block/multiblocks/sawmill",
+        "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+        "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components",
+        "immersiveengineering:block/conveyor/conveyor": "immersiveengineering:block/conveyor/conveyor",
+        "immersiveengineering:item/sawblade_blade": "immersiveengineering:item/sawblade_blade"
       }
     },
     "loader": "immersiveengineering:mirror"

@@ -8,7 +8,8 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/metal_multiblock/silo.obj",
     "textures": {
-      "particle": "immersiveengineering:block/multiblocks/silo"
+      "particle": "immersiveengineering:block/multiblocks/silo",
+      "immersiveengineering:block/multiblocks/silo": "immersiveengineering:block/multiblocks/silo"
     }
   },
   "loader": "immersiveengineering:basic_split",

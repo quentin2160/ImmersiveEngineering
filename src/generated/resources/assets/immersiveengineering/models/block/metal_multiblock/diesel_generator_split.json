@@ -9,7 +9,8 @@
     "model": "immersiveengineering:models/block/metal_multiblock/diesel_generator.obj",
     "render_type": "minecraft:cutout_mipped",
     "textures": {
-      "particle": "immersiveengineering:block/multiblocks/diesel_generator"
+      "particle": "immersiveengineering:block/multiblocks/diesel_generator",
+      "immersiveengineering:block/multiblocks/diesel_generator": "immersiveengineering:block/multiblocks/diesel_generator"
     }
   },
   "loader": "immersiveengineering:basic_split",

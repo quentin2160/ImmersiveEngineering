@@ -8,7 +8,8 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/wooden_device/circuit_table.obj",
     "textures": {
-      "particle": "immersiveengineering:block/wooden_device/circuit_table"
+      "particle": "immersiveengineering:block/wooden_device/circuit_table",
+      "immersiveengineering:block/wooden_device/circuit_table": "immersiveengineering:block/wooden_device/circuit_table"
     }
   },
   "loader": "immersiveengineering:basic_split",

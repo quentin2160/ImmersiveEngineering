@@ -49,7 +49,8 @@ public class ClientUtils
 
 	public static TextureAtlasSprite getSprite(Identifier rl)
 	{
-		return mc().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(rl);
+		// 26.1: item textures are on a separate atlas
+		return mc().getAtlasManager().getAtlasOrThrow(rl.getPath().startsWith("item/")?AtlasIds.ITEMS: AtlasIds.BLOCKS).getSprite(rl);
 	}
 
 	public static Font font()
@@ -155,7 +156,7 @@ public class ClientUtils
 
 	public static Transformation rotateTo(Direction d)
 	{
-		return new Transformation(null)
+		return Transformation.IDENTITY
 				.blockCornerToCenter()
 				.compose(toModelRotation(d).transformation())
 				.blockCenterToCorner();

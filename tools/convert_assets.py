@@ -45,22 +45,35 @@ def mtl_textures(model_json):
     return out
 
 
+def patch(d):
+    """Patches all (possibly nested, e.g. split inner) OBJ models in d, returns whether anything changed"""
+    changed = False
+    if isinstance(d, list):
+        for e in d:
+            changed |= patch(e)
+        return changed
+    if not isinstance(d, dict):
+        return False
+    for v in d.values():
+        changed |= patch(v)
+    if d.get('loader') in ('neoforge:obj', 'immersiveengineering:ie_obj') and 'model' in d:
+        textures = d.setdefault('textures', {})
+        if d['loader'] == 'neoforge:obj':
+            for t in mtl_textures(d):
+                if t not in textures:
+                    textures[t] = t
+                    changed = True
+        if 'particle' not in textures and textures:
+            textures['particle'] = next(v for v in textures.values())
+            changed = True
+    return changed
+
+
 n = 0
 for r in ROOTS:
     for f in glob.glob(r + 'immersiveengineering/models/**/*.json', recursive=True):
         d = json.load(open(f))
-        if d.get('loader') != 'neoforge:obj' or 'model' not in d:
-            continue
-        textures = d.setdefault('textures', {})
-        changed = False
-        for t in mtl_textures(d):
-            if t not in textures:
-                textures[t] = t
-                changed = True
-        if 'particle' not in textures and textures:
-            textures['particle'] = next(v for v in textures.values())
-            changed = True
-        if changed:
+        if patch(d):
             json.dump(d, open(f, 'w'), indent=2)
             n += 1
 print('patched obj models', n)

@@ -56,7 +56,7 @@ public record IEOBJModel(
 	private static TextureAtlasSprite resolveTexture(String texture, TextureSlots textures, ModelBaker baker, ModelDebugName name)
 	{
 		if(texture.startsWith("#"))
-			return baker.materials().resolveSlot(textures, texture, name).sprite();
+			return baker.materials().resolveSlot(textures, texture.substring(1), name).sprite();
 		else
 			return baker.materials().get(new Material(Identifier.parse(texture)), name).sprite();
 	}

@@ -8,7 +8,8 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/connector/e_meter.obj",
     "textures": {
-      "particle": "immersiveengineering:block/connector/energy_meter"
+      "particle": "immersiveengineering:block/connector/energy_meter",
+      "immersiveengineering:block/connector/energy_meter": "immersiveengineering:block/connector/energy_meter"
     }
   },
   "loader": "immersiveengineering:basic_split",

@@ -9,7 +9,8 @@
       "loader": "neoforge:obj",
       "model": "immersiveengineering:models/block/connector/transformer_mv_left.obj",
       "textures": {
-        "particle": "immersiveengineering:block/connector/transformer"
+        "particle": "immersiveengineering:block/connector/transformer",
+        "immersiveengineering:block/connector/transformer": "immersiveengineering:block/connector/transformer"
       }
     },
     "loader": "immersiveengineering:mirror"

@@ -8,7 +8,9 @@
     "loader": "neoforge:obj",
     "model": "immersiveengineering:models/block/metal_multiblock/assembler.obj",
     "textures": {
-      "particle": "immersiveengineering:block/conveyor/conveyor"
+      "particle": "immersiveengineering:block/conveyor/conveyor",
+      "immersiveengineering:block/conveyor/conveyor": "immersiveengineering:block/conveyor/conveyor",
+      "immersiveengineering:block/multiblocks/assembler": "immersiveengineering:block/multiblocks/assembler"
     }
   },
   "loader": "immersiveengineering:basic_split",

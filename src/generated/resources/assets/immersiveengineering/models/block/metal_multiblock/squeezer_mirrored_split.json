@@ -9,7 +9,10 @@
       "loader": "neoforge:obj",
       "model": "immersiveengineering:models/block/metal_multiblock/squeezer.obj",
       "textures": {
-        "particle": "immersiveengineering:block/multiblocks/squeezer"
+        "particle": "immersiveengineering:block/multiblocks/squeezer",
+        "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+        "immersiveengineering:block/multiblocks/squeezer": "immersiveengineering:block/multiblocks/squeezer",
+        "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components"
       }
     },
     "loader": "immersiveengineering:mirror"

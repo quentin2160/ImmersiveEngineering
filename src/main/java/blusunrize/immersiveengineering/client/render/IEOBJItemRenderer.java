@@ -135,7 +135,9 @@ public class IEOBJItemRenderer implements SpecialModelRenderer<IEOBJItemRenderer
 		{
 			boolean bright = callback.areGroupsFullbright(stack, groups);
 			RenderType baseType;
-			Identifier atlas = TextureAtlas.LOCATION_BLOCKS;
+			// item OBJ textures live on the items atlas in 26.1, block textures on the blocks atlas
+			Identifier atlas = quadsForLayer.quadsInLayer().isEmpty()?TextureAtlas.LOCATION_ITEMS:
+					quadsForLayer.quadsInLayer().getFirst().materialInfo().sprite().atlasLocation();
 			Color4 color = quadsForLayer.layer().getColor();
 			if(bright)
 				baseType = IERenderTypes.getFullbrightTranslucent(atlas);

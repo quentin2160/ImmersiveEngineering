@@ -11,7 +11,9 @@
       "model": "immersiveengineering:models/block/metal_multiblock/radio_tower.obj",
       "render_type": "minecraft:cutout",
       "textures": {
-        "particle": "immersiveengineering:block/multiblocks/radio_tower"
+        "particle": "immersiveengineering:block/multiblocks/radio_tower",
+        "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+        "immersiveengineering:block/multiblocks/radio_tower": "immersiveengineering:block/multiblocks/radio_tower"
       }
     },
     "loader": "immersiveengineering:mirror"
