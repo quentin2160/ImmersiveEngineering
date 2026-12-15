@@ -34,8 +34,6 @@
   ],
   "client": [
     "accessors.client.FontAccess",
-    "accessors.ItemModelGeneratorsAccess",
-    "accessors.TrimModelDataAccess",
     "accessors.client.AdvancementToastAccess",
     "accessors.client.ChatComponentAccess",
     "accessors.client.GuiSubtitleOverlayAccess",

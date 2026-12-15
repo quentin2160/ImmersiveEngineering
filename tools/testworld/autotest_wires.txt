@@ -1,0 +1,21 @@
+wait 40
+cmd fill 28 199 32 60 199 60 minecraft:smooth_stone
+cmd fill 28 200 32 60 210 60 minecraft:air
+cmd setblock 50 200 50 immersiveengineering:capacitor_creative
+cmd tp @s 52 201 47 facing 52 200 50
+wait 10
+cmd setblock 50 201 50 immersiveengineering:connector_lv[facing=down]
+wait 5
+cmd item replace entity @s weapon.mainhand with immersiveengineering:electric_lantern
+use 54 199 50 up
+wait 5
+state 50 201 50
+state 54 200 50
+cmd item replace entity @s weapon.mainhand with immersiveengineering:wirecoil_copper
+use 50 201 50 south
+wait 5
+use 54 200 50 north
+wait 40
+state 54 200 50
+shot wire
+quit

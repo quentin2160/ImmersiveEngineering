@@ -1,0 +1,32 @@
+wait 40
+cmd fill 28 199 32 60 199 60 minecraft:smooth_stone
+cmd fill 28 200 32 60 210 60 minecraft:air
+cmd place template ietest:crusher 30 200 34
+cmd place template ietest:crusher 40 200 34
+cmd place template ietest:heater 30 200 48
+wait 20
+cmd item replace entity @s weapon.mainhand with immersiveengineering:hammer
+cmd tp @s 32 201 32 facing 32 200 34
+wait 10
+hammer crusher 30 200 34 34 202 36
+cmd tp @s 42 201 32 facing 42 200 34
+wait 10
+hammer crusher 40 200 34 44 202 36
+cmd setblock 34 202 35 immersiveengineering:capacitor_creative
+cmd setblock 44 202 35 immersiveengineering:capacitor_creative
+cmd summon minecraft:cow 42.5 203 35.5 {NoAI:1b}
+cmd summon minecraft:item 32.5 203 35.5 {Item:{id:"minecraft:copper_ore",count:4}}
+cmd setblock 30 200 49 immersiveengineering:capacitor_creative
+dump 31 200 49
+cmd tp @s 37 205 28 facing 37 200 36
+wait 40
+shot machines_running
+wait 300
+shot machines_after
+dump 32 200 37
+dump 42 200 37
+entities 40 200 34 45 205 38
+dump 32 200 49
+wait 1200
+dump 32 200 49
+quit

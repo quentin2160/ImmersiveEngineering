@@ -140,6 +140,34 @@ public class DevAutoTest
 						}
 					hammerBox = box;
 				}
+				case "dump" ->
+				{
+					BlockPos pos = pos(parts, 1);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						var be = server.overworld().getBlockEntity(pos);
+						StringBuilder out = new StringBuilder("dump "+pos.toShortString()+": ");
+						if(be instanceof net.minecraft.world.Container container)
+							for(int i = 0; i < container.getContainerSize(); i++)
+								if(!container.getItem(i).isEmpty())
+									out.append(container.getItem(i)).append("; ");
+						log(out+(be==null?"no block entity": ""));
+					});
+				}
+				case "entities" ->
+				{
+					BlockPos a = pos(parts, 1), b = pos(parts, 4);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> log("entities: "+server.overworld().getEntities(
+							(net.minecraft.world.entity.Entity)null, new net.minecraft.world.phys.AABB(Vec3.atLowerCornerOf(a), Vec3.atLowerCornerOf(b)), e -> true
+					)));
+				}
+				case "state" ->
+				{
+					BlockPos pos = pos(parts, 1);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> log("state "+pos.toShortString()+": "+server.overworld().getBlockState(pos)));
+				}
 				case "useitem" -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
 				case "slot" -> mc.player.getInventory().setSelectedSlot(Integer.parseInt(parts[1]));
 				case "shot" -> Screenshot.grab(
