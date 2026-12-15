@@ -24,12 +24,24 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Transformation;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.world.level.ColorResolver;
+import net.minecraft.world.level.CardinalLighting;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.lighting.LevelLightEngine;
+import net.minecraft.world.level.material.FluidState;
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.block.BlockStateModelSet;
+import net.minecraft.client.renderer.block.ModelBlockRenderer;
+import net.minecraft.util.LightCoordsUtil;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import org.joml.Matrix3x2f;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.locale.Language;
@@ -183,94 +195,99 @@ public class ManualElementMultiblock extends SpecialManualElements
 		}
 	}
 
+	private void renderStructure(PoseStack transform, MultiBufferSource buffers, int x, int y)
+	{
+		PoseStack.Pose lastEntryBeforeTry = transform.last();
+		try
+		{
+			int structureLength = renderInfo.structureLength;
+			int structureWidth = renderInfo.structureWidth;
+			int structureHeight = renderInfo.structureHeight;
+
+			transform.pushPose();
+			transform.translate(x+transX, y+transY, Math.max(structureHeight, Math.max(structureWidth, structureLength)));
+			transform.scale(scale, -scale, 1);
+			transform.pushPose();
+			transform.mulPose(additionalTransform);
+			transform.mulPose(new Quaternionf().rotateXYZ(0, Mth.HALF_PI, 0));
+			transform.translate(structureLength/-2f, structureHeight/-2f, structureWidth/-2f);
+
+			if(showCompleted&&renderProperties.canRenderFormedStructure())
+			{
+				transform.pushPose();
+				renderProperties.renderFormedStructure(transform, buffers);
+				transform.popPose();
+			}
+			else
+			{
+				VertexConsumer translucentFullbright = buffers.getBuffer(IERenderTypes.TRANSLUCENT_FULLBRIGHT);
+				ModelBlockRenderer blockRenderer = new ModelBlockRenderer(false, false, Minecraft.getInstance().getBlockColors());
+				BlockStateModelSet models = Minecraft.getInstance().getModelManager().getBlockStateModelSet();
+				BlockAndTintGetter renderLevel = new StructureRenderLevel(structureWorld);
+				for(int h = 0; h < structureHeight; h++)
+					for(int l = 0; l < structureLength; l++)
+						for(int w = 0; w < structureWidth; w++)
+						{
+							BlockPos pos = new BlockPos(l, h, w);
+							BlockState state = structureWorld.getBlockState(pos);
+							if(state.isAir())
+								continue;
+							final int overlay = pos.equals(multiblock.getTriggerOffset())?OverlayTexture.pack(0, true): OverlayTexture.NO_OVERLAY;
+							final PoseStack.Pose blockPose = transform.last();
+							blockRenderer.tesselateBlock(
+									(qx, qy, qz, quad, instance) -> {
+										PoseStack.Pose quadPose = blockPose.copy();
+										quadPose.translate(qx, qy, qz);
+										instance.setOverlayCoords(overlay);
+										instance.setLightCoords(LightCoordsUtil.FULL_BRIGHT);
+										translucentFullbright.putBakedQuad(quadPose, quad, instance);
+									},
+									l, h, w, renderLevel, pos, state, models.get(state), state.getSeed(pos)
+							);
+						}
+			}
+			transform.popPose();
+			transform.popPose();
+			transform.popPose();
+		} catch(Exception e)
+		{
+			final long now = System.currentTimeMillis();
+			if(now > lastPrintedErrorTimeMs+1000)
+			{
+				e.printStackTrace();
+				lastPrintedErrorTimeMs = now;
+			}
+			while(lastEntryBeforeTry!=transform.last())
+				transform.popPose();
+		}
+	}
+
 	@Override
 	public void render(GuiGraphicsExtractor graphics, ManualScreen gui, int x, int y, int mouseX, int mouseY)
 	{
 		if(multiblock.getStructure(level)!=null)
 		{
-			Matrix3x2fStack transform = graphics.pose();
-			PoseStack.Pose lastEntryBeforeTry = transform.last();
-			try
+			long currentTime = System.currentTimeMillis();
+			if(lastStep < 0)
+				lastStep = currentTime;
+			else if(canTick&&currentTime-lastStep > 500)
 			{
-				long currentTime = System.currentTimeMillis();
-				if(lastStep < 0)
-					lastStep = currentTime;
-				else if(canTick&&currentTime-lastStep > 500)
-				{
-					renderInfo.step();
-					lastStep = currentTime;
-				}
-
-				int structureLength = renderInfo.structureLength;
-				int structureWidth = renderInfo.structureWidth;
-				int structureHeight = renderInfo.structureHeight;
-
-				transform.pushMatrix();
-
-				final BlockRenderDispatcher blockRender = Minecraft.getInstance().getBlockRenderer();
-
-				transform.translate(transX, transY);
-				transform.scale(scale, -scale);
-				transform.pushTransformation(additionalTransform);
-				transform.mulPose(new Quaternionf().rotateXYZ(0, Mth.HALF_PI, 0));
-
-				transform.translate(structureLength/-2f, structureHeight/-2f);
-
-				if(showCompleted&&renderProperties.canRenderFormedStructure())
-				{
-					transform.pushMatrix();
-					renderProperties.renderFormedStructure(transform, graphics.bufferSource());
-					transform.popMatrix();
-				}
-				else
-				{
-					TransformingVertexBuilder translucentFullbright = new TransformingVertexBuilder(
-							graphics.bufferSource(), IERenderTypes.TRANSLUCENT_FULLBRIGHT
-					);
-					for(int h = 0; h < structureHeight; h++)
-						for(int l = 0; l < structureLength; l++)
-							for(int w = 0; w < structureWidth; w++)
-							{
-								BlockPos pos = new BlockPos(l, h, w);
-								BlockState state = structureWorld.getBlockState(pos);
-								if(!state.isAir())
-								{
-									transform.pushMatrix();
-									transform.translate(l, h);
-									int overlay;
-									if(pos.equals(multiblock.getTriggerOffset()))
-										overlay = OverlayTexture.pack(0, true);
-									else
-										overlay = OverlayTexture.NO_OVERLAY;
-									translucentFullbright.setDefaultOverlay(overlay);
-									ModelData modelData = ModelData.EMPTY;
-									BlockEntity te = structureWorld.getBlockEntity(pos);
-									if(te!=null)
-										modelData = te.getModelData();
-									final BakedModel model = blockRender.getBlockModel(state);
-									modelData = model.getModelData(structureWorld, pos, state, modelData);
-									blockRender.getModelRenderer().tesselateBlock(
-											structureWorld, model, state, pos, transform,
-											translucentFullbright, false, structureWorld.random, state.getSeed(pos),
-											overlay, modelData, null
-									);
-									transform.popMatrix();
-								}
-							}
-				}
-				transform.popMatrix();
-				transform.popMatrix();
-			} catch(Exception e)
-			{
-				final long now = System.currentTimeMillis();
-				if(now > lastPrintedErrorTimeMs+1000)
-				{
-					e.printStackTrace();
-					lastPrintedErrorTimeMs = now;
-				}
-				while(lastEntryBeforeTry!=transform.last())
-					transform.popMatrix();
+				renderInfo.step();
+				lastStep = currentTime;
 			}
+			Matrix3x2f pose = new Matrix3x2f(graphics.pose());
+			ScreenRectangle area = new ScreenRectangle(x, y, 120, Math.max(yOffTotal, 1)).transformMaxBounds(pose);
+			float poseScale = (float)Math.sqrt(pose.m00()*pose.m00()+pose.m01()*pose.m01());
+			graphics.submitPictureInPictureRenderState(new MultiblockPreviewRenderer.State(
+					area.left(), area.top(), area.right(), area.bottom(), graphics.peekScissorStack(),
+					(transform, buffers) -> {
+						transform.pushPose();
+						transform.scale(poseScale, poseScale, 1);
+						transform.translate(-x, -y, 0);
+						renderStructure(transform, buffers, x, y);
+						transform.popPose();
+					}
+			));
 
 			if(componentTooltip!=null)
 			{
@@ -396,6 +413,65 @@ public class ManualElementMultiblock extends SpecialManualElements
 		{
 			int index = blockPos.getZ()+structureWidth*(blockPos.getX()+structureLength*blockPos.getY());
 			return index <= getLimiter();
+		}
+	}
+
+	private record StructureRenderLevel(Level level) implements BlockAndTintGetter
+	{
+		@Override
+		public CardinalLighting cardinalLighting()
+		{
+			return CardinalLighting.DEFAULT;
+		}
+
+		@Override
+		public int getBlockTint(BlockPos pos, ColorResolver color)
+		{
+			return color.getColor(level.getBiome(pos).value(), pos.getX(), pos.getZ());
+		}
+
+		@Override
+		public LevelLightEngine getLightEngine()
+		{
+			return level.getLightEngine();
+		}
+
+		@Nullable
+		@Override
+		public BlockEntity getBlockEntity(BlockPos pos)
+		{
+			return level.getBlockEntity(pos);
+		}
+
+		@Override
+		public BlockState getBlockState(BlockPos pos)
+		{
+			return level.getBlockState(pos);
+		}
+
+		@Override
+		public FluidState getFluidState(BlockPos pos)
+		{
+			return level.getFluidState(pos);
+		}
+
+		@Override
+		public int getHeight()
+		{
+			return level.getHeight();
+		}
+
+		@Override
+		public int getMinY()
+		{
+			return level.getMinY();
+		}
+
+		@Override
+		public ModelData getModelData(BlockPos pos)
+		{
+			BlockEntity be = level.getBlockEntity(pos);
+			return be!=null?be.getModelData(): ModelData.EMPTY;
 		}
 	}
 }

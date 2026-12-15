@@ -162,4 +162,10 @@ public class CollectingVertexBuilder implements VertexConsumer
 	{
 		return this;
 	}
+
+	@Override
+	public VertexConsumer setColor(int argb)
+	{
+		return setColor(argb>>16&255, argb>>8&255, argb&255, argb>>>24);
+	}
 }

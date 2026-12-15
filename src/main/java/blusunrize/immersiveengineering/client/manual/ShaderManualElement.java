@@ -171,7 +171,6 @@ public class ShaderManualElement extends SpecialManualElements
 	@Override
 	public void render(GuiGraphicsExtractor graphics, ManualScreen gui, int x, int y, int mouseX, int mouseY)
 	{
-		Lighting.setupFor3DItems();
 		float scale = 2;
 		Matrix3x2fStack transform = graphics.pose();
 		transform.pushMatrix();
@@ -187,8 +186,6 @@ public class ShaderManualElement extends SpecialManualElements
 		if(unlocked)
 			ManualUtils.renderItemStack(graphics, replicationCost.getRandomizedExampleStack(mc().player.tickCount), 102, 118, false);
 
-		Lighting.setupForFlatItems();
-
 		int w = manual.fontRenderer().width(this.name.getString());
 		drawWrappedWithTransform(graphics, this.name, 60-w/2, 24);
 		if(this.text!=null&&!this.text.getString().isEmpty())
@@ -203,7 +200,7 @@ public class ShaderManualElement extends SpecialManualElements
 	{
 		for(FormattedCharSequence line : manual.fontRenderer().split(text, 120))
 		{
-			graphics.text(manual.fontRenderer(), line, (float)x, (float)y, manual.getTextColour(), false);
+			graphics.text(manual.fontRenderer(), line, x, y, manual.getTextColour(), false);
 			y += manual.fontRenderer().lineHeight;
 		}
 	}

@@ -12,13 +12,20 @@ import blusunrize.immersiveengineering.common.entities.IEMinecartEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.client.renderer.entity.MinecartRenderer;
+import net.minecraft.client.renderer.entity.AbstractMinecartRenderer;
+import net.minecraft.client.renderer.entity.state.MinecartRenderState;
 
-public class IEMinecartRenderer<T extends IEMinecartEntity<?>> extends MinecartRenderer<T>
+public class IEMinecartRenderer<T extends IEMinecartEntity<?>> extends AbstractMinecartRenderer<T, MinecartRenderState>
 {
 	public IEMinecartRenderer(Context renderManagerIn, ModelLayerLocation layer)
 	{
 		super(renderManagerIn, layer);
+	}
+
+	@Override
+	public MinecartRenderState createRenderState()
+	{
+		return new MinecartRenderState();
 	}
 
 	public static <T extends IEMinecartEntity<?>>

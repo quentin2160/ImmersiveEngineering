@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.conveyor;
 
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
 import com.mojang.math.Quadrant;
 import blusunrize.immersiveengineering.client.models.IEDynamicGeometry;

@@ -74,6 +74,7 @@ import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
@@ -96,6 +97,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import blusunrize.immersiveengineering.client.manual.MultiblockPreviewRenderer;
+import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 import net.neoforged.neoforge.common.NeoForge;
@@ -170,6 +173,12 @@ public class ClientProxy extends CommonProxy
 	public static void registerTooltips(RegisterClientTooltipComponentFactoriesEvent ev)
 	{
 		ev.register(RevolverServerTooltip.class, RevolverClientTooltip::new);
+	}
+
+	@SubscribeEvent
+	public static void registerPipRenderers(RegisterPictureInPictureRenderersEvent ev)
+	{
+		ev.register(MultiblockPreviewRenderer.State.class, MultiblockPreviewRenderer::new);
 	}
 
 	@SubscribeEvent
@@ -483,12 +492,13 @@ public class ClientProxy extends CommonProxy
 		ClientProxy.registerBERenderNoContext(event, type.get(), render);
 	}
 
+	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static <T extends BlockEntity>
 	void registerBERenderNoContext(
 			RegisterRenderers event, BlockEntityType<? extends T> type, Supplier<? extends BlockEntityRenderer<T, ?>> render
 	)
 	{
-		event.registerBlockEntityRenderer(type, $ -> render.get());
+		event.registerBlockEntityRenderer((BlockEntityType)type, (BlockEntityRendererProvider)$ -> render.get());
 	}
 
 	public static void registerBERenders(RegisterRenderers event)
