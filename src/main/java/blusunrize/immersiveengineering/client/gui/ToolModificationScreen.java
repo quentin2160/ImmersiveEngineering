@@ -35,6 +35,13 @@ public abstract class ToolModificationScreen<C extends AbstractContainerMenu> ex
 		super(inventorySlotsIn, inv, title, background);
 	}
 
+	public ToolModificationScreen(
+			C inventorySlotsIn, Inventory inv, Component title, Identifier background, int width, int height
+	)
+	{
+		super(inventorySlotsIn, inv, title, background, width, height);
+	}
+
 
 	@Override
 	public void init()

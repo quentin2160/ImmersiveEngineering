@@ -78,7 +78,7 @@ public class ChunkLoaderScreen extends IEContainerScreen<ChunkLoaderMenu>
 		super.gatherAdditionalTooltips(mouseX, mouseY, addLine, addGray);
 		Slot s = this.menu.slots.get(0);
 		if(!s.hasItem()&&mouseX > leftPos+s.x&&mouseX < leftPos+s.x+16&&mouseY > topPos+s.y&&mouseY < topPos+s.y+16)
-			addLine.accept(Items.PAPER.getDescription());
+			addLine.accept(Component.translatable(Items.PAPER.getDescriptionId()));
 	}
 
 	private static class RefreshInfoArea extends InfoArea

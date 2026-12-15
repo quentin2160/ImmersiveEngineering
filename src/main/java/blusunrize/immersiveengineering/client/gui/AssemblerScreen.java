@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.world.item.component.TooltipDisplay;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonBoolean;
@@ -91,7 +92,7 @@ public class AssemblerScreen extends IEContainerScreen<AssemblerMenu>
 		{
 			tooltip.add(menu.patterns.get(i).getStackInSlot(9).getHoverName());
 			recipeOutput.getItem().appendHoverText(
-					recipeOutput, TooltipContext.of(ClientUtils.mc().level), tooltip, Default.NORMAL
+					recipeOutput, TooltipContext.of(ClientUtils.mc().level), TooltipDisplay.DEFAULT, tooltip::add, Default.NORMAL
 			);
 		}
 	}

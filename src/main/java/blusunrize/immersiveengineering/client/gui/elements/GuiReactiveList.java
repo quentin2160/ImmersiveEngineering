@@ -209,7 +209,7 @@ public class GuiReactiveList<E> extends Button
 			int key = event.button();
 		selectedOption = -1;
 		if(this.active&&this.visible)
-			if(this.isValidClickButton(key)&&this.clicked(mx, my))
+			if(this.isValidClickButton(event.buttonInfo())&&this.isMouseOver(mx, my))
 			{
 				Font fr = ClientUtils.mc().font;
 				double mmY = my-this.getY();

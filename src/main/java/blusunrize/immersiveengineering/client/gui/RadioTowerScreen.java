@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.util.ARGB;
 import net.minecraft.client.input.MouseButtonEvent;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -122,7 +123,7 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 			double mouseY = event.y();
 			int button = event.button();
 		if(this.getFocused()!=null&&this.isDragging()&&button==0)
-			return this.getFocused().mouseDragged(mouseX, mouseY, button, distX, distY);
+			return this.getFocused().mouseDragged(event, distX, distY);
 		return super.mouseDragged(new MouseButtonEvent(mouseX, mouseY, event.buttonInfo()), distX, distY);
 	}
 
@@ -230,17 +231,16 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 		protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
 		{
 			Minecraft minecraft = Minecraft.getInstance();
-			graphics.setColor(1.0F, 1.0F, 1.0F, this.alpha);
+			int tint = ARGB.white(this.alpha);
 
 			// render background
-			graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getX(), getY(), 0, 150, width, height, 256, 256);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getX(), getY(), 0, 150, width, height, 256, 256, tint);
 			if(this.isHoveredOrFocused())
-				graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getX(), getY(), 0, 150+height, width, 32, 256, 256);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getX(), getY(), 0, 150+height, width, 32, 256, 256, tint);
 
 			// render cursor
 			int cursorU = isHoveredOrFocused()?243: 240;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getInnerX()+valueToOffset(value.get())-1, getY()+19, cursorU, 0, 3, 6, 256, 256);
-			graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, RadioTowerScreen.TEXTURE, getInnerX()+valueToOffset(value.get())-1, getY()+19, cursorU, 0, 3, 6, 256, 256, tint);
 			for(int step = minValue; step <= maxValue; step += 64)
 			{
 				int offset = valueToOffset(step);
@@ -306,9 +306,7 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 		{
 			super.extractContents(graphics, mouseX, mouseY, partialTicks);
 			var rgb = Utils.vec4fFromDye(this.color);
-			graphics.setColor(rgb.x, rgb.y, rgb.z, 1);
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SAVE_COLOR, getX(), getY(), width, height);
-			graphics.setColor(1, 1, 1, 1);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SAVE_COLOR, getX(), getY(), width, height, ARGB.colorFromFloat(1, rgb.x, rgb.y, rgb.z));
 		}
 
 		@Override

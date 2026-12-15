@@ -16,19 +16,40 @@ import blusunrize.lib.manual.ManualEntry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.AdvancementToast;
 import net.minecraft.client.gui.components.toasts.Toast;
-import net.minecraft.client.gui.components.toasts.ToastComponent;
+import net.minecraft.client.gui.components.toasts.ToastManager;
+import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import java.util.List;
 import java.util.Optional;
 
-public record ManualUnlockToast(Optional<AdvancementToast> originalToast, List<ManualEntry> entries) implements Toast
+public class ManualUnlockToast implements Toast
 {
 	private static final Identifier BACKGROUND_SPRITE = IEApi.ieLoc("hud/toast_manual");
 
 	private static final Component EUREKA = Component.translatable(Lib.GUI+"toast.eureka");
 	private static final Component HEADLINE = Component.translatable(Lib.GUI+"toast.manual_unlocked");
+
+	private final Optional<AdvancementToast> originalToast;
+	private final List<ManualEntry> entries;
+	private Visibility wantedVisibility = Visibility.SHOW;
+
+	public ManualUnlockToast(Optional<AdvancementToast> originalToast, List<ManualEntry> entries)
+	{
+		this.originalToast = originalToast;
+		this.entries = entries;
+	}
+
+	public Optional<AdvancementToast> originalToast()
+	{
+		return originalToast;
+	}
+
+	public List<ManualEntry> entries()
+	{
+		return entries;
+	}
 
 	@Override
 	public int height()
@@ -37,11 +58,25 @@ public record ManualUnlockToast(Optional<AdvancementToast> originalToast, List<M
 	}
 
 	@Override
-	public Visibility render(GuiGraphicsExtractor guiGraphics, ToastComponent toastComponent, long timeSinceLastVisible)
+	public Visibility getWantedVisibility()
+	{
+		return wantedVisibility;
+	}
+
+	@Override
+	public void update(ToastManager manager, long fullyVisibleForMs)
+	{
+		originalToast.ifPresent(toast -> toast.update(manager, fullyVisibleForMs));
+		if(fullyVisibleForMs >= AdvancementToast.DISPLAY_TIME*manager.getNotificationDisplayTimeMultiplier())
+			wantedVisibility = Visibility.HIDE;
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, long timeSinceLastVisible)
 	{
 		guiGraphics.pose().pushMatrix();
 		originalToast.ifPresent(toast -> {
-			toast.render(guiGraphics, toastComponent, timeSinceLastVisible);
+			toast.extractRenderState(guiGraphics, font, timeSinceLastVisible);
 			guiGraphics.pose().translate(0, toast.height());
 		});
 		guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_SPRITE, 0, 0, this.width(), 48);
@@ -49,21 +84,17 @@ public record ManualUnlockToast(Optional<AdvancementToast> originalToast, List<M
 		if(timeSinceLastVisible < 1000)
 		{
 			guiGraphics.pose().scale(2, 2);
-			guiGraphics.text(toastComponent.getMinecraft().font, EUREKA, 16, 4, 0xf78034, false);
+			guiGraphics.text(font, EUREKA, 16, 4, 0xfff78034, false);
 		}
 		else
 		{
-			guiGraphics.text(toastComponent.getMinecraft().font, HEADLINE, 32, 6, 0xf78034, false);
+			guiGraphics.text(font, HEADLINE, 32, 6, 0xfff78034, false);
 			if(!this.entries.isEmpty())
 			{
 				int iEntry = (int)((timeSinceLastVisible/1000)%this.entries.size());
-				guiGraphics.text(toastComponent.getMinecraft().font, entries.get(iEntry).getTitle(), 32, 18, 0x555555, false);
+				guiGraphics.text(font, entries.get(iEntry).getTitle(), 32, 18, 0xff555555, false);
 			}
 		}
 		guiGraphics.pose().popMatrix();
-		if(timeSinceLastVisible >= AdvancementToast.DISPLAY_TIME*toastComponent.getNotificationDisplayTimeMultiplier())
-			return Visibility.HIDE;
-		else
-			return Visibility.SHOW;
 	}
 }

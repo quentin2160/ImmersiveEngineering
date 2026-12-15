@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.input.MouseButtonInfo;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.input.KeyEvent;
 
@@ -120,7 +121,7 @@ public class RedstoneConnectorScreen extends ClientBlockEntityScreen<ConnectorRe
 			int keyCode = event.key();
 			int scanCode = event.scancode();
 			int modifiers = event.modifiers();
-		InputConstants.Key mouseKey = InputConstants.getKey(keyCode, scanCode);
+		InputConstants.Key mouseKey = InputConstants.getKey(event);
 		if(mc().options.keyInventory.isActiveAndMatches(mouseKey))
 		{
 			this.onClose();
@@ -140,13 +141,13 @@ public class RedstoneConnectorScreen extends ClientBlockEntityScreen<ConnectorRe
 						onClick.accept((GuiButtonBoolean)btn);
 					for(int j = 0; j < buttons.length; j++)
 						if(j!=color.ordinal()&&buttons[j].getState())
-							buttons[j].onClick(buttons[j].getX(), buttons[j].getY());
+							buttons[j].onPress(new MouseButtonInfo(0, 0));
 				})
 		{
 			@Override
-			protected boolean isValidClickButton(int button)
+			protected boolean isValidClickButton(MouseButtonInfo button)
 			{
-				return button==0&&!getState();
+				return button.button()==0&&!getState();
 			}
 
 			@Override

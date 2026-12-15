@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui.info;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
@@ -80,6 +81,6 @@ public class BlueprintOutputArea extends InfoArea
 		if(ghostStack.isEmpty()||slot.hasItem())
 			return;
 		graphics.item(ghostStack, area.getX(), area.getY());
-		graphics.fill(RenderType.guiGhostRecipeOverlay(), area.getX(), area.getY(), area.getX()+area.getWidth(), area.getY()+area.getHeight(), 0xbb333333);
+		graphics.fill(RenderPipelines.GUI, area.getX(), area.getY(), area.getX()+area.getWidth(), area.getY()+area.getHeight(), 0xbb333333);
 	}
 }

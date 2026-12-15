@@ -150,7 +150,7 @@ public abstract class TurretScreen<C extends TurretMenu> extends IEContainerScre
 			}
 			else if(this.nameField.keyPressed(event))
 				return true;
-			InputConstants.Key keyData = InputConstants.getKey(key, scancode);
+			InputConstants.Key keyData = InputConstants.getKey(event);
 			// Hack: Stop AbstractContainerScreen.keyPressed from closing the screen when the inventory key ('E') is
 			// pressed. The name field handles its input in the (later) charTyped.
 			if(minecraft!=null&&minecraft.options.keyInventory.isActiveAndMatches(keyData))

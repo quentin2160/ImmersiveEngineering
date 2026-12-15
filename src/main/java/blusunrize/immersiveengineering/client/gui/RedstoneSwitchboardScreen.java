@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import blusunrize.immersiveengineering.client.utils.GuiDrawing;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.input.MouseButtonEvent;
 
@@ -249,18 +250,12 @@ public class RedstoneSwitchboardScreen extends ClientBlockEntityScreen<RedstoneS
 
 		public void draw(GuiGraphicsExtractor graphics)
 		{
-			Matrix4f matrix4f = graphics.pose().last().pose();
-			// Quad
-			VertexConsumer vertexconsumer = graphics.bufferSource().getBuffer(RenderType.debugQuads());
-			vertexconsumer.addVertex(matrix4f, topLeft.x, topLeft.y, 1)
-					.setColor(colour);
-			vertexconsumer.addVertex(matrix4f, botLeft.x, botLeft.y, 1)
-					.setColor(colour);
-			vertexconsumer.addVertex(matrix4f, botRight.x, botRight.y, 1)
-					.setColor(colour);
-			vertexconsumer.addVertex(matrix4f, topRight.x, topRight.y, 1)
-					.setColor(colour);
-			graphics.flush();
+			GuiDrawing.colouredQuads(graphics, sink -> {
+				sink.vertex(topLeft.x, topLeft.y, colour);
+				sink.vertex(botLeft.x, botLeft.y, colour);
+				sink.vertex(botRight.x, botRight.y, colour);
+				sink.vertex(topRight.x, topRight.y, colour);
+			});
 		}
 	}
 

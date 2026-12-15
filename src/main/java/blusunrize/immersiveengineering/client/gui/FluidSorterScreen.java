@@ -88,8 +88,6 @@ public class FluidSorterScreen extends IEContainerScreen<FluidSorterMenu>
 	@Override
 	protected void drawContainerBackgroundPre(@Nonnull GuiGraphicsExtractor graphics, float f, int mx, int my)
 	{
-		MultiBufferSource.BufferSource buffers = graphics.bufferSource();
-		VertexConsumer builder = buffers.getBuffer(IERenderTypes.getGui(InventoryMenu.BLOCK_ATLAS));
 		for(int side = 0; side < 6; side++)
 			for(int i = 0; i < 8; i++)
 			{
@@ -99,11 +97,9 @@ public class FluidSorterScreen extends IEContainerScreen<FluidSorterMenu>
 					TextureAtlasSprite sprite = FluidRenderUtils.getStillSprite(filter);
 					Rect2i slotArea = getSlotArea(side, i);
 					int col = FluidRenderUtils.getTint(filter);
-					graphics.blit(
-							slotArea.getX(), slotArea.getY(),
-							0, slotArea.getWidth(), slotArea.getHeight(),
-							sprite,
-							(col>>16&255)/255.0f, (col>>8&255)/255.0f, (col&255)/255.0f, 1
+					graphics.blitSprite(
+							RenderPipelines.GUI_TEXTURED, sprite, slotArea.getX(), slotArea.getY(),
+							slotArea.getWidth(), slotArea.getHeight(), col|0xff000000
 					);
 				}
 			}
