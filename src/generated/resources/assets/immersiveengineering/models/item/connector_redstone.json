@@ -156,5 +156,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/connector/connector_redstone.obj.ie"
+  "model": "immersiveengineering:models/block/connector/connector_redstone.obj.ie",
+  "textures": {
+    "immersiveengineering:block/connector/connector_redstone": "immersiveengineering:block/connector/connector_redstone",
+    "particle": "immersiveengineering:block/connector/connector_redstone"
+  }
 }

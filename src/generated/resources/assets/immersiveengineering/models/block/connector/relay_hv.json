@@ -6,6 +6,7 @@
   "model": "immersiveengineering:models/block/connector/relay_hv.obj",
   "render_type": "minecraft:translucent",
   "textures": {
-    "particle": "immersiveengineering:block/connector/relay_hv"
+    "particle": "immersiveengineering:block/connector/relay_hv",
+    "immersiveengineering:block/connector/relay_hv": "immersiveengineering:block/connector/relay_hv"
   }
 }

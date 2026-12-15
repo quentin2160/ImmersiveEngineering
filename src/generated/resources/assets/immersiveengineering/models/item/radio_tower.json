@@ -9,7 +9,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -31,7 +31,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -53,7 +53,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -75,7 +75,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -97,7 +97,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -119,7 +119,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -141,7 +141,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -163,7 +163,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -185,7 +185,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.046874996,
@@ -201,5 +201,10 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_multiblock/radio_tower.obj"
+  "model": "immersiveengineering:models/block/metal_multiblock/radio_tower.obj",
+  "textures": {
+    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+    "immersiveengineering:block/multiblocks/radio_tower": "immersiveengineering:block/multiblocks/radio_tower",
+    "particle": "immersiveengineering:block/multiblocks/multiblock_base"
+  }
 }

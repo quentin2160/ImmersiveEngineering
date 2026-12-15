@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "immersiveengineering:item/bullet_firework",
+    "tints": [
+      {
+        "type": "immersiveengineering:coloured_item",
+        "index": 0
+      }
+    ]
+  }
+}

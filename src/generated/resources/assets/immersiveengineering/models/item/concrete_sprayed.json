@@ -75,5 +75,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/sprayed_concrete.obj"
+  "model": "immersiveengineering:models/block/sprayed_concrete.obj",
+  "textures": {
+    "immersiveengineering:block/stone_decoration/concrete_sprayed": "immersiveengineering:block/stone_decoration/concrete_sprayed",
+    "particle": "immersiveengineering:block/stone_decoration/concrete_sprayed"
+  }
 }

@@ -5,6 +5,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_device/fluid_pump.obj",
   "textures": {
-    "particle": "immersiveengineering:block/metal_device/fluid_pump_top"
+    "particle": "immersiveengineering:block/metal_device/fluid_pump_top",
+    "immersiveengineering:block/metal_device/fluid_pump_top": "immersiveengineering:block/metal_device/fluid_pump_top"
   }
 }

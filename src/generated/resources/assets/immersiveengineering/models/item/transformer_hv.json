@@ -156,5 +156,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/connector/transformer_hv_left.obj"
+  "model": "immersiveengineering:models/block/connector/transformer_hv_left.obj",
+  "textures": {
+    "immersiveengineering:block/connector/transformer_hv": "immersiveengineering:block/connector/transformer_hv",
+    "particle": "immersiveengineering:block/connector/transformer_hv"
+  }
 }

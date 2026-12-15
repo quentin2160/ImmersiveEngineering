@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "immersiveengineering:item/shader_bag_rare",
+    "tints": [
+      {
+        "type": "immersiveengineering:coloured_item",
+        "index": 0
+      }
+    ]
+  }
+}

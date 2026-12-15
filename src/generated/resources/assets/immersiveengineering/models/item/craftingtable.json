@@ -75,5 +75,10 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/wooden_device/craftingtable.obj"
+  "model": "immersiveengineering:models/block/wooden_device/craftingtable.obj",
+  "textures": {
+    "immersiveengineering:block/wooden_device/craftingtable": "immersiveengineering:block/wooden_device/craftingtable",
+    "immersiveengineering:block/wooden_device/workbench": "immersiveengineering:block/wooden_device/workbench",
+    "particle": "immersiveengineering:block/wooden_device/craftingtable"
+  }
 }

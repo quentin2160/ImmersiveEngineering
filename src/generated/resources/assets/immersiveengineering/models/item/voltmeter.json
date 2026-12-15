@@ -52,7 +52,7 @@
       ],
       "rotation": [
         180.0,
-        7.016709E-15,
+        7.016709e-15,
         180.0
       ],
       "translation": [
@@ -147,5 +147,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/item/voltmeter.obj"
+  "model": "immersiveengineering:models/item/voltmeter.obj",
+  "textures": {
+    "immersiveengineering:item/tool_voltmeter": "immersiveengineering:item/tool_voltmeter",
+    "particle": "immersiveengineering:item/tool_voltmeter"
+  }
 }

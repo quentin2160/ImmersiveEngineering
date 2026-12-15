@@ -18,8 +18,8 @@
       ],
       "translation": [
         4.0,
-        -2.3841858E-7,
-        -1.1920929E-7
+        -2.3841858e-07,
+        -1.1920929e-07
       ]
     },
     "firstperson_righthand": {
@@ -40,8 +40,8 @@
       ],
       "translation": [
         4.0,
-        -2.3841858E-7,
-        -1.1920929E-7
+        -2.3841858e-07,
+        -1.1920929e-07
       ]
     },
     "fixed": {
@@ -52,7 +52,7 @@
       ],
       "rotation": [
         180.0,
-        7.0167083E-15,
+        7.0167083e-15,
         180.0
       ],
       "scale": [
@@ -61,9 +61,9 @@
         0.14062499
       ],
       "translation": [
-        1.1920929E-7,
-        -1.1920929E-7,
-        1.1920929E-7
+        1.1920929e-07,
+        -1.1920929e-07,
+        1.1920929e-07
       ]
     },
     "ground": {
@@ -78,9 +78,9 @@
         0.09374999
       ],
       "translation": [
-        -5.9604645E-8,
-        -5.9604645E-8,
-        -5.9604645E-8
+        -5.9604645e-08,
+        -5.9604645e-08,
+        -5.9604645e-08
       ]
     },
     "gui": {
@@ -100,9 +100,9 @@
         0.11718752
       ],
       "translation": [
-        1.1920929E-7,
-        2.9802322E-7,
-        2.3841858E-7
+        1.1920929e-07,
+        2.9802322e-07,
+        2.3841858e-07
       ]
     },
     "head": {
@@ -117,9 +117,9 @@
         0.09374999
       ],
       "translation": [
-        -5.9604645E-8,
-        -5.9604645E-8,
-        -5.9604645E-8
+        -5.9604645e-08,
+        -5.9604645e-08,
+        -5.9604645e-08
       ]
     },
     "thirdperson_lefthand": {
@@ -139,7 +139,7 @@
         0.0703125
       ],
       "translation": [
-        5.9604645E-8,
+        5.9604645e-08,
         1.5000001,
         -2.75
       ]
@@ -161,7 +161,7 @@
         0.0703125
       ],
       "translation": [
-        5.9604645E-8,
+        5.9604645e-08,
         1.5000001,
         -2.75
       ]
@@ -169,5 +169,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/wooden_device/windmill.obj.ie"
+  "model": "immersiveengineering:models/block/wooden_device/windmill.obj.ie",
+  "textures": {
+    "immersiveengineering:block/wooden_device/windmill": "immersiveengineering:block/wooden_device/windmill",
+    "particle": "immersiveengineering:block/wooden_device/windmill"
+  }
 }

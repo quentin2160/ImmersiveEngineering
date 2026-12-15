@@ -84,3 +84,22 @@ Scripts used for the mechanical passes are not part of the repo; every mechanica
 - BER/entités anciens : adaptateurs `LegacyBlockEntityRenderer` / `LegacyEntityRenderer` (enregistrement des vertex puis soumission) ; items rendus via `RenderUtils.renderItem` (soumission différée).
 - Couche IE des bipèdes : l'entité est stockée dans l'état de rendu (`RegisterRenderStateModifiersEvent`).
 - Dégradés/TODO : bannière du powerpack, police unicode du manuel, textures des blueprints (seulement la particule), stencil, transforms d'items des convoyeurs/carottes à passer en JSON, modèles d'items (`items/*.json`) à générer, seau de potion via teinte `minecraft:potion`.
+
+## Session 3: runtime
+
+- `main` compiles fully; datagen source set is excluded from runs (`-PwithDatagen` to include it) until ported.
+- Generated resources were converted from the 1.21.1 output with `tools/convert_data.py` (recipes: ingredient
+  syntax, sized fluid ingredients, NeoForge custom ingredient keys; loot tables; component formats; wolf variant;
+  renamed vanilla ids), `tools/convert_assets.py` (NeoForge OBJ texture slots) and `tools/gen_item_models.py`
+  (`assets/*/items/*.json`, from an item dump made with `-PdumpItems`). Rerun the data converter on the 1.21.1 data,
+  not on already-converted files.
+- 26.1 binds item/fluid components after recipes are parsed: recipe outputs are now lazy (`TagOutput` stores
+  `ItemStackTemplate`/tag keys, new `FluidOutput`), `immersiveengineering:components` replaces NeoForge's components
+  fluid ingredient (which builds stacks while parsing).
+- Items/blocks get their registry id through `IdAwareDeferredRegister`; global loot modifier list file removed;
+  hero gifts moved to the NeoForge data map; mixins updated to 26.1 signatures.
+- Client: reload listeners via `AddClientReloadListenersEvent`, manual entries added on first resource reload,
+  multiblock manual preview uses a picture-in-picture renderer.
+- Dedicated server starts, client reaches a world (Xvfb + llvmpipe, `-PquickPlay=<save>`).
+- Known: spawn eggs use vanilla illager egg textures as placeholders; armor trims on item icons; wall particle
+  textures; IE blocks not yet checked in game.

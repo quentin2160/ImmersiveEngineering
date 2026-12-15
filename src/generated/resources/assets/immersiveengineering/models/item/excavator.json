@@ -201,5 +201,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_multiblock/excavator.obj"
+  "model": "immersiveengineering:models/block/metal_multiblock/excavator.obj",
+  "textures": {
+    "immersiveengineering:block/multiblocks/excavator": "immersiveengineering:block/multiblocks/excavator",
+    "particle": "immersiveengineering:block/multiblocks/excavator"
+  }
 }

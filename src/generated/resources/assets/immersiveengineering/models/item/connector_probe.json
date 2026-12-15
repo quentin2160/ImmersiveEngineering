@@ -157,5 +157,9 @@
   "flip_v": true,
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/connector/connector_probe.obj.ie",
-  "render_type": "minecraft:translucent"
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "immersiveengineering:block/connector/connector_probe": "immersiveengineering:block/connector/connector_probe",
+    "particle": "immersiveengineering:block/connector/connector_probe"
+  }
 }

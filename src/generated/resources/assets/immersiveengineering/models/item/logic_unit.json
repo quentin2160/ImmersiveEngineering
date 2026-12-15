@@ -75,5 +75,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/wooden_device/logic_unit.obj.ie"
+  "model": "immersiveengineering:models/block/wooden_device/logic_unit.obj.ie",
+  "textures": {
+    "immersiveengineering:block/wooden_device/logic_unit": "immersiveengineering:block/wooden_device/logic_unit",
+    "particle": "immersiveengineering:block/wooden_device/logic_unit"
+  }
 }

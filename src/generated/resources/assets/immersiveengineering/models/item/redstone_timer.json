@@ -76,5 +76,10 @@
   "flip_v": true,
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/connector/redstone_timer.obj.ie",
-  "render_type": "minecraft:translucent"
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "immersiveengineering:block/connector/redstone_timer": "immersiveengineering:block/connector/redstone_timer",
+    "immersiveengineering:block/wooden_decoration/treated_wood_packaged": "immersiveengineering:block/wooden_decoration/treated_wood_packaged",
+    "particle": "immersiveengineering:block/connector/redstone_timer"
+  }
 }

@@ -53,7 +53,7 @@
       "translation": [
         2.000002,
         -3.000001,
-        -9.536743E-7
+        -9.536743e-07
       ]
     },
     "ground": {
@@ -85,7 +85,7 @@
         0.99999964
       ],
       "translation": [
-        -4.7683716E-7,
+        -4.7683716e-07,
         -4.000003,
         -1.999999
       ]
@@ -111,7 +111,7 @@
       "rotation": [
         69.99998,
         69.99998,
-        -4.9925357E-6
+        -4.9925357e-06
       ],
       "scale": [
         0.49999994,
@@ -133,7 +133,7 @@
       "rotation": [
         69.99998,
         69.99998,
-        -4.9925357E-6
+        -4.9925357e-06
       ],
       "scale": [
         0.49999994,
@@ -151,6 +151,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/wooden_device/wallmount.obj",
   "textures": {
-    "texture": "immersiveengineering:block/metal_decoration/steel_wallmount"
+    "texture": "immersiveengineering:block/metal_decoration/steel_wallmount",
+    "particle": "immersiveengineering:block/metal_decoration/steel_wallmount"
   }
 }

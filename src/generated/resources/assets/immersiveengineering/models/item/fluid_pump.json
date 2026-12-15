@@ -118,7 +118,7 @@
       "rotation": [
         69.99996,
         69.99995,
-        -1.4977598E-5
+        -1.4977598e-05
       ],
       "scale": [
         0.28124988,
@@ -140,7 +140,7 @@
       "rotation": [
         69.99996,
         69.99995,
-        -1.4977598E-5
+        -1.4977598e-05
       ],
       "scale": [
         0.28124988,
@@ -156,5 +156,11 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_device/fluid_pump_inv.obj"
+  "model": "immersiveengineering:models/block/metal_device/fluid_pump_inv.obj",
+  "textures": {
+    "immersiveengineering:block/metal_device/fluid_pump_top": "immersiveengineering:block/metal_device/fluid_pump_top",
+    "immersiveengineering:block/metal_device/fluid_pump_side_none": "immersiveengineering:block/metal_device/fluid_pump_side_none",
+    "immersiveengineering:block/metal_device/fluid_pump_up_none": "immersiveengineering:block/metal_device/fluid_pump_up_none",
+    "particle": "immersiveengineering:block/metal_device/fluid_pump_top"
+  }
 }

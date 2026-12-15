@@ -118,7 +118,7 @@
       "rotation": [
         69.99999,
         69.99999,
-        4.9925357E-6
+        4.9925357e-06
       ],
       "scale": [
         0.18749997,
@@ -140,7 +140,7 @@
       "rotation": [
         69.99999,
         69.99999,
-        4.9925357E-6
+        4.9925357e-06
       ],
       "scale": [
         0.18749997,
@@ -157,5 +157,10 @@
   "flip_v": true,
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_device/cloche.obj.ie",
-  "render_type": "minecraft:translucent"
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "immersiveengineering:block/metal_device/cloche": "immersiveengineering:block/metal_device/cloche",
+    "immersiveengineering:block/wooden_decoration/treated_wood_vertical": "immersiveengineering:block/wooden_decoration/treated_wood_vertical",
+    "particle": "immersiveengineering:block/metal_device/cloche"
+  }
 }

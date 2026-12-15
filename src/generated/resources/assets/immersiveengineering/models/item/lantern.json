@@ -75,5 +75,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/lantern_inventory.obj"
+  "model": "immersiveengineering:models/block/lantern_inventory.obj",
+  "textures": {
+    "immersiveengineering:block/metal_decoration/lantern": "immersiveengineering:block/metal_decoration/lantern",
+    "particle": "immersiveengineering:block/metal_decoration/lantern"
+  }
 }

@@ -161,5 +161,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_device/chem_turret_inv.obj"
+  "model": "immersiveengineering:models/block/metal_device/chem_turret_inv.obj",
+  "textures": {
+    "immersiveengineering:block/metal_device/chem_turret": "immersiveengineering:block/metal_device/chem_turret",
+    "particle": "immersiveengineering:block/metal_device/chem_turret"
+  }
 }

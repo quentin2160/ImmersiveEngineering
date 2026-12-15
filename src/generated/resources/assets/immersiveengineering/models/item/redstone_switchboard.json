@@ -52,7 +52,7 @@
       "rotation": [
         29.999996,
         -45.000004,
-        -1.2074183E-6
+        -1.2074183e-06
       ],
       "scale": [
         0.625,
@@ -102,5 +102,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/connector/switchboard.obj"
+  "model": "immersiveengineering:models/block/connector/switchboard.obj",
+  "textures": {
+    "immersiveengineering:block/connector/redstone_switchboard": "immersiveengineering:block/connector/redstone_switchboard",
+    "particle": "immersiveengineering:block/connector/redstone_switchboard"
+  }
 }

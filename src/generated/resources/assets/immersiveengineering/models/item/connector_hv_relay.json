@@ -156,5 +156,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/connector/relay_hv.obj"
+  "model": "immersiveengineering:models/block/connector/relay_hv.obj",
+  "textures": {
+    "immersiveengineering:block/connector/relay_hv": "immersiveengineering:block/connector/relay_hv",
+    "particle": "immersiveengineering:block/connector/relay_hv"
+  }
 }

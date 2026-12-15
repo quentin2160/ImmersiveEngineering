@@ -118,7 +118,7 @@
       "rotation": [
         69.99999,
         69.99999,
-        4.9925357E-6
+        4.9925357e-06
       ],
       "scale": [
         0.18749997,
@@ -140,7 +140,7 @@
       "rotation": [
         69.99999,
         69.99999,
-        4.9925357E-6
+        4.9925357e-06
       ],
       "scale": [
         0.18749997,
@@ -156,5 +156,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_device/blastfurnace_preheater.obj"
+  "model": "immersiveengineering:models/block/metal_device/blastfurnace_preheater.obj",
+  "textures": {
+    "immersiveengineering:block/metal_device/blast_furnace_preheater": "immersiveengineering:block/metal_device/blast_furnace_preheater",
+    "particle": "immersiveengineering:block/metal_device/blast_furnace_preheater"
+  }
 }

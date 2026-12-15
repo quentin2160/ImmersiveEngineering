@@ -5,6 +5,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/connector/transformer_post.obj",
   "textures": {
-    "particle": "immersiveengineering:block/connector/transformer_post"
+    "particle": "immersiveengineering:block/connector/transformer_post",
+    "immersiveengineering:block/connector/transformer_post": "immersiveengineering:block/connector/transformer_post"
   }
 }

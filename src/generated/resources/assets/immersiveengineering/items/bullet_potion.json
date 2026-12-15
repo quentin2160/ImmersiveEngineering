@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "immersiveengineering:item/bullet_potion",
+    "tints": [
+      {
+        "type": "immersiveengineering:coloured_item",
+        "index": 0
+      },
+      {
+        "type": "immersiveengineering:coloured_item",
+        "index": 1
+      }
+    ]
+  }
+}

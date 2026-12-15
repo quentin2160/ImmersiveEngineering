@@ -1,5 +1,9 @@
 {
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_device/blastfurnace_fan.obj"
+  "model": "immersiveengineering:models/block/metal_device/blastfurnace_fan.obj",
+  "textures": {
+    "immersiveengineering:block/metal_device/blast_furnace_preheater": "immersiveengineering:block/metal_device/blast_furnace_preheater",
+    "particle": "immersiveengineering:block/metal_device/blast_furnace_preheater"
+  }
 }

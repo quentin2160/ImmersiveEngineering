@@ -6,6 +6,7 @@
   "model": "immersiveengineering:models/block/connector/switchboard.obj",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "immersiveengineering:block/connector/redstone_switchboard"
+    "particle": "immersiveengineering:block/connector/redstone_switchboard",
+    "immersiveengineering:block/connector/redstone_switchboard": "immersiveengineering:block/connector/redstone_switchboard"
   }
 }

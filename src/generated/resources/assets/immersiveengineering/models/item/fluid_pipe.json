@@ -75,5 +75,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_device/fluid_pipe.obj.ie"
+  "model": "immersiveengineering:models/block/metal_device/fluid_pipe.obj.ie",
+  "textures": {
+    "immersiveengineering:block/metal_device/fluid_pipe": "immersiveengineering:block/metal_device/fluid_pipe",
+    "particle": "immersiveengineering:block/metal_device/fluid_pipe"
+  }
 }

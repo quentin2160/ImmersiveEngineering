@@ -75,5 +75,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/balloon.obj.ie"
+  "model": "immersiveengineering:models/block/balloon.obj.ie",
+  "textures": {
+    "immersiveengineering:block/connector/balloon": "immersiveengineering:block/connector/balloon",
+    "particle": "immersiveengineering:block/connector/balloon"
+  }
 }

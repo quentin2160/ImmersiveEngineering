@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "immersiveengineering:item/bullet_flare",
+    "tints": [
+      {
+        "type": "immersiveengineering:coloured_item",
+        "index": 0
+      },
+      {
+        "type": "immersiveengineering:coloured_item",
+        "index": 1
+      }
+    ]
+  }
+}

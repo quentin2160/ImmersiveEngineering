@@ -77,6 +77,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_device/e_lantern.obj",
   "textures": {
-    "texture": "immersiveengineering:block/metal_device/electric_lantern"
+    "texture": "immersiveengineering:block/metal_device/electric_lantern",
+    "particle": "immersiveengineering:block/metal_device/electric_lantern"
   }
 }

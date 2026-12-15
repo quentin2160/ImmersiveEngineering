@@ -41,9 +41,9 @@
         0.18749996
       ],
       "translation": [
-        -1.4901161E-7,
+        -1.4901161e-07,
         -4.0,
-        3.5762787E-7
+        3.5762787e-07
       ]
     },
     "ground": {
@@ -67,7 +67,7 @@
       "rotation": [
         19.999994,
         44.999977,
-        1.8111268E-6
+        1.8111268e-06
       ],
       "scale": [
         0.34375006,
@@ -141,6 +141,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/wooden_device/wooden_post_inv.obj",
   "textures": {
-    "post": "immersiveengineering:block/metal_decoration/steel_post"
+    "post": "immersiveengineering:block/metal_decoration/steel_post",
+    "particle": "immersiveengineering:block/metal_decoration/steel_post"
   }
 }

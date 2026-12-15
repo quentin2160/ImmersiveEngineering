@@ -157,5 +157,9 @@
   "flip_v": true,
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/connector/redstone_state_cell.obj",
-  "render_type": "minecraft:translucent"
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "immersiveengineering:block/connector/redstone_state_cell": "immersiveengineering:block/connector/redstone_state_cell",
+    "particle": "immersiveengineering:block/connector/redstone_state_cell"
+  }
 }

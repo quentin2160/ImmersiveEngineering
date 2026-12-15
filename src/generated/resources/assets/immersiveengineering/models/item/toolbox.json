@@ -152,5 +152,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/item/toolbox.obj"
+  "model": "immersiveengineering:models/item/toolbox.obj",
+  "textures": {
+    "immersiveengineering:item/toolbox": "immersiveengineering:item/toolbox",
+    "particle": "immersiveengineering:item/toolbox"
+  }
 }

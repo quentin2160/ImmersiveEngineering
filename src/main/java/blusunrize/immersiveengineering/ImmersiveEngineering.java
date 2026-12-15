@@ -266,7 +266,7 @@ public class ImmersiveEngineering
 	)
 	{
 		if(direction.isEmpty())
-			registrar.playBidirectional(id, codec, T::process);
+			registrar.playBidirectional(id, codec, T::process, T::process);
 		else if(direction.get()==CLIENTBOUND)
 			registrar.playToClient(id, codec, T::process);
 		else if(direction.get()==SERVERBOUND)

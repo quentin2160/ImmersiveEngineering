@@ -156,5 +156,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/connector/connector_structural.obj.ie"
+  "model": "immersiveengineering:models/block/connector/connector_structural.obj.ie",
+  "textures": {
+    "immersiveengineering:block/connector/connector_structural": "immersiveengineering:block/connector/connector_structural",
+    "particle": "immersiveengineering:block/connector/connector_structural"
+  }
 }

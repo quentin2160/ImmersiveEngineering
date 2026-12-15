@@ -6,6 +6,7 @@
   "model": "immersiveengineering:models/block/sprayed_concrete.obj",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "immersiveengineering:block/stone_decoration/concrete_sprayed"
+    "particle": "immersiveengineering:block/stone_decoration/concrete_sprayed",
+    "immersiveengineering:block/stone_decoration/concrete_sprayed": "immersiveengineering:block/stone_decoration/concrete_sprayed"
   }
 }

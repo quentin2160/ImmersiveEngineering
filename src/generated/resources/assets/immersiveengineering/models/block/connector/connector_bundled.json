@@ -6,6 +6,7 @@
   "model": "immersiveengineering:models/block/connector/connector_bundled.obj",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "immersiveengineering:block/connector/connector_bundled"
+    "particle": "immersiveengineering:block/connector/connector_bundled",
+    "immersiveengineering:block/connector/connector_bundled": "immersiveengineering:block/connector/connector_bundled"
   }
 }

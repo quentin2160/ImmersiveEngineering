@@ -99,6 +99,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import blusunrize.immersiveengineering.client.manual.MultiblockPreviewRenderer;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 import net.neoforged.neoforge.common.NeoForge;
@@ -153,20 +155,28 @@ public class ClientProxy extends CommonProxy
 
 		IEOBJCallbacks.register(rl("submodel"), DynamicSubmodelCallbacks.INSTANCE);
 
-		// Apparently this runs in data generation runs... but registering model loaders causes NPEs there
-		if(Minecraft.getInstance()!=null)
-			initWithMC();
+		// 26.1: Minecraft is not constructed yet at this point, reload listeners are added through an event
+		populateAPI();
+		NeoForge.EVENT_BUS.register(CLIENT_EVENT_HANDLER);
 	}
 
-	public static void initWithMC()
-	{
-		populateAPI();
+	private static boolean manualEntriesAdded = false;
+	private static final ClientEventHandler CLIENT_EVENT_HANDLER = new ClientEventHandler();
 
-		ClientEventHandler handler = new ClientEventHandler();
-		NeoForge.EVENT_BUS.register(handler);
-		ReloadableResourceManager reloadableManager = (ReloadableResourceManager)mc().getResourceManager();
-		reloadableManager.registerReloadListener(handler);
-		reloadableManager.registerReloadListener(new ConnectionRenderer());
+	@SubscribeEvent
+	public static void addReloadListeners(AddClientReloadListenersEvent ev)
+	{
+		ev.addListener(rl("client_event_handler"), CLIENT_EVENT_HANDLER);
+		ev.addListener(rl("connection_renderer"), new ConnectionRenderer());
+		// 26.1: resources are not available during client setup anymore, so the entries are added on the first reload
+		ev.addListener(rl("manual"), (ResourceManagerReloadListener)resourceManager -> {
+			if(!manualEntriesAdded)
+			{
+				manualEntriesAdded = true;
+				IEManual.addIEManualEntries();
+			}
+			ManualHelper.getManual().onResourceManagerReload(resourceManager);
+		});
 	}
 
 	@SubscribeEvent
@@ -218,7 +228,8 @@ public class ClientProxy extends CommonProxy
 	{
 		// 26.1: TODO stencil buffer (was used for the IE manual & shader previews)
 
-		IEManual.addIEManualEntries();
+		DevItemDump.dumpIfRequested();
+		// IE manual entries are added on the first resource reload, see addReloadListeners
 		// TODO probably data driven now?
 		//IEBannerPatterns.ALL_BANNERS.forEach(entry -> {
 		//	for(var key : entry.patterns())

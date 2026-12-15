@@ -5,6 +5,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/coresample.obj",
   "textures": {
-    "particle": "immersiveengineering:block/wooden_decoration/treated_wood_vertical"
+    "particle": "immersiveengineering:block/wooden_decoration/treated_wood_vertical",
+    "immersiveengineering:block/wooden_decoration/treated_wood_vertical": "immersiveengineering:block/wooden_decoration/treated_wood_vertical"
   }
 }

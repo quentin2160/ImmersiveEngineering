@@ -6,6 +6,7 @@
   "model": "immersiveengineering:models/block/connector/redstone_state_cell.obj",
   "render_type": "minecraft:translucent",
   "textures": {
-    "particle": "immersiveengineering:block/connector/redstone_state_cell"
+    "particle": "immersiveengineering:block/connector/redstone_state_cell",
+    "immersiveengineering:block/connector/redstone_state_cell": "immersiveengineering:block/connector/redstone_state_cell"
   }
 }

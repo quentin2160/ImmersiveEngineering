@@ -81,7 +81,7 @@ public abstract class ManualInstance implements ResourceManagerReloadListener, C
 		this.pageHeight = pageHeight;
 		this.pageWidth = pageWidth;
 		contentTree = new Tree<>(name);
-		((ReloadableResourceManager)Minecraft.getInstance().getResourceManager()).registerReloadListener(this);
+		// 26.1: the owning mod registers this as a reload listener through AddClientReloadListenersEvent
 		registerSpecialElement(name.withPath("crafting"), s -> {
 			ManualRecipeRef[][] stacksAndRecipes;
 			if(GsonHelper.isArrayNode(s, "recipes"))

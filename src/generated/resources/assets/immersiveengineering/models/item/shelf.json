@@ -9,7 +9,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -31,7 +31,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -53,7 +53,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -75,7 +75,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -97,7 +97,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -119,7 +119,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -141,7 +141,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -163,7 +163,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -185,7 +185,7 @@
       "rotation": [
         19.999992,
         -44.999992,
-        -9.659345E-6
+        -9.659345e-06
       ],
       "scale": [
         0.18749999,
@@ -201,5 +201,11 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_multiblock/shelf.obj.ie"
+  "model": "immersiveengineering:models/block/metal_multiblock/shelf.obj.ie",
+  "textures": {
+    "immersiveengineering:block/multiblocks/shelf_crate": "immersiveengineering:block/multiblocks/shelf_crate",
+    "immersiveengineering:block/multiblocks/shelf_crate_reinforced": "immersiveengineering:block/multiblocks/shelf_crate_reinforced",
+    "immersiveengineering:block/multiblocks/shelf": "immersiveengineering:block/multiblocks/shelf",
+    "particle": "immersiveengineering:block/multiblocks/shelf_crate"
+  }
 }

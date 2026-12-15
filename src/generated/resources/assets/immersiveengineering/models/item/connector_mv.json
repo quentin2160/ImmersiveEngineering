@@ -158,6 +158,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/connector/connector_mv.obj",
   "textures": {
-    "texture": "immersiveengineering:block/connector/connector_mv"
+    "texture": "immersiveengineering:block/connector/connector_mv",
+    "particle": "immersiveengineering:block/connector/connector_mv"
   }
 }

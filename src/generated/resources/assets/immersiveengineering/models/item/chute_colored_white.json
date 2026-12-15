@@ -77,6 +77,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_device/chute_inv.obj",
   "textures": {
-    "texture": "immersiveengineering:block/metal/sheetmetal_white"
+    "texture": "immersiveengineering:block/metal/sheetmetal_white",
+    "particle": "immersiveengineering:block/metal/sheetmetal_white"
   }
 }

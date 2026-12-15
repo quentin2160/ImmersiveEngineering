@@ -9,7 +9,7 @@
       "rotation": [
         37.50001,
         45.000004,
-        2.4148362E-6
+        2.4148362e-06
       ],
       "scale": [
         0.5000001,
@@ -31,7 +31,7 @@
       "rotation": [
         37.50001,
         45.000004,
-        2.4148362E-6
+        2.4148362e-06
       ],
       "scale": [
         0.5000001,
@@ -53,7 +53,7 @@
       "rotation": [
         37.50001,
         45.000004,
-        2.4148362E-6
+        2.4148362e-06
       ],
       "scale": [
         0.5000001,
@@ -75,7 +75,7 @@
       "rotation": [
         37.50001,
         45.000004,
-        2.4148362E-6
+        2.4148362e-06
       ],
       "scale": [
         0.5000001,
@@ -97,7 +97,7 @@
       "rotation": [
         37.50001,
         45.000004,
-        2.4148362E-6
+        2.4148362e-06
       ],
       "scale": [
         0.5000001,
@@ -119,7 +119,7 @@
       "rotation": [
         37.50001,
         45.000004,
-        2.4148362E-6
+        2.4148362e-06
       ],
       "scale": [
         0.5000001,
@@ -141,7 +141,7 @@
       "rotation": [
         37.50001,
         45.000004,
-        2.4148362E-6
+        2.4148362e-06
       ],
       "scale": [
         0.5000001,
@@ -201,5 +201,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/wooden_device/circuit_table.obj"
+  "model": "immersiveengineering:models/block/wooden_device/circuit_table.obj",
+  "textures": {
+    "immersiveengineering:block/wooden_device/circuit_table": "immersiveengineering:block/wooden_device/circuit_table",
+    "particle": "immersiveengineering:block/wooden_device/circuit_table"
+  }
 }

@@ -1,5 +1,13 @@
 {
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_multiblock/sawmill_animated.obj"
+  "model": "immersiveengineering:models/block/metal_multiblock/sawmill_animated.obj",
+  "textures": {
+    "immersiveengineering:block/multiblocks/sawmill": "immersiveengineering:block/multiblocks/sawmill",
+    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+    "immersiveengineering:block/conveyor/conveyor": "immersiveengineering:block/conveyor/conveyor",
+    "immersiveengineering:item/sawblade_blade": "immersiveengineering:item/sawblade_blade",
+    "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components",
+    "particle": "immersiveengineering:block/multiblocks/sawmill"
+  }
 }

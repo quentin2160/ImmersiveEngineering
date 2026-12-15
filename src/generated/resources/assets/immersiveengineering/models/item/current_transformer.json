@@ -77,7 +77,7 @@
       "rotation": [
         29.999996,
         45.000015,
-        9.659347E-6
+        9.659347e-06
       ],
       "scale": [
         0.46875,
@@ -123,7 +123,7 @@
       "rotation": [
         69.99999,
         69.99999,
-        4.9925357E-6
+        4.9925357e-06
       ],
       "scale": [
         0.37499994,
@@ -145,7 +145,7 @@
       "rotation": [
         69.99999,
         69.99999,
-        4.9925357E-6
+        4.9925357e-06
       ],
       "scale": [
         0.37499994,
@@ -161,5 +161,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/connector/e_meter.obj"
+  "model": "immersiveengineering:models/block/connector/e_meter.obj",
+  "textures": {
+    "immersiveengineering:block/connector/energy_meter": "immersiveengineering:block/connector/energy_meter",
+    "particle": "immersiveengineering:block/connector/energy_meter"
+  }
 }

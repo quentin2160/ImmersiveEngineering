@@ -1,5 +1,11 @@
 {
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_multiblock/squeezer_piston.obj"
+  "model": "immersiveengineering:models/block/metal_multiblock/squeezer_piston.obj",
+  "textures": {
+    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+    "immersiveengineering:block/multiblocks/squeezer": "immersiveengineering:block/multiblocks/squeezer",
+    "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components",
+    "particle": "immersiveengineering:block/multiblocks/multiblock_base"
+  }
 }

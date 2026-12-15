@@ -75,5 +75,10 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/connector/siren.obj.ie"
+  "model": "immersiveengineering:models/block/connector/siren.obj.ie",
+  "textures": {
+    "immersiveengineering:block/connector/siren": "immersiveengineering:block/connector/siren",
+    "immersiveengineering:block/metal_decoration/steel_wallmount": "immersiveengineering:block/metal_decoration/steel_wallmount",
+    "particle": "immersiveengineering:block/connector/siren"
+  }
 }

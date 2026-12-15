@@ -82,6 +82,11 @@ neoForge {
     runs {
         client {
             client()
+            // 26.1 port helper: dumps IE item info to generate item model definitions
+            if (project.hasProperty('dumpItems'))
+                systemProperty 'ie.dumpItems', file('run/ie_items.json').absolutePath
+            if (project.hasProperty('quickPlay'))
+                programArguments.addAll('--quickPlaySingleplayer', project.property('quickPlay').toString())
         }
         data {
             clientData()

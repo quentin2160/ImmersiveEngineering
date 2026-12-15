@@ -81,7 +81,7 @@
       ],
       "rotation": [
         120.0,
-        -5.1226416E-6,
+        -5.1226416e-06,
         -135.0
       ],
       "scale": [
@@ -137,7 +137,7 @@
       ],
       "rotation": [
         160.0,
-        1.7075472E-6,
+        1.7075472e-06,
         -70.0
       ],
       "scale": [
@@ -159,7 +159,7 @@
       ],
       "rotation": [
         160.0,
-        1.7075472E-6,
+        1.7075472e-06,
         -70.0
       ],
       "scale": [
@@ -176,5 +176,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/metal_device/teslacoil.obj"
+  "model": "immersiveengineering:models/block/metal_device/teslacoil.obj",
+  "textures": {
+    "immersiveengineering:block/metal_device/teslacoil": "immersiveengineering:block/metal_device/teslacoil",
+    "particle": "immersiveengineering:block/metal_device/teslacoil"
+  }
 }

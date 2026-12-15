@@ -148,7 +148,7 @@
       "rotation": [
         69.99999,
         69.99999,
-        4.9925357E-6
+        4.9925357e-06
       ],
       "scale": [
         0.37499994,
@@ -170,7 +170,7 @@
       "rotation": [
         69.99999,
         69.99999,
-        4.9925357E-6
+        4.9925357e-06
       ],
       "scale": [
         0.37499994,
@@ -188,6 +188,7 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_device/floodlight.obj.ie",
   "textures": {
-    "texture": "immersiveengineering:block/metal_device/floodlight"
+    "texture": "immersiveengineering:block/metal_device/floodlight",
+    "particle": "immersiveengineering:block/metal_device/floodlight"
   }
 }

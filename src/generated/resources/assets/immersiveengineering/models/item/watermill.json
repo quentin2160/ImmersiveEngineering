@@ -17,9 +17,9 @@
         0.124999985
       ],
       "translation": [
-        -1.1920929E-7,
-        1.1920929E-7,
-        1.1920929E-7
+        -1.1920929e-07,
+        1.1920929e-07,
+        1.1920929e-07
       ]
     },
     "firstperson_righthand": {
@@ -39,9 +39,9 @@
         0.124999985
       ],
       "translation": [
-        -1.1920929E-7,
-        1.1920929E-7,
-        1.1920929E-7
+        -1.1920929e-07,
+        1.1920929e-07,
+        1.1920929e-07
       ]
     },
     "fixed": {
@@ -56,9 +56,9 @@
         0.20000002
       ],
       "translation": [
-        2.3841858E-7,
-        2.3841858E-7,
-        2.3841858E-7
+        2.3841858e-07,
+        2.3841858e-07,
+        2.3841858e-07
       ]
     },
     "ground": {
@@ -90,9 +90,9 @@
         0.18750004
       ],
       "translation": [
-        -8.34465E-7,
-        3.5762787E-7,
-        -3.5762787E-7
+        -8.34465e-07,
+        3.5762787e-07,
+        -3.5762787e-07
       ]
     },
     "head": {
@@ -124,7 +124,7 @@
         0.125
       ],
       "translation": [
-        -2.9802325E-7,
+        -2.9802325e-07,
         1.5,
         -2.7500002
       ]
@@ -146,7 +146,7 @@
         0.125
       ],
       "translation": [
-        -2.9802325E-7,
+        -2.9802325e-07,
         1.5,
         -2.7500002
       ]
@@ -154,5 +154,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/wooden_device/watermill.obj"
+  "model": "immersiveengineering:models/block/wooden_device/watermill.obj",
+  "textures": {
+    "immersiveengineering:block/wooden_device/watermill": "immersiveengineering:block/wooden_device/watermill",
+    "particle": "immersiveengineering:block/wooden_device/watermill"
+  }
 }

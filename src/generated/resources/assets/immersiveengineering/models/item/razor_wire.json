@@ -75,5 +75,9 @@
   },
   "flip_v": true,
   "loader": "neoforge:obj",
-  "model": "immersiveengineering:models/block/razor_wire.obj.ie"
+  "model": "immersiveengineering:models/block/razor_wire.obj.ie",
+  "textures": {
+    "immersiveengineering:block/metal_decoration/razor_wire": "immersiveengineering:block/metal_decoration/razor_wire",
+    "particle": "immersiveengineering:block/metal_decoration/razor_wire"
+  }
 }
