@@ -56,7 +56,6 @@ import blusunrize.immersiveengineering.common.register.IEDataComponents;
 import blusunrize.immersiveengineering.common.register.IEPotions;
 import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.mixin.accessors.client.AdvancementToastAccess;
-import blusunrize.immersiveengineering.mixin.accessors.client.WorldRendererAccess;
 import blusunrize.lib.manual.ManualEntry;
 import blusunrize.lib.manual.ManualInstance;
 import com.google.common.collect.ImmutableList;

@@ -33,6 +33,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.item.ItemStack;
@@ -71,7 +72,7 @@ public class GunpowderBarrelEntity extends PrimedTnt
 		this.xo = getX();
 		this.yo = getY();
 		this.zo = getZ();
-		((TNTEntityAccess)this).setOwner(igniter);
+		((TNTEntityAccess)this).setOwner(EntityReference.of(igniter));
 		this.size = size;
 		this.block = blockstate;
 		this.setBlockSynced();

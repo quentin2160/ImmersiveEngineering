@@ -20,7 +20,10 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface FlowingFluidAccess
 {
 	@Invoker
-	boolean callCanPassThroughWall(
+	static boolean callCanPassThroughWall(
 			Direction side, BlockGetter world, BlockPos pos, BlockState state, BlockPos pos2, BlockState state2
-	);
+	)
+	{
+		throw new UnsupportedOperationException("Replaced by Mixin");
+	}
 }

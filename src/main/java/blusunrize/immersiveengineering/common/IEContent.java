@@ -187,11 +187,11 @@ public class IEContent
 		IEStats.setup();
 
 		ShaderRegistry.itemShaderBag = IEItems.Misc.SHADER_BAG;
-		ShaderRegistry.itemExamples.add(new ItemStack(Weapons.REVOLVER));
-		ShaderRegistry.itemExamples.add(new ItemStack(Tools.DRILL));
-		ShaderRegistry.itemExamples.add(new ItemStack(Weapons.CHEMTHROWER));
-		ShaderRegistry.itemExamples.add(new ItemStack(Weapons.RAILGUN));
-		ShaderRegistry.itemExamples.add(new ItemStack(IEItems.Misc.SHIELD));
+		ShaderRegistry.itemExamples.add(Weapons.REVOLVER);
+		ShaderRegistry.itemExamples.add(Tools.DRILL);
+		ShaderRegistry.itemExamples.add(Weapons.CHEMTHROWER);
+		ShaderRegistry.itemExamples.add(Weapons.RAILGUN);
+		ShaderRegistry.itemExamples.add(IEItems.Misc.SHIELD);
 
 		/*ASSEMBLER RECIPE ADAPTERS*/
 		//Fluid Ingredients

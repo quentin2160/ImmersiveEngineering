@@ -1,0 +1,19 @@
+{
+  "values": {
+    "immersiveengineering:engineer": {
+      "loot_table": "immersiveengineering:gameplay/hero_of_the_village/engineer"
+    },
+    "immersiveengineering:machinist": {
+      "loot_table": "immersiveengineering:gameplay/hero_of_the_village/machinist"
+    },
+    "immersiveengineering:electrician": {
+      "loot_table": "immersiveengineering:gameplay/hero_of_the_village/electrician"
+    },
+    "immersiveengineering:outfitter": {
+      "loot_table": "immersiveengineering:gameplay/hero_of_the_village/outfitter"
+    },
+    "immersiveengineering:gunsmith": {
+      "loot_table": "immersiveengineering:gameplay/hero_of_the_village/gunsmith"
+    }
+  }
+}

@@ -30,15 +30,13 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import blusunrize.immersiveengineering.api.utils.IdAwareDeferredRegister;
+import net.minecraft.core.registries.Registries;
 
 public class IEMultiblockLogic
 {
-	public static final DeferredRegister<Block> BLOCK_REGISTER = DeferredRegister.create(
-			BuiltInRegistries.BLOCK, Lib.MODID
-	);
-	private static final DeferredRegister<Item> ITEM_REGISTER = DeferredRegister.create(
-			BuiltInRegistries.ITEM, Lib.MODID
-	);
+	public static final DeferredRegister<Block> BLOCK_REGISTER = new IdAwareDeferredRegister<>(Registries.BLOCK, Lib.MODID);
+	private static final DeferredRegister<Item> ITEM_REGISTER = new IdAwareDeferredRegister<>(Registries.ITEM, Lib.MODID);
 	private static final DeferredRegister<BlockEntityType<?>> BE_REGISTER = DeferredRegister.create(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, Lib.MODID
 	);

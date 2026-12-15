@@ -453,7 +453,8 @@ public class ShaderRegistry
 	/**
 	 * List of example items for shader manual entries
 	 */
-	public static List<ItemStack> itemExamples = new ArrayList<>();
+	// 26.1: item components are only bound once data is loaded, so store items instead of stacks
+	public static List<ItemLike> itemExamples = new ArrayList<>();
 
 	public static void compileWeight()
 	{

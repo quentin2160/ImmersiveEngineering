@@ -49,7 +49,7 @@ public final class RegistryIds
 
 	public static Item.Properties itemProperties()
 	{
-		return applyItemId(RegistryIds.itemProperties());
+		return applyItemId(new Item.Properties());
 	}
 
 	public static Item.Properties applyItemId(Item.Properties properties)

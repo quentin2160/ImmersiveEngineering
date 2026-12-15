@@ -121,7 +121,7 @@ public class ConcreteFluid extends IEFluid
 			BlockState neighborState = worldIn.getBlockState(neighborPos);
 			FluidState fluidAtNeighbor = neighborState.getFluidState();
 			if(fluidAtNeighbor.getType().isSame(this)
-					&&((FlowingFluidAccess)this).callCanPassThroughWall(neighborSide, worldIn, pos, blockStateIn, neighborPos, neighborState)
+					&&FlowingFluidAccess.callCanPassThroughWall(neighborSide, worldIn, pos, blockStateIn, neighborPos, neighborState)
 			)
 			{
 				maxNeighborLevel = Math.max(maxNeighborLevel, fluidAtNeighbor.getAmount());
@@ -134,7 +134,7 @@ public class ConcreteFluid extends IEFluid
 		BlockState aboveState = worldIn.getBlockState(abovePos);
 		FluidState aboveFluid = aboveState.getFluidState();
 		FluidState currFluid = blockStateIn.getFluidState();
-		if(!aboveFluid.isEmpty()&&aboveFluid.getType().isSame(this)&&((FlowingFluidAccess)this).callCanPassThroughWall(Direction.UP, worldIn, pos, blockStateIn, abovePos, aboveState))
+		if(!aboveFluid.isEmpty()&&aboveFluid.getType().isSame(this)&&FlowingFluidAccess.callCanPassThroughWall(Direction.UP, worldIn, pos, blockStateIn, abovePos, aboveState))
 			return this.getFlowingFluidState(8, true, currFluid, Math.max(correspondingTimer, aboveFluid.getValue(IEProperties.INT_32)));
 		else
 		{

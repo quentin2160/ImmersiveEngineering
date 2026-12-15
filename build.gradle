@@ -105,8 +105,9 @@ neoForge {
             sourceSet sourceSets.manual
             sourceSet sourceSets.api
             sourceSet sourceSets.main
-            // TODO can we not load this except in datagen
-            sourceSet sourceSets.datagen
+            // 26.1 port: datagen does not compile yet, only include it when explicitly requested
+            if (project.hasProperty('withDatagen'))
+                sourceSet sourceSets.datagen
         }
     }
 

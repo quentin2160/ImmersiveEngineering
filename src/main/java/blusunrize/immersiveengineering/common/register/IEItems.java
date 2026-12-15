@@ -37,6 +37,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import blusunrize.immersiveengineering.api.utils.IdAwareDeferredRegister;
+import net.minecraft.core.registries.Registries;
 
 import javax.annotation.Nonnull;
 import java.util.*;
@@ -48,7 +50,7 @@ public final class IEItems
 	private static final List<ArmorType> HUMANOID_ARMOR = List.of(ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS);
 
 	public static final int COKE_BURN_TIME = 3200;
-	public static final DeferredRegister<Item> REGISTER = DeferredRegister.create(BuiltInRegistries.ITEM, Lib.MODID);
+	public static final DeferredRegister<Item> REGISTER = new IdAwareDeferredRegister<>(Registries.ITEM, Lib.MODID);
 
 	private IEItems()
 	{

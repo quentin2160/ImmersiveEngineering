@@ -10,6 +10,7 @@
 package blusunrize.immersiveengineering.mixin.accessors;
 
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.item.PrimedTnt;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
@@ -18,5 +19,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface TNTEntityAccess
 {
 	@Accessor
-	void setOwner(LivingEntity newPlacer);
+	void setOwner(EntityReference<LivingEntity> newPlacer);
 }

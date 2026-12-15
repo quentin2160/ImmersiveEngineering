@@ -18,6 +18,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
@@ -42,6 +43,11 @@ public class RailgunHandler
 	public static StandardRailgunProjectile registerStandardProjectile(TagKey<Item> tag, double damage, double gravity)
 	{
 		return (StandardRailgunProjectile)registerProjectile(() -> IngredientUtils.of(tag), new StandardRailgunProjectile(damage, gravity));
+	}
+
+	public static StandardRailgunProjectile registerStandardProjectile(ItemLike item, double damage, double gravity)
+	{
+		return (StandardRailgunProjectile)registerProjectile(() -> Ingredient.of(item), new StandardRailgunProjectile(damage, gravity));
 	}
 
 	public static StandardRailgunProjectile registerStandardProjectile(ItemStack stack, double damage, double gravity)

@@ -55,6 +55,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import blusunrize.immersiveengineering.api.utils.IdAwareDeferredRegister;
+import net.minecraft.core.registries.Registries;
 
 import javax.annotation.Nonnull;
 import java.util.*;
@@ -65,7 +67,7 @@ import java.util.function.Supplier;
 // TODO block items
 public final class IEBlocks
 {
-	public static final DeferredRegister<Block> REGISTER = DeferredRegister.create(BuiltInRegistries.BLOCK, Lib.MODID);
+	public static final DeferredRegister<Block> REGISTER = new IdAwareDeferredRegister<>(Registries.BLOCK, Lib.MODID);
 	private static final Supplier<Properties> STONE_DECO_PROPS = () -> Block.Properties.of()
 			.mapColor(MapColor.STONE)
 			.instrument(NoteBlockInstrument.BASEDRUM)

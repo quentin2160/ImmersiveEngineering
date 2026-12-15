@@ -37,6 +37,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
@@ -86,9 +87,9 @@ public class ShaderManualElement extends SpecialManualElements
 		if(unlocked)
 		{
 			ArrayList<ItemStack> list = new ArrayList<>();
-			for(ItemStack is : ShaderRegistry.itemExamples)
+			for(ItemLike is : ShaderRegistry.itemExamples)
 			{
-				ItemStack s = is.copy();
+				ItemStack s = new ItemStack(is);
 				ShaderWrapper wrapper = s.getCapability(CapabilityShader.ITEM);
 				if(wrapper!=null)
 				{

@@ -69,7 +69,7 @@ public class RailgunProjectiles
 		);
 
 		// Graphite
-		RailgunHandler.registerStandardProjectile(new ItemStack(IEItems.Misc.GRAPHITE_ELECTRODE), 30, .9).setColorMap(
+		RailgunHandler.registerStandardProjectile(IEItems.Misc.GRAPHITE_ELECTRODE, 30, .9).setColorMap(
 				new RailgunRenderColors(0x242424, 0x242424, 0x242424, 0x171717, 0x171717, 0x0a0a0a)
 		);
 

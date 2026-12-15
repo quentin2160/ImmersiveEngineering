@@ -23,6 +23,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -68,6 +70,16 @@ public class IEArmorMaterials
 
 	public static Item.Properties getProperties(ArmorMaterial material, ArmorType type)
 	{
-		return RegistryIds.itemProperties().humanoidArmor(material, type);
+		if(material.enchantmentValue() > 0)
+			return RegistryIds.itemProperties().humanoidArmor(material, type);
+		// vanilla rejects an enchantment value of 0, so build the non-enchantable variant by hand
+		return RegistryIds.itemProperties()
+				.durability(type.getDurability(material.durability()))
+				.attributes(material.createAttributes(type))
+				.component(
+						DataComponents.EQUIPPABLE,
+						Equippable.builder(type.getSlot()).setEquipSound(material.equipSound()).setAsset(material.assetId()).build()
+				)
+				.repairable(material.repairIngredient());
 	}
 }
