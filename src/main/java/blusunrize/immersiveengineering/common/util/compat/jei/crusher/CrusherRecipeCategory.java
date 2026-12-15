@@ -69,7 +69,7 @@ public class CrusherRecipeCategory extends IERecipeCategory<CrusherRecipe>
 					Utils.formatDouble(validSecondaries.get(i).chance()*100, "0.##")+"%",
 					x+21,
 					y+6,
-					0x777777,
+					0xff777777,
 					false
 			);
 		}

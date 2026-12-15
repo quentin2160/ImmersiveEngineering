@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.input.MouseButtonEvent;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -173,7 +175,7 @@ public class GuiReactiveList<E> extends Button
 			float tx = ((getX()+padding[2])/textScale);
 			float ty = ((getY()+padding[0]+(fr.lineHeight*i))/textScale);
 			graphics.pose().translate(tx, ty);
-			graphics.text(fr, s, 0, 0, col, textShadow);
+			graphics.text(fr, s, 0, 0, ARGB.opaque(col), textShadow);
 			graphics.pose().translate(-tx, -ty);
 		}
 		graphics.pose().scale(1/textScale, 1/textScale);

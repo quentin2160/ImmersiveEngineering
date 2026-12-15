@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.util.ARGB;
+
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -66,7 +68,7 @@ public abstract class CrateScreen<C extends CrateMenu> extends IEContainerScreen
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
-		graphics.text(this.font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, Lib.COLOUR_I_ImmersiveOrange, true);
+		graphics.text(this.font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, ARGB.opaque(Lib.COLOUR_I_ImmersiveOrange), true);
 	}
 
 	@Override

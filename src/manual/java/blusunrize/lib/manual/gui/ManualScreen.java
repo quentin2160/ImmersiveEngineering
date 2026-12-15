@@ -8,6 +8,8 @@
 
 package blusunrize.lib.manual.gui;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.CharacterEvent;
@@ -243,7 +245,7 @@ public class ManualScreen extends Screen
 			this.searchField.extractRenderState(graphics, mouseX, mouseY, deltaTime);
 			if(suggestionList.visible)
 				//TODO translation
-				graphics.text(manual.fontRenderer(), "It looks like you meant:", guiLeft+180, guiTop+128, manual.getTextColour());
+				graphics.text(manual.fontRenderer(), "It looks like you meant:", guiLeft+180, guiTop+128, ARGB.opaque(manual.getTextColour()));
 		}
 		for(Button btn : pageButtons)
 			btn.extractRenderState(graphics, mouseX, mouseY, deltaTime);
@@ -299,7 +301,7 @@ public class ManualScreen extends Screen
 	{
 		int xx = (int)Math.floor(x-(fr.width(s)/2.));
 		int yy = (int)Math.floor(y-(fr.lineHeight/2.));
-		graphics.text(fr, s, xx, yy, colour, shadow);
+		graphics.text(fr, s, xx, yy, ARGB.opaque(colour), shadow);
 	}
 
 	@SubscribeEvent

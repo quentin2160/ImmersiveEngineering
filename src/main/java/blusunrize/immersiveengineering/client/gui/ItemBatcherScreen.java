@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.util.ARGB;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.client.TextUtils;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonDyeColor;
@@ -85,10 +87,10 @@ public class ItemBatcherScreen extends IEContainerScreen<ItemBatcherMenu>
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
-		graphics.text(this.font, I18n.get("block.immersiveengineering.item_batcher"), 8, 6,  Lib.COLOUR_I_ImmersiveOrange, true);
+		graphics.text(this.font, I18n.get("block.immersiveengineering.item_batcher"), 8, 6,  ARGB.opaque(Lib.COLOUR_I_ImmersiveOrange), true);
 
-		graphics.text(this.font, I18n.get(Lib.GUI_CONFIG+"item_batcher.filter"), 8, 20, 0xE0E0E0);
-		graphics.text(this.font, I18n.get(Lib.GUI_CONFIG+"item_batcher.buffer"), 8, 49, 0xE0E0E0);
+		graphics.text(this.font, I18n.get(Lib.GUI_CONFIG+"item_batcher.filter"), 8, 20, 0xffE0E0E0);
+		graphics.text(this.font, I18n.get(Lib.GUI_CONFIG+"item_batcher.buffer"), 8, 49, 0xffE0E0E0);
 	}
 
 	private static void gatherBatchmodeTooltip(List<Component> out, BatchMode mode) {

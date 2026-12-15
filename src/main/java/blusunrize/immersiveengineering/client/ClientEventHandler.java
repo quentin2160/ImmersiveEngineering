@@ -391,7 +391,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 		transform.translate(0, curStep*stepLength/256*resMin);
 		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_vertical_pointer"), 0, 0, innerWidth, innerHeight);
 		transform.translate(16/256f*resMin, 1/256f*resMin);
-		graphics.text(ClientUtils.font(), (1/zoomSteps[curStep])+"x", 0, 0, 0xffffff, false);
+		graphics.text(ClientUtils.font(), (1/zoomSteps[curStep])+"x", 0, 0, 0xffffffff, false);
 		transform.popMatrix();
 	}
 

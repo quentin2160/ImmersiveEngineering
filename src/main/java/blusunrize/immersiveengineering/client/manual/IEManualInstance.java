@@ -283,25 +283,25 @@ public class IEManualInstance extends ManualInstance
 	@Override
 	public int getTitleColour()
 	{
-		return 0xf78034;
+		return 0xfff78034;
 	}
 
 	@Override
 	public int getSubTitleColour()
 	{
-		return 0xf78034;
+		return 0xfff78034;
 	}
 
 	@Override
 	public int getTextColour()
 	{
-		return improveReadability()?0: 0x555555;
+		return improveReadability()?0xff000000: 0xff555555;
 	}
 
 	@Override
 	public int getHighlightColour()
 	{
-		return 0xd4804a;
+		return 0xffd4804a;
 	}
 
 	@Override

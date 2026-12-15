@@ -229,6 +229,7 @@ public class ClientProxy extends CommonProxy
 		// 26.1: TODO stencil buffer (was used for the IE manual & shader previews)
 
 		DevItemDump.dumpIfRequested();
+		DevAutoTest.init();
 		// IE manual entries are added on the first resource reload, see addReloadListeners
 		// TODO probably data driven now?
 		//IEBannerPatterns.ALL_BANNERS.forEach(entry -> {

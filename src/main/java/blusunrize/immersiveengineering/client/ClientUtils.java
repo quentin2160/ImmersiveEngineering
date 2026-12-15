@@ -19,6 +19,10 @@ import com.mojang.blaze3d.vertex.VertexFormatElement;
 import com.mojang.math.Transformation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.font.glyphs.EffectGlyph;
+import net.minecraft.client.gui.GlyphSource;
+import net.minecraft.network.chat.FontDescription;
+import blusunrize.immersiveengineering.mixin.accessors.client.FontAccess;
 import net.minecraft.client.gui.font.FontManager;
 import net.minecraft.client.gui.font.FontSet;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -78,10 +82,34 @@ public class ClientUtils
 		return bufferedimage;
 	}
 
+	private static Font uniformFontBase;
+	private static Font uniformFont;
+
 	public static Font unicodeFontRender()
 	{
-		// 26.1: TODO restore a uniform font renderer (fonts are now selected via FontDescription in the text style)
-		return font();
+		// 26.1: fonts are selected through the text style; this font renders unstyled text with the uniform font
+		Font base = font();
+		if(uniformFont==null||uniformFontBase!=base)
+		{
+			Font.Provider baseProvider = ((FontAccess)base).getProvider();
+			FontDescription uniform = new FontDescription.Resource(Minecraft.UNIFORM_FONT);
+			uniformFont = new Font(new Font.Provider()
+			{
+				@Override
+				public GlyphSource glyphs(FontDescription description)
+				{
+					return baseProvider.glyphs(FontDescription.DEFAULT.equals(description)?uniform: description);
+				}
+
+				@Override
+				public EffectGlyph effect()
+				{
+					return baseProvider.effect();
+				}
+			});
+			uniformFontBase = base;
+		}
+		return uniformFont;
 	}
 
 	public static int getDarkenedTextColour(int colour)
@@ -89,7 +117,7 @@ public class ClientUtils
 		int r = (colour >> 16&255)/4;
 		int g = (colour >> 8&255)/4;
 		int b = (colour&255)/4;
-		return r<<16|g<<8|b;
+		return 0xff000000|r<<16|g<<8|b;
 	}
 
 	public static IEBlockEntitySound generatePositionedIESound(SoundEvent soundEvent, float volume, float pitch, BlockPos pos)

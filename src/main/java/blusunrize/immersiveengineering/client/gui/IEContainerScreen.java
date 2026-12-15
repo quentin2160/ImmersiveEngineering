@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.util.ARGB;
+
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
@@ -72,8 +74,8 @@ public abstract class IEContainerScreen<C extends AbstractContainerMenu> extends
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
 		// Only difference to super version is the text color
-		graphics.text(this.font, title, titleLabelX, titleLabelY, Lib.COLOUR_I_ImmersiveOrange, true);
-		graphics.text(this.font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, Lib.COLOUR_I_ImmersiveOrange, true);
+		graphics.text(this.font, title, titleLabelX, titleLabelY, ARGB.opaque(Lib.COLOUR_I_ImmersiveOrange), true);
+		graphics.text(this.font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, ARGB.opaque(Lib.COLOUR_I_ImmersiveOrange), true);
 	}
 
 	@Override

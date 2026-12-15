@@ -8,6 +8,8 @@
 
 package blusunrize.lib.manual;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.lib.manual.ManualEntry.SpecialElementData;
 import blusunrize.lib.manual.SplitResult.Token;
@@ -204,7 +206,7 @@ graphics.blit(texture, x, y, x+w, y+h, uv[0], uv[1], uv[2], uv[3]);
 	{
 		for(String s : text)
 		{
-			graphics.text(fontRenderer, s, x, y, colour, false);
+			graphics.text(fontRenderer, s, x, y, ARGB.opaque(colour), false);
 			y += fontRenderer.lineHeight;
 		}
 	}

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.client.gui.elements.GuiButtonIE.ButtonTexture;
@@ -111,7 +113,7 @@ public class GuiButtonState<E> extends Button implements ITooltipWidget
 		if(!getMessage().getString().isEmpty())
 		{
 			int[] offset = getTextOffset(fontrenderer);
-			graphics.text(fontrenderer, getMessage(), getX()+offset[0], getY()+offset[1], getTextColor(this.isHovered), false);
+			graphics.text(fontrenderer, getMessage(), getX()+offset[0], getY()+offset[1], ARGB.opaque(getTextColor(this.isHovered)), false);
 		}
 	}
 

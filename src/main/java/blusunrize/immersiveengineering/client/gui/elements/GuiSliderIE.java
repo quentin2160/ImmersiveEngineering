@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.renderer.RenderPipelines;
 import com.mojang.blaze3d.systems.RenderSystem;
 import it.unimi.dsi.fastutil.floats.FloatConsumer;
@@ -63,7 +65,7 @@ public class GuiSliderIE extends ExtendedSlider
 			color = 0xa0a0a0;
 		else if(this.isHovered)
 			color = 0xffffa0;
-		graphics.centeredText(fontrenderer, getMessage(), getX()+width/2, getY()-10+height/2-3, color);
+		graphics.centeredText(fontrenderer, getMessage(), getX()+width/2, getY()-10+height/2-3, ARGB.opaque(color));
 	}
 
 	@Override

@@ -1,0 +1,109 @@
+# multiblocks
+wait 60
+cmd fill -2 199 32 40 199 60 minecraft:smooth_stone
+cmd fill -2 200 32 40 210 60 minecraft:air
+cmd place template immersiveengineering:multiblocks/coke_oven 0 200 34
+cmd place template immersiveengineering:multiblocks/alloy_smelter 6 200 34
+cmd place template immersiveengineering:multiblocks/crusher 12 200 34
+cmd place template immersiveengineering:multiblocks/metal_press 22 200 34
+cmd place template immersiveengineering:multiblocks/blast_furnace 0 200 44
+cmd place template immersiveengineering:multiblocks/sheetmetal_tank 6 200 44
+cmd place template immersiveengineering:multiblocks/diesel_generator 14 200 44
+wait 40
+cmd item replace entity @s weapon.mainhand with immersiveengineering:hammer
+cmd tp @s 12 203 28 facing 12 200 40
+wait 40
+shot mb_before
+cmd tp @s 1 201 32 facing 1 200 34
+wait 10
+hammer coke_oven 0 200 34 3 204 37
+cmd tp @s 7 201 32 facing 7 200 34
+wait 10
+hammer alloy_smelter 6 200 34 8 202 36
+cmd tp @s 15 201 32 facing 15 200 34
+wait 10
+hammer crusher 12 200 34 18 203 38
+cmd tp @s 23 201 32 facing 23 200 34
+wait 10
+hammer metal_press 22 200 34 25 203 37
+cmd tp @s 1 201 42 facing 1 200 44
+wait 10
+hammer blast_furnace 0 200 44 3 204 47
+cmd tp @s 8 201 42 facing 8 200 44
+wait 10
+hammer tank 6 200 44 10 205 48
+cmd tp @s 17 201 42 facing 17 200 44
+wait 10
+hammer diesel_generator 14 200 44 20 203 50
+wait 60
+shot mb_after
+cmd tp @s 12 206 30 facing 12 200 46
+wait 60
+shot mb_after2
+# GUIs with empty hand
+cmd item replace entity @s weapon.mainhand with minecraft:air
+cmd tp @s 15 201 8 facing 15 200 10
+wait 20
+cmd tp @s 15 201 8 facing 15 200 10
+wait 10
+use 15 200 10 north
+wait 30
+shot gui_craftingtable
+close
+cmd tp @s 24 201 8 facing 24 200 10
+wait 10
+use 24 200 10 north
+wait 30
+shot gui_crate
+close
+cmd tp @s 0 201 11 facing 0 200 13
+wait 10
+use 0 200 13 north
+wait 30
+shot gui_sorter
+close
+cmd tp @s 3 201 11 facing 3 200 13
+wait 10
+use 3 200 13 north
+wait 30
+shot gui_fluid_sorter
+close
+cmd tp @s 24 201 17 facing 24 200 19
+wait 10
+use 24 200 19 north
+wait 30
+shot gui_circuit_table
+close
+cmd tp @s 0 201 20 facing 0 200 22
+wait 10
+use 0 200 22 north
+wait 30
+shot gui_item_batcher
+close
+cmd tp @s 1 202 33 facing 1 201 35
+wait 10
+use 1 201 35 north
+wait 30
+shot gui_coke_oven
+close
+cmd tp @s 7 201 33 facing 7 200 35
+wait 10
+use 7 200 35 north
+wait 30
+shot gui_alloy_smelter
+close
+cmd tp @s 1 202 43 facing 1 201 45
+wait 10
+use 1 201 45 north
+wait 30
+shot gui_blast_furnace
+close
+# manual
+cmd item replace entity @s weapon.mainhand with immersiveengineering:manual
+wait 10
+useitem
+wait 60
+shot gui_manual
+close
+wait 20
+quit

@@ -121,7 +121,7 @@ public class ArcFurnaceRecipeCategory extends IERecipeCategory<ArcFurnaceRecipe>
 					Utils.formatDouble(recipe.secondaryOutputs.get(j).chance()*100, "0.##")+"%",
 					xSecondary+20,
 					j*18+6,
-					0x777777,
+					0xff777777,
 					false
 			);
 		}

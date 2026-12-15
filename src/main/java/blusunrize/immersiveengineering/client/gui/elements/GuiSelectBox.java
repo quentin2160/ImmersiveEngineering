@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.input.MouseButtonEvent;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -146,7 +148,7 @@ public class GuiSelectBox<E> extends GuiButtonState<E>
 				Component text = getMessage();
 				int textX = getX()+TEXT_INDENT;
 				int textY = getY()+HEIGHT_BASE/2-fontrenderer.lineHeight/2;
-				graphics.text(fontrenderer, text, textX, textY, getTextColor(this.isHovered), false);
+				graphics.text(fontrenderer, text, textX, textY, ARGB.opaque(getTextColor(this.isHovered)), false);
 			}
 			else
 			{
@@ -163,7 +165,7 @@ public class GuiSelectBox<E> extends GuiButtonState<E>
 					int textX = getX()+TEXT_INDENT;
 					int textY = getY()+OPEN_OFFSET+j*fontrenderer.lineHeight;
 					boolean highlighted = isHovered&&getHighlightedIndex(mouseX, mouseY)==j;
-					graphics.text(fontrenderer, text, textX, textY, getTextColor(highlighted), false);
+					graphics.text(fontrenderer, text, textX, textY, ARGB.opaque(getTextColor(highlighted)), false);
 				}
 				graphics.pose().popMatrix();
 			}

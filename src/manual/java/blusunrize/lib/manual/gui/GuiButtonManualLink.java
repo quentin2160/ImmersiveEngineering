@@ -8,6 +8,8 @@
 
 package blusunrize.lib.manual.gui;
 
+import net.minecraft.util.ARGB;
+
 import blusunrize.lib.manual.ManualInstance.ManualLink;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.ChatFormatting;
@@ -57,7 +59,7 @@ public class GuiButtonManualLink extends Button
 	private void drawHovered(GuiGraphicsExtractor graphics, int mx, int my)
 	{
 		Font font = gui.manual.fontRenderer();
-		graphics.text(font, localized, getX(), getY(), gui.manual.getHighlightColour(), false);
+		graphics.text(font, localized, getX(), getY(), ARGB.opaque(gui.manual.getHighlightColour()), false);
 		String tooltip;
 		if(link!=null)
 			tooltip = gui.manual.formatLink(link);

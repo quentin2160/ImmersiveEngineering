@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.minecraft.util.ARGB;
+
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import org.joml.Matrix3x2fStack;
@@ -158,7 +160,7 @@ public class ItemOverlayUtils
 			if(d > max*max)
 				col = 0xdd3333;
 		}
-		graphics.centeredText(ClientUtils.font(), s, scaledWidth/2, scaledHeight-20-leftHeight(), col);
+		graphics.centeredText(ClientUtils.font(), s, scaledWidth/2, scaledHeight-20-leftHeight(), ARGB.opaque(col));
 	}
 
 	private static void renderFluorescentTubeOverlay(
@@ -168,8 +170,7 @@ public class ItemOverlayUtils
 		int color = FluorescentTubeItem.getRGBInt(equipped, 1);
 		String s = I18n.get(Lib.DESC_INFO+"colour")+"#"+FontUtils.hexColorString(color);
 		graphics.centeredText(
-				ClientUtils.font(), s, scaledWidth/2, scaledHeight-20-leftHeight(), FluorescentTubeItem.getRGBInt(equipped, 1)
-		);
+				ClientUtils.font(), s, scaledWidth/2, scaledHeight-20-leftHeight(), ARGB.opaque(FluorescentTubeItem.getRGBInt(equipped, 1)));
 	}
 
 	public static void renderRevolverOverlay(GuiGraphicsExtractor graphics, int scaledWidth, int scaledHeight,
@@ -215,7 +216,7 @@ public class ItemOverlayUtils
 		transform.scale(scale, scale);
 		String chargeTxt = chargeLevel < 10?"0 "+chargeLevel: chargeLevel/10+" "+chargeLevel%10;
 		graphics.text(
-				ClientUtils.font(), chargeTxt, 0, 0, Lib.COLOUR_I_ImmersiveOrange, true
+				ClientUtils.font(), chargeTxt, 0, 0, ARGB.opaque(Lib.COLOUR_I_ImmersiveOrange), true
 		);
 		transform.popMatrix();
 	}
@@ -303,7 +304,7 @@ public class ItemOverlayUtils
 			{
 				String name = ClientUtils.font().substrByWidth(fuel.getHoverName(), 50).getString().trim();
 				int width = ClientUtils.font().width(name);
-				graphics.text(ClientUtils.font(), name, -20-width/2, -88, 0x333333, false);
+				graphics.text(ClientUtils.font(), name, -20-width/2, -88, 0xff333333, false);
 			}
 		});
 	}

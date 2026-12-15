@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.manual;
 
+import net.minecraft.util.ARGB;
+
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.joml.Matrix3x2fStack;
 import blusunrize.immersiveengineering.api.Lib;
@@ -201,7 +203,7 @@ public class ShaderManualElement extends SpecialManualElements
 	{
 		for(FormattedCharSequence line : manual.fontRenderer().split(text, 120))
 		{
-			graphics.text(manual.fontRenderer(), line, x, y, manual.getTextColour(), false);
+			graphics.text(manual.fontRenderer(), line, x, y, ARGB.opaque(manual.getTextColour()), false);
 			y += manual.fontRenderer().lineHeight;
 		}
 	}

@@ -1,0 +1,7 @@
+wait 40
+cmd item replace entity @s weapon.mainhand with immersiveengineering:manual
+wait 10
+useitem
+wait 80
+shot manual1
+quit

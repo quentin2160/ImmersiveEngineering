@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.CharacterEvent;
@@ -248,7 +250,7 @@ public class CircuitTableScreen extends IEContainerScreen<CircuitTableMenu>
 				else
 					col = DyeColor.RED;
 			}
-			graphics.text(this.font, "x "+amount, 30, 18+20*i, col.getTextColor());
+			graphics.text(this.font, "x "+amount, 30, 18+20*i, ARGB.opaque(col.getTextColor()));
 		}
 	}
 

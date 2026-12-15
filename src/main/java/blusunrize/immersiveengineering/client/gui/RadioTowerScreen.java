@@ -95,8 +95,7 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 		// display range string
 		graphics.centeredText(
 				font, I18n.get(Lib.GUI_CONFIG+"radio_tower.range_m", Utils.formatDouble(menu.range.get()*16, "##,###")),
-				getGuiLeft()+202, getGuiTop()+130, 0xffffff
-		);
+				getGuiLeft()+202, getGuiTop()+130, 0xffffffff);
 
 		// display nearby towers
 		final int centerX = getGuiLeft()+202;
@@ -113,7 +112,7 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
-		graphics.text(font, I18n.get(Lib.GUI_CONFIG+"radio_tower.saved_frequencies"), 14, 61, 0x2d1a00, false);
+		graphics.text(font, I18n.get(Lib.GUI_CONFIG+"radio_tower.saved_frequencies"), 14, 61, 0xff2d1a00, false);
 	}
 
 	@Override
@@ -246,14 +245,12 @@ public class RadioTowerScreen extends IEContainerScreen<RadioTowerMenu>
 				int offset = valueToOffset(step);
 				graphics.centeredText(
 						minecraft.font, FRQ_FORMAT.format(step),
-						getInnerX()+offset, getY()+4, 0xffffff
-				);
+						getInnerX()+offset, getY()+4, 0xffffffff);
 				graphics.fill(getInnerX()+offset, getY()+minecraft.font.lineHeight+4, getInnerX()+offset+1, getY()+minecraft.font.lineHeight+8, 0xffffffff);
 			}
 			graphics.centeredText(
 					minecraft.font, I18n.get(Lib.GUI_CONFIG+"radio_tower.khz", value.get()),
-					getX()+100, getY()+34, 0xffffff
-			);
+					getX()+100, getY()+34, 0xffffffff);
 		}
 
 		@Override

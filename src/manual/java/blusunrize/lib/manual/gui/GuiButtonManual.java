@@ -8,6 +8,8 @@
 
 package blusunrize.lib.manual.gui;
 
+import net.minecraft.util.ARGB;
+
 import blusunrize.lib.manual.ManualUtils;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -51,8 +53,7 @@ public class GuiButtonManual extends Button
 			int txtCol = textColour[isHovered?1: 0];
 			int sw = gui.manual.fontRenderer().width(getMessage().getString());
 			graphics.text(
-					gui.manual.fontRenderer(), getMessage().getString(), getX()+width/2-sw/2, getY()+height/2-gui.manual.fontRenderer().lineHeight/2, txtCol
-			);
+					gui.manual.fontRenderer(), getMessage().getString(), getX()+width/2-sw/2, getY()+height/2-gui.manual.fontRenderer().lineHeight/2, ARGB.opaque(txtCol));
 		}
 	}
 }

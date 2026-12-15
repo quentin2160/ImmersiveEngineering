@@ -255,7 +255,7 @@ public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInter
 			int yPos = guiTop+(ySize-74)/2+14;
 			for(int i = 0; i < text.size(); i++)
 				graphics.text(font, text.get(i),
-						guiLeft+12, yPos+i*font.lineHeight, 0x555555, false
+						guiLeft+12, yPos+i*font.lineHeight, 0xff555555, false
 				);
 		}
 		else
@@ -263,7 +263,7 @@ public class MachineInterfaceScreen extends ClientBlockEntityScreen<MachineInter
 			Component text = Component.translatable(Lib.GUI_CONFIG+"machine_interface.input_color");
 			int textWidth = font.width(text);
 			graphics.text(font, text,
-					guiLeft+xSize-48-textWidth, guiTop+167, 0xE0E0E0, false
+					guiLeft+xSize-48-textWidth, guiTop+167, 0xffE0E0E0, false
 			);
 		}
 

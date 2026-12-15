@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.util.ARGB;
+
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.gui.CraftingTableMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -26,6 +28,6 @@ public class CraftingTableScreen extends IEContainerScreen<CraftingTableMenu>
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
 	{
 		super.extractLabels(graphics, mouseX, mouseY);
-		graphics.text(this.font, title, 8, 6, Lib.COLOUR_I_ImmersiveOrange, true);
+		graphics.text(this.font, title, 8, 6, ARGB.opaque(Lib.COLOUR_I_ImmersiveOrange), true);
 	}
 }

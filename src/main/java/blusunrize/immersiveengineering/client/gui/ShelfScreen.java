@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.utils.Color4;
@@ -116,13 +118,13 @@ public class ShelfScreen extends IEContainerScreen<ShelfMenu>
 				graphics.text(
 						this.font, crates.get(i).getHoverName(),
 						x+titleLabelX, y+titleLabelY,
-						Lib.COLOUR_I_ImmersiveOrange, false
+						ARGB.opaque(Lib.COLOUR_I_ImmersiveOrange), false
 				);
 			}
 		graphics.text(
 				this.font, playerInventoryTitle,
 				playerInvX+inventoryLabelX, inventoryLabelY,
-				Lib.COLOUR_I_ImmersiveOrange, false
+				ARGB.opaque(Lib.COLOUR_I_ImmersiveOrange), false
 		);
 	}
 }

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.gui.elements;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.Lib;
@@ -49,7 +51,7 @@ public class GuiButtonIE extends Button
 				txtCol = 0xA0A0A0;
 			else if(this.isHovered)
 				txtCol = Lib.COLOUR_I_ImmersiveOrange;
-			graphics.centeredText(fontrenderer, getMessage(), this.getX()+this.width/2, this.getY()+(this.height-8)/2, txtCol);
+			graphics.centeredText(fontrenderer, getMessage(), this.getX()+this.width/2, this.getY()+(this.height-8)/2, ARGB.opaque(txtCol));
 		}
 	}
 

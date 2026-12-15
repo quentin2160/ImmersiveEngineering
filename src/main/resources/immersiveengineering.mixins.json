@@ -33,6 +33,7 @@
     "coremods.WaterwheelBoundsMixin"
   ],
   "client": [
+    "accessors.client.FontAccess",
     "accessors.ItemModelGeneratorsAccess",
     "accessors.TrimModelDataAccess",
     "accessors.client.AdvancementToastAccess",

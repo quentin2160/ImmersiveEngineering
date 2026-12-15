@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.manual;
 
+import net.minecraft.util.ARGB;
+
 import org.joml.Matrix3x2fStack;
 import blusunrize.immersiveengineering.api.multiblocks.ClientMultiblocks;
 import blusunrize.immersiveengineering.api.multiblocks.ClientMultiblocks.MultiblockManualData;
@@ -291,7 +293,7 @@ public class ManualElementMultiblock extends SpecialManualElements
 
 			if(componentTooltip!=null)
 			{
-				graphics.text(manual.fontRenderer(), "?", 116, yOffTotal/2-4, manual.getTextColour());
+				graphics.text(manual.fontRenderer(), "?", 116, yOffTotal/2-4, ARGB.opaque(manual.getTextColour()));
 				if(mouseX >= 116&&mouseX < 122&&mouseY >= yOffTotal/2-4&&mouseY < yOffTotal/2+4)
 					graphics.setTooltipForNextFrame(manual.fontRenderer(), Language.getInstance().getVisualOrder(
 							Collections.unmodifiableList(componentTooltip)

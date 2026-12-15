@@ -8,6 +8,8 @@
 
 package blusunrize.lib.manual.gui;
 
+import net.minecraft.util.ARGB;
+
 import net.minecraft.client.input.MouseButtonEvent;
 
 import org.joml.Matrix3x2fStack;
@@ -92,7 +94,7 @@ public class ClickableList extends Button
 			{
 				graphics.blit(RenderPipelines.GUI_TEXTURED, gui.texture, 0, 0, 11, 226+(currEntryHovered?20: 0), 5, 10, 256, 256);
 			}
-			graphics.text(fr, s, isCategory[j]?7: 0, 0, col, false);
+			graphics.text(fr, s, isCategory[j]?7: 0, 0, ARGB.opaque(col), false);
 		}
 		transform.scale(1/textScale, 1/textScale);
 		transform.popMatrix();

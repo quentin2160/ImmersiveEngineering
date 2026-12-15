@@ -8,6 +8,8 @@
 
 package blusunrize.lib.manual;
 
+import net.minecraft.util.ARGB;
+
 import blusunrize.lib.manual.gui.ManualScreen;
 import com.google.common.base.Preconditions;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -84,7 +86,7 @@ public class ManualElementTable extends SpecialManualElements
 							List<FormattedCharSequence> lines = manual.fontRenderer().split(lineText, w);
 							for(int i = 0; i < lines.size(); i++)
 								graphics.text(
-										manual.fontRenderer(), lines.get(i), xx, y+yOff+i*lineHeight, manual.getTextColour(), false
+										manual.fontRenderer(), lines.get(i), xx, y+yOff+i*lineHeight, ARGB.opaque(manual.getTextColour()), false
 								);
 							if(lines.size() > height)
 								height = lines.size();

@@ -518,7 +518,7 @@ public class BlockOverlayUtils
 				Identifier id = target.get(i);
 				MineralMix mix = MineralMix.RECIPES.getById(Minecraft.getInstance().level, id);
 				if(mix!=null)
-					graphics.text(font, I18n.get(mix.getTranslationKey(id)), scaledWidth/2+8, scaledHeight/2+8+i*font.lineHeight, 0xffffff, true);
+					graphics.text(font, I18n.get(mix.getTranslationKey(id)), scaledWidth/2+8, scaledHeight/2+8+i*font.lineHeight, 0xffffffff, true);
 			}
 	}
 }
