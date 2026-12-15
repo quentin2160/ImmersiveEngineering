@@ -8,12 +8,12 @@
 
 package blusunrize.immersiveengineering.client.render;
 
-import blusunrize.immersiveengineering.api.client.utils.QuadRenderCompat;
+import blusunrize.immersiveengineering.api.client.compat.RecordingBufferSource;
 import blusunrize.immersiveengineering.api.client.ieobj.DefaultCallback;
 import blusunrize.immersiveengineering.api.client.ieobj.IEOBJCallback;
 import blusunrize.immersiveengineering.api.client.ieobj.ItemCallback;
+import blusunrize.immersiveengineering.api.client.utils.QuadRenderCompat;
 import blusunrize.immersiveengineering.api.utils.Color4;
-import blusunrize.immersiveengineering.client.models.obj.GlobalTempData;
 import blusunrize.immersiveengineering.client.models.obj.SpecificIEOBJModel;
 import blusunrize.immersiveengineering.client.models.obj.SpecificIEOBJModel.ShadedQuads;
 import blusunrize.immersiveengineering.client.utils.IERenderTypes;
@@ -24,41 +24,65 @@ import com.mojang.math.Transformation;
 import malte0811.modelsplitter.model.Group;
 import malte0811.modelsplitter.model.MaterialLibrary.OBJMaterial;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nonnull;
 import java.util.*;
+import java.util.function.Consumer;
 
-import static blusunrize.immersiveengineering.client.ClientUtils.mc;
-
-public class IEOBJItemRenderer extends BlockEntityWithoutLevelRenderer
+/**
+ * Renders IEOBJ items with animated groups (drill, revolver, ...). 26.1: this is a special item model renderer
+ * instead of a BlockEntityWithoutLevelRenderer.
+ */
+public class IEOBJItemRenderer implements SpecialModelRenderer<IEOBJItemRenderer.Argument>
 {
-	public IEOBJItemRenderer(BlockEntityRenderDispatcher p_172550_, EntityModelSet p_172551_)
+	public static final IEOBJItemRenderer INSTANCE = new IEOBJItemRenderer();
+
+	public record Argument(
+			ItemStack stack, ItemDisplayContext context, SpecificIEOBJModel<?> model, @Nullable LivingEntity holder
+	)
 	{
-		super(p_172550_, p_172551_);
 	}
 
 	@Override
-	public void renderByItem(@Nonnull ItemStack stack, @Nonnull ItemDisplayContext transformType, @Nonnull PoseStack matrixStackIn, @Nonnull MultiBufferSource bufferIn,
-							 int combinedLightIn, int combinedOverlayIn)
+	public void submit(
+			@Nullable Argument argument, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay,
+			boolean hasFoil, int outlineColor
+	)
 	{
-		renderByItem(stack, transformType, matrixStackIn, bufferIn, combinedLightIn, combinedOverlayIn, GlobalTempData.getActiveModel());
+		if(argument==null)
+			return;
+		RecordingBufferSource buffers = new RecordingBufferSource();
+		renderByItem(argument.stack(), argument.context(), new PoseStack(), buffers, light, overlay, argument.model(), argument.holder());
+		buffers.submitTo(poseStack, collector);
+	}
+
+	@Override
+	public void getExtents(Consumer<Vector3fc> output)
+	{
+	}
+
+	@Nullable
+	@Override
+	public Argument extractArgument(ItemStack stack)
+	{
+		return null;
 	}
 
 	public <T> void renderByItem(
 			ItemStack stack, ItemDisplayContext transformType, PoseStack matrixStackIn, MultiBufferSource bufferIn,
-			int combinedLightIn, int combinedOverlayIn, SpecificIEOBJModel<T> model
+			int combinedLightIn, int combinedOverlayIn, SpecificIEOBJModel<T> model, @Nullable LivingEntity entity
 	)
 	{
 		ItemCallback<T> callback;
@@ -69,23 +93,22 @@ public class IEOBJItemRenderer extends BlockEntityWithoutLevelRenderer
 			else
 				callback = DefaultCallback.cast();
 		}
-		float partialTicks = mc().getTimer().getGameTimeDeltaTicks();
+		float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		Set<String> visible = new HashSet<>();
 		for(String g : model.getGroups().keySet())
 			if(callback.shouldRenderGroup(model.getKey(), g, null))
 				visible.add(g);
-		LivingEntity entity = GlobalTempData.getActiveHolder();
-		Vector3f baseTransformScale = model.getBaseTransforms(transformType).scale;
+		Vector3fc baseTransformScale = model.getBaseTransforms(transformType).scale();
 		if(baseTransformScale.x()*baseTransformScale.y()*baseTransformScale.z() < 0)
 		{
-			 MultiBufferSource oldBufferIn = bufferIn;
-			 bufferIn = type -> new InvertingVertexBuffer(4, oldBufferIn.getBuffer(type));
+			MultiBufferSource oldBufferIn = bufferIn;
+			bufferIn = type -> new InvertingVertexBuffer(4, oldBufferIn.getBuffer(type));
 		}
 		for(List<String> groups : callback.getSpecialGroups(stack, transformType, entity))
 		{
-			Transformation mat = callback.getTransformForGroups(stack, groups, transformType, entity,
-					partialTicks);
-			matrixStackIn.pushTransformation(mat);
+			Transformation mat = callback.getTransformForGroups(stack, groups, transformType, entity, partialTicks);
+			matrixStackIn.pushPose();
+			matrixStackIn.mulPose(mat.getMatrix());
 			renderQuadsForGroups(groups, model, callback, stack, matrixStackIn, bufferIn, visible,
 					combinedLightIn, combinedOverlayIn);
 			matrixStackIn.popPose();
@@ -112,22 +135,18 @@ public class IEOBJItemRenderer extends BlockEntityWithoutLevelRenderer
 		{
 			boolean bright = callback.areGroupsFullbright(stack, groups);
 			RenderType baseType;
-			Identifier atlas = InventoryMenu.BLOCK_ATLAS;
+			Identifier atlas = TextureAtlas.LOCATION_BLOCKS;
 			Color4 color = quadsForLayer.layer().getColor();
-			List<RenderType> renderTypes = model.getRenderTypes(stack, Minecraft.useFancyGraphics());
 			if(bright)
 				baseType = IERenderTypes.getFullbrightTranslucent(atlas);
 			else if(quadsForLayer.layer().isTranslucent()||color.a() < 1)
-				baseType = RenderType.entityTranslucent(atlas);
-			else if(!renderTypes.isEmpty())
-				baseType = renderTypes.get(0);
+				baseType = RenderTypes.entityTranslucent(atlas);
 			else
-				baseType = RenderType.entityCutoutNoCull(atlas);
+				baseType = RenderTypes.entityCutout(atlas);
 			RenderType actualType = quadsForLayer.layer().getRenderType(baseType);
 			VertexConsumer builder = buffer.getBuffer(actualType);
-			boolean hasColor = color.r()!=1 || color.b()!=1 || color.g()!=1 || color.a()!=1;
 			for(BakedQuad quad : quadsForLayer.quadsInLayer())
-				QuadRenderCompat.putQuad(builder, matrix.last(), quad, color.r(), color.g(), color.b(), color.a(), light, overlay, !hasColor);
+				QuadRenderCompat.putQuad(builder, matrix.last(), quad, color.r(), color.g(), color.b(), color.a(), light, overlay);
 			matrix.scale(1.0005F, 1.0005F, 1.0005F);
 		}
 		matrix.popPose();

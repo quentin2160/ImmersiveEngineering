@@ -73,7 +73,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
-import net.minecraft.client.renderer.blockentity.SignRenderer;
+import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
@@ -245,7 +245,7 @@ public class ClientProxy extends CommonProxy
 	{
 		BlockPos pos = tile.getBlockPos();
 		IEBlockEntitySound sound = tileSoundMap.get(pos);
-		if((sound==null||!soundEvent.value().getLocation().equals(sound.getLocation()))&&tileActive)
+		if((sound==null||!soundEvent.value().location().equals(sound.getIdentifier()))&&tileActive)
 		{
 			if(sound!=null)
 				stopTileSound(null, tile);
@@ -477,7 +477,7 @@ public class ClientProxy extends CommonProxy
 
 	private static <T extends BlockEntity>
 	void registerBERenderNoContext(
-			RegisterRenderers event, Supplier<BlockEntityType<? extends T>> type, Supplier<BlockEntityRenderer<T>> render
+			RegisterRenderers event, Supplier<BlockEntityType<? extends T>> type, Supplier<? extends BlockEntityRenderer<T, ?>> render
 	)
 	{
 		ClientProxy.registerBERenderNoContext(event, type.get(), render);
@@ -485,7 +485,7 @@ public class ClientProxy extends CommonProxy
 
 	private static <T extends BlockEntity>
 	void registerBERenderNoContext(
-			RegisterRenderers event, BlockEntityType<? extends T> type, Supplier<BlockEntityRenderer<T>> render
+			RegisterRenderers event, BlockEntityType<? extends T> type, Supplier<? extends BlockEntityRenderer<T, ?>> render
 	)
 	{
 		event.registerBlockEntityRenderer(type, $ -> render.get());
@@ -522,7 +522,7 @@ public class ClientProxy extends CommonProxy
 		//CLOTH
 		event.registerBlockEntityRenderer(IEBlockEntities.SHADER_BANNER.get(), ShaderBannerRenderer::new);
 		//SIGNS
-		event.registerBlockEntityRenderer(IEBlockEntities.SIGN.get(), SignRenderer::new);
+		event.registerBlockEntityRenderer(IEBlockEntities.SIGN.get(), StandingSignRenderer::new);
 		event.registerBlockEntityRenderer(IEBlockEntities.HANGING_SIGN.get(), HangingSignRenderer::new);
 	}
 
@@ -555,9 +555,6 @@ public class ClientProxy extends CommonProxy
 			return ManualHelper.MAKE_BLUEPRINT_ELEMENT_NEW.get().create(refs);
 		});
 		IEManual.initManual();
-		ItemCallback.DYNAMIC_IEOBJ_RENDERER.setValue(new blusunrize.immersiveengineering.client.render.IEOBJItemRenderer(
-				Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels()
-		));
 		SetRestrictedField.lock(true);
 	}
 }

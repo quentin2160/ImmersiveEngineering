@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.api.IEApi;
+import blusunrize.immersiveengineering.client.models.IEItemModel;
+import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.client.ieobj.ItemCallback;
 import blusunrize.immersiveengineering.common.register.IEFluids;
@@ -79,18 +82,16 @@ public class ClientExtensions
 	}
 
 	@SubscribeEvent
+	public static void registerItemModels(RegisterItemModelsEvent ev)
+	{
+		ev.register(IEApi.ieLoc("model"), IEItemModel.Unbaked.MAP_CODEC);
+	}
+
+	@SubscribeEvent
 	public static void registerClientExtensions(RegisterClientExtensionsEvent ev)
 	{
-		ev.registerItem(
-				ItemCallback.USE_IEOBJ_RENDER,
-				Tools.BUZZSAW.asItem(),
-				Tools.DRILL.asItem(),
-				Weapons.CHEMTHROWER.asItem(),
-				Weapons.RAILGUN.asItem(),
-				Weapons.REVOLVER.asItem(),
-				Misc.FLUORESCENT_TUBE.asItem(),
-				Misc.SHIELD.asItem()
-		);
+		// 26.1: dynamic IEOBJ items (drill, buzzsaw, chemthrower, railgun, revolver, fluorescent tube, shield) are
+		// rendered by IEItemModel's special renderer, selected by their item model JSON
 		for(var potion : IEPotions.REGISTER.getEntries())
 		{
 			var iePotion = (IEPotion)potion.get();

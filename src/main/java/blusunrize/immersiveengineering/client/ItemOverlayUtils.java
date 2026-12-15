@@ -96,7 +96,7 @@ public class ItemOverlayUtils
 	public static void register(RegisterGuiLayersEvent ev)
 	{
 		ev.registerBelow(
-				VanillaGuiLayers.DEBUG_OVERLAY,
+				VanillaGuiLayers.SUBTITLE_OVERLAY,
 				GuiLayers.ITEMS,
 				ItemOverlayUtils::renderItemOverlays
 		);
@@ -211,7 +211,7 @@ public class ItemOverlayUtils
 		if(!ammo.isEmpty())
 			GuiHelper.renderItemWithOverlayIntoGUI(graphics, ammo, 6, -22, player.level());
 
-		transform.translate(30, -27.5);
+		transform.translate(30, -27.5f);
 		transform.scale(scale, scale);
 		String chargeTxt = chargeLevel < 10?"0 "+chargeLevel: chargeLevel/10+" "+chargeLevel%10;
 		graphics.text(
@@ -250,7 +250,7 @@ public class ItemOverlayUtils
 				float cap = (float)capacity;
 				float angle = 83-(166*amount/cap);
 				transform.pushMatrix();
-				transform.mulPose(new Quaternionf().rotateZ(angle*Mth.DEG_TO_RAD));
+				transform.rotate(angle*Mth.DEG_TO_RAD);
 				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ieLoc("hud/gauge_pointer"), 6, -2, 24, 4);
 				transform.popMatrix();
 				transform.translate(23, 37);
