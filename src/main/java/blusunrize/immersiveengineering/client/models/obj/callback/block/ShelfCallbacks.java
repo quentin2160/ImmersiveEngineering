@@ -46,7 +46,7 @@ public class ShelfCallbacks implements BlockCallback<Key>
 
 	public Key extractKey(ShelfLogic.State state)
 	{
-		Function<Identifier, TextureAtlasSprite> atlas = ClientUtils.mc().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+		Function<Identifier, TextureAtlasSprite> atlas = ClientUtils::getSprite;
 		Map<String, TextureAtlasSprite> texMap = new HashMap<>();
 		for(int i = 0; i < state.renderCrates.length; i++)
 			if(state.renderCrates[i]!=null)

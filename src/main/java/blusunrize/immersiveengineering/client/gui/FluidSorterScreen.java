@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import blusunrize.immersiveengineering.api.utils.NbtCompat;
 import net.minecraft.client.input.MouseButtonEvent;
 

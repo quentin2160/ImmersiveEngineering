@@ -8,6 +8,15 @@
 
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.client.utils.RenderUtils;
+import blusunrize.immersiveengineering.client.render.IEBipedLayerRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import blusunrize.immersiveengineering.api.client.compat.RecordingBufferSource;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.client.renderer.ShapeRenderer;
+import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import blusunrize.immersiveengineering.api.utils.CapabilityUtils;
 import org.joml.Matrix3x2fStack;
@@ -259,67 +268,48 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 							)));
 	}
 
+	public static final ContextKey<ItemFrame> ITEM_FRAME = new ContextKey<>(ImmersiveEngineering.rl("item_frame"));
+
 	@SubscribeEvent
 	public void onRenderItemFrame(RenderItemInFrameEvent event)
 	{
-		if(event.getItemStack().getItem() instanceof EngineersBlueprintItem)
+		ItemFrame frame = event.getItemFrameRenderState().getRenderData(ITEM_FRAME);
+		if(frame==null)
+			return;
+		ItemStack frameItem = frame.getItem();
+		if(frameItem.getItem() instanceof EngineersBlueprintItem)
 		{
-			double playerDistanceSq = ClientUtils.mc().player.distanceToSqr(event.getItemFrameEntity());
+			double playerDistanceSq = ClientUtils.mc().player.distanceToSqr(frame);
 
 			if(playerDistanceSq < 1000)
 			{
 				List<RecipeHolder<BlueprintCraftingRecipe>> recipes = BlueprintCraftingRecipe.findRecipes(
-						event.getItemFrameEntity().level(), IEApiDataComponents.getBlueprintType(event.getItemStack())
+						frame.level(), IEApiDataComponents.getBlueprintType(frameItem)
 				);
 				if(!recipes.isEmpty())
 				{
-					int i = event.getItemFrameEntity().getRotation();
+					int i = frame.getRotation();
 					BlueprintCraftingRecipe recipe = recipes.get(i%recipes.size()).value();
-					BlueprintLines blueprint = recipe==null?null: BlueprintRenderer.getBlueprintDrawable(recipe, event.getItemFrameEntity().level());
+					BlueprintLines blueprint = recipe==null?null: BlueprintRenderer.getBlueprintDrawable(recipe, frame.level());
 					if(blueprint!=null)
 					{
-						PoseStack transform = event.getPoseStack();
-						transform.pushMatrix();
-						MultiBufferSource buffer = event.getMultiBufferSource();
+						PoseStack transform = new PoseStack();
+						RecordingBufferSource buffer = new RecordingBufferSource();
 						transform.mulPose(new Quaternionf().rotateXYZ(0, 0, -i*Mth.PI/4));
-						transform.translate(-.5, .5);
-						VertexConsumer builder = buffer.getBuffer(RenderType.entityCutout(rl("textures/models/blueprint_frame.png")));
+						transform.translate(-.5, .5, 0);
+						VertexConsumer builder = buffer.getBuffer(RenderTypes.entityCutout(rl("textures/models/blueprint_frame.png")));
 						GuiHelper.drawTexturedColoredRect(builder, transform, .125f, -.875f, .75f, .75f, 1, 1, 1, 1, 1, 0, 1, 0);
-						transform.translate(.796875, -.25);
+						transform.translate(.796875, -.25, 0);
 						float scale = .0375f/(blueprint.getTextureScale()/16f);
-						transform.scale(-scale, -scale);
+						transform.scale(-scale, -scale, scale);
 
-						blueprint.draw(transform, buffer, event.getPackedLight());
+						blueprint.draw(transform, buffer, event.getItemFrameRenderState().lightCoords);
 
-						transform.popMatrix();
+						buffer.submitTo(event.getPoseStack(), event.getSubmitNodeCollector());
 						event.setCanceled(true);
 					}
 				}
 			}
-		}
-	}
-
-	private static void handleSubtitleOffset(boolean pre)
-	{
-		float offset = 0;
-		Player player = ClientUtils.mc().player;
-		for(InteractionHand hand : InteractionHand.values())
-			if(!player.getItemInHand(hand).isEmpty())
-			{
-				Item equipped = player.getItemInHand(hand).getItem();
-				if(equipped instanceof RevolverItem||equipped instanceof SpeedloaderItem)
-					offset = 50f;
-				else if(equipped instanceof DrillItem||equipped instanceof ChemthrowerItem||equipped instanceof BuzzsawItem)
-					offset = 50f;
-				else if(equipped instanceof RailgunItem||equipped instanceof IEShieldItem)
-					offset = 20f;
-			}
-		if(offset!=0)
-		{
-			if(pre)
-				offset *= -1;
-			RenderSystem.getModelViewStack().translate(0, offset, 0);
-			RenderSystem.applyModelViewMatrix();
 		}
 	}
 
@@ -416,7 +406,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 	@SubscribeEvent()
 	public void onFogUpdate(ViewportEvent.RenderFog event)
 	{
-		if(event.getCamera().getEntity() instanceof LivingEntity living&&living.hasEffect(IEPotions.FLASHED))
+		if(event.getCamera().entity() instanceof LivingEntity living&&living.hasEffect(IEPotions.FLASHED))
 		{
 			MobEffectInstance effect = living.getEffect(IEPotions.FLASHED);
 			int timeLeft = effect.getDuration();
@@ -426,15 +416,15 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 			if(timeLeft < 20)
 				f1 += (event.getFarPlaneDistance()/4)*(1-timeLeft/20f);
 
-			RenderSystem.setShaderFogStart(0.25f*f1);
-			RenderSystem.setShaderFogEnd(f1);
+			event.setNearPlaneDistance(0.25f*f1);
+			event.setFarPlaneDistance(f1);
 		}
 	}
 
 	@SubscribeEvent()
 	public void onFogColourUpdate(ViewportEvent.ComputeFogColor event)
 	{
-		Entity e = event.getCamera().getEntity();
+		Entity e = event.getCamera().entity();
 		if(e instanceof LivingEntity&&((LivingEntity)e).hasEffect(IEPotions.FLASHED))
 		{
 			event.setRed(1);
@@ -536,20 +526,33 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 	}
 
 	@SubscribeEvent()
-	public void renderAdditionalBlockBounds(RenderHighlightEvent.Block event)
+	public void renderAdditionalBlockBounds(ExtractBlockOutlineRenderStateEvent event)
 	{
-		if(event.getTarget().getType()==Type.BLOCK&&event.getCamera().getEntity() instanceof LivingEntity living)
+		// 26.1: outlines are rendered after extraction, the actual drawing happens in the custom renderer
+		if(!(event.getCamera().entity() instanceof LivingEntity living))
+			return;
+		final BlockHitResult rtr = event.getHitResult();
+		final Vec3 renderView = event.getCamera().position();
+		boolean[] cancel = {false};
+		event.addCustomRenderer((renderState, buffer, transform, translucentPass, levelState) -> {
+			if(translucentPass)
+				return cancel[0];
+			renderAdditionalBlockBounds(living, rtr, renderView, transform, buffer, cancel);
+			return cancel[0];
+		});
+	}
+
+	private void renderAdditionalBlockBounds(
+			LivingEntity living, BlockHitResult rtr, Vec3 renderView, PoseStack transform, MultiBufferSource buffer, boolean[] cancel
+	)
+	{
 		{
-			PoseStack transform = event.getPoseStack();
-			MultiBufferSource buffer = event.getMultiBufferSource();
-			BlockHitResult rtr = event.getTarget();
 			BlockPos pos = rtr.getBlockPos();
 			Level world = living.level();
 			BlockState targetBlock = world.getBlockState(rtr.getBlockPos());
-			Vec3 renderView = event.getCamera().getPosition();
-			transform.pushMatrix();
-			transform.translate(-renderView.x, -renderView.y);
-			transform.translate(pos.getX(), pos.getY());
+			transform.pushPose();
+			transform.translate(-renderView.x, -renderView.y, -renderView.z);
+			transform.translate(pos.getX(), pos.getY(), pos.getZ());
 			BlockEntity tile = living.level().getBlockEntity(rtr.getBlockPos());
 			ItemStack stack = living.getItemInHand(InteractionHand.MAIN_HAND);
 
@@ -559,9 +562,9 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				Direction facing = turntableTile.getFacing();
 				if(side.getAxis()!=facing.getAxis())
 				{
-					transform.pushMatrix();
-					transform.translate(0.5, 0.5);
-					transform.pushTransformation(ClientUtils.toModelRotation(side).transformation());
+					transform.pushPose();
+					transform.translate(0.5, 0.5, 0.5);
+					transform.mulPose(ClientUtils.toModelRotation(side).transformation().getMatrix());
 					transform.mulPose(new Quaternionf().rotateXYZ(-Mth.HALF_PI, 0, 0));
 					Rotation rotation = turntableTile.getRotationFromSide(side);
 					boolean cw180 = rotation==Rotation.CLOCKWISE_180;
@@ -573,8 +576,8 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 					double stepDistance = (cw180?2: 4)*Math.PI;
 					angle = -(angle-Math.sin(angle*stepDistance)/stepDistance)*Math.PI;
 					BlockOverlayUtils.drawCircularRotationArrows(buffer, transform, (float)angle, rotation==Rotation.COUNTERCLOCKWISE_90, cw180);
-					transform.popMatrix();
-					transform.popMatrix();
+					transform.popPose();
+					transform.popPose();
 				}
 			}
 
@@ -602,16 +605,17 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 			}
 
 
-			transform.popMatrix();
+			transform.popPose();
 			// fix lines overlaying on translucent blocks
 			if(targetBlock.getBlock() instanceof WindowBlock)
 			{
-				((WorldRendererAccess)event.getLevelRenderer()).callRenderHitOutline(
+				ShapeRenderer.renderShape(
 						transform, buffer.getBuffer(IERenderTypes.LINES_NONTRANSLUCENT),
-						living, renderView.x, renderView.y, renderView.z,
-						pos, targetBlock
+						targetBlock.getShape(world, pos, CollisionContext.of(living)),
+						pos.getX()-renderView.x, pos.getY()-renderView.y, pos.getZ()-renderView.z,
+						0x66000000, 2
 				);
-				event.setCanceled(true);
+				cancel[0] = true;
 			}
 
 			if(stack.getItem() instanceof DrillItem drillItem&&drillItem.isEffective(stack, targetBlock))
@@ -620,7 +624,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				if(!head.isEmpty()&&living instanceof Player player&&!living.isShiftKeyDown()&&!DrillItem.isSingleBlockMode(stack))
 				{
 					ImmutableList<BlockPos> potentialBlocks = ((IDrillHead)head.getItem()).getExtraBlocksDug(
-							head, world, player, event.getTarget()
+							head, world, player, rtr
 					);
 					List<BlockPos> breakingBlocks = new ArrayList<>();
 					for(BlockPos candidate : potentialBlocks)
@@ -629,21 +633,21 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 						if(drillItem.canBreakExtraBlock(world, candidate, targetState, player, stack, head))
 							breakingBlocks.add(candidate);
 					}
-					BlockOverlayUtils.drawAdditionalBlockbreak(event, player, breakingBlocks);
+					BlockOverlayUtils.drawAdditionalBlockbreak(transform, buffer, renderView, player, breakingBlocks);
 				}
 			}
 		}
 	}
 
 	@SubscribeEvent()
-	public void onRenderLivingPre(RenderLivingEvent.Pre<LivingEntity, ?> event)
+	public void onRenderLivingPre(RenderLivingEvent.Pre<LivingEntity, ?, ?> event)
 	{
-		if(event.getEntity().getPersistentData().contains("headshot"))
-			enableHead(event.getRenderer(), false);
-		if(event.getEntity() instanceof Player player&&player.isCrouching()&&player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof CrateItem crateItem)
+		// TODO 26.1: hiding the head of headshot entities and the upper body of crouching players with crates (model
+		//  part visibility is reset by the render state based animation)
+		LivingEntity entity = event.getRenderState().getRenderData(IEBipedLayerRenderer.ENTITY);
+		if(entity instanceof Player player&&player.isCrouching()&&player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof CrateItem crateItem)
 			if(CrateItem.incognitoPlayers.contains(player.getId()))
 			{
-				ClientUtils.mc().getEntityRenderDispatcher().setRenderShadow(false);
 				event.setCanceled(true);
 				PoseStack pose = event.getPoseStack();
 				pose.pushPose();
@@ -651,56 +655,17 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				var partialTick = event.getPartialTick();
 				double posX = Mth.lerp(partialTick, player.xOld, player.getX());
 				double posZ = Mth.lerp(partialTick, player.zOld, player.getZ());
-
-				@SuppressWarnings("unchecked")
-				Vec3 crouchOffset = event.getRenderer().getRenderOffset(player, partialTick);
 				double x = Math.floor(posX)-posX;
 				double z = Math.floor(posZ)-posZ;
-				pose.translate(x, -crouchOffset.y, z);
-				ClientUtils.mc().getBlockRenderer().renderSingleBlock(
-						crateItem.getBlock().defaultBlockState(),
-						pose,
-						event.getMultiBufferSource(),
-						event.getPackedLight(),
-						OverlayTexture.NO_OVERLAY,
-						ModelData.EMPTY,
-						RenderType.solid()
+				pose.translate(x, 0, z);
+				RecordingBufferSource buffers = new RecordingBufferSource();
+				RenderUtils.renderBlock(
+						crateItem.getBlock().defaultBlockState(), new PoseStack(), buffers,
+						event.getRenderState().lightCoords, OverlayTexture.NO_OVERLAY
 				);
+				buffers.submitTo(pose, event.getSubmitNodeCollector());
 				pose.popPose();
 			}
-			else
-				enableUpperBody(event.getRenderer(), false);
-	}
-
-	@SubscribeEvent()
-	public void onRenderLivingPost(RenderLivingEvent.Post<LivingEntity, ?> event)
-	{
-		if(event.getEntity().getPersistentData().contains("headshot"))
-			enableHead(event.getRenderer(), true);
-		if(event.getEntity() instanceof Player player&&player.isCrouching()&&player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof CrateItem)
-		{
-			ClientUtils.mc().getEntityRenderDispatcher().setRenderShadow(true);
-			enableUpperBody(event.getRenderer(), true);
-		}
-	}
-
-	private static void enableHead(LivingEntityRenderer<?, ?> renderer, boolean shouldEnable)
-	{
-		if(renderer.getModel() instanceof HeadedModel model)
-			model.getHead().visible = shouldEnable;
-	}
-
-	private static void enableUpperBody(LivingEntityRenderer<?, ?> renderer, boolean shouldEnable)
-	{
-		if(renderer.getModel() instanceof PlayerModel<?> model)
-		{
-			model.leftArm.visible = shouldEnable;
-			model.leftSleeve.visible = shouldEnable;
-			model.rightArm.visible = shouldEnable;
-			model.rightSleeve.visible = shouldEnable;
-			model.head.visible = shouldEnable;
-			model.hat.visible = shouldEnable;
-		}
 	}
 
 	@SubscribeEvent
@@ -730,7 +695,7 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 				);
 				event.setCanceled(true);
 				// then enqueue the manual toast
-				ClientUtils.mc().getToasts().addToast(new ManualUnlockToast(wrapped, entries));
+				ClientUtils.mc().getToastManager().addToast(new ManualUnlockToast(wrapped, entries));
 			}
 		}
 	}

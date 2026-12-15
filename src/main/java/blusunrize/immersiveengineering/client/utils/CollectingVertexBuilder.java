@@ -156,4 +156,10 @@ public class CollectingVertexBuilder implements VertexConsumer
 		UV2,
 		NORMAL
 	}
+
+	@Override
+	public VertexConsumer setLineWidth(float width)
+	{
+		return this;
+	}
 }

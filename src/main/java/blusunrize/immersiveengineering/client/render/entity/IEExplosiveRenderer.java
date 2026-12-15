@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import blusunrize.immersiveengineering.common.entities.GunpowderBarrelEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -63,6 +64,6 @@ public class IEExplosiveRenderer extends LegacyEntityRenderer<GunpowderBarrelEnt
 	
 	public Identifier getTextureLocation(GunpowderBarrelEntity entity)
 	{
-		return InventoryMenu.BLOCK_ATLAS;
+		return TextureAtlas.LOCATION_BLOCKS;
 	}
 }

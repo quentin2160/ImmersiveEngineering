@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.client.renderer.ShapeRenderer;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.Lib.GuiLayers;
 import blusunrize.immersiveengineering.api.excavator.MineralMix;
@@ -64,7 +67,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -401,25 +403,21 @@ public class BlockOverlayUtils
 	/**
 	 * Draw additional block breaking texture at targeted positions
 	 */
-	public static void drawAdditionalBlockbreak(RenderHighlightEvent.Block ev, Player player, Collection<BlockPos> blocks)
+	public static void drawAdditionalBlockbreak(PoseStack transform, MultiBufferSource buffers, Vec3 renderView, Player player, Collection<BlockPos> blocks)
 	{
-		Vec3 renderView = ev.getCamera().getPosition();
 		for(BlockPos pos : blocks)
-			((WorldRendererAccess)ev.getLevelRenderer()).callRenderHitOutline(
-					ev.getPoseStack(),
-					ev.getMultiBufferSource().getBuffer(RenderType.lines()),
-					player,
-					renderView.x, renderView.y, renderView.z,
-					pos,
-					ClientUtils.mc().level.getBlockState(pos)
+			ShapeRenderer.renderShape(
+					transform, buffers.getBuffer(RenderTypes.lines()),
+					player.level().getBlockState(pos).getShape(player.level(), pos, CollisionContext.of(player)),
+					pos.getX()-renderView.x, pos.getY()-renderView.y, pos.getZ()-renderView.z,
+					0x66000000, 2
 			);
 
-		PoseStack transform = ev.getPoseStack();
 		transform.pushPose();
 		transform.translate(-renderView.x, -renderView.y, -renderView.z);
 		MultiPlayerGameMode controllerMP = ClientUtils.mc().gameMode;
 		if(controllerMP.isDestroying())
-			RenderUtils.drawBlockDamageTexture(transform, ev.getMultiBufferSource(), player.level(), blocks);
+			RenderUtils.drawBlockDamageTexture(transform, buffers, player.level(), blocks);
 		transform.popPose();
 	}
 

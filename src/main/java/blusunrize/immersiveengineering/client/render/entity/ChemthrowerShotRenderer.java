@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.Minecraft;
 import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.client.ClientUtils;
@@ -50,8 +53,8 @@ public class ChemthrowerShotRenderer extends LegacyEntityRenderer<ChemthrowerSho
 		matrixStackIn.pushPose();
 
 		matrixStackIn.mulPose(new Quaternionf()
-				.rotateXYZ(0.0F, (float) Math.toRadians(180.0F-this.entityRenderDispatcher.camera.getYRot()), 0)
-				.rotateXYZ((float) Math.toRadians(-this.entityRenderDispatcher.camera.getXRot()), 0, 0)
+				.rotateXYZ(0.0F, (float) Math.toRadians(180.0F-Minecraft.getInstance().gameRenderer.getMainCamera().yRot()), 0)
+				.rotateXYZ((float) Math.toRadians(-Minecraft.getInstance().gameRenderer.getMainCamera().xRot()), 0, 0)
 		);
 
 		TextureAtlasSprite sprite = FluidRenderUtils.getStillSprite(f);
@@ -66,7 +69,7 @@ public class ChemthrowerShotRenderer extends LegacyEntityRenderer<ChemthrowerSho
 		packedLightIn = LightCoordsUtil.pack(blockLight, skyLight);
 		matrixStackIn.scale(.25f, .25f, .25f);
 		TransformingVertexBuilder builder = new TransformingVertexBuilder(
-				bufferIn, RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS), matrixStackIn
+				bufferIn, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), matrixStackIn
 		);
 		builder.defaultColor(r, g, b, a);
 		builder.setDefaultNormal(0, 1, 0);

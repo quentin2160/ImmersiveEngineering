@@ -49,8 +49,8 @@ public class ManualElementMixer extends ManualElementIECrafting
 					PositionedItemStack[] pIngredients = new PositionedItemStack[recipe.itemInputs.size()+2];
 
 					// Fluid input
-					List<ItemStack> inputBucket = Arrays.stream(recipe.fluidInput.getFluids())
-							.map(fluidStack -> fluidStack.getFluid().getBucket().getDefaultInstance()).toList();
+					List<ItemStack> inputBucket = recipe.fluidInput.ingredient().fluids().stream()
+							.map(fluid -> fluid.value().getBucket().getDefaultInstance()).toList();
 					String inputFraction = FluidUtils.getBucketFraction(recipe.fluidInput.amount());
 					pIngredients[0] = new PositionedItemStack(inputBucket, 8, middle-9, inputFraction);
 

@@ -53,16 +53,16 @@ public class ModelUtils
 {
 	public static Transformation fromItemTransform(ItemTransform transform, boolean leftHand)
 	{
-		Vector3f translate = transform.translation;
+		Vector3f translate = new Vector3f(transform.translation());
 		if(leftHand)
 		{
 			translate = new Vector3f(translate);
 			translate.setComponent(0, -translate.x());
 		}
 
-		float leftRX = transform.rotation.x();
-		float leftRY = transform.rotation.y();
-		float leftRZ = transform.rotation.z();
+		float leftRX = transform.rotation().x();
+		float leftRY = transform.rotation().y();
+		float leftRZ = transform.rotation().z();
 		if(leftHand)
 		{
 			leftRY = -leftRY;
@@ -72,14 +72,14 @@ public class ModelUtils
 				Mth.DEG_TO_RAD * leftRX, Mth.DEG_TO_RAD * leftRY, Mth.DEG_TO_RAD * leftRZ
 		);
 
-		float rightRX = transform.rightRotation.x();
-		float rightRY = transform.rightRotation.y()*(leftHand?-1: 1);
-		float rightRZ = transform.rightRotation.z()*(leftHand?-1: 1);
+		float rightRX = transform.rightRotation().x();
+		float rightRY = transform.rightRotation().y()*(leftHand?-1: 1);
+		float rightRZ = transform.rightRotation().z()*(leftHand?-1: 1);
 		Quaternionf rightRotation = new Quaternionf().rotateXYZ(
 				Mth.DEG_TO_RAD * rightRX, Mth.DEG_TO_RAD * rightRY, Mth.DEG_TO_RAD * rightRZ
 		);
 
-		return new Transformation(translate, leftRotation, transform.scale, rightRotation);
+		return new Transformation(translate, leftRotation, new Vector3f(transform.scale()), rightRotation);
 	}
 
 	public static Set<BakedQuad> createBakedBox(Vec3 from, Vec3 to, Matrix4 matrix, Direction facing, Function<Direction, TextureAtlasSprite> textureGetter, float[] colour)

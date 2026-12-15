@@ -153,7 +153,7 @@ public class RevolverCallbacks implements ItemCallback<Key>
 			boolean left = cameraItemDisplayContext==ItemDisplayContext.FIRST_PERSON_LEFT_HAND||cameraItemDisplayContext==ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
 			if(key.fancyAnimation()&&main)
 			{
-				float f = player.getAttackStrengthScale(ClientUtils.mc().getTimer().getGameTimeDeltaTicks());
+				float f = player.getAttackStrengthScale(ClientUtils.mc().getDeltaTracker().getGameTimeDeltaTicks());
 				if(f < 1)
 				{
 					float angle = f*-6.28318f;

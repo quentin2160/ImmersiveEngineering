@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -34,7 +35,7 @@ public class BatchingRenderTypeBuffer implements MultiBufferSource
 	public void pipe(MultiBufferSource out)
 	{
 		// Glint uses GL_EQUAL for depth, so it needs to be drawn after everything else
-		Collection<RenderType> delay = ImmutableList.of(RenderType.glint(), RenderType.entityGlint());
+		Collection<RenderType> delay = ImmutableList.of(RenderTypes.glint(), RenderTypes.entityGlint());
 		for(Entry<RenderType, CollectingVertexBuilder> e : builders.entrySet())
 			if(!delay.contains(e.getKey()))
 				e.getValue().pipeAndClear(out.getBuffer(e.getKey()));

@@ -114,7 +114,7 @@ public class FeedthroughModel extends BakedIEModel implements ICacheKeyProvider<
 			new ItemTransform(new Vector3f(), new Vector3f(), new Vector3f()),//Head?
 			new ItemTransform(new Vector3f(30, 225, 0), new Vector3f(0, 0, 0), new Vector3f(.6F, .6F, .6F)),//GUI
 			new ItemTransform(new Vector3f(), new Vector3f(0, .3F, 0), new Vector3f(.25F, .25F, .25F)),//Ground
-			new ItemTransform(new Vector3f(0, 180, 45), new Vector3f(0, 0, -.1875F), new Vector3f(.5F, .5F, .5F)));
+			new ItemTransform(new Vector3f(0, 180, 45), new Vector3f(0, 0, -.1875F), new Vector3f(.5F, .5F, .5F)), ItemTransform.NO_TRANSFORM);
 
 	@Override
 	public ItemTransforms getTransforms()

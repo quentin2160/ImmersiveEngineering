@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client.render;
 
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.utils.ResettableLazy;
@@ -53,9 +55,7 @@ public class ConnectionRenderer implements ResourceManagerReloadListener
 			.expireAfterAccess(120, TimeUnit.SECONDS)
 			.build(CacheLoader.from(ConnectionRenderer::renderSectionForCache));
 	private static final ResettableLazy<TextureAtlasSprite> WIRE_TEXTURE = new ResettableLazy<>(
-			() -> Minecraft.getInstance().getModelManager()
-					.getAtlas(InventoryMenu.BLOCK_ATLAS)
-					.getSprite(ImmersiveEngineering.rl("block/wire"))
+			() -> ClientUtils.getSprite(ImmersiveEngineering.rl("block/wire"))
 	);
 
 	@Override
@@ -85,8 +85,8 @@ public class ConnectionRenderer implements ResourceManagerReloadListener
 			BlockPos sectionOrigin, SectionRenderingContext context, List<ConnectionSegments> segments
 	)
 	{
-		final VertexConsumer builder = context.getOrCreateChunkBuffer(RenderType.solid());
-		final PoseStack transform = context.getPoseStack();
+		final VertexConsumer builder = context.getOrCreateChunkBuffer(ChunkSectionLayer.SOLID);
+		final PoseStack transform = new PoseStack();
 		for(ConnectionSegments connection : segments)
 		{
 			transform.pushPose();
@@ -169,7 +169,7 @@ public class ConnectionRenderer implements ResourceManagerReloadListener
 
 	private static int getLight(Connection connection, Vec3i point, BlockAndTintGetter level)
 	{
-		return LevelRenderer.getLightColor(level, connection.getEndA().position().offset(point));
+		return LevelRenderer.getLightCoords(level, connection.getEndA().position().offset(point));
 	}
 
 	//TODO move somewhere else

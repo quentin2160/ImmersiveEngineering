@@ -54,4 +54,10 @@ public class DummyVertexBuilder implements VertexConsumer
 	{
 		return this;
 	}
+
+	@Override
+	public VertexConsumer setLineWidth(float width)
+	{
+		return this;
+	}
 }

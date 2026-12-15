@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.utils;
 
+import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -148,7 +149,7 @@ public class RenderUtils
 				// Calculate surrounding brighness and split into block and sky light
 				for(Direction f : DirectionUtils.VALUES)
 				{
-					int val = LevelRenderer.getLightColor(world, pos.relative(f));
+					int val = LevelRenderer.getLightCoords(world, pos.relative(f));
 					neighbourBrightness[0][f.get3DDataValue()] = (val>>16)&255;
 					neighbourBrightness[1][f.get3DDataValue()] = val&255;
 				}
@@ -177,15 +178,9 @@ public class RenderUtils
 			final Matrix3fc normalTransform = transform.last().normal();
 			for(BakedQuad quad : quads)
 			{
-				int[] vData = quad.getVertices();
 				// extract position info from the quad
 				for(int i = 0; i < 4; i++)
-					quadCoords[i].set(
-							Float.intBitsToFloat(vData[VERTEX_SIZE*i+POSITION_OFFSET]),
-							Float.intBitsToFloat(vData[VERTEX_SIZE*i+POSITION_OFFSET+1]),
-							Float.intBitsToFloat(vData[VERTEX_SIZE*i+POSITION_OFFSET+2]),
-							1
-					);
+					quadCoords[i].set(quad.position(i).x(), quad.position(i).y(), quad.position(i).z(), 1);
 				//generate the normal vector
 				Vector3f normal = new Vector3f(quadCoords[1].x, quadCoords[1].y, quadCoords[1].z);
 				Vector3f side2 = new Vector3f(quadCoords[2].x, quadCoords[2].y, quadCoords[2].z);
@@ -204,7 +199,7 @@ public class RenderUtils
 					renderer.addVertex(
 							vertexPos.x(), vertexPos.y(), vertexPos.z(),
 							rgba,
-							Float.intBitsToFloat(vData[VERTEX_SIZE*i+UV_OFFSET]), Float.intBitsToFloat(vData[VERTEX_SIZE*i+UV_OFFSET+1]),
+							UVPair.unpackU(quad.packedUV(i)), UVPair.unpackV(quad.packedUV(i)),
 							OverlayTexture.NO_OVERLAY,
 							LightCoordsUtil.pack(l1>>4, l2>>4),
 							normal.x(), normal.y(), normal.z()

@@ -72,7 +72,7 @@ public class StructuralArmCallbacks implements BlockCallback<Key>
 		float upperHeight = (slopePosition+1F)/totalLength;
 		double lowerV = 16*lowerHeight;
 		double upperV = 16*upperHeight;
-		TextureAtlasSprite tas = quads.get(0).getSprite();
+		TextureAtlasSprite tas = quads.get(0).materialInfo().sprite();
 		quads = new ArrayList<>();
 		Matrix4 mat = new Matrix4(object.facing());
 

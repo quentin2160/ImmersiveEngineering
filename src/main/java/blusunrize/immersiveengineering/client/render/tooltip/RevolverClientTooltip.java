@@ -17,7 +17,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 public record RevolverClientTooltip(RevolverServerTooltip data) implements ClientTooltipComponent
 {
 	@Override
-	public int getHeight()
+	public int getHeight(Font font)
 	{
 		return 40;
 	}
@@ -29,7 +29,7 @@ public record RevolverClientTooltip(RevolverServerTooltip data) implements Clien
 	}
 
 	@Override
-	public void renderImage(Font font, int mouseX, int mouseY, GuiGraphicsExtractor graphics)
+	public void extractImage(Font font, int mouseX, int mouseY, int w, int h, GuiGraphicsExtractor graphics)
 	{
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(mouseX, mouseY);

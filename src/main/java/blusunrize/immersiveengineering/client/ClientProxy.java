@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.client;
 
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.client.renderer.entity.ItemFrameRenderer;
 import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import com.google.common.reflect.TypeToken;
@@ -311,6 +313,13 @@ public class ClientProxy extends CommonProxy
 				{
 				},
 				(entity, state) -> state.setRenderData(IEBipedLayerRenderer.ENTITY, entity)
+		);
+		// Blueprints in item frames need the item stack
+		ev.registerEntityModifier(
+				new TypeToken<ItemFrameRenderer<ItemFrame>>()
+				{
+				},
+				(frame, state) -> state.setRenderData(ClientEventHandler.ITEM_FRAME, frame)
 		);
 	}
 

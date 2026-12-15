@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.render.entity;
 
+import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.api.client.compat.LegacyEntityRenderer;
 import net.minecraft.client.renderer.Sheets;
 import blusunrize.immersiveengineering.api.utils.Color4;
@@ -63,8 +64,7 @@ public class FluorescentTubeRenderer extends LegacyEntityRenderer<FluorescentTub
 		matrixStackIn.popPose();
 		matrixStackIn.translate(-0.25, -1, 0);
 		if(tex==null)
-			tex = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-					.apply(Identifier.withDefaultNamespace("block/iron_block"));
+			tex = ClientUtils.getSprite(Identifier.withDefaultNamespace("block/iron_block"));
 
 		VertexConsumer builder = bufferIn.getBuffer(Sheets.cutoutBlockSheet());
 		RenderUtils.renderTexturedBox(builder, matrixStackIn,

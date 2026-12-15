@@ -40,7 +40,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -58,19 +57,27 @@ public class LevelStageRenders
 	private static final boolean ENABLE_VEIN_DEBUG = false;
 
 	@SubscribeEvent
-	public static void onRenderLevelStage(RenderLevelStageEvent event)
+	public static void afterParticles(RenderLevelStageEvent.AfterTranslucentParticles event)
 	{
-		if(event.getStage()==Stage.AFTER_PARTICLES&&!FractalParticle.PARTICLE_FRACTAL_DEQUE.isEmpty())
+		if(!FractalParticle.PARTICLE_FRACTAL_DEQUE.isEmpty())
 			renderFractalParticles(event);
-		if(event.getStage()==Stage.AFTER_CUTOUT_BLOCKS)
-			renderMineralVeinDebug(event);
-		if(event.getStage()==Stage.AFTER_TRANSLUCENT_BLOCKS)
-			renderFailedConnections(event);
+	}
+
+	@SubscribeEvent
+	public static void afterOpaqueBlocks(RenderLevelStageEvent.AfterOpaqueBlocks event)
+	{
+		renderMineralVeinDebug(event);
+	}
+
+	@SubscribeEvent
+	public static void afterTranslucentBlocks(RenderLevelStageEvent.AfterTranslucentBlocks event)
+	{
+		renderFailedConnections(event);
 	}
 
 	private static void renderFractalParticles(RenderLevelStageEvent event)
 	{
-		float partial = event.getPartialTick().getGameTimeDeltaTicks();
+		float partial = mc().getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		final Pair<PoseStack, BufferSource> context = prepare(event);
 		List<Pair<RenderType, List<Consumer<VertexConsumer>>>> renders = new ArrayList<>();
 		for(FractalParticle p : FractalParticle.PARTICLE_FRACTAL_DEQUE)
@@ -230,7 +237,7 @@ public class LevelStageRenders
 	{
 		PoseStack transform = event.getPoseStack();
 		transform.pushPose();
-		final Vec3 cameraPos = event.getCamera().getPosition();
+		final Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
 		transform.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
 		MultiBufferSource.BufferSource buffers = mc().renderBuffers().bufferSource();
 		return Pair.of(transform, buffers);
