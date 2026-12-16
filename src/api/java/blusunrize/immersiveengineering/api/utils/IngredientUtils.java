@@ -13,6 +13,8 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.ArrayList;
@@ -54,10 +56,21 @@ public class IngredientUtils
 	}
 
 	/**
+	 * 26.1: vanilla ingredients can't be empty, this one matches nothing (and reports isEmpty)
+	 */
+	public static Ingredient empty()
+	{
+		Ingredient barrier = Ingredient.of(Items.BARRIER);
+		return DifferenceIngredient.of(barrier, barrier);
+	}
+
+	/**
 	 * Replacement for the removed Ingredient.of(ItemStack): respects components if the stack has any
 	 */
 	public static Ingredient of(ItemStack stack)
 	{
+		if(stack.isEmpty())
+			return empty();
 		if(stack.getComponentsPatch().isEmpty())
 			return Ingredient.of(stack.getItem());
 		return DataComponentIngredient.of(false, stack);

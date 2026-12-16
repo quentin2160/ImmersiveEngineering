@@ -1,0 +1,380 @@
+wait 40
+cmd fill -10 199 62 19 199 120 minecraft:smooth_stone
+cmd fill -10 200 62 19 215 120 minecraft:air
+cmd fill 20 199 62 49 199 120 minecraft:smooth_stone
+cmd fill 20 200 62 49 215 120 minecraft:air
+cmd fill 50 199 62 79 199 120 minecraft:smooth_stone
+cmd fill 50 200 62 79 215 120 minecraft:air
+cmd fill 80 199 62 109 199 120 minecraft:smooth_stone
+cmd fill 80 200 62 109 215 120 minecraft:air
+cmd fill 110 199 62 139 199 120 minecraft:smooth_stone
+cmd fill 110 200 62 139 215 120 minecraft:air
+cmd fill 140 199 62 169 199 120 minecraft:smooth_stone
+cmd fill 140 200 62 169 215 120 minecraft:air
+cmd place template immersiveengineering:multiblocks/alloy_smelter 0 200 66
+cmd place template immersiveengineering:multiblocks/arcfurnace 7 200 66
+cmd place template immersiveengineering:multiblocks/assembler 17 200 66
+cmd place template immersiveengineering:multiblocks/auto_workbench 25 200 66
+cmd place template immersiveengineering:multiblocks/blast_furnace 33 200 66
+cmd place template immersiveengineering:multiblocks/bottling_machine 41 200 66
+cmd place template immersiveengineering:multiblocks/bucket_wheel 49 200 66
+cmd place template immersiveengineering:multiblocks/chunk_loader 61 200 66
+cmd place template immersiveengineering:multiblocks/coke_oven 69 200 66
+cmd place template immersiveengineering:multiblocks/crusher 77 200 66
+cmd place template immersiveengineering:multiblocks/diesel_generator 87 200 66
+cmd place template immersiveengineering:multiblocks/excavator 95 200 66
+cmd place template immersiveengineering:multiblocks/fermenter 103 200 66
+cmd place template immersiveengineering:multiblocks/improved_blast_furnace 111 200 66
+cmd place template immersiveengineering:multiblocks/lightning_rod 119 200 66
+cmd place template immersiveengineering:multiblocks/metal_press 127 200 66
+cmd place template immersiveengineering:multiblocks/mixer 135 200 66
+cmd place template immersiveengineering:multiblocks/radio_tower 0 200 78
+cmd place template immersiveengineering:multiblocks/refinery 10 200 78
+cmd place template immersiveengineering:multiblocks/sawmill 20 200 78
+cmd place template immersiveengineering:multiblocks/sheetmetal_tank 30 200 78
+cmd place template immersiveengineering:multiblocks/shelf 38 200 78
+cmd place template immersiveengineering:multiblocks/silo 47 200 78
+cmd place template immersiveengineering:multiblocks/squeezer 55 200 78
+wait 40
+cmd item replace entity @s weapon.mainhand with immersiveengineering:hammer
+cmd tp @s 1 201 64 facing 1 200 66
+wait 10
+hammer alloy_smelter 0 200 66 1 201 67
+cmd tp @s 9 201 64 facing 9 200 66
+wait 10
+hammer arc_furnace 7 200 66 11 204 70
+cmd tp @s 18 201 64 facing 18 200 66
+wait 10
+hammer assembler 17 200 66 19 202 68
+cmd tp @s 26 201 64 facing 26 200 66
+wait 10
+hammer auto_workbench 25 200 66 27 201 68
+cmd tp @s 34 201 64 facing 34 200 66
+wait 10
+hammer blast_furnace 33 200 66 35 202 68
+cmd tp @s 42 201 64 facing 42 200 66
+wait 10
+hammer bottling_machine 41 200 66 43 202 67
+cmd tp @s 52 201 64 facing 52 200 66
+wait 10
+hammer bucket_wheel 49 200 66 55 206 66
+cmd tp @s 62 201 64 facing 62 200 66
+wait 10
+hammer chunk_loader 61 200 66 63 204 68
+cmd tp @s 70 201 64 facing 70 200 66
+wait 10
+hammer coke_oven 69 200 66 71 202 68
+cmd tp @s 79 201 64 facing 79 200 66
+wait 10
+hammer crusher 77 200 66 81 202 68
+cmd tp @s 88 201 64 facing 88 200 66
+wait 10
+hammer diesel_generator 87 200 66 89 202 70
+cmd tp @s 96 201 64 facing 96 200 66
+wait 10
+hammer excavator 95 200 66 97 202 71
+cmd tp @s 104 201 64 facing 104 200 66
+wait 10
+hammer fermenter 103 200 66 105 202 68
+cmd tp @s 112 201 64 facing 112 200 66
+wait 10
+hammer advanced_blast_furnace 111 200 66 113 203 68
+cmd tp @s 120 201 64 facing 120 200 66
+wait 10
+hammer lightning_rod 119 200 66 121 202 68
+cmd tp @s 128 201 64 facing 128 200 66
+wait 10
+hammer metal_press 127 200 66 129 202 66
+cmd tp @s 136 201 64 facing 136 200 66
+wait 10
+hammer mixer 135 200 66 137 202 68
+cmd tp @s 2 201 76 facing 2 200 78
+wait 10
+hammer radio_tower 0 200 78 4 218 83
+cmd tp @s 12 201 76 facing 12 200 78
+wait 10
+hammer refinery 10 200 78 14 202 80
+cmd tp @s 22 201 76 facing 22 200 78
+wait 10
+hammer sawmill 20 200 78 24 202 80
+cmd tp @s 31 201 76 facing 31 200 78
+wait 10
+hammer tank 30 200 78 32 204 80
+cmd tp @s 40 201 76 facing 40 200 78
+wait 10
+hammer shelf 38 200 78 41 203 79
+cmd tp @s 48 201 76 facing 48 200 78
+wait 10
+hammer silo 47 200 78 49 206 80
+cmd tp @s 56 201 76 facing 56 200 78
+wait 10
+hammer squeezer 55 200 78 57 202 80
+cmd item replace entity @s weapon.mainhand with minecraft:air
+cmd tp @s 1 201 63 facing 1 201 66
+wait 10
+shot mb_alloy_smelter
+use 1 200 66 north
+wait 15
+shot gui_alloy_smelter_200
+close
+use 1 201 66 north
+wait 15
+shot gui_alloy_smelter_201
+close
+cmd tp @s 9 201 63 facing 9 201 66
+wait 10
+shot mb_arc_furnace
+use 9 200 66 north
+wait 15
+shot gui_arc_furnace_200
+close
+use 9 201 66 north
+wait 15
+shot gui_arc_furnace_201
+close
+cmd tp @s 18 201 63 facing 18 201 66
+wait 10
+shot mb_assembler
+use 18 200 66 north
+wait 15
+shot gui_assembler_200
+close
+use 18 201 66 north
+wait 15
+shot gui_assembler_201
+close
+cmd tp @s 26 201 63 facing 26 201 66
+wait 10
+shot mb_auto_workbench
+use 26 200 66 north
+wait 15
+shot gui_auto_workbench_200
+close
+use 26 201 66 north
+wait 15
+shot gui_auto_workbench_201
+close
+cmd tp @s 34 201 63 facing 34 201 66
+wait 10
+shot mb_blast_furnace
+use 34 200 66 north
+wait 15
+shot gui_blast_furnace_200
+close
+use 34 201 66 north
+wait 15
+shot gui_blast_furnace_201
+close
+cmd tp @s 42 201 63 facing 42 201 66
+wait 10
+shot mb_bottling_machine
+use 42 200 66 north
+wait 15
+shot gui_bottling_machine_200
+close
+use 42 201 66 north
+wait 15
+shot gui_bottling_machine_201
+close
+cmd tp @s 52 201 63 facing 52 201 66
+wait 10
+shot mb_bucket_wheel
+use 52 200 66 north
+wait 15
+shot gui_bucket_wheel_200
+close
+use 52 201 66 north
+wait 15
+shot gui_bucket_wheel_201
+close
+cmd tp @s 62 201 63 facing 62 201 66
+wait 10
+shot mb_chunk_loader
+use 62 200 66 north
+wait 15
+shot gui_chunk_loader_200
+close
+use 62 201 66 north
+wait 15
+shot gui_chunk_loader_201
+close
+cmd tp @s 70 201 63 facing 70 201 66
+wait 10
+shot mb_coke_oven
+use 70 200 66 north
+wait 15
+shot gui_coke_oven_200
+close
+use 70 201 66 north
+wait 15
+shot gui_coke_oven_201
+close
+cmd tp @s 79 201 63 facing 79 201 66
+wait 10
+shot mb_crusher
+use 79 200 66 north
+wait 15
+shot gui_crusher_200
+close
+use 79 201 66 north
+wait 15
+shot gui_crusher_201
+close
+cmd tp @s 88 201 63 facing 88 201 66
+wait 10
+shot mb_diesel_generator
+use 88 200 66 north
+wait 15
+shot gui_diesel_generator_200
+close
+use 88 201 66 north
+wait 15
+shot gui_diesel_generator_201
+close
+cmd tp @s 96 201 63 facing 96 201 66
+wait 10
+shot mb_excavator
+use 96 200 66 north
+wait 15
+shot gui_excavator_200
+close
+use 96 201 66 north
+wait 15
+shot gui_excavator_201
+close
+cmd tp @s 104 201 63 facing 104 201 66
+wait 10
+shot mb_fermenter
+use 104 200 66 north
+wait 15
+shot gui_fermenter_200
+close
+use 104 201 66 north
+wait 15
+shot gui_fermenter_201
+close
+cmd tp @s 112 201 63 facing 112 201 66
+wait 10
+shot mb_advanced_blast_furnace
+use 112 200 66 north
+wait 15
+shot gui_advanced_blast_furnace_200
+close
+use 112 201 66 north
+wait 15
+shot gui_advanced_blast_furnace_201
+close
+cmd tp @s 120 201 63 facing 120 201 66
+wait 10
+shot mb_lightning_rod
+use 120 200 66 north
+wait 15
+shot gui_lightning_rod_200
+close
+use 120 201 66 north
+wait 15
+shot gui_lightning_rod_201
+close
+cmd tp @s 128 201 63 facing 128 201 66
+wait 10
+shot mb_metal_press
+use 128 200 66 north
+wait 15
+shot gui_metal_press_200
+close
+use 128 201 66 north
+wait 15
+shot gui_metal_press_201
+close
+cmd tp @s 136 201 63 facing 136 201 66
+wait 10
+shot mb_mixer
+use 136 200 66 north
+wait 15
+shot gui_mixer_200
+close
+use 136 201 66 north
+wait 15
+shot gui_mixer_201
+close
+cmd tp @s 2 201 75 facing 2 201 78
+wait 10
+shot mb_radio_tower
+use 2 200 78 north
+wait 15
+shot gui_radio_tower_200
+close
+use 2 201 78 north
+wait 15
+shot gui_radio_tower_201
+close
+cmd tp @s 12 201 75 facing 12 201 78
+wait 10
+shot mb_refinery
+use 12 200 78 north
+wait 15
+shot gui_refinery_200
+close
+use 12 201 78 north
+wait 15
+shot gui_refinery_201
+close
+cmd tp @s 22 201 75 facing 22 201 78
+wait 10
+shot mb_sawmill
+use 22 200 78 north
+wait 15
+shot gui_sawmill_200
+close
+use 22 201 78 north
+wait 15
+shot gui_sawmill_201
+close
+cmd tp @s 31 201 75 facing 31 201 78
+wait 10
+shot mb_tank
+use 31 200 78 north
+wait 15
+shot gui_tank_200
+close
+use 31 201 78 north
+wait 15
+shot gui_tank_201
+close
+cmd tp @s 40 201 75 facing 40 201 78
+wait 10
+shot mb_shelf
+use 40 200 78 north
+wait 15
+shot gui_shelf_200
+close
+use 40 201 78 north
+wait 15
+shot gui_shelf_201
+close
+cmd tp @s 48 201 75 facing 48 201 78
+wait 10
+shot mb_silo
+use 48 200 78 north
+wait 15
+shot gui_silo_200
+close
+use 48 201 78 north
+wait 15
+shot gui_silo_201
+close
+cmd tp @s 56 201 75 facing 56 201 78
+wait 10
+shot mb_squeezer
+use 56 200 78 north
+wait 15
+shot gui_squeezer_200
+close
+use 56 201 78 north
+wait 15
+shot gui_squeezer_201
+close
+cmd tp @s 70 230 50 facing 70 200 90
+wait 60
+shot overview
+quit

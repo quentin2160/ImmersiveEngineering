@@ -90,6 +90,10 @@ public class DevAutoTest
 			else
 			{
 				BlockHitResult hit = hammerQueue.poll();
+				// stand right in front of the clicked face so that the interaction is in reach
+				Vec3 stand = Vec3.atBottomCenterOf(hit.getBlockPos().relative(hit.getDirection(), 2));
+				mc.player.setPos(stand);
+				runCommand(mc, String.format("tp @s %.1f %.1f %.1f", stand.x, stand.y, stand.z));
 				mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
 				if(mc.screen!=null)
 					mc.player.closeContainer();
@@ -111,19 +115,7 @@ public class DevAutoTest
 			switch(parts[0])
 			{
 				case "wait" -> waitTicks = Integer.parseInt(parts[1]);
-				case "cmd" ->
-				{
-					// run on the integrated server with full permissions, the test world may not allow cheats
-					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
-					UUID id = mc.player.getUUID();
-					String command = line.substring(4);
-					server.execute(() -> {
-						ServerPlayer player = server.getPlayerList().getPlayer(id);
-						server.getCommands().performPrefixedCommand(
-								player.createCommandSourceStack().withPermission(LevelBasedPermissionSet.OWNER), command
-						);
-					});
-				}
+				case "cmd" -> runCommand(mc, line.substring(4));
 				case "use" -> use(mc, pos(parts, 1), parts.length > 4?Direction.byName(parts[4]): Direction.UP);
 				case "hammer" ->
 				{
@@ -132,7 +124,7 @@ public class DevAutoTest
 					hammerQueue = new ArrayDeque<>();
 					List<BlockPos> box = new java.util.ArrayList<>();
 					for(BlockPos p : BlockPos.betweenClosed(a, b))
-						if(!mc.level.getBlockState(p).isAir())
+						if(!mc.level.getBlockState(p).isAir()&&!BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(p).getBlock()).getPath().contains("conveyor"))
 						{
 							box.add(p.immutable());
 							for(Direction d : Direction.Plane.HORIZONTAL)
@@ -162,6 +154,46 @@ public class DevAutoTest
 							(net.minecraft.world.entity.Entity)null, new net.minecraft.world.phys.AABB(Vec3.atLowerCornerOf(a), Vec3.atLowerCornerOf(b)), e -> true
 					)));
 				}
+				case "mbcheck" ->
+				{
+					// compare an unrotated template placed at the given origin with the multiblock definition
+					BlockPos origin = pos(parts, 2);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						var level = server.overworld();
+						var mb = (blusunrize.immersiveengineering.api.multiblocks.TemplateMultiblock)blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.getByUniqueName(
+								blusunrize.immersiveengineering.api.IEApi.ieLoc("multiblocks/"+parts[1])
+						);
+						int bad = 0;
+						for(var info : mb.getStructure(level))
+						{
+							BlockPos here = origin.offset(info.pos());
+							var found = level.getBlockState(here);
+							var result = blusunrize.immersiveengineering.api.multiblocks.BlockMatcher.matches(info.state(), found, level, here);
+							if(!result.isAllow())
+							{
+								bad++;
+								log("mbcheck "+parts[1]+" mismatch at "+info.pos().toShortString()+": expected "+info.state()+" found "+found);
+							}
+						}
+						log("mbcheck "+parts[1]+": "+bad+" mismatches, trigger state "+mb.getTemplate(level).triggerState());
+					});
+				}
+				case "mbform" ->
+				{
+					BlockPos trigger = pos(parts, 2);
+					Direction face = Direction.byName(parts[5]);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						var level = server.overworld();
+						var mb = blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.getByUniqueName(
+								blusunrize.immersiveengineering.api.IEApi.ieLoc("multiblocks/"+parts[1])
+						);
+						log("mbform "+parts[1]+": trigger="+mb.isBlockTrigger(level.getBlockState(trigger), face, level)
+								+" state="+level.getBlockState(trigger));
+						log("mbform "+parts[1]+": create="+mb.createStructure(level, trigger, face, null));
+					});
+				}
 				case "state" ->
 				{
 					BlockPos pos = pos(parts, 1);
@@ -186,6 +218,19 @@ public class DevAutoTest
 		{
 			IELogger.logger.error("AutoTest: failed to run {}", line, e);
 		}
+	}
+
+	private static void runCommand(Minecraft mc, String command)
+	{
+		// run on the integrated server with full permissions, the test world may not allow cheats
+		MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+		UUID id = mc.player.getUUID();
+		server.execute(() -> {
+			ServerPlayer player = server.getPlayerList().getPlayer(id);
+			server.getCommands().performPrefixedCommand(
+					player.createCommandSourceStack().withPermission(LevelBasedPermissionSet.OWNER), command
+			);
+		});
 	}
 
 	private static BlockHitResult hit(BlockPos pos, Direction face)
