@@ -48,6 +48,7 @@ public class DevAutoTest
 	private static String hammerTarget = null;
 	private static List<BlockPos> hammerBox = null;
 	private static BlockHitResult lastHammer = null;
+	private static int hammerDelay = 0;
 	// boxes that receive energy every tick (on all sides of all blocks)
 	private static Object[] MINING = null;
 	private static final List<BlockPos[]> POWER_BOXES = new java.util.concurrent.CopyOnWriteArrayList<>();
@@ -114,6 +115,11 @@ public class DevAutoTest
 			}
 			return;
 		}
+		if(hammerQueue!=null&&hammerDelay > 0)
+		{
+			hammerDelay--;
+			return;
+		}
 		if(hammerQueue!=null)
 		{
 			boolean formed = hammerBox.stream().anyMatch(
@@ -170,6 +176,10 @@ public class DevAutoTest
 				{
 					hammerTarget = parts[1];
 					BlockPos a = pos(parts, 2), b = pos(parts, 5);
+					// only click the trigger of the multiblock being formed (others may e.g. rotate conveyors)
+					var targetMb = blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.getByUniqueName(
+							blusunrize.immersiveengineering.api.IEApi.ieLoc("multiblocks/"+(parts.length > 8?parts[8]: parts[1]))
+					);
 					hammerQueue = new ArrayDeque<>();
 					List<BlockPos> box = new java.util.ArrayList<>();
 					for(BlockPos p : BlockPos.betweenClosed(a, b))
@@ -178,14 +188,19 @@ public class DevAutoTest
 							box.add(p.immutable());
 							// only click where some multiblock has its trigger, other clicks may rotate blocks
 							for(Direction d : Direction.Plane.HORIZONTAL)
-								for(var mb : blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.getMultiblocks())
-									if(mb.isBlockTrigger(mc.level.getBlockState(p), d, mc.level))
-									{
-										hammerQueue.add(hit(p.immutable(), d));
-										break;
-									}
+								if(targetMb!=null?targetMb.isBlockTrigger(mc.level.getBlockState(p), d, mc.level):
+										blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.getMultiblocks().stream()
+												.anyMatch(mb -> mb.isBlockTrigger(mc.level.getBlockState(p), d, mc.level)))
+									hammerQueue.add(hit(p.immutable(), d));
 						}
 					hammerBox = box;
+					// teleport close first: big client-side jumps are rejected by the server
+					if(!hammerQueue.isEmpty())
+					{
+						Vec3 stand = Vec3.atBottomCenterOf(hammerQueue.peek().getBlockPos().relative(hammerQueue.peek().getDirection(), 2));
+						runCommand(mc, String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f", stand.x, stand.y, stand.z));
+						hammerDelay = 20;
+					}
 				}
 				case "dump" ->
 				{
@@ -347,6 +362,13 @@ public class DevAutoTest
 										new net.neoforged.neoforge.fluids.FluidStack(blusunrize.immersiveengineering.common.register.IEFluids.BIODIESEL.getStill(), 2000)
 								));
 							}
+							case "chemthrower" ->
+							{
+								stack = new net.minecraft.world.item.ItemStack(blusunrize.immersiveengineering.common.register.IEItems.Weapons.CHEMTHROWER);
+								stack.set(blusunrize.immersiveengineering.common.register.IEDataComponents.GENERIC_FLUID, net.neoforged.neoforge.fluids.SimpleFluidContent.copyOf(
+										new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 2000)
+								));
+							}
 							case "railgun" ->
 							{
 								stack = new net.minecraft.world.item.ItemStack(blusunrize.immersiveengineering.common.register.IEItems.Weapons.RAILGUN);
@@ -367,6 +389,26 @@ public class DevAutoTest
 					log("release: using="+mc.player.isUsingItem()+" ticks="+mc.player.getTicksUsingItem());
 					// releasing the key makes the client release the item on the next tick
 					mc.options.keyUse.setDown(false);
+				}
+				case "manual" ->
+				{
+					// manual ENTRY [PAGE]: navigate an open manual
+					if(mc.screen instanceof blusunrize.lib.manual.gui.ManualScreen screen)
+					{
+						var node = screen.getManual().getAllEntriesAndCategories()
+								.filter(n -> n.isLeaf()&&n.getLeafData().getLocation().getPath().equals(parts[1]))
+								.findFirst();
+						if(node.isPresent())
+						{
+							screen.setCurrentNode(node.get());
+							screen.page = parts.length > 2?Integer.parseInt(parts[2]): 0;
+							screen.init(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+						}
+						else
+							log("manual: no entry "+parts[1]);
+					}
+					else
+						log("manual: not open");
 				}
 				case "holduse" ->
 				{
@@ -392,6 +434,22 @@ public class DevAutoTest
 					Direction face = parts.length > 5?Direction.byName(parts[5]): Direction.UP;
 					mc.gameMode.startDestroyBlock(pos, face);
 					MINING = new Object[]{pos, ticks, face};
+				}
+				case "signal" ->
+				{
+					BlockPos pos = pos(parts, 1);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						var level = server.overworld();
+						StringBuilder out = new StringBuilder("signal "+pos.toShortString()+": best="+level.getBestNeighborSignal(pos)+" has="+level.hasNeighborSignal(pos));
+						for(Direction d : Direction.values())
+						{
+							BlockPos n = pos.relative(d);
+							var st = level.getBlockState(n);
+							out.append(" ").append(d).append("[src=").append(st.isSignalSource()).append(" weak=").append(st.getSignal(level, n, d)).append(" strong=").append(st.getDirectSignal(level, n, d)).append("]");
+						}
+						log(out.toString());
+					});
 				}
 				case "state" ->
 				{

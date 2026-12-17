@@ -71,4 +71,12 @@ public class IERecipeTypes
 			return type.get();
 		}
 	}
+
+	/**
+	 * 26.1: recipes are no longer synced to the client by default; IE syncs all its types (see OnDatapackSyncEvent)
+	 */
+	public static java.util.List<RecipeType<?>> getAllTypes()
+	{
+		return REGISTER.getEntries().stream().<RecipeType<?>>map(net.neoforged.neoforge.registries.DeferredHolder::get).toList();
+	}
 }

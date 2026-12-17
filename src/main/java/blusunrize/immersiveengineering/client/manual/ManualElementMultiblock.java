@@ -26,6 +26,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Transformation;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import blusunrize.immersiveengineering.common.util.IELogger;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.CardinalLighting;
@@ -199,7 +200,8 @@ public class ManualElementMultiblock extends SpecialManualElements
 
 	private void renderStructure(PoseStack transform, MultiBufferSource buffers, int x, int y)
 	{
-		PoseStack.Pose lastEntryBeforeTry = transform.last();
+		// 26.1: PoseStack reuses its Pose objects, so track the depth to recover from errors
+		int pushed = 0;
 		try
 		{
 			int structureLength = renderInfo.structureLength;
@@ -207,9 +209,11 @@ public class ManualElementMultiblock extends SpecialManualElements
 			int structureHeight = renderInfo.structureHeight;
 
 			transform.pushPose();
+			pushed++;
 			transform.translate(x+transX, y+transY, Math.max(structureHeight, Math.max(structureWidth, structureLength)));
 			transform.scale(scale, -scale, 1);
 			transform.pushPose();
+			pushed++;
 			transform.mulPose(additionalTransform);
 			transform.mulPose(new Quaternionf().rotateXYZ(0, Mth.HALF_PI, 0));
 			transform.translate(structureLength/-2f, structureHeight/-2f, structureWidth/-2f);
@@ -249,17 +253,18 @@ public class ManualElementMultiblock extends SpecialManualElements
 						}
 			}
 			transform.popPose();
+			pushed--;
 			transform.popPose();
-			transform.popPose();
+			pushed--;
 		} catch(Exception e)
 		{
 			final long now = System.currentTimeMillis();
 			if(now > lastPrintedErrorTimeMs+1000)
 			{
-				e.printStackTrace();
+				IELogger.logger.error("Failed to render multiblock in manual", e);
 				lastPrintedErrorTimeMs = now;
 			}
-			while(lastEntryBeforeTry!=transform.last())
+			for(; pushed > 0; pushed--)
 				transform.popPose();
 		}
 	}

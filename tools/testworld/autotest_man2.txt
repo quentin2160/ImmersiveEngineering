@@ -1,0 +1,19 @@
+wait 60
+cmd item replace entity @s weapon.mainhand with immersiveengineering:manual
+wait 10
+useitem
+wait 40
+manual crusher 0
+wait 200
+shot manual_crusher0
+manual coke_oven 0
+wait 200
+shot manual_cokeoven
+manual blueprints 1
+wait 20
+shot manual_blueprints
+manual mixer 0
+wait 20
+shot manual_mixer0
+close
+quit

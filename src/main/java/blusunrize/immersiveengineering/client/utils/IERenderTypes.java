@@ -59,9 +59,10 @@ public class IERenderTypes
 			.withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
 			.build();
 
-	public static final RenderType TRANSLUCENT_FULLBRIGHT = RenderTypes.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
-	// TODO 26.1: port the block_fullbright shader to a pipeline, the emissive entity pipeline is the closest match
-	public static final RenderType SOLID_FULLBRIGHT = RenderTypes.entityTranslucentEmissive(TextureAtlas.LOCATION_BLOCKS);
+	// 26.1: the block_fullbright shader is gone; block pipelines don't apply directional lighting, so fullbright block
+	// quads just need full light coordinates
+	public static final RenderType TRANSLUCENT_FULLBRIGHT = RenderTypes.translucentMovingBlock();
+	public static final RenderType SOLID_FULLBRIGHT = RenderTypes.solidMovingBlock();
 	public static final RenderType LINES = RenderTypes.linesTranslucent();
 	public static final RenderType LINES_NONTRANSLUCENT = RenderTypes.lines();
 	// TODO 26.1: port the rendertype_point shader to a pipeline

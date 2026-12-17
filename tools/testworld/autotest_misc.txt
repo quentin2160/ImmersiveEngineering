@@ -1,0 +1,45 @@
+cmd tp @s 170 206 98
+wait 60
+cmd gamemode creative @s
+cmd fill 145 199 100 195 199 130 minecraft:smooth_stone
+cmd fill 145 200 100 195 210 135 minecraft:air
+cmd kill @e[type=!player,x=145,y=195,z=95,dx=60,dy=30,dz=45]
+# redstone wiring: redstone block -> connector ~ wire ~ connector -> lamp
+cmd setblock 170 200 120 minecraft:redstone_block
+cmd setblock 170 201 120 immersiveengineering:connector_redstone[facing=down]
+cmd setblock 175 200 120 minecraft:redstone_lamp
+cmd setblock 175 201 120 immersiveengineering:connector_redstone[facing=down]
+cmd tp @s 172.5 201 117 facing 172 201 120
+wait 10
+cmd item replace entity @s weapon.mainhand with immersiveengineering:wirecoil_redstone
+use 170 201 120 north
+wait 5
+use 175 201 120 north
+wait 20
+shot redstone_gui
+close
+cmd data merge block 175 201 120 {ioMode:2}
+wait 30
+state 175 200 120
+cmd setblock 175 200 120 minecraft:air
+cmd setblock 175 200 120 minecraft:redstone_lamp
+wait 10
+state 175 200 120
+cmd item replace entity @s weapon.mainhand with immersiveengineering:screwdriver
+wait 10
+use 175 201 120 north
+wait 20
+shot redstone_gui
+close
+cmd data merge block 175 201 120 {ioMode:2}
+wait 30
+state 175 200 120
+cmd setblock 175 200 120 minecraft:air
+cmd setblock 175 200 120 minecraft:redstone_lamp
+wait 10
+state 175 200 120
+dump 170 201 120 nbt
+dump 175 201 120 nbt
+shot redstone
+signal 175 200 120
+quit

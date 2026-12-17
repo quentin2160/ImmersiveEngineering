@@ -109,6 +109,19 @@ public class EventHandler
 	public static final Queue<Runnable> SERVER_TASKS = new ArrayDeque<>();
 
 	@SubscribeEvent
+	public void onDatapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent ev)
+	{
+		// 26.1: the client has no recipe manager, send the types the manual, GUIs and JEI need
+		ev.sendRecipes(blusunrize.immersiveengineering.api.crafting.IERecipeTypes.getAllTypes());
+		ev.sendRecipes(
+				net.minecraft.world.item.crafting.RecipeType.CRAFTING, net.minecraft.world.item.crafting.RecipeType.SMELTING,
+				net.minecraft.world.item.crafting.RecipeType.BLASTING, net.minecraft.world.item.crafting.RecipeType.SMOKING,
+				net.minecraft.world.item.crafting.RecipeType.CAMPFIRE_COOKING, net.minecraft.world.item.crafting.RecipeType.STONECUTTING,
+				net.minecraft.world.item.crafting.RecipeType.SMITHING
+		);
+	}
+
+	@SubscribeEvent
 	public void onLoad(LevelEvent.Load event)
 	{
 		ImmersiveEngineering.proxy.onWorldLoad();

@@ -39,8 +39,9 @@ public class MultiblockPreviewRenderer extends PictureInPictureRenderer<Multiblo
 	protected void renderToTexture(State state, PoseStack poseStack)
 	{
 		Minecraft.getInstance().gameRenderer.getLighting().setupFor(Lighting.Entry.ITEMS_3D);
-		// PiP origin is the bottom-center of the texture with y up; we want GUI-like coordinates relative to x0/y0
-		poseStack.scale(1, -1, 1);
+		// PiP origin is the bottom-center of the texture (y down, like the GUI) and z is flipped compared to the GUI;
+		// move to GUI-like coordinates relative to x0/y0
+		poseStack.scale(1, 1, -1);
 		poseStack.translate(-(state.x1()-state.x0())/2f, -(state.y1()-state.y0()), 0);
 		state.renderer().accept(poseStack, bufferSource);
 	}
