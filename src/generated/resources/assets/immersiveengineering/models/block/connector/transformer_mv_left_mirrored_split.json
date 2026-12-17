@@ -32,5 +32,8 @@
       2,
       0
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/connector/transformer"
+  }
 }

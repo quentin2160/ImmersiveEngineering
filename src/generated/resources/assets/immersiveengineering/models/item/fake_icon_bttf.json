@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/fake_icon_bttf"
+    "layer0": "immersiveengineering:item/fake_icon_bttf",
+    "particle": "#layer0"
   }
 }

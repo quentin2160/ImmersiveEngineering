@@ -114,5 +114,8 @@
       -1,
       0
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/multiblocks/fermenter"
+  }
 }

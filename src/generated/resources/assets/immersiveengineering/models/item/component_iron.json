@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/material_component_iron"
+    "layer0": "immersiveengineering:item/material_component_iron",
+    "particle": "#layer0"
   }
 }

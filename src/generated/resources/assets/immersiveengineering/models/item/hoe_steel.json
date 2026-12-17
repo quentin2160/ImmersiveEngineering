@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "immersiveengineering:item/tool_hoe_steel"
+    "layer0": "immersiveengineering:item/tool_hoe_steel",
+    "particle": "#layer0"
   }
 }

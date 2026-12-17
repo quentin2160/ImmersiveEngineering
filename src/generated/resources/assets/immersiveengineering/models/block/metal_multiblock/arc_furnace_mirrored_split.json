@@ -402,5 +402,8 @@
       3,
       -2
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/multiblocks/arc_furnace"
+  }
 }

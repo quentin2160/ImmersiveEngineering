@@ -1,5 +1,8 @@
 {
   "callbacks": "immersiveengineering:submodel",
   "loader": "immersiveengineering:ie_obj",
-  "model": "immersiveengineering:models/block/conveyor_redstone.obj.ie"
+  "model": "immersiveengineering:models/block/conveyor_redstone.obj.ie",
+  "textures": {
+    "particle": "immersiveengineering:block/conveyor/redstone"
+  }
 }

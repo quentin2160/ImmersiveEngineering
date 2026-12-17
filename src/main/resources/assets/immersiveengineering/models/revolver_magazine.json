@@ -1,6 +1,7 @@
 {
-	"parent":"immersiveengineering:item/ie_item_base",
-	"textures": {
-		"layer0":"immersiveengineering:item/toolupgrade_revolver_magazine"
-	}
+  "parent": "immersiveengineering:item/ie_item_base",
+  "textures": {
+    "layer0": "immersiveengineering:item/toolupgrade_revolver_magazine",
+    "particle": "#layer0"
+  }
 }

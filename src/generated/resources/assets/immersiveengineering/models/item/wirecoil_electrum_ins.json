@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/wirecoil_electrum_ins"
+    "layer0": "immersiveengineering:item/wirecoil_electrum_ins",
+    "particle": "#layer0"
   }
 }

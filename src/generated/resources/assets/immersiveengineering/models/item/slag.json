@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/material_slag"
+    "layer0": "immersiveengineering:item/material_slag",
+    "particle": "#layer0"
   }
 }

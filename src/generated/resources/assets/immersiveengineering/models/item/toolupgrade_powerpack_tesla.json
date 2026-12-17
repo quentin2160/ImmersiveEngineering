@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/toolupgrade_powerpack_tesla"
+    "layer0": "immersiveengineering:item/toolupgrade_powerpack_tesla",
+    "particle": "#layer0"
   }
 }

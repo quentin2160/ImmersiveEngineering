@@ -103,7 +103,7 @@
       "translation": [
         -2.9999998,
         0.0,
-        -1.1920929E-7
+        -1.1920929e-07
       ]
     },
     "thirdperson_lefthand": {
@@ -113,7 +113,7 @@
         -0.0
       ],
       "rotation": [
-        3.484178E-5,
+        3.484178e-05,
         -84.374855,
         -44.999863
       ],
@@ -156,5 +156,8 @@
     "translucent"
   ],
   "loader": "immersiveengineering:ie_obj",
-  "model": "immersiveengineering:models/item/railgun.obj.ie"
+  "model": "immersiveengineering:models/item/railgun.obj.ie",
+  "textures": {
+    "particle": "immersiveengineering:item/railgun"
+  }
 }

@@ -1,4 +1,7 @@
 {
   "conveyorType": "immersiveengineering:splitter",
-  "loader": "immersiveengineering:models/conveyor"
+  "loader": "immersiveengineering:models/conveyor",
+  "textures": {
+    "particle": "immersiveengineering:block/conveyor/conveyor"
+  }
 }

@@ -82,7 +82,7 @@
       ],
       "rotation": [
         180.0,
-        2.864789E-4,
+        0.0002864789,
         180.0
       ],
       "scale": [
@@ -145,5 +145,8 @@
     "translucent"
   ],
   "loader": "immersiveengineering:ie_obj",
-  "model": "immersiveengineering:models/item/powerpack.obj"
+  "model": "immersiveengineering:models/item/powerpack.obj",
+  "textures": {
+    "particle": "immersiveengineering:item/powerpack"
+  }
 }

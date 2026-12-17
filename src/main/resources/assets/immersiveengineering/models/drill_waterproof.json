@@ -1,6 +1,7 @@
 {
-	"parent":"immersiveengineering:item/ie_item_base",
-	"textures": {
-		"layer0":"immersiveengineering:item/toolupgrade_drill_waterproof"
-	}
+  "parent": "immersiveengineering:item/ie_item_base",
+  "textures": {
+    "layer0": "immersiveengineering:item/toolupgrade_drill_waterproof",
+    "particle": "#layer0"
+  }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/toolupgrade_railgun_capacitors"
+    "layer0": "immersiveengineering:item/toolupgrade_railgun_capacitors",
+    "particle": "#layer0"
   }
 }

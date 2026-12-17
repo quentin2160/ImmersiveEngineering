@@ -1,6 +1,7 @@
 {
-	"parent":"immersiveengineering:item/ie_item_base",
-	"textures": {
-		"layer0":"immersiveengineering:item/toolupgrade_railgun_scope"
-	}
+  "parent": "immersiveengineering:item/ie_item_base",
+  "textures": {
+    "layer0": "immersiveengineering:item/toolupgrade_railgun_scope",
+    "particle": "#layer0"
+  }
 }

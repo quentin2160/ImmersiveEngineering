@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/seed_hemp"
+    "layer0": "immersiveengineering:item/seed_hemp",
+    "particle": "#layer0"
   }
 }

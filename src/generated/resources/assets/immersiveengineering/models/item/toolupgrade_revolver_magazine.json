@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/toolupgrade_revolver_magazine"
+    "layer0": "immersiveengineering:item/toolupgrade_revolver_magazine",
+    "particle": "#layer0"
   }
 }

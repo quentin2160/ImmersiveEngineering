@@ -1055,5 +1055,8 @@
       10,
       0
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/multiblocks/radio_tower"
+  }
 }

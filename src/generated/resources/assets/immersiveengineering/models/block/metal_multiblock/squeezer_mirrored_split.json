@@ -114,5 +114,8 @@
       0,
       0
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/multiblocks/squeezer"
+  }
 }

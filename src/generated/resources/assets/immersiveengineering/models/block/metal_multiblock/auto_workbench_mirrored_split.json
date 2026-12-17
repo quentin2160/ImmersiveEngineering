@@ -110,5 +110,8 @@
       0,
       0
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/conveyor/conveyor"
+  }
 }

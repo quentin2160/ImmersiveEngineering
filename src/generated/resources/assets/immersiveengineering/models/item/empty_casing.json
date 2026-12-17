@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/bullet_empty_casing"
+    "layer0": "immersiveengineering:item/bullet_empty_casing",
+    "particle": "#layer0"
   }
 }

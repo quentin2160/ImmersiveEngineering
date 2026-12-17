@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/material_electron_tube"
+    "layer0": "immersiveengineering:item/material_electron_tube",
+    "particle": "#layer0"
   }
 }

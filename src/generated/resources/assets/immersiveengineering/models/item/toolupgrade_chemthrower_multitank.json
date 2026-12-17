@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/toolupgrade_chemthrower_multitank"
+    "layer0": "immersiveengineering:item/toolupgrade_chemthrower_multitank",
+    "particle": "#layer0"
   }
 }

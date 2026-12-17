@@ -419,5 +419,8 @@
         }
       }
     }
-  ]
+  ],
+  "textures": {
+    "particle": "#side"
+  }
 }

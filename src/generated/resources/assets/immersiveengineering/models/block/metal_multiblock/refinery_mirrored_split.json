@@ -189,5 +189,8 @@
       -1,
       -1
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/multiblocks/refinery"
+  }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/banner_pattern_windmill"
+    "layer0": "immersiveengineering:item/banner_pattern_windmill",
+    "particle": "#layer0"
   }
 }

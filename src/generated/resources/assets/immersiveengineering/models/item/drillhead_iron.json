@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/drillhead_iron"
+    "layer0": "immersiveengineering:item/drillhead_iron",
+    "particle": "#layer0"
   }
 }

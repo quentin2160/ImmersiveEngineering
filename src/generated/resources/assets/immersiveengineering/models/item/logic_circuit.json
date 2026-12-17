@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/logic_circuit"
+    "layer0": "immersiveengineering:item/logic_circuit",
+    "particle": "#layer0"
   }
 }

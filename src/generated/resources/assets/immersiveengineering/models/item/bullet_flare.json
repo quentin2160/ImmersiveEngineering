@@ -2,6 +2,7 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "immersiveengineering:item/bullet_flare",
-    "layer1": "immersiveengineering:item/bullet_flare_layer"
+    "layer1": "immersiveengineering:item/bullet_flare_layer",
+    "particle": "#layer0"
   }
 }

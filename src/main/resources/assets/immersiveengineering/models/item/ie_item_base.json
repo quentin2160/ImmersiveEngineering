@@ -1,3 +1,6 @@
 {
-	"parent":"item/generated"
+  "parent": "item/generated",
+  "textures": {
+    "particle": "immersiveengineering:block/metal_decoration/steel_scaffolding"
+  }
 }

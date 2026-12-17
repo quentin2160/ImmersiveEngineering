@@ -1,6 +1,7 @@
 {
-	"parent":"immersiveengineering:item/ie_item_base",
-	"textures": {
-		"layer0":"immersiveengineering:item/toolupgrade_drill_damage"
-	}
+  "parent": "immersiveengineering:item/ie_item_base",
+  "textures": {
+    "layer0": "immersiveengineering:item/toolupgrade_drill_damage",
+    "particle": "#layer0"
+  }
 }

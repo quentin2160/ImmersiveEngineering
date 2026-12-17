@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/wirecoil_redstone"
+    "layer0": "immersiveengineering:item/wirecoil_redstone",
+    "particle": "#layer0"
   }
 }

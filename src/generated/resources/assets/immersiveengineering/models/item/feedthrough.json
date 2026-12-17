@@ -1,3 +1,6 @@
 {
-  "loader": "immersiveengineering:feedthrough"
+  "loader": "immersiveengineering:feedthrough",
+  "textures": {
+    "particle": "immersiveengineering:block/metal_decoration/steel_scaffolding"
+  }
 }

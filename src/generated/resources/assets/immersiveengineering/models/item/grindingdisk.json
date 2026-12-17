@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/grindingdisk"
+    "layer0": "immersiveengineering:item/grindingdisk",
+    "particle": "#layer0"
   }
 }

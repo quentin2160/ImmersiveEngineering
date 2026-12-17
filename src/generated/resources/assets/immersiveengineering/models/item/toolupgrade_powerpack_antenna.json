@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/toolupgrade_powerpack_antenna"
+    "layer0": "immersiveengineering:item/toolupgrade_powerpack_antenna",
+    "particle": "#layer0"
   }
 }

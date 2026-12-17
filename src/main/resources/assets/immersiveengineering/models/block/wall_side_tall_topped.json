@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "#wall"
+    "particle": "#wall_side"
   },
   "elements": [
     {

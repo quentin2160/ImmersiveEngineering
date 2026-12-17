@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:block/metal_decoration/metal_ladder"
+    "layer0": "immersiveengineering:block/metal_decoration/metal_ladder",
+    "particle": "#layer0"
   }
 }

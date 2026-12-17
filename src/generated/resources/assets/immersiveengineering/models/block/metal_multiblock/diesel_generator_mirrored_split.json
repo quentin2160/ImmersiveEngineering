@@ -208,5 +208,8 @@
       -1,
       2
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/multiblocks/diesel_generator"
+  }
 }

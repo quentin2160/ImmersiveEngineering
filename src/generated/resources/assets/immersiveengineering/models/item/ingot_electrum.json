@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/metal_ingot_electrum"
+    "layer0": "immersiveengineering:item/metal_ingot_electrum",
+    "particle": "#layer0"
   }
 }

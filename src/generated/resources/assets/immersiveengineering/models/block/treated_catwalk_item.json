@@ -20,5 +20,8 @@
     "base",
     "railing"
   ],
-  "loader": "neoforge:composite"
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "immersiveengineering:block/wooden_decoration/scaffolding_top"
+  }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/minecart_woodencrate"
+    "layer0": "immersiveengineering:item/minecart_woodencrate",
+    "particle": "#layer0"
   }
 }

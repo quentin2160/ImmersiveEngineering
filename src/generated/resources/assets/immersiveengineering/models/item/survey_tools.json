@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/survey_tools"
+    "layer0": "immersiveengineering:item/survey_tools",
+    "particle": "#layer0"
   }
 }

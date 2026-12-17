@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/material_waterwheel_segment"
+    "layer0": "immersiveengineering:item/material_waterwheel_segment",
+    "particle": "#layer0"
   }
 }

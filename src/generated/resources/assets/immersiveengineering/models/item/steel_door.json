@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/door_steel"
+    "layer0": "immersiveengineering:item/door_steel",
+    "particle": "#layer0"
   }
 }

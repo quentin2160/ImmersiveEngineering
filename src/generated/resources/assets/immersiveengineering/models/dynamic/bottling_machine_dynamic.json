@@ -1,5 +1,8 @@
 {
   "callbacks": "immersiveengineering:submodel",
   "loader": "immersiveengineering:ie_obj",
-  "model": "immersiveengineering:models/block/metal_multiblock/bottling_machine_animated.obj.ie"
+  "model": "immersiveengineering:models/block/metal_multiblock/bottling_machine_animated.obj.ie",
+  "textures": {
+    "particle": "immersiveengineering:block/multiblocks/bottling_machine"
+  }
 }

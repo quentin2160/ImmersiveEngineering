@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/mold_gear"
+    "layer0": "immersiveengineering:item/mold_gear",
+    "particle": "#layer0"
   }
 }

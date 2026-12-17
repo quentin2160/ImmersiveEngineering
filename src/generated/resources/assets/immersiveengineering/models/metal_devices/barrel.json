@@ -1,5 +1,8 @@
 {
   "type": "vertical",
   "base_name": "immersiveengineering:block/metal_device/barrel",
-  "loader": "immersiveengineering:conf_sides"
+  "loader": "immersiveengineering:conf_sides",
+  "textures": {
+    "particle": "immersiveengineering:block/metal_device/barrel_side_none"
+  }
 }

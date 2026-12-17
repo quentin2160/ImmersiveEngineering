@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/toolupgrade_shield_flash"
+    "layer0": "immersiveengineering:item/toolupgrade_shield_flash",
+    "particle": "#layer0"
   }
 }

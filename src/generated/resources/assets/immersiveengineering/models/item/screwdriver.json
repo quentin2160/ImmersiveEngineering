@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "immersiveengineering:item/tool_screwdriver"
+    "layer0": "immersiveengineering:item/tool_screwdriver",
+    "particle": "#layer0"
   }
 }

@@ -53,7 +53,7 @@
       ],
       "rotation": [
         -180.0,
-        7.016709E-15,
+        7.016709e-15,
         139.99998
       ],
       "scale": [
@@ -91,7 +91,7 @@
         -0.0
       ],
       "rotation": [
-        -2.2290449E-6,
+        -2.2290449e-06,
         -40.00001,
         -35.000015
       ],
@@ -123,7 +123,7 @@
         0.124999985
       ],
       "translation": [
-        8.940697E-8,
+        8.940697e-08,
         1.0000005,
         -0.5000006
       ]
@@ -156,5 +156,8 @@
     "translucent"
   ],
   "loader": "immersiveengineering:ie_obj",
-  "model": "immersiveengineering:models/item/revolver.obj.ie"
+  "model": "immersiveengineering:models/item/revolver.obj.ie",
+  "textures": {
+    "particle": "immersiveengineering:block/metal_decoration/steel_scaffolding"
+  }
 }

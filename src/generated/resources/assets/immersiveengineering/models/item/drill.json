@@ -103,7 +103,7 @@
       "translation": [
         -8.000001,
         3.9999993,
-        -4.7683716E-7
+        -4.7683716e-07
       ]
     },
     "thirdperson_lefthand": {
@@ -156,5 +156,8 @@
     "translucent"
   ],
   "loader": "immersiveengineering:ie_obj",
-  "model": "immersiveengineering:models/item/drill/drill_diesel.obj.ie"
+  "model": "immersiveengineering:models/item/drill/drill_diesel.obj.ie",
+  "textures": {
+    "particle": "immersiveengineering:item/drill_diesel"
+  }
 }

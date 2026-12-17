@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/toolupgrade_skyhook_slope"
+    "layer0": "immersiveengineering:item/toolupgrade_skyhook_slope",
+    "particle": "#layer0"
   }
 }

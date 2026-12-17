@@ -245,5 +245,8 @@
       1,
       0
     ]
-  ]
+  ],
+  "textures": {
+    "particle": "immersiveengineering:block/multiblocks/chunk_loader_paper"
+  }
 }

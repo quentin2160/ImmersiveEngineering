@@ -20,5 +20,8 @@
     "base",
     "railing"
   ],
-  "loader": "neoforge:composite"
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "immersiveengineering:block/metal_decoration/aluminum_scaffolding_top_grate_top"
+  }
 }

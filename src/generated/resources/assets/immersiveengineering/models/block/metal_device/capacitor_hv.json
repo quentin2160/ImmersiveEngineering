@@ -1,5 +1,8 @@
 {
   "type": "side_top_bottom",
   "base_name": "immersiveengineering:block/metal_device/capacitor_hv",
-  "loader": "immersiveengineering:conf_sides"
+  "loader": "immersiveengineering:conf_sides",
+  "textures": {
+    "particle": "immersiveengineering:block/metal_device/capacitor_hv_side_none"
+  }
 }

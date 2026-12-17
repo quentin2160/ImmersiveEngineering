@@ -2,5 +2,8 @@
   "type": "all_same_texture",
   "base_name": "immersiveengineering:block/metal_device/fluid_placer",
   "loader": "immersiveengineering:conf_sides",
-  "render_type": "minecraft:cutout"
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "immersiveengineering:block/metal_device/fluid_placer_side_none"
+  }
 }

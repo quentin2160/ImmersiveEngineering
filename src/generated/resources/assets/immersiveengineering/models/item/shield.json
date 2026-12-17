@@ -114,7 +114,7 @@
       ],
       "rotation": [
         180.0,
-        1.5203949E-4,
+        0.00015203949,
         180.0
       ],
       "translation": [
@@ -141,5 +141,8 @@
     "translucent"
   ],
   "loader": "immersiveengineering:ie_obj",
-  "model": "immersiveengineering:models/item/shield.obj.ie"
+  "model": "immersiveengineering:models/item/shield.obj.ie",
+  "textures": {
+    "particle": "immersiveengineering:item/shield"
+  }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/wirecoil_copper"
+    "layer0": "immersiveengineering:item/wirecoil_copper",
+    "particle": "#layer0"
   }
 }

@@ -106,5 +106,8 @@
   },
   "dynamic": true,
   "loader": "immersiveengineering:ie_obj",
-  "model": "immersiveengineering:models/item/fluorescent_tube.obj.ie"
+  "model": "immersiveengineering:models/item/fluorescent_tube.obj.ie",
+  "textures": {
+    "particle": "immersiveengineering:item/white"
+  }
 }

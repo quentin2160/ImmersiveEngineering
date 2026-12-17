@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/toolupgrade_drill_capacity"
+    "layer0": "immersiveengineering:item/toolupgrade_drill_capacity",
+    "particle": "#layer0"
   }
 }

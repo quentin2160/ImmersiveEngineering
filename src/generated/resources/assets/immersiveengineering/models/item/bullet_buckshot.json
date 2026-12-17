@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/bullet_buckshot"
+    "layer0": "immersiveengineering:item/bullet_buckshot",
+    "particle": "#layer0"
   }
 }

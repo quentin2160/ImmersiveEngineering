@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/maintenance_kit"
+    "layer0": "immersiveengineering:item/maintenance_kit",
+    "particle": "#layer0"
   }
 }

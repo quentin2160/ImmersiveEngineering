@@ -1,6 +1,7 @@
 {
   "textures": {
-    "3": "immersiveengineering:block/wooden_device/blueprint_roll"
+    "3": "immersiveengineering:block/wooden_device/blueprint_roll",
+    "particle": "#3"
   },
   "elements": [
     {
