@@ -129,4 +129,9 @@ Scripts used for the mechanical passes are not part of the repo; every mechanica
 - Corrigé : le silo sauvegardait une pile > 99 (crash à la sauvegarde/synchro).
 - Compat : JEI 29.54 (26.1.2), Jade 26.1.12, The One Probe 14.0.2 portés et testés (`-PwithJade`, `-PwithTop`
   pour les lancer en dev). CC:Tweaked n'existe pas encore pour 26.1 : module exclu.
+- `./gradlew build` produit le jar ; testé sur un vrai serveur NeoForge 26.1.2.114 (installeur officiel) : démarrage
+  propre, 2614 recettes, monde généré.
+- Les tests JUnit n'étaient jamais exécutés par le build amont (pas de plateforme JUnit) ; Gradle 9 échoue dans ce
+  cas, d'où `failOnNoDiscoveredTests = false`. Lancés à la main, 18/19 passent ; `CatenaryTracerTest` échoue déjà en
+  amont (connexion entre deux points du même bloc).
 

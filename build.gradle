@@ -473,3 +473,8 @@ if (customGradle.exists()) {
 tasks.withType(JavaCompile).configureEach {
     options.compilerArgs.addAll(['-Xmaxerrs', '100000', '-Xlint:-removal'])
 }
+
+tasks.named('test', Test) {
+    // Gradle 9 fails when no tests are discovered; upstream never ran the JUnit tests in the build
+    failOnNoDiscoveredTests = false
+}
