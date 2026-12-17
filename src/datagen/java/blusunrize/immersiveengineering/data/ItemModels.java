@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data;
 
+import java.util.List;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
@@ -308,10 +309,9 @@ public class ItemModels extends TRSRItemModelProvider
 		addItemModels("", IEItems.Misc.ICON_BIRTHDAY, IEItems.Misc.ICON_LUCKY, IEItems.Misc.ICON_ACHTUNG, IEItems.Misc.ICON_SNAKE,
 				IEItems.Misc.ICON_DRILLBREAK, IEItems.Misc.ICON_RAVENHOLM, IEItems.Misc.ICON_FRIED, IEItems.Misc.ICON_BTTF);
 
-		// 26.1: spawn eggs have per-entity textures, no template anymore; borrow vanilla illager eggs for now
-		withExistingParent(name(SpawnEggs.EGG_FUSILIER), mcLoc("item/generated")).texture("layer0", mcLoc("item/pillager_spawn_egg"));
-		withExistingParent(name(SpawnEggs.EGG_COMMANDO), mcLoc("item/generated")).texture("layer0", mcLoc("item/evoker_spawn_egg"));
-		withExistingParent(name(SpawnEggs.EGG_BULWARK), mcLoc("item/generated")).texture("layer0", mcLoc("item/vindicator_spawn_egg"));
+		// 26.1: spawn eggs have per-entity textures instead of a tinted template
+		for(var egg : List.of(SpawnEggs.EGG_FUSILIER, SpawnEggs.EGG_COMMANDO, SpawnEggs.EGG_BULWARK))
+			withExistingParent(name(egg), mcLoc("item/generated")).texture("layer0", modLoc("item/"+name(egg)));
 		addItemModels("", IEItems.SpawnEggs.ROBOT_WOLF);
 
 		obj(Tools.VOLTMETER, rl("item/voltmeter.obj"))

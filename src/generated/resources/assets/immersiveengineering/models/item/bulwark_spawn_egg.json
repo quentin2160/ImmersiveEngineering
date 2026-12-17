@@ -1,7 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/vindicator_spawn_egg",
-    "particle": "#layer0"
+    "layer0": "immersiveengineering:item/bulwark_spawn_egg"
   }
 }

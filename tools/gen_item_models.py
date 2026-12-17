@@ -8,6 +8,7 @@ items = json.load(open(os.path.join(IE, 'run/ie_items.json')))
 roots = [IE + '/src/main/resources/assets/', IE + '/src/generated/resources/assets/', '/home/claude/mcdata/assets/',
          '/home/claude/nfsrc/assets/']
 OUT = IE + '/src/generated/resources/assets/immersiveengineering/items'
+MODELS_OUT = IE + '/src/generated/resources/assets/immersiveengineering/models/item'
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -62,6 +63,21 @@ for it in items:
         if it['coloured']:
             model['tints'] = [{'type': 'immersiveengineering:coloured_item', 'index': i}
                               for i in range(layer_count(model_rl))]
+    if path.startswith('armor_steel_'):
+        # armor trims: same materials as vanilla armor, select on the trim material
+        piece = path[len('armor_steel_'):]
+        vanilla = json.load(open('/home/claude/mcdata/assets/minecraft/items/iron_' + piece + '.json'))['model']
+        cases = []
+        for case in vanilla['cases']:
+            mat = case['when'].split(':')[1]
+            trim_model = f'{model_rl}_{mat}_trim'
+            trim_path = os.path.join(MODELS_OUT, f'{path}_{mat}_trim.json')
+            with open(trim_path, 'w') as f:
+                json.dump({'parent': 'minecraft:item/generated', 'textures': {
+                    'layer0': f'{ns}:item/{path}', 'layer1': f'minecraft:trims/items/{piece}_trim_{mat}'}}, f, indent=2)
+                f.write('\n')
+            cases.append({'when': case['when'], 'model': {'type': 'minecraft:model', 'model': trim_model}})
+        model = {'type': 'minecraft:select', 'property': 'minecraft:trim_material', 'cases': cases, 'fallback': model}
     with open(os.path.join(OUT, path + '.json'), 'w') as f:
         json.dump({'model': model}, f, indent=2)
         f.write('\n')
