@@ -16,8 +16,8 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.api.ui.IElement;
-import snownee.jade.api.ui.IElementHelper;
+import snownee.jade.api.ui.Element;
+import snownee.jade.api.ui.JadeUI;
 
 import javax.annotation.Nullable;
 
@@ -32,9 +32,9 @@ public class MultiblockIconProvider implements IBlockComponentProvider
 
 	@Nullable
 	@Override
-	public IElement getIcon(BlockAccessor accessor, IPluginConfig config, IElement currentIcon)
+	public Element getIcon(BlockAccessor accessor, IPluginConfig config, Element currentIcon)
 	{
-		return IElementHelper.get().item(new ItemStack(accessor.getBlock()));
+		return JadeUI.item(new ItemStack(accessor.getBlock()));
 	}
 
 	@Override

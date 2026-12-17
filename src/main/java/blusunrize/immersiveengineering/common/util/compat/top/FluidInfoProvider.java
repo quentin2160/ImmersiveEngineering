@@ -7,6 +7,11 @@
  */
 package blusunrize.immersiveengineering.common.util.compat.top;
 
+import mcjty.theoneprobe.api.NumberFormat;
+import mcjty.theoneprobe.api.IProbeInfoProvider;
+import mcjty.theoneprobe.api.ProbeMode;
+import mcjty.theoneprobe.api.IProbeInfo;
+import mcjty.theoneprobe.api.IProbeHitData;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockBE;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.SheetmetalTankLogic;

@@ -117,5 +117,16 @@ Scripts used for the mechanical passes are not part of the repo; every mechanica
 - Électrode en graphite : un item empilable ne peut plus avoir `MAX_DAMAGE` ; durabilité gérée par
   `ItemUtils.damageStackableItem` + surcharges de l'item (corrige aussi l'usure des lames de scierie).
 - Crates/panneaux : `useBlockDescriptionPrefix()` (noms manquants en jeu).
-- TODO : trims d'armure (définitions d'items avec `select` sur le matériau), oeufs d'apparition (textures
-  vanilla empruntées), icônes du manuel (`manual/icon` supprimé).
+- Trims d'armure : définitions `select` sur `trim_material` générées par `tools/gen_item_models.py`.
+- Oeufs d'apparition : textures propres (`textures/item/*_spawn_egg.png`), plus de modèle teinté.
+- `tools/fix_particles.py` ajoute une texture `particle` à tous les modèles (avertissements + textures manquantes).
+- `manual/icon` (rendu des icônes pour l'export web du manuel) n'est pas porté : outil de dev, inutile au mod.
+
+## Session 5 : tests fonctionnels et compatibilités
+
+- Multiblocs vérifiés en jeu : four à coke, fonderie, haut fourneau (+ amélioré), four à arc, presse,
+  mélangeur, raffinerie, générateur diesel, embouteilleuse, réservoir, silo, excavatrice + roue à godets.
+- Corrigé : le silo sauvegardait une pile > 99 (crash à la sauvegarde/synchro).
+- Compat : JEI 29.54 (26.1.2), Jade 26.1.12, The One Probe 14.0.2 portés et testés (`-PwithJade`, `-PwithTop`
+  pour les lancer en dev). CC:Tweaked n'existe pas encore pour 26.1 : module exclu.
+

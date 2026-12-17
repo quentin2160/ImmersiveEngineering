@@ -28,8 +28,9 @@ public final class IECompatModules
 
 	static
 	{
-		// 26.1 port: optional compat modules (ComputerCraft, The One Probe, JEI, Jade) are excluded from the build
+		// 26.1 port: ComputerCraft compat is excluded until CC:Tweaked exists for 26.1
 		// until their APIs are available for 26.1, see build.gradle
+		STANDARD_MODULE_CLASSES.put("theoneprobe", OneProbeCompatModule.class);
 		STANDARD_MODULE_CLASSES.put("create", CreateCompatModule.class);
 	}
 

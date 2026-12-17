@@ -7,6 +7,12 @@
  */
 package blusunrize.immersiveengineering.common.util.compat.top;
 
+import mcjty.theoneprobe.api.IBlockDisplayOverride;
+import mcjty.theoneprobe.api.ProbeMode;
+import mcjty.theoneprobe.api.ElementAlignment;
+import mcjty.theoneprobe.api.IProbeInfo;
+import mcjty.theoneprobe.api.IProbeHitData;
+import mcjty.theoneprobe.api.TextStyleClass;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockBE;
 import mcjty.theoneprobe.Tools;

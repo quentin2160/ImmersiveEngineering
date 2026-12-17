@@ -9,6 +9,11 @@
 
 package blusunrize.immersiveengineering.common.util.compat.jade;
 
+import snownee.jade.api.view.IClientExtensionProvider;
+import snownee.jade.api.view.FluidView;
+import snownee.jade.api.view.ClientViewGroup;
+import snownee.jade.api.view.IServerExtensionProvider;
+import snownee.jade.api.view.ViewGroup;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockBEHelper;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockBE;
@@ -27,10 +32,10 @@ import snownee.jade.api.fluid.JadeFluidObject;
 import java.util.Arrays;
 import java.util.List;
 
-public class MultiblockTankDataProvider<T extends IMultiblockState> implements IServerExtensionProvider<CompoundTag>, IClientExtensionProvider<CompoundTag, FluidView>
+public class MultiblockTankDataProvider<T extends IMultiblockState> implements IServerExtensionProvider<FluidView.Data>, IClientExtensionProvider<FluidView.Data, FluidView>
 {
 	@Override
-	public @Nullable List<ViewGroup<CompoundTag>> getGroups(Accessor<?> accessor)
+	public @Nullable List<ViewGroup<FluidView.Data>> getGroups(Accessor<?> accessor)
 	{
 		if(accessor.getTarget() instanceof IMultiblockBE<?> multiblockBE)
 		{
@@ -53,7 +58,7 @@ public class MultiblockTankDataProvider<T extends IMultiblockState> implements I
 
 
 	@Override
-	public List<ClientViewGroup<FluidView>> getClientGroups(Accessor<?> accessor, List<ViewGroup<CompoundTag>> list)
+	public List<ClientViewGroup<FluidView>> getClientGroups(Accessor<?> accessor, List<ViewGroup<FluidView.Data>> list)
 	{
 		return ClientViewGroup.map(list, FluidView::readDefault, null);
 	}
@@ -64,16 +69,16 @@ public class MultiblockTankDataProvider<T extends IMultiblockState> implements I
 		return ImmersiveEngineering.rl("multiblock_tank");
 	}
 
-	private CompoundTag getTagFromTank(IFluidTank tank)
+	private FluidView.Data getTagFromTank(IFluidTank tank)
 	{
 		FluidStack fs = tank.getFluid();
-		return FluidView.writeDefault(
-				JadeFluidObject.of(fs.getFluid(), fs.getAmount(), fs.getComponentsPatch()),
+		return new FluidView.Data(
+				fs.isEmpty()?List.of(): List.of(JadeFluidObject.of(fs.getFluid(), fs.getAmount(), fs.getComponentsPatch())),
 				tank.getCapacity()
 		);
 	}
 
-	private List<ViewGroup<CompoundTag>> getViewFromTank(IFluidTank tank)
+	private List<ViewGroup<FluidView.Data>> getViewFromTank(IFluidTank tank)
 	{
 		return List.of(new ViewGroup<>(List.of(getTagFromTank(tank))));
 	}
