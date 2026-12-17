@@ -1,0 +1,15 @@
+cmd tp @s 190 203 115
+wait 60
+cmd fill 185 200 115 195 203 125 minecraft:air
+cmd setblock 190 200 120 immersiveengineering:thermoelectric_generator
+cmd setblock 189 200 120 minecraft:lava
+cmd setblock 191 200 120 minecraft:packed_ice
+cmd setblock 190 201 120 immersiveengineering:capacitor_lv
+cmd setblock 190 199 120 immersiveengineering:capacitor_lv
+cmd setblock 190 200 121 immersiveengineering:capacitor_lv
+wait 200
+dump 190 200 120 nbt
+dump 190 201 120 nbt
+dump 190 199 120
+dump 190 200 121
+quit

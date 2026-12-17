@@ -48,6 +48,8 @@ public class DevAutoTest
 	private static String hammerTarget = null;
 	private static List<BlockPos> hammerBox = null;
 	private static BlockHitResult lastHammer = null;
+	// boxes that receive energy every tick (on all sides of all blocks)
+	private static final List<BlockPos[]> POWER_BOXES = new java.util.concurrent.CopyOnWriteArrayList<>();
 
 	public static void init()
 	{
@@ -76,12 +78,30 @@ public class DevAutoTest
 			started = true;
 			waitTicks = 100;
 		}
+		if(!POWER_BOXES.isEmpty()&&mc.getSingleplayerServer()!=null)
+		{
+			MinecraftServer server = mc.getSingleplayerServer();
+			server.execute(() -> {
+				for(BlockPos[] box : POWER_BOXES)
+					for(BlockPos p : BlockPos.betweenClosed(box[0], box[1]))
+						for(Direction d : Direction.values())
+						{
+							var energy = server.overworld().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, p, d);
+							if(energy!=null)
+								try(var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot())
+								{
+									energy.insert(4096, tx);
+									tx.commit();
+								}
+						}
+			});
+		}
 		if(hammerQueue!=null)
 		{
 			boolean formed = hammerBox.stream().anyMatch(
 					p -> BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(p).getBlock()).getPath().equals(hammerTarget)
 			);
-			if(formed||hammerQueue.isEmpty())
+			if(formed||(hammerQueue.isEmpty()&&lastHammer==null))
 			{
 				log("hammer "+hammerTarget+": "+(formed?"formed": "NOT formed"));
 				hammerQueue = null;
@@ -89,12 +109,23 @@ public class DevAutoTest
 			}
 			else
 			{
-				BlockHitResult hit = hammerQueue.poll();
-				// stand right in front of the clicked face so that the interaction is in reach
-				Vec3 stand = Vec3.atBottomCenterOf(hit.getBlockPos().relative(hit.getDirection(), 2));
-				mc.player.setPos(stand);
-				runCommand(mc, String.format("tp @s %.1f %.1f %.1f", stand.x, stand.y, stand.z));
-				mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
+				if(lastHammer==null)
+				{
+					// first tick: stand right in front of the clicked face so that the interaction is in reach
+					lastHammer = hammerQueue.poll();
+					Vec3 stand = Vec3.atBottomCenterOf(lastHammer.getBlockPos().relative(lastHammer.getDirection(), 2));
+					// move client-side only: a server teleport makes the server ignore interactions until the client
+					// confirms it
+					mc.player.setPos(stand);
+					return;
+				}
+				// second tick: use the hammer
+				BlockHitResult hit = lastHammer;
+				lastHammer = null;
+				mc.player.setPos(Vec3.atBottomCenterOf(hit.getBlockPos().relative(hit.getDirection(), 2)));
+				var result = mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
+				if(result!=net.minecraft.world.InteractionResult.PASS)
+					log("hammer use "+hit.getBlockPos().toShortString()+" "+hit.getDirection()+" from "+mc.player.position()+": "+result);
 				if(mc.screen!=null)
 					mc.player.closeContainer();
 			}
@@ -124,11 +155,17 @@ public class DevAutoTest
 					hammerQueue = new ArrayDeque<>();
 					List<BlockPos> box = new java.util.ArrayList<>();
 					for(BlockPos p : BlockPos.betweenClosed(a, b))
-						if(!mc.level.getBlockState(p).isAir()&&!BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(p).getBlock()).getPath().contains("conveyor"))
+						if(!mc.level.getBlockState(p).isAir())
 						{
 							box.add(p.immutable());
+							// only click where some multiblock has its trigger, other clicks may rotate blocks
 							for(Direction d : Direction.Plane.HORIZONTAL)
-								hammerQueue.add(hit(p.immutable(), d));
+								for(var mb : blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.getMultiblocks())
+									if(mb.isBlockTrigger(mc.level.getBlockState(p), d, mc.level))
+									{
+										hammerQueue.add(hit(p.immutable(), d));
+										break;
+									}
 						}
 					hammerBox = box;
 				}
@@ -143,6 +180,20 @@ public class DevAutoTest
 							for(int i = 0; i < container.getContainerSize(); i++)
 								if(!container.getItem(i).isEmpty())
 									out.append(container.getItem(i)).append("; ");
+						var items = server.overworld().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, pos, null);
+						if(items!=null&&!(be instanceof net.minecraft.world.Container))
+							for(int i = 0; i < items.size(); i++)
+								if(!items.getResource(i).isEmpty())
+									out.append(items.getResource(i)).append(" x").append(items.getAmountAsLong(i)).append("; ");
+						var fluids = server.overworld().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, pos, null);
+						if(fluids!=null)
+							for(int i = 0; i < fluids.size(); i++)
+								out.append("tank").append(i).append("=").append(fluids.getResource(i)).append(" ").append(fluids.getAmountAsLong(i)).append("mB; ");
+						var energy = server.overworld().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, pos, null);
+						if(energy!=null)
+							out.append("energy=").append(energy.getAmountAsLong()).append("/").append(energy.getCapacityAsLong()).append("; ");
+						if(be!=null&&parts.length > 4&&parts[4].equals("nbt"))
+							out.append(" nbt=").append(be.saveWithoutMetadata(server.registryAccess()));
 						log(out+(be==null?"no block entity": ""));
 					});
 				}
@@ -192,6 +243,64 @@ public class DevAutoTest
 						log("mbform "+parts[1]+": trigger="+mb.isBlockTrigger(level.getBlockState(trigger), face, level)
 								+" state="+level.getBlockState(trigger));
 						log("mbform "+parts[1]+": create="+mb.createStructure(level, trigger, face, null));
+					});
+				}
+				case "powerbox" -> POWER_BOXES.add(new BlockPos[]{pos(parts, 1), pos(parts, 4)});
+				case "insertbox" ->
+				{
+					// insertbox X1 Y1 Z1 X2 Y2 Z2 ITEM COUNT: insert into the first handler in the box that accepts it
+					BlockPos a = pos(parts, 1), b = pos(parts, 4);
+					var item = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(parts[7]));
+					int count = Integer.parseInt(parts[8]);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						for(BlockPos p : BlockPos.betweenClosed(a, b))
+							for(Direction d : Direction.values())
+							{
+								var handler = server.overworld().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, p, d);
+								if(handler==null)
+									continue;
+								try(var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot())
+								{
+									int inserted = handler.insert(net.neoforged.neoforge.transfer.item.ItemResource.of(item), count, tx);
+									if(inserted > 0)
+									{
+										tx.commit();
+										log("insertbox: "+inserted+" "+parts[7]+" into "+p.toShortString()+" side "+d);
+										return;
+									}
+								}
+							}
+						log("insertbox: nothing accepted "+parts[7]);
+					});
+				}
+				case "dumpbox" ->
+				{
+					BlockPos a = pos(parts, 1), b = pos(parts, 4);
+					for(BlockPos p : BlockPos.betweenClosed(a, b))
+						SCRIPT.addFirst("dump "+p.getX()+" "+p.getY()+" "+p.getZ());
+				}
+				case "insert" ->
+				{
+					// insert X Y Z ITEM COUNT [SIDE]
+					BlockPos pos = pos(parts, 1);
+					var item = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(parts[4]));
+					int count = Integer.parseInt(parts[5]);
+					Direction side = parts.length > 6?Direction.byName(parts[6]): null;
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						var handler = server.overworld().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, pos, side);
+						if(handler==null)
+						{
+							log("insert: no item handler at "+pos.toShortString());
+							return;
+						}
+						try(var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot())
+						{
+							int inserted = handler.insert(net.neoforged.neoforge.transfer.item.ItemResource.of(item), count, tx);
+							tx.commit();
+							log("insert: "+inserted+"/"+count+" "+parts[4]+" into "+pos.toShortString());
+						}
 					});
 				}
 				case "state" ->

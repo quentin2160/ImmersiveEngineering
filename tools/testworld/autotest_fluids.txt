@@ -1,0 +1,37 @@
+wait 40
+cmd tp @s 165 206 98
+wait 60
+cmd fill 145 199 100 195 199 130 minecraft:smooth_stone
+cmd fill 145 200 100 195 210 130 minecraft:air
+cmd place template immersiveengineering:multiblocks/fermenter 150 200 105
+cmd place template immersiveengineering:multiblocks/squeezer 160 200 105
+cmd place template immersiveengineering:multiblocks/coke_oven 170 200 105
+cmd setblock 189 200 120 minecraft:lava
+cmd setblock 191 200 120 minecraft:packed_ice
+cmd setblock 190 200 120 immersiveengineering:thermoelectric_generator
+cmd setblock 190 201 120 immersiveengineering:capacitor_lv
+wait 20
+cmd item replace entity @s weapon.mainhand with immersiveengineering:hammer
+hammer fermenter 150 200 105 152 202 107
+hammer squeezer 160 200 105 162 202 107
+hammer coke_oven 170 200 105 172 202 107
+cmd item replace entity @s weapon.mainhand with minecraft:air
+powerbox 150 200 105 152 202 107
+powerbox 160 200 105 162 202 107
+wait 20
+insertbox 150 200 105 152 202 107 minecraft:sugar_cane 16
+insertbox 160 200 105 162 202 107 minecraft:wheat_seeds 16
+insertbox 170 200 105 172 202 107 minecraft:coal 2
+cmd tp @s 165 206 98 facing 165 200 106
+wait 600
+shot fluids_running
+dumpbox 150 200 105 152 202 107
+wait 40
+dumpbox 160 200 105 162 202 107
+wait 40
+dump 190 201 120
+dumpbox 170 200 105 172 202 107
+wait 1500
+dumpbox 170 200 105 172 202 107
+wait 40
+quit
