@@ -15,7 +15,8 @@ import mezz.jei.api.gui.drawable.IDrawableStatic;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeHolderType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -29,22 +30,29 @@ import javax.annotation.Nullable;
 public abstract class IERecipeCategory<T extends Recipe<?>> implements IRecipeCategory<RecipeHolder<T>>
 {
 	protected final IGuiHelper guiHelper;
-	private final RecipeType<RecipeHolder<T>> type;
+	private final IRecipeHolderType<T> type;
 	public MutableComponent title;
 	private IDrawableStatic background;
 	private IDrawable icon;
 
-	public IERecipeCategory(IGuiHelper guiHelper, RecipeType<RecipeHolder<T>> type, String localKey)
+	public IERecipeCategory(IGuiHelper guiHelper, IRecipeHolderType<T> type, String localKey)
 	{
 		this.guiHelper = guiHelper;
 		this.type = type;
 		this.title = Component.translatable(localKey);
 	}
 
+	// 26.1 JEI: no background anymore, the size comes from it and it is drawn manually
 	@Override
-	public IDrawable getBackground()
+	public int getWidth()
 	{
-		return this.background;
+		return this.background.getWidth();
+	}
+
+	@Override
+	public int getHeight()
+	{
+		return this.background.getHeight();
 	}
 
 	protected void setBackground(IDrawableStatic background)
@@ -76,7 +84,7 @@ public abstract class IERecipeCategory<T extends Recipe<?>> implements IRecipeCa
 	}
 
 	@Override
-	public final RecipeType<RecipeHolder<T>> getRecipeType()
+	public final IRecipeType<RecipeHolder<T>> getRecipeType()
 	{
 		return type;
 	}
@@ -94,6 +102,8 @@ public abstract class IERecipeCategory<T extends Recipe<?>> implements IRecipeCa
 	@Override
 	public void draw(RecipeHolder<T> recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY)
 	{
+		if(this.background!=null)
+			this.background.draw(graphics);
 		draw(recipe.value(), recipeSlotsView, graphics, mouseX, mouseY);
 	}
 

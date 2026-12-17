@@ -62,10 +62,10 @@ public class ClocheRecipeCategory extends IERecipeCategory<ClocheRecipe>
 	public void setRecipe(IRecipeLayoutBuilder builder, ClocheRecipe recipe, IFocusGroup focuses)
 	{
 		builder.addSlot(RecipeIngredientRole.INPUT, 62, 34)
-				.addItemStacks(Arrays.asList(recipe.seed.getItems()));
+				.addItemStacks(JEIHelper.stacks(recipe.seed));
 
-		builder.addSlot(RecipeIngredientRole.CATALYST, 62, 54)
-				.addItemStacks(Arrays.asList(recipe.soil.getItems()));
+		builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 62, 54)
+				.addItemStacks(JEIHelper.stacks(recipe.soil));
 
 		for(int i = 0; i < recipe.outputs.size(); i++)
 		{
@@ -83,13 +83,13 @@ public class ClocheRecipeCategory extends IERecipeCategory<ClocheRecipe>
 		builder.addSlot(RecipeIngredientRole.INPUT, 6, 6)
 				.setFluidRenderer(4000, false, 20, 51)
 				.setOverlay(tankOverlay, 0, 0)
-				.addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.requiredFluid.getStacks()))
+				.addIngredients(NeoForgeTypes.FLUID_STACK, JEIHelper.fluids(recipe.requiredFluid, net.neoforged.neoforge.fluids.FluidType.BUCKET_VOLUME))
 				.addRichTooltipCallback(JEIHelper.fluidTooltipCallback);
 
 		// TODO: Fix this to not be this unperformant and just bad, if there is a better way to do it
 		ArrayList<ItemStack> fertilizers = new ArrayList<>(Collections.singleton(ItemStack.EMPTY));
 		for(RecipeHolder<ClocheFertilizer> fertilizerList : ClocheFertilizer.RECIPES.getRecipes(Minecraft.getInstance().level))
-			fertilizers.addAll(Arrays.stream(fertilizerList.value().input.getItems()).toList());
+			fertilizers.addAll(JEIHelper.stacks(fertilizerList.value().input).stream().toList());
 
 		builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 8, 59)
 				.addItemStacks(fertilizers);

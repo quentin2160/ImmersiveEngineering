@@ -44,22 +44,22 @@ public class RefineryRecipeCategory extends IERecipeCategory<RefineryRecipe>
 		if(recipe.input0!=null)
 			builder.addSlot(RecipeIngredientRole.INPUT, 7, 10)
 					.setFluidRenderer(FluidType.BUCKET_VOLUME/20, false, 16, 47)
-					.addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.input0.getFluids()))
+					.addIngredients(NeoForgeTypes.FLUID_STACK, JEIHelper.fluids(recipe.input0))
 					.setOverlay(tankOverlay, 0, 0);
 		if(recipe.input1!=null)
 			builder.addSlot(RecipeIngredientRole.INPUT, 34, 10)
 					.setFluidRenderer(FluidType.BUCKET_VOLUME/20, false, 16, 47)
 					.setOverlay(tankOverlay, 0, 0)
-					.addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.input1.getFluids()));
-		if(!recipe.catalyst.isEmpty())
+					.addIngredients(NeoForgeTypes.FLUID_STACK, JEIHelper.fluids(recipe.input1));
+		if(recipe.catalyst!=null&&!recipe.catalyst.isEmpty())
 		{
-			builder.addSlot(RecipeIngredientRole.CATALYST, 67, 16)
-					.addItemStacks(Arrays.asList(recipe.catalyst.getItems()));
+			builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 67, 16)
+					.addItemStacks(JEIHelper.stacks(recipe.catalyst));
 		}
 		builder.addSlot(RecipeIngredientRole.OUTPUT, 103, 10)
 				.setFluidRenderer(FluidType.BUCKET_VOLUME/20, false, 16, 47)
 				.setOverlay(tankOverlay, 0, 0)
-				.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.output)
+				.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.output.get())
 				.addRichTooltipCallback(JEIHelper.fluidTooltipCallback);
 	}
 }

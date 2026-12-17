@@ -25,7 +25,8 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeHolderType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -43,7 +44,7 @@ public class MixerRecipeCategory extends IERecipeCategory<MixerRecipe>
 	private final IDrawableStatic tankOverlay;
 	private final IDrawableStatic arrowDrawable;
 
-	public MixerRecipeCategory(IGuiHelper helper, RecipeType<RecipeHolder<MixerRecipe>> recipeType)
+	public MixerRecipeCategory(IGuiHelper helper, IRecipeHolderType<MixerRecipe> recipeType)
 	{
 		super(helper, recipeType, "block.immersiveengineering.mixer");
 		setBackground(helper.createBlankDrawable(155, 60));
@@ -77,13 +78,13 @@ public class MixerRecipeCategory extends IERecipeCategory<MixerRecipe>
 		int tankSize = Math.max(2*FluidType.BUCKET_VOLUME, Math.max(recipe.fluidInput.amount(), recipe.fluidOutput.getAmount()));
 		builder.addSlot(RecipeIngredientRole.INPUT, 48, 3)
 				.setFluidRenderer(tankSize, false, 58, 47)
-				.addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.fluidInput.getFluids()))
+				.addIngredients(NeoForgeTypes.FLUID_STACK, JEIHelper.fluids(recipe.fluidInput))
 				.addRichTooltipCallback(JEIHelper.fluidTooltipCallback);
 
 		builder.addSlot(RecipeIngredientRole.OUTPUT, 139, 3)
 				.setFluidRenderer(tankSize, false, 16, 47)
 				.setOverlay(tankOverlay, 0, 0)
-				.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.fluidOutput)
+				.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.fluidOutput.get())
 				.addRichTooltipCallback(JEIHelper.fluidTooltipCallback);
 
 		for(int i = 0; i < recipe.itemInputs.size(); i++)

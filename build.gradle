@@ -48,7 +48,6 @@ sourceSets {
     main {
         java {
             // 26.1 port: optional compat is excluded until the respective mods/APIs exist for 26.1
-            exclude 'blusunrize/immersiveengineering/common/util/compat/jei/**'
             exclude 'blusunrize/immersiveengineering/common/util/compat/jade/**'
             exclude 'blusunrize/immersiveengineering/common/util/compat/top/**'
             exclude 'blusunrize/immersiveengineering/common/util/compat/computers/cctweaked/**'
@@ -151,6 +150,8 @@ dependencies {
             prefer '2.0.1'
         }
     }
+    compileOnly("mezz.jei:jei-26.1.2-neoforge-api:${version_jei}")
+    runtimeOnly("mezz.jei:jei-26.1.2-neoforge:${version_jei}")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.12.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.12.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

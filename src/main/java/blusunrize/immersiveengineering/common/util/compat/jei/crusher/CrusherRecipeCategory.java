@@ -40,7 +40,7 @@ public class CrusherRecipeCategory extends IERecipeCategory<CrusherRecipe>
 	public void setRecipe(IRecipeLayoutBuilder builder, CrusherRecipe recipe, IFocusGroup focuses)
 	{
 		builder.addSlot(RecipeIngredientRole.INPUT, 2, 20)
-				.addItemStacks(Arrays.asList(recipe.input.getItems()))
+				.addItemStacks(JEIHelper.stacks(recipe.input))
 				.setBackground(JEIHelper.slotDrawable, -1, -1);
 
 		List<StackWithChance> validSecondaries = getValidSecondaryOutputs(recipe);

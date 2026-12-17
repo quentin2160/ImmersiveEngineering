@@ -25,7 +25,8 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeHolderType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +43,7 @@ public class BottlingMachineRecipeCategory extends IERecipeCategory<BottlingMach
 {
 	private final IDrawableStatic tankOverlay;
 
-	public BottlingMachineRecipeCategory(IGuiHelper helper, RecipeType<RecipeHolder<BottlingMachineRecipe>> bottlingMachine)
+	public BottlingMachineRecipeCategory(IGuiHelper helper, IRecipeHolderType<BottlingMachineRecipe> bottlingMachine)
 	{
 		super(helper, bottlingMachine, "block.immersiveengineering.bottling_machine");
 		setBackground(helper.createBlankDrawable(120, 56));
@@ -101,7 +102,7 @@ public class BottlingMachineRecipeCategory extends IERecipeCategory<BottlingMach
 		int tankSize = Math.max(FluidType.BUCKET_VOLUME, recipe.fluidInput.amount());
 		builder.addSlot(RecipeIngredientRole.INPUT, 24, 2)
 				.setFluidRenderer(tankSize, false, 16, 52)
-				.addIngredients(NeoForgeTypes.FLUID_STACK, Arrays.asList(recipe.fluidInput.getFluids()))
+				.addIngredients(NeoForgeTypes.FLUID_STACK, JEIHelper.fluids(recipe.fluidInput))
 				.addRichTooltipCallback(JEIHelper.fluidTooltipCallback);
 	}
 

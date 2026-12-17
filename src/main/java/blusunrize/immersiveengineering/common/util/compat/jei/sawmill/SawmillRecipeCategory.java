@@ -50,7 +50,7 @@ public class SawmillRecipeCategory extends IERecipeCategory<SawmillRecipe>
 	public void setRecipe(IRecipeLayoutBuilder builder, SawmillRecipe recipe, IFocusGroup focuses)
 	{
 		builder.addSlot(RecipeIngredientRole.INPUT, 3, 7)
-				.addItemStacks(Arrays.asList(recipe.input.getItems()));
+				.addItemStacks(JEIHelper.stacks(recipe.input));
 
 		if(!recipe.stripped.get().isEmpty())
 			builder.addSlot(RecipeIngredientRole.OUTPUT, 47, 7)

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.util.compat.jei.blastfurnace;
 
+import blusunrize.immersiveengineering.common.util.compat.jei.JEIHelper;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceFuel;
 import blusunrize.immersiveengineering.client.ClientUtils;
@@ -52,7 +53,7 @@ public class BlastFurnaceFuelCategory extends IERecipeCategory<BlastFurnaceFuel>
 	public void setRecipe(IRecipeLayoutBuilder builder, BlastFurnaceFuel recipe, IFocusGroup focuses)
 	{
 		builder.addSlot(RecipeIngredientRole.INPUT, 1, 17)
-				.addItemStacks(Arrays.asList(recipe.input.getItems()));
+				.addItemStacks(JEIHelper.stacks(recipe.input));
 	}
 
 	@Override

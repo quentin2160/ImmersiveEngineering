@@ -26,7 +26,8 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeHolderType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -37,7 +38,7 @@ public class ArcFurnaceRecipeCategory extends IERecipeCategory<ArcFurnaceRecipe>
 {
 	private final IDrawableStatic arrow;
 
-	public ArcFurnaceRecipeCategory(IGuiHelper helper, RecipeType<RecipeHolder<ArcFurnaceRecipe>> type)
+	public ArcFurnaceRecipeCategory(IGuiHelper helper, IRecipeHolderType<ArcFurnaceRecipe> type)
 	{
 		super(helper, type, "block.immersiveengineering.arc_furnace");
 		setBackground(helper.createBlankDrawable(148, 54));

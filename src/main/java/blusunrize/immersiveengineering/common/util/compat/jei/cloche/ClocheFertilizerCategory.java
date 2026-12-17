@@ -44,7 +44,7 @@ public class ClocheFertilizerCategory extends IERecipeCategory<ClocheFertilizer>
 	public void setRecipe(IRecipeLayoutBuilder builder, ClocheFertilizer recipe, IFocusGroup focuses)
 	{
 			builder.addSlot(RecipeIngredientRole.INPUT, 33, 13)
-					.addItemStack(recipe.input.getItems()[0])
+					.addItemStack(JEIHelper.stacks(recipe.input).get(0))
 					.setBackground(JEIHelper.slotDrawable, -1, -1);
 	}
 

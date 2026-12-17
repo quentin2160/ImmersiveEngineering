@@ -53,7 +53,7 @@ public class SqueezerRecipeCategory extends IERecipeCategory<SqueezerRecipe>
 			builder.addSlot(RecipeIngredientRole.OUTPUT, 106, 9)
 					.setFluidRenderer(tankSize, false, 16, 47)
 					.setOverlay(tankOverlay, 0, 0)
-					.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.fluidOutput)
+					.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.fluidOutput.get())
 					.addRichTooltipCallback(JEIHelper.fluidTooltipCallback);
 		}
 	}

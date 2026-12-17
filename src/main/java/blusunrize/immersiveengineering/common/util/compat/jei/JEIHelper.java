@@ -8,6 +8,15 @@
 
 package blusunrize.immersiveengineering.common.util.compat.jei;
 
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import java.util.Arrays;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.IEApiDataComponents;
 import blusunrize.immersiveengineering.api.IETags;
@@ -50,7 +59,8 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeHolderType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -199,8 +209,8 @@ public class JEIHelper implements IModPlugin
 		return ret.toList();
 	}
 
-	private <T extends MultiblockRecipe> Map<RecipeType<RecipeHolder<T>>, List<RecipeHolder<T>>> getPartitioned(
-			CachedRecipeList<T> cachedList, Function<T, RecipeType<RecipeHolder<T>>> grouping, Comparator<RecipeHolder<T>> sorting
+	private <T extends MultiblockRecipe> Map<IRecipeHolderType<T>, List<RecipeHolder<T>>> getPartitioned(
+			CachedRecipeList<T> cachedList, Function<T, IRecipeHolderType<T>> grouping, Comparator<RecipeHolder<T>> sorting
 	)
 	{
 		return cachedList.getRecipes(Minecraft.getInstance().level).stream()
@@ -211,14 +221,14 @@ public class JEIHelper implements IModPlugin
 
 	private <T extends Recipe<?>, C extends Comparable<? super C>> Comparator<RecipeHolder<T>> compareIDs()
 	{
-		return (h1, h2) -> h1.id().compareNamespaced(h2.id());
+		return (h1, h2) -> h1.id().identifier().compareNamespaced(h2.id().identifier());
 	}
 
 	private <T extends Recipe<?>, C extends Comparable<? super C>> Comparator<RecipeHolder<T>> compareInRecipe(Function<? super T, C> keyExtractor)
 	{
 		return (h1, h2) -> {
 			int ret = keyExtractor.apply(h1.value()).compareTo(keyExtractor.apply(h2.value()));
-			return ret!=0?ret: h1.id().compareNamespaced(h2.id());
+			return ret!=0?ret: h1.id().identifier().compareNamespaced(h2.id().identifier());
 		};
 	}
 
@@ -281,14 +291,14 @@ public class JEIHelper implements IModPlugin
 
 	private List<RecipeHolder<BottlingMachineRecipe>> getFluidBucketRecipes()
 	{
-		return BuiltInRegistries.FLUID.holders()
+		return BuiltInRegistries.FLUID.listElements()
 				.filter(holder -> holder.value().isSource(holder.value().defaultFluidState()))
 				.filter(holder -> !holder.value().getBucket().getDefaultInstance().isEmpty())
 				.map(holder -> {
 					ItemStack bucket = holder.value().getBucket().getDefaultInstance();
-					Identifier key = holder.key().location();
+					Identifier key = holder.key().identifier();
 					return new RecipeHolder<>(
-							IEApi.ieLoc("jei_bucket_"+key.getNamespace()+"_"+key.getPath()),
+							net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, IEApi.ieLoc("jei_bucket_"+key.getNamespace()+"_"+key.getPath())),
 							new BottlingMachineRecipe(
 									new TagOutputList(new TagOutput(bucket)),
 									IngredientWithSize.of(new ItemStack(Items.BUCKET)),
@@ -311,13 +321,29 @@ public class JEIHelper implements IModPlugin
 			{
 				return componentGetter.apply(itemStack);
 			}
-
-			// deprecated for future removal?
-			@Override
-			public String getLegacyStringSubtypeInfo(ItemStack itemStack, UidContext uidContext)
-			{
-				return componentGetter.andThen(legacyStringGetter).apply(itemStack);
-			}
 		};
+	}
+
+	// 26.1: ingredients don't expose stack arrays anymore
+	public static List<ItemStack> stacks(Ingredient ingredient)
+	{
+		return ingredient.items().map(ItemStack::new).toList();
+	}
+
+	public static List<ItemStack> stacks(blusunrize.immersiveengineering.api.crafting.IngredientWithSize ingredient)
+	{
+		return Arrays.asList(ingredient.getMatchingStacks());
+	}
+
+	public static List<FluidStack> fluids(net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient ingredient)
+	{
+		return fluids(ingredient.ingredient(), ingredient.amount());
+	}
+
+	public static List<FluidStack> fluids(net.neoforged.neoforge.fluids.crafting.FluidIngredient ingredient, int amount)
+	{
+		if(ingredient instanceof blusunrize.immersiveengineering.common.crafting.fluidaware.LazyComponentsFluidIngredient lazy)
+			return lazy.getStacks(amount);
+		return ingredient.fluids().stream().map(h -> new FluidStack(h, amount)).toList();
 	}
 }

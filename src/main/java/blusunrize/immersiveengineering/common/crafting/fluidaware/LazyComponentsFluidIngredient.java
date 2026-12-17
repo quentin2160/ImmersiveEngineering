@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.crafting.fluidaware;
 
+import java.util.List;
 import blusunrize.immersiveengineering.common.register.IEIngredients;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -54,6 +55,11 @@ public class LazyComponentsFluidIngredient extends FluidIngredient
 		this.fluids = fluids;
 		this.components = components;
 		this.strict = strict;
+	}
+
+	public List<FluidStack> getStacks(int amount)
+	{
+		return Stream.of(getStacks()).map(f -> f.copyWithAmount(amount)).toList();
 	}
 
 	private FluidStack[] getStacks()
