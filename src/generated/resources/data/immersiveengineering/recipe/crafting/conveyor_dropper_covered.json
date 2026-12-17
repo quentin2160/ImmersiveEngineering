@@ -13,8 +13,6 @@
     "components": {
       "immersiveengineering:default_cover": "immersiveengineering:steel_scaffolding_standard"
     },
-    "count": 1,
     "id": "immersiveengineering:conveyor_dropper"
-  },
-  "show_notification": false
+  }
 }

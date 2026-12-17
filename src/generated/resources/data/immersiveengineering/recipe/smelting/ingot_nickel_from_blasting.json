@@ -5,7 +5,6 @@
   "experience": 1.0,
   "ingredient": "immersiveengineering:ore_nickel",
   "result": {
-    "count": 1,
     "id": "immersiveengineering:ingot_nickel"
   }
 }

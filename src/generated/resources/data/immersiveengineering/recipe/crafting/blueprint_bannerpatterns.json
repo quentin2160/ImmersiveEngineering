@@ -15,8 +15,6 @@
     "components": {
       "immersiveengineering:blueprint": "bannerpatterns"
     },
-    "count": 1,
     "id": "immersiveengineering:blueprint"
-  },
-  "show_notification": false
+  }
 }

@@ -12,12 +12,11 @@
     }
   },
   "display": {
-    "background": "immersiveengineering:textures/block/wooden_decoration/treated_wood.png",
+    "background": "immersiveengineering:block/wooden_decoration/treated_wood",
     "description": {
       "translate": "advancement.immersiveengineering.main_root.desc"
     },
     "icon": {
-      "count": 1,
       "id": "immersiveengineering:manual"
     },
     "title": {

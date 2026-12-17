@@ -154,6 +154,28 @@
         0.0
       ]
     },
+    "on_shelf": {
+      "right_rotation": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "rotation": [
+        19.999992,
+        -44.999992,
+        -9.659345e-06
+      ],
+      "scale": [
+        0.18749999,
+        0.18750001,
+        0.18749999
+      ],
+      "translation": [
+        -2.0,
+        0.0,
+        0.0
+      ]
+    },
     "thirdperson_lefthand": {
       "right_rotation": [
         -0.0,
@@ -203,9 +225,9 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_multiblock/refinery.obj",
   "textures": {
-    "immersiveengineering:block/multiblocks/refinery": "immersiveengineering:block/multiblocks/refinery",
-    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
     "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components",
-    "particle": "immersiveengineering:block/multiblocks/refinery"
+    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+    "immersiveengineering:block/multiblocks/refinery": "immersiveengineering:block/multiblocks/refinery",
+    "particle": "immersiveengineering:block/multiblocks/multiblock_components"
   }
 }

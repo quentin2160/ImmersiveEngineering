@@ -160,8 +160,10 @@ public class GeneralLoot implements LootTableSubProvider
 	{
 		Builder<?> ret = LootItem.lootTableItem(item.getItem())
 				.setWeight(weight);
+		// only non-default components (26.1 items have many more defaults)
 		for(var component : item.getComponents())
-			ret.apply(setComponent(component));
+			if(!java.util.Objects.equals(item.getItem().components().get(component.type()), component.value()))
+				ret.apply(setComponent(component));
 		return ret;
 	}
 

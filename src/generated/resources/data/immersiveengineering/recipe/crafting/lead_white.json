@@ -5,8 +5,8 @@
     {
       "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
       "ingredient": {
-        "ingredient": "#c:ethanol",
-        "amount": 1000
+        "amount": 1000,
+        "ingredient": "#c:ethanol"
       }
     },
     "minecraft:rotten_flesh",

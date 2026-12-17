@@ -8,8 +8,8 @@
     {
       "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
       "ingredient": {
-        "ingredient": "#minecraft:water",
-        "amount": 1000
+        "amount": 1000,
+        "ingredient": "#minecraft:water"
       }
     }
   ],

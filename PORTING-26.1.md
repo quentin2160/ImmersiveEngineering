@@ -103,3 +103,19 @@ Scripts used for the mechanical passes are not part of the repo; every mechanica
 - Dedicated server starts, client reaches a world (Xvfb + llvmpipe, `-PquickPlay=<save>`).
 - Known: spawn eggs use vanilla illager egg textures as placeholders; armor trims on item icons; wall particle
   textures; IE blocks not yet checked in game.
+
+## Session 4: datagen
+
+- Le datagen compile et tourne : `./gradlew runData -PwithDatagen`, puis `python3 tools/convert_assets.py`
+  (slots de textures OBJ + `particle`) et `python3 tools/gen_item_models.py` (définitions `assets/*/items`, nécessite
+  `run/ie_items.json` produit par `-PdumpItems`).
+- Les générateurs de modèles/blockstates NeoForge 1.21.1 (supprimés en 26.1) sont vendorisés dans
+  `data/compat/neoforge` (LGPL, voir README.md). `RenderType` du datagen est un simple nom de couche.
+- Datagen : composants d'items liés à la main (`IEDataGenerator.bindComponents`), tags non résolus via
+  `HolderSet.emptyNamed` (`IngredientUtils.of/fluidTag`, `DataGenUtils.ITEMS`).
+- Structures mises à jour par le DataFixer déplacées dans `src/main/resources`.
+- Électrode en graphite : un item empilable ne peut plus avoir `MAX_DAMAGE` ; durabilité gérée par
+  `ItemUtils.damageStackableItem` + surcharges de l'item (corrige aussi l'usure des lames de scierie).
+- Crates/panneaux : `useBlockDescriptionPrefix()` (noms manquants en jeu).
+- TODO : trims d'armure (définitions d'items avec `select` sur le matériau), oeufs d'apparition (textures
+  vanilla empruntées), icônes du manuel (`manual/icon` supprimé).

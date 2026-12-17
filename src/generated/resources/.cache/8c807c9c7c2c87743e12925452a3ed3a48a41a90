@@ -1,5 +1,4 @@
-// 1.21.1	2025-04-26T10:27:52.6758922	Global Loot Modifiers : immersiveengineering
-ddbe74e35934b4ba7850727146a1927386ec3d77 data/immersiveengineering/loot_modifiers/hemp_from_grass.json
-d37dd074f178a8990dd3f5eef8c698bf28d0bb86 data/immersiveengineering/loot_modifiers/hemp_from_tall_grass.json
-eb6b38596927335f56fdd2b499bee4d9c062c877 data/immersiveengineering/loot_modifiers/trial_vault_blueprint.json
-3d5a6c019dad11bb34d157fbcbcde8cabc5d46c5 data/neoforge/loot_modifiers/global_loot_modifiers.json
+// 26.1.2	2026-12-17T21:53:52.424019689	Global Loot Modifiers : immersiveengineering
+fff96800a50b936301e4aa3613db6836e2d07862 data/immersiveengineering/loot_modifiers/hemp_from_grass.json
+685700fc3d8c02ee70fa97b383f58c121e8d8649 data/immersiveengineering/loot_modifiers/hemp_from_tall_grass.json
+efd71456d156fd564cd029a2d4f866b5d478b122 data/immersiveengineering/loot_modifiers/trial_vault_blueprint.json

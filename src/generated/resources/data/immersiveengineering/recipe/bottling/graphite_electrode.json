@@ -1,8 +1,8 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "ingredient": "#c:creosote",
-    "amount": 1000
+    "amount": 1000,
+    "ingredient": "#c:creosote"
   },
   "inputs": [
     "immersiveengineering:mold_rod",

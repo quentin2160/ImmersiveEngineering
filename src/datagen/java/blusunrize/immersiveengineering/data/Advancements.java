@@ -137,21 +137,21 @@ public class Advancements extends AdvancementProvider
 				))
 				.orRequirements()
 				.addCriterion("revolver_kill", KilledTrigger.TriggerInstance.playerKilledEntity(
-						EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityTypeTags.RAIDERS),
+						EntityPredicate.Builder.entity().of(lookup.lookupOrThrow(Registries.ENTITY_TYPE), EntityTypeTags.RAIDERS),
 						DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE)).source(EntityPredicate.Builder.entity().equipment(
 								EntityEquipmentPredicate.Builder.equipment().mainhand(
 										ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Weapons.REVOLVER.asItem())
 								).build()
 						))
 				)).addCriterion("railgun_kill", KilledTrigger.TriggerInstance.playerKilledEntity(
-						EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityTypeTags.RAIDERS),
+						EntityPredicate.Builder.entity().of(lookup.lookupOrThrow(Registries.ENTITY_TYPE), EntityTypeTags.RAIDERS),
 						DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE)).source(EntityPredicate.Builder.entity().equipment(
 								EntityEquipmentPredicate.Builder.equipment().mainhand(
 										ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Weapons.RAILGUN.asItem())
 								).build()
 						))
 				)).addCriterion("chemthrower_kill", KilledTrigger.TriggerInstance.playerKilledEntity(
-						EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityTypeTags.RAIDERS),
+						EntityPredicate.Builder.entity().of(lookup.lookupOrThrow(Registries.ENTITY_TYPE), EntityTypeTags.RAIDERS),
 						DamageSourcePredicate.Builder.damageType().source(EntityPredicate.Builder.entity().equipment(
 								EntityEquipmentPredicate.Builder.equipment().mainhand(
 										ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Weapons.CHEMTHROWER.asItem())

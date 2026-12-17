@@ -1,8 +1,8 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "ingredient": "#c:plantoil",
-    "amount": 125
+    "amount": 125,
+    "ingredient": "#c:plantoil"
   },
   "inputs": [
     "immersiveengineering:mold_plate",

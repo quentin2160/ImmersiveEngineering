@@ -48,11 +48,20 @@ public class IngredientUtils
 	}
 
 	/**
-	 * Replacement for the removed Ingredient.of(TagKey). Must only be called once tags are bound!
+	 * Replacement for the removed Ingredient.of(TagKey). Unknown tags (e.g. in datagen) give an unbound named set
 	 */
 	public static Ingredient of(TagKey<Item> tag)
 	{
-		return Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(tag));
+		return Ingredient.of(BuiltInRegistries.ITEM.get(tag)
+				.<net.minecraft.core.HolderSet<Item>>map(h -> h)
+				.orElseGet(() -> net.minecraft.core.HolderSet.emptyNamed(BuiltInRegistries.ITEM, tag)));
+	}
+
+	public static net.neoforged.neoforge.fluids.crafting.FluidIngredient fluidTag(TagKey<net.minecraft.world.level.material.Fluid> tag)
+	{
+		return net.neoforged.neoforge.fluids.crafting.FluidIngredient.of(BuiltInRegistries.FLUID.get(tag)
+				.<net.minecraft.core.HolderSet<net.minecraft.world.level.material.Fluid>>map(h -> h)
+				.orElseGet(() -> net.minecraft.core.HolderSet.emptyNamed(BuiltInRegistries.FLUID, tag)));
 	}
 
 	/**

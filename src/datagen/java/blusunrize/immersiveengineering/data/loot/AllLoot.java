@@ -44,6 +44,14 @@ public class AllLoot extends LootTableProvider
 	@Override
 	protected void validate(WritableRegistry<LootTable> registry, ValidationContextSource tracker, Collector collector)
 	{
+		registry.listElements().forEach(table -> LootTable.DIRECT_CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, table.value())
+				.ifError(e -> { if(e.message().contains("minecraft:air")) collector.report(new ProblemReporter.Problem() {
+					@Override
+					public String description()
+					{
+						return table.key().identifier()+": "+e.message();
+					}
+				});}));
 		registry.listElements().forEach(table -> table.value().validate(
 				tracker.context(table.value().getParamSet())
 						.enterElement(new ProblemReporter.RootElementPathElement(table.key()), table.key())

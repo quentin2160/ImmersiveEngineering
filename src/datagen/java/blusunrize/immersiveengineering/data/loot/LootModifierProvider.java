@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.loot;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
@@ -41,13 +42,13 @@ public class LootModifierProvider extends GlobalLootModifierProvider
 		add("hemp_from_grass", new AddDropModifier(
 				() -> Misc.HEMP_SEEDS.asItem().getDefaultInstance(),
 				randomChance(0.1f),
-				invert(toolMatches(item().of(BuiltInRegistries.ITEM, Items.TOOLS_SHEAR))),
+				invert(toolMatches(item().of(DataGenUtils.ITEMS, Items.TOOLS_SHEAR))),
 				LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.SHORT_GRASS)
 		));
 		add("hemp_from_tall_grass", new AddDropModifier(
 				() -> Misc.HEMP_SEEDS.asItem().getDefaultInstance(),
 				randomChance(0.1f),
-				invert(toolMatches(item().of(BuiltInRegistries.ITEM, Items.TOOLS_SHEAR))),
+				invert(toolMatches(item().of(DataGenUtils.ITEMS, Items.TOOLS_SHEAR))),
 				LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.TALL_GRASS)
 		));
 		add("trial_vault_blueprint", new AddDropModifier(

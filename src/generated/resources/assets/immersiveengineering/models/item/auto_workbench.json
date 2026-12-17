@@ -119,6 +119,23 @@
         0.24999997
       ]
     },
+    "on_shelf": {
+      "right_rotation": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "rotation": [
+        19.999996,
+        -44.999996,
+        -6.0370908e-06
+      ],
+      "scale": [
+        0.24999997,
+        0.25,
+        0.24999997
+      ]
+    },
     "thirdperson_lefthand": {
       "right_rotation": [
         -0.0,
@@ -158,10 +175,10 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_multiblock/auto_workbench.obj",
   "textures": {
-    "immersiveengineering:block/multiblocks/assembler": "immersiveengineering:block/multiblocks/assembler",
-    "immersiveengineering:block/multiblocks/autoworkbench": "immersiveengineering:block/multiblocks/autoworkbench",
-    "immersiveengineering:block/multiblocks/autoworkbench_blueprint": "immersiveengineering:block/multiblocks/autoworkbench_blueprint",
     "immersiveengineering:block/conveyor/conveyor": "immersiveengineering:block/conveyor/conveyor",
-    "particle": "immersiveengineering:block/multiblocks/assembler"
+    "immersiveengineering:block/multiblocks/autoworkbench_blueprint": "immersiveengineering:block/multiblocks/autoworkbench_blueprint",
+    "immersiveengineering:block/multiblocks/autoworkbench": "immersiveengineering:block/multiblocks/autoworkbench",
+    "immersiveengineering:block/multiblocks/assembler": "immersiveengineering:block/multiblocks/assembler",
+    "particle": "immersiveengineering:block/conveyor/conveyor"
   }
 }

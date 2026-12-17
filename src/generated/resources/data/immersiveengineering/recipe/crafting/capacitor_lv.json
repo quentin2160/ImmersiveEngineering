@@ -7,8 +7,8 @@
     "r": {
       "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
       "ingredient": {
-        "ingredient": "#c:redstone_acid",
-        "amount": 1000
+        "amount": 1000,
+        "ingredient": "#c:redstone_acid"
       }
     },
     "w": "immersiveengineering:basic_engineering"
@@ -18,7 +18,6 @@
     "awa"
   ],
   "result": {
-    "count": 1,
     "id": "immersiveengineering:capacitor_lv"
   }
 }

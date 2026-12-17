@@ -27,7 +27,8 @@ public class GraphiteElectrodeItem extends IEBaseItem
 {
 	public GraphiteElectrodeItem()
 	{
-		super(RegistryIds.itemProperties().stacksTo(16).component(DataComponents.MAX_DAMAGE, 10));
+		// 26.1: stackable items can't have MAX_DAMAGE anymore, durability is handled through the overrides below
+		super(RegistryIds.itemProperties().stacksTo(16));
 	}
 
 	@Override
@@ -54,5 +55,11 @@ public class GraphiteElectrodeItem extends IEBaseItem
 	public int getMaxDamage(ItemStack stack)
 	{
 		return IEServerConfig.getOrDefault(IEServerConfig.MACHINES.arcfurnace_electrodeDamage);
+	}
+
+	@Override
+	public boolean isBarVisible(ItemStack stack)
+	{
+		return getDamage(stack) > 0;
 	}
 }

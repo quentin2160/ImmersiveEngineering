@@ -73,7 +73,6 @@
       "translate": "advancement.immersiveengineering.place_conveyor.desc"
     },
     "icon": {
-      "count": 1,
       "id": "immersiveengineering:conveyor_basic"
     },
     "title": {

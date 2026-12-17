@@ -65,7 +65,7 @@ public class LazyShapelessRecipe extends ShapelessRecipe
 
 	public List<Ingredient> getIngredientList()
 	{
-		return placementInfo().ingredients();
+		return ((blusunrize.immersiveengineering.mixin.accessors.ShapelessRecipeAccess)this).getIngredients();
 	}
 
 	public TagOutput getResult()

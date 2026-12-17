@@ -17,8 +17,6 @@
     "components": {
       "immersiveengineering:blueprint": "components"
     },
-    "count": 1,
     "id": "immersiveengineering:blueprint"
-  },
-  "show_notification": false
+  }
 }

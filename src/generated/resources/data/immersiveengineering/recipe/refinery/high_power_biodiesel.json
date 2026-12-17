@@ -2,10 +2,11 @@
   "type": "immersiveengineering:refinery",
   "energy": 80,
   "input0": {
-    "ingredient": "#c:biodiesel",
-    "amount": 95
+    "amount": 95,
+    "ingredient": "#c:biodiesel"
   },
   "input1": {
+    "amount": 5,
     "ingredient": {
       "neoforge:ingredient_type": "immersiveengineering:components",
       "components": {
@@ -14,8 +15,7 @@
         }
       },
       "fluids": "immersiveengineering:potion"
-    },
-    "amount": 5
+    }
   },
   "result": {
     "amount": 100,

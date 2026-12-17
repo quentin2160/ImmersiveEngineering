@@ -144,8 +144,22 @@ public class ItemUtils
 
 	public static void damageStackableItem(ItemStack stack, Level level, int amount)
 	{
-		// HACK: We cannot set the default value "the usual way" because MC stops you from having an item that
-		// is both stackable and damageable.
+		// 26.1: stackable items can't have MAX_DAMAGE, so vanilla durability doesn't apply. Items using this
+		// provide their max damage through IItemExtension#getMaxDamage instead.
+		if(!stack.has(DataComponents.MAX_DAMAGE)||stack.getMaxStackSize() > 1)
+		{
+			if(stack.isEmpty()||stack.getMaxDamage() <= 0)
+				return;
+			int newDamage = stack.getDamageValue()+amount;
+			if(newDamage >= stack.getMaxDamage())
+			{
+				stack.shrink(1);
+				stack.remove(DataComponents.DAMAGE);
+			}
+			else
+				stack.set(DataComponents.DAMAGE, newDamage);
+			return;
+		}
 		if(!stack.has(DataComponents.DAMAGE))
 			stack.set(DataComponents.DAMAGE, 0);
 		stack.hurtAndBreak(amount, (ServerLevel)level, null, (item) -> {

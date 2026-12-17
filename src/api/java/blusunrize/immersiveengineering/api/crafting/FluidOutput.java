@@ -60,4 +60,16 @@ public class FluidOutput
 	{
 		return template==null;
 	}
+
+	@Override
+	public boolean equals(Object o)
+	{
+		return this==o||(o instanceof FluidOutput other&&Objects.equals(template, other.template));
+	}
+
+	@Override
+	public int hashCode()
+	{
+		return Objects.hashCode(template);
+	}
 }

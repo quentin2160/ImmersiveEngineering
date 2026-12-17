@@ -46,7 +46,12 @@ for it in items:
     model_rl = f'{ns}:item/{path}'
     d = load_model(model_rl)
     loader = d.get('loader') if d else None
-    if loader == 'neoforge:fluid_container' or loader == 'immersiveengineering:potion_bucket':
+    if d is None and path.endswith('_bucket'):
+        # buckets have no block/item model anymore, only the definition
+        fluid = ns + ':' + path[:-len('_bucket')]
+        model = {'type': 'neoforge:fluid_container', 'fluid': fluid,
+                 'textures': {'base': 'minecraft:item/bucket', 'fluid': 'neoforge:item/mask/bucket_fluid'}}
+    elif loader == 'neoforge:fluid_container' or loader == 'immersiveengineering:potion_bucket':
         fluid = d.get('fluid', 'immersiveengineering:potion')
         model = {'type': 'neoforge:fluid_container', 'fluid': fluid,
                  'textures': {'base': 'minecraft:item/bucket', 'fluid': 'neoforge:item/mask/bucket_fluid'}}

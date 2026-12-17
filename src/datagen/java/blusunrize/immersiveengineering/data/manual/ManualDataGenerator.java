@@ -71,11 +71,7 @@ public class ManualDataGenerator
 			PackType type, PackOutput output, ExistingFileHelper helper
 	)
 	{
-		MultiPackResourceManager nonGeneratedManager = ObfuscationReflectionHelper.getPrivateValue(
-				ExistingFileHelper.class,
-				helper,
-				type==PackType.CLIENT_RESOURCES?"clientResources": "serverData"
-		);
+		var nonGeneratedManager = helper.getManager(type);
 		List<PackResources> allSources = nonGeneratedManager.listPacks().collect(Collectors.toList());
 		allSources.add(new PathPackResources(
 				new PackLocationInfo("generated", Component.literal("generated"), PackSource.BUILT_IN, Optional.empty()),
@@ -83,7 +79,7 @@ public class ManualDataGenerator
 		));
 		ReloadableResourceManager resourceManager = new ReloadableResourceManager(type);
 		resourceManager.createReload(
-				Util.backgroundExecutor(), Minecraft.getInstance(), CompletableFuture.completedFuture(Unit.INSTANCE), allSources
+				Util.backgroundExecutor(), Runnable::run, CompletableFuture.completedFuture(Unit.INSTANCE), allSources
 		);
 		return resourceManager;
 	}

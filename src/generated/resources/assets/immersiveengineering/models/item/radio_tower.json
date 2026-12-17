@@ -154,6 +154,28 @@
         0.0
       ]
     },
+    "on_shelf": {
+      "right_rotation": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "rotation": [
+        19.999992,
+        -44.999992,
+        -9.659345e-06
+      ],
+      "scale": [
+        0.046874996,
+        0.046875004,
+        0.046874996
+      ],
+      "translation": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
     "thirdperson_lefthand": {
       "right_rotation": [
         -0.0,
@@ -203,8 +225,8 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_multiblock/radio_tower.obj",
   "textures": {
-    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
     "immersiveengineering:block/multiblocks/radio_tower": "immersiveengineering:block/multiblocks/radio_tower",
-    "particle": "immersiveengineering:block/multiblocks/multiblock_base"
+    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
+    "particle": "immersiveengineering:block/multiblocks/radio_tower"
   }
 }

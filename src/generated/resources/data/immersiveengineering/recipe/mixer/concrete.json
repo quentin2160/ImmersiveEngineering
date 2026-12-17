@@ -2,8 +2,8 @@
   "type": "immersiveengineering:mixer",
   "energy": 3200,
   "fluid": {
-    "ingredient": "#minecraft:water",
-    "amount": 500
+    "amount": 500,
+    "ingredient": "#minecraft:water"
   },
   "inputs": [
     {

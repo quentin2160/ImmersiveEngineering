@@ -119,6 +119,23 @@
         0.24999997
       ]
     },
+    "on_shelf": {
+      "right_rotation": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "rotation": [
+        19.999996,
+        -44.999996,
+        -6.0370908e-06
+      ],
+      "scale": [
+        0.24999997,
+        0.25,
+        0.24999997
+      ]
+    },
     "thirdperson_lefthand": {
       "right_rotation": [
         -0.0,
@@ -158,9 +175,9 @@
   "loader": "neoforge:obj",
   "model": "immersiveengineering:models/block/metal_multiblock/fermenter.obj",
   "textures": {
+    "immersiveengineering:block/multiblocks/fermenter": "immersiveengineering:block/multiblocks/fermenter",
     "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components",
     "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
-    "immersiveengineering:block/multiblocks/fermenter": "immersiveengineering:block/multiblocks/fermenter",
-    "particle": "immersiveengineering:block/multiblocks/multiblock_components"
+    "particle": "immersiveengineering:block/multiblocks/fermenter"
   }
 }

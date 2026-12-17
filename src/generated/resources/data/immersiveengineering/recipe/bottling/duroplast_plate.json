@@ -1,8 +1,8 @@
 {
   "type": "immersiveengineering:bottling_machine",
   "fluid": {
-    "ingredient": "#c:phenolic_resin",
-    "amount": 250
+    "amount": 250,
+    "ingredient": "#c:phenolic_resin"
   },
   "input": "immersiveengineering:mold_plate",
   "results": [

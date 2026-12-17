@@ -3,12 +3,12 @@
   "catalyst": "#c:dusts/saltpeter",
   "energy": 80,
   "input0": {
-    "ingredient": "#c:plantoil",
-    "amount": 8
+    "amount": 8,
+    "ingredient": "#c:plantoil"
   },
   "input1": {
-    "ingredient": "#c:ethanol",
-    "amount": 8
+    "amount": 8,
+    "ingredient": "#c:ethanol"
   },
   "result": {
     "amount": 16,

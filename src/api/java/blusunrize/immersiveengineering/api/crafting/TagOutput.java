@@ -43,12 +43,15 @@ public class TagOutput
 					DataResult.error(() -> "Not a tag: "+s),
 			tag -> "#"+tag.location()
 	);
-	private static final Codec<Pair<TagKey<Item>, Integer>> LAZY_TAG = Codec.withAlternative(
-			RecordCodecBuilder.create(inst -> inst.group(
+	private static final Codec<Pair<TagKey<Item>, Integer>> LAZY_TAG = Codec.either(
+			RecordCodecBuilder.<Pair<TagKey<Item>, Integer>>create(inst -> inst.group(
 					HASH_TAG.fieldOf("basePredicate").forGetter(Pair::getFirst),
 					Codec.INT.fieldOf("count").forGetter(Pair::getSecond)
 			).apply(inst, Pair::of)),
 			HASH_TAG.xmap(t -> Pair.of(t, 1), Pair::getFirst)
+	).xmap(
+			e -> e.map(java.util.function.Function.identity(), java.util.function.Function.identity()),
+			p -> p.getSecond()==1?Either.right(p): Either.left(p)
 	);
 	public static final DualCodec<RegistryFriendlyByteBuf, TagOutput> CODECS = new DualCodec<>(
 			Codec.either(LAZY_TAG, Codec.either(IngredientWithSize.CODEC, ItemStackTemplate.CODEC)).xmap(

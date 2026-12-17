@@ -5,7 +5,6 @@
   "experience": 0.1,
   "ingredient": "immersiveengineering:hempcrete_brick",
   "result": {
-    "count": 1,
     "id": "immersiveengineering:hempcrete_brick_cracked"
   }
 }

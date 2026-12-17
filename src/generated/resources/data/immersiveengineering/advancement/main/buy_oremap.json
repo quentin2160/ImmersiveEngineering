@@ -20,7 +20,6 @@
       "translate": "advancement.immersiveengineering.buy_oremap.desc"
     },
     "icon": {
-      "count": 1,
       "id": "minecraft:filled_map"
     },
     "title": {

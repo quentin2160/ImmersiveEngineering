@@ -15,7 +15,6 @@
         "immersiveengineering:items": [
           {
             "item": {
-              "count": 1,
               "id": "immersiveengineering:drillhead_steel"
             },
             "slot": 0
@@ -40,7 +39,6 @@
           }
         ]
       },
-      "count": 1,
       "id": "immersiveengineering:drill"
     },
     "title": {

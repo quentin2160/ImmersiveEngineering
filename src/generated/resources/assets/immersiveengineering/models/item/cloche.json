@@ -109,6 +109,18 @@
         0.1875
       ]
     },
+    "on_shelf": {
+      "right_rotation": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "scale": [
+        0.1875,
+        0.1875,
+        0.1875
+      ]
+    },
     "thirdperson_lefthand": {
       "right_rotation": [
         -0.0,
@@ -159,8 +171,8 @@
   "model": "immersiveengineering:models/block/metal_device/cloche.obj.ie",
   "render_type": "minecraft:translucent",
   "textures": {
-    "immersiveengineering:block/metal_device/cloche": "immersiveengineering:block/metal_device/cloche",
     "immersiveengineering:block/wooden_decoration/treated_wood_vertical": "immersiveengineering:block/wooden_decoration/treated_wood_vertical",
-    "particle": "immersiveengineering:block/metal_device/cloche"
+    "immersiveengineering:block/metal_device/cloche": "immersiveengineering:block/metal_device/cloche",
+    "particle": "immersiveengineering:block/wooden_decoration/treated_wood_vertical"
   }
 }

@@ -27,14 +27,10 @@ public record WrappingRecipeOutput<R extends Recipe<?>>(RecipeOutput wrapped,
 {
 	public static WrappingRecipeOutput<ShapedRecipe> replaceShapedOutput(RecipeOutput out, ItemStack newResult)
 	{
-		// 26.1: recipes can't be rebuilt from their getters anymore, so swap the result in the serialized form
-		return new WrappingRecipeOutput<>(out, recipe -> {
-			var json = Recipe.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, recipe).getOrThrow().getAsJsonObject();
-			json.add("result", net.minecraft.world.item.ItemStackTemplate.CODEC.encodeStart(
-					com.mojang.serialization.JsonOps.INSTANCE, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(newResult)
-			).getOrThrow());
-			return Recipe.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
-		});
+		return new WrappingRecipeOutput<>(out, recipe -> new ShapedRecipe(
+				getField(recipe, "commonInfo"), getField(recipe, "bookInfo"),
+				((ShapedRecipeAccess)recipe).getPattern(), net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(newResult)
+		));
 	}
 
 	@Override
@@ -53,5 +49,19 @@ public record WrappingRecipeOutput<R extends Recipe<?>>(RecipeOutput wrapped,
 	public void accept(ResourceKey<Recipe<?>> id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions)
 	{
 		wrapped.accept(id, transform.apply((R)recipe), advancement, conditions);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static <T> T getField(Object recipe, String name)
+	{
+		try
+		{
+			var field = net.minecraft.world.item.crafting.NormalCraftingRecipe.class.getDeclaredField(name);
+			field.setAccessible(true);
+			return (T)field.get(recipe);
+		} catch(ReflectiveOperationException e)
+		{
+			throw new RuntimeException(e);
+		}
 	}
 }

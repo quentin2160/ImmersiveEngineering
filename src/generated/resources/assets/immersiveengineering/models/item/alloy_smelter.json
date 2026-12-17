@@ -135,6 +135,23 @@
         0.0
       ]
     },
+    "on_shelf": {
+      "right_rotation": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "translation": [
+        0.0,
+        -8.0,
+        0.0
+      ]
+    },
     "thirdperson_lefthand": {
       "right_rotation": [
         -0.0,

@@ -3,8 +3,8 @@
   "catalyst": "#c:plates/silver",
   "energy": 120,
   "input0": {
-    "ingredient": "#c:ethanol",
-    "amount": 8
+    "amount": 8,
+    "ingredient": "#c:ethanol"
   },
   "result": {
     "amount": 8,

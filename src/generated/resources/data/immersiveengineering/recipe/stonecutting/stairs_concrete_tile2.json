@@ -2,7 +2,6 @@
   "type": "minecraft:stonecutting",
   "ingredient": "immersiveengineering:concrete",
   "result": {
-    "count": 1,
     "id": "immersiveengineering:stairs_concrete_tile"
   }
 }

@@ -19,7 +19,6 @@
       "translate": "advancement.immersiveengineering.buy_shaderbag.desc"
     },
     "icon": {
-      "count": 1,
       "id": "immersiveengineering:shader_bag_common"
     },
     "title": {

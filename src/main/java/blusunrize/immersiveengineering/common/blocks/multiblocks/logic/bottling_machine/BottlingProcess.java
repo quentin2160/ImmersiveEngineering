@@ -51,7 +51,7 @@ public class BottlingProcess extends MultiblockProcessInWorld<BottlingMachineRec
 			RecipeIds.key(IEApi.ieLoc("bottling_dummy")),
 			new BottlingMachineRecipe(
 					new TagOutputList(TagOutput.EMPTY), IngredientWithSize.of(ItemStack.EMPTY),
-					new SizedFluidIngredient(FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(FluidTags.WATER)), 1)
+					new SizedFluidIngredient(blusunrize.immersiveengineering.api.utils.IngredientUtils.fluidTag(FluidTags.WATER), 1)
 			)
 	);
 	private static final float TRANSFORMATION_POINT = 0.45f;

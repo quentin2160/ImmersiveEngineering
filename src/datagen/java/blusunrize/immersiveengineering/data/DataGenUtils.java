@@ -120,4 +120,22 @@ public class DataGenUtils
 	{
 		return new net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient(fluidTag(tag), amount);
 	}
+
+	/**
+	 * Item getter for predicates, tags resolve to unbound named sets (tags aren't available in datagen)
+	 */
+	public static final net.minecraft.core.HolderGetter<net.minecraft.world.item.Item> ITEMS = new net.minecraft.core.HolderGetter<>()
+	{
+		@Override
+		public java.util.Optional<net.minecraft.core.Holder.Reference<net.minecraft.world.item.Item>> get(net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item> key)
+		{
+			return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key);
+		}
+
+		@Override
+		public java.util.Optional<net.minecraft.core.HolderSet.Named<net.minecraft.world.item.Item>> get(net.minecraft.tags.TagKey<net.minecraft.world.item.Item> tag)
+		{
+			return java.util.Optional.of(net.minecraft.core.HolderSet.emptyNamed(net.minecraft.core.registries.BuiltInRegistries.ITEM, tag));
+		}
+	};
 }

@@ -5,8 +5,8 @@
     "c": {
       "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
       "ingredient": {
-        "ingredient": "#c:concrete",
-        "amount": 1000
+        "amount": 1000,
+        "ingredient": "#c:concrete"
       }
     },
     "r": "#c:rods/netherite"

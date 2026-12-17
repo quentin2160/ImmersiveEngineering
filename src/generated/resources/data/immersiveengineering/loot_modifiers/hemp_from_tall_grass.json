@@ -20,7 +20,7 @@
     }
   ],
   "item": {
-    "count": 1,
     "id": "immersiveengineering:seed"
-  }
+  },
+  "priority": 0
 }

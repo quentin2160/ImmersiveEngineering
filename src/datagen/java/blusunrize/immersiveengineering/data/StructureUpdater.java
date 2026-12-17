@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data;
 
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.ResourceManager;
 import com.google.common.hash.Hashing;
 import com.mojang.datafixers.DataFixer;
 import com.mojang.datafixers.DataFixerUpper;
@@ -38,7 +40,7 @@ public class StructureUpdater implements DataProvider
 	private final String basePath;
 	private final String modid;
 	private final PackOutput output;
-	private final MultiPackResourceManager resources;
+	private final ResourceManager resources;
 
 	public StructureUpdater(
 			String basePath, String modid, ExistingFileHelper helper, PackOutput output
@@ -47,15 +49,7 @@ public class StructureUpdater implements DataProvider
 		this.basePath = basePath;
 		this.modid = modid;
 		this.output = output;
-		try
-		{
-			Field serverData = ExistingFileHelper.class.getDeclaredField("serverData");
-			serverData.setAccessible(true);
-			resources = (MultiPackResourceManager)serverData.get(helper);
-		} catch(NoSuchFieldException|IllegalAccessException e)
-		{
-			throw new RuntimeException(e);
-		}
+		resources = helper.getManager(PackType.SERVER_DATA);
 	}
 
 	@Override

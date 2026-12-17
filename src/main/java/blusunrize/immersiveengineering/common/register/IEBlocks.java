@@ -867,7 +867,7 @@ public final class IEBlocks
 			else if(entry==Connectors.TRANSFORMER)
 				toItem = TransformerBlockItem::new;
 			else if(entry==WoodenDevices.CRATE||entry==WoodenDevices.REINFORCED_CRATE)
-				toItem = b -> new CrateItem(b, RegistryIds.itemProperties().stacksTo(1));
+				toItem = b -> new CrateItem(b, RegistryIds.itemProperties().useBlockDescriptionPrefix().stacksTo(1));
 			else
 				toItem = BlockItemIE::new;
 			if(entry==StoneDecoration.COKE)
@@ -923,11 +923,11 @@ public final class IEBlocks
 		{
 			register.register(
 					baseName+"_sign",
-					() -> new SignItem(this.sign().get(), this.wall().get(), RegistryIds.itemProperties().stacksTo(16))
+					() -> new SignItem(this.sign().get(), this.wall().get(), RegistryIds.itemProperties().useBlockDescriptionPrefix().stacksTo(16))
 			);
 			register.register(
 					baseName+"_hanging_sign",
-					() -> new HangingSignItem(this.hanging().get(), this.wallHanging.get(), RegistryIds.itemProperties().stacksTo(16))
+					() -> new HangingSignItem(this.hanging().get(), this.wallHanging.get(), RegistryIds.itemProperties().useBlockDescriptionPrefix().stacksTo(16))
 			);
 		}
 

@@ -17,7 +17,6 @@
       "translate": "advancement.immersiveengineering.craft_heater.desc"
     },
     "icon": {
-      "count": 1,
       "id": "immersiveengineering:furnace_heater"
     },
     "title": {

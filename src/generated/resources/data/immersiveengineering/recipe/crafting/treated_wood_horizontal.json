@@ -5,8 +5,8 @@
     "b": {
       "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
       "ingredient": {
-        "ingredient": "#c:creosote",
-        "amount": 1000
+        "amount": 1000,
+        "ingredient": "#c:creosote"
       }
     },
     "w": "#minecraft:planks"

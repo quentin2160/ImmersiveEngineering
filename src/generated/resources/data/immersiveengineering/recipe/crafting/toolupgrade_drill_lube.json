@@ -6,8 +6,8 @@
     "o": {
       "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
       "ingredient": {
-        "ingredient": "#c:plantoil",
-        "amount": 1000
+        "amount": 1000,
+        "ingredient": "#c:plantoil"
       }
     },
     "p": "immersiveengineering:fluid_pipe"
@@ -18,7 +18,6 @@
     " ip"
   ],
   "result": {
-    "count": 1,
     "id": "immersiveengineering:toolupgrade_drill_lube"
   }
 }

@@ -125,16 +125,15 @@
           }
         ],
         "minecraft:item_name": {
-          "color": "gold",
           "translate": "block.minecraft.ominous_banner"
         },
+        "minecraft:rarity": "uncommon",
         "minecraft:tooltip_display": {
           "hidden_components": [
             "minecraft:banner_patterns"
           ]
         }
       },
-      "count": 1,
       "id": "minecraft:white_banner"
     },
     "title": {

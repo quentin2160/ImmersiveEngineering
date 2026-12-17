@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.compat.neoforge;
 
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.Resource;
@@ -71,9 +72,32 @@ public class ExistingFileHelper
 	private final List<Path> roots;
 	private final Set<String> generated = new HashSet<>();
 
+	@Nullable
+	private final java.util.function.Function<PackType, net.minecraft.server.packs.resources.ResourceManager> managers;
+
 	public ExistingFileHelper(List<Path> roots)
 	{
+		this(roots, null);
+	}
+
+	public ExistingFileHelper(List<Path> roots, @Nullable java.util.function.Function<PackType, net.minecraft.server.packs.resources.ResourceManager> managers)
+	{
 		this.roots = new ArrayList<>(roots);
+		this.managers = managers;
+	}
+
+	public net.minecraft.server.packs.resources.ResourceManager getManager(PackType type)
+	{
+		return java.util.Objects.requireNonNull(managers).apply(type);
+	}
+
+	@Nullable
+	private Resource findInManager(Identifier loc, PackType packType, String pathSuffix, String pathPrefix)
+	{
+		if(managers==null)
+			return null;
+		String prefix = pathPrefix.isEmpty()?"": pathPrefix+"/";
+		return managers.apply(packType).getResource(loc.withPath(prefix+loc.getPath()+pathSuffix)).orElse(null);
 	}
 
 	private static String path(Identifier loc, PackType packType, String pathSuffix, String pathPrefix)
@@ -109,7 +133,7 @@ public class ExistingFileHelper
 	public boolean exists(Identifier loc, PackType packType, String pathSuffix, String pathPrefix)
 	{
 		String path = path(loc, packType, pathSuffix, pathPrefix);
-		return generated.contains(path)||find(path)!=null;
+		return generated.contains(path)||find(path)!=null||findInManager(loc, packType, pathSuffix, pathPrefix)!=null;
 	}
 
 	public void trackGenerated(Identifier loc, IResourceType type)
@@ -126,6 +150,8 @@ public class ExistingFileHelper
 	{
 		String path = path(loc, packType, pathSuffix, pathPrefix);
 		Resource res = find(path);
+		if(res==null)
+			res = findInManager(loc, packType, pathSuffix, pathPrefix);
 		if(res==null)
 			throw new FileNotFoundException(path);
 		return res;

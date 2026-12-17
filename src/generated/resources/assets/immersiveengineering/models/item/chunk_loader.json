@@ -119,6 +119,23 @@
         0.18749999
       ]
     },
+    "on_shelf": {
+      "right_rotation": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "rotation": [
+        19.999992,
+        -44.999992,
+        -9.659345e-06
+      ],
+      "scale": [
+        0.18749999,
+        0.18750001,
+        0.18749999
+      ]
+    },
     "thirdperson_lefthand": {
       "right_rotation": [
         -0.0,
@@ -159,11 +176,11 @@
   "model": "immersiveengineering:models/block/metal_multiblock/chunk_loader.obj.ie",
   "render_type": "minecraft:translucent",
   "textures": {
-    "immersiveengineering:block/multiblocks/chunk_loader_paper": "immersiveengineering:block/multiblocks/chunk_loader_paper",
-    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
     "immersiveengineering:block/multiblocks/chunk_loader": "immersiveengineering:block/multiblocks/chunk_loader",
     "minecraft:block/calibrated_sculk_sensor_amethyst": "minecraft:block/calibrated_sculk_sensor_amethyst",
+    "immersiveengineering:block/multiblocks/chunk_loader_paper": "immersiveengineering:block/multiblocks/chunk_loader_paper",
+    "immersiveengineering:block/multiblocks/multiblock_base": "immersiveengineering:block/multiblocks/multiblock_base",
     "immersiveengineering:block/multiblocks/multiblock_components": "immersiveengineering:block/multiblocks/multiblock_components",
-    "particle": "immersiveengineering:block/multiblocks/chunk_loader_paper"
+    "particle": "immersiveengineering:block/multiblocks/chunk_loader"
   }
 }

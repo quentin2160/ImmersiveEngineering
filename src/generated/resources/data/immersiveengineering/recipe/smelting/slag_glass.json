@@ -5,7 +5,6 @@
   "experience": 0.1,
   "ingredient": "#c:slag",
   "result": {
-    "count": 1,
     "id": "immersiveengineering:slag_glass"
   }
 }

@@ -15,21 +15,18 @@
         "immersiveengineering:items": [
           {
             "item": {
-              "count": 1,
               "id": "immersiveengineering:sawblade"
             },
             "slot": 0
           },
           {
             "item": {
-              "count": 1,
               "id": "immersiveengineering:sawblade"
             },
             "slot": 3
           },
           {
             "item": {
-              "count": 1,
               "id": "immersiveengineering:sawblade"
             },
             "slot": 4
@@ -46,7 +43,6 @@
           }
         ]
       },
-      "count": 1,
       "id": "immersiveengineering:buzzsaw"
     },
     "title": {

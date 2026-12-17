@@ -37,10 +37,14 @@ public class IEDataGenerator
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event)
 	{
-		ExistingFileHelper exHelper = new ExistingFileHelper(new java.util.ArrayList<>(event.getInputs()));
+		ExistingFileHelper exHelper = new ExistingFileHelper(new java.util.ArrayList<>(event.getInputs()), event::getResourceManager);
 		DataGenerator gen = event.getGenerator();
 		final var output = gen.getPackOutput();
-		final var lookup = event.getLookupProvider();
+		// 26.1: default item components are only bound on reload, datagen needs them for ItemStacks
+		final var lookup = event.getLookupProvider().thenApply(provider -> {
+			bindComponents(provider);
+			return provider;
+		});
 		if(true)
 		{
 			BlockTagsProvider blockTags = new IEBlockTags(output, lookup);
@@ -68,6 +72,26 @@ public class IEDataGenerator
 			for(final DataProvider provider : WorldGenerationProvider.makeProviders(output, lookup, exHelper))
 				gen.addProvider(true, provider);
 			ManualDataGenerator.addProviders(gen, exHelper);
+		}
+	}
+
+	private static boolean componentsBound = false;
+
+	private static synchronized void bindComponents(net.minecraft.core.HolderLookup.Provider provider)
+	{
+		if(componentsBound)
+			return;
+		componentsBound = true;
+		// tags are placeholder sets in datagen, which fail NeoForge's dev-only component validation
+		boolean ide = net.minecraft.SharedConstants.IS_RUNNING_IN_IDE;
+		net.minecraft.SharedConstants.IS_RUNNING_IN_IDE = false;
+		try
+		{
+			net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(provider)
+					.forEach(net.minecraft.core.component.DataComponentInitializers.PendingComponents::apply);
+		} finally
+		{
+			net.minecraft.SharedConstants.IS_RUNNING_IN_IDE = ide;
 		}
 	}
 }

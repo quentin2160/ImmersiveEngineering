@@ -17,7 +17,6 @@
       "translate": "advancement.immersiveengineering.craft_extract_conveyor.desc"
     },
     "icon": {
-      "count": 1,
       "id": "immersiveengineering:conveyor_extract"
     },
     "title": {

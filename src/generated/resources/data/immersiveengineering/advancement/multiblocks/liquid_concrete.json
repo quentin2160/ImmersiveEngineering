@@ -15,7 +15,6 @@
       "translate": "advancement.immersiveengineering.liquid_concrete.desc"
     },
     "icon": {
-      "count": 1,
       "id": "immersiveengineering:concrete_bucket"
     },
     "title": {

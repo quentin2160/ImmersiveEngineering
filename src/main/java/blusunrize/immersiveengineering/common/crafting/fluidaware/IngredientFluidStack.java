@@ -60,7 +60,7 @@ public record IngredientFluidStack(SizedFluidIngredient fluidIngredient) impleme
 
 	public IngredientFluidStack(TagKey<Fluid> tag, int amount)
 	{
-		this(new SizedFluidIngredient(FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(tag)), amount));
+		this(new SizedFluidIngredient(blusunrize.immersiveengineering.api.utils.IngredientUtils.fluidTag(tag), amount));
 	}
 
 	@Nonnull

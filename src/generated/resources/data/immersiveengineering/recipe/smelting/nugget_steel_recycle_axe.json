@@ -5,7 +5,6 @@
   "experience": 0.1,
   "ingredient": "immersiveengineering:axe_steel",
   "result": {
-    "count": 1,
     "id": "immersiveengineering:nugget_steel"
   }
 }

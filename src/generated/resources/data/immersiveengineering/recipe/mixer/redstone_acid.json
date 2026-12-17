@@ -2,8 +2,8 @@
   "type": "immersiveengineering:mixer",
   "energy": 1600,
   "fluid": {
-    "ingredient": "#minecraft:water",
-    "amount": 250
+    "amount": 250,
+    "ingredient": "#minecraft:water"
   },
   "inputs": [
     "#c:dusts/redstone"

@@ -5,8 +5,8 @@
     "a": {
       "neoforge:ingredient_type": "immersiveengineering:fluid_stack",
       "ingredient": {
-        "ingredient": "#c:redstone_acid",
-        "amount": 1000
+        "amount": 1000,
+        "ingredient": "#c:redstone_acid"
       }
     },
     "c": "immersiveengineering:component_steel",
@@ -19,7 +19,6 @@
     "ppc"
   ],
   "result": {
-    "count": 1,
     "id": "immersiveengineering:toolupgrade_drill_fortune"
   }
 }

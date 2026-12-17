@@ -255,6 +255,12 @@ public class BlockLoot implements LootTableSubProvider
 
 	private void registerSelfDropping(Supplier<? extends Block> b, LootPool.Builder... pool)
 	{
+		// 26.1: air entries can't be encoded anymore, blocks without items get empty tables
+		if(b.get().asItem()==net.minecraft.world.item.Items.AIR)
+		{
+			register(b, pool);
+			return;
+		}
 		LootPool.Builder[] withSelf = Arrays.copyOf(pool, pool.length+1);
 		withSelf[withSelf.length-1] = singleItem(b.get());
 		register(b, withSelf);

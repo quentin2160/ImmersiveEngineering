@@ -46,13 +46,15 @@ public class PotionHelper
 	public static SizedFluidIngredient getFluidIngredientForType(Holder<Potion> type, int amount, PotionBottleType potionBottleType)
 	{
 		if((type==Potions.WATER||type==null)&&potionBottleType==PotionBottleType.REGULAR)
-			return new SizedFluidIngredient(FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(FluidTags.WATER)), amount);
+			return new SizedFluidIngredient(blusunrize.immersiveengineering.api.utils.IngredientUtils.fluidTag(FluidTags.WATER), amount);
 		else
 		{
 			DataComponentExactPredicate.Builder pred = DataComponentExactPredicate.builder().expect(DataComponents.POTION_CONTENTS, new PotionContents(type));
 			if(potionBottleType!=null)
 				pred.expect(IEDataComponents.POTION_BOTTLE_TYPE.get(), potionBottleType);
-			FluidIngredient fluidIngredient = DataComponentFluidIngredient.of(false, pred.build(), IEFluids.POTION);
+			FluidIngredient fluidIngredient = new blusunrize.immersiveengineering.common.crafting.fluidaware.LazyComponentsFluidIngredient(
+					net.minecraft.core.HolderSet.direct(IEFluids.POTION.get().builtInRegistryHolder()), pred.build(), false
+			);
 
 			// Support Create if installed
 			if(CREATE_POTION_BUILDER!=null)

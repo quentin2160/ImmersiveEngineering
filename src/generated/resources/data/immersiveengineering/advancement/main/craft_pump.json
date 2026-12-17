@@ -17,7 +17,6 @@
       "translate": "advancement.immersiveengineering.craft_pump.desc"
     },
     "icon": {
-      "count": 1,
       "id": "immersiveengineering:fluid_pump"
     },
     "title": {
