@@ -398,7 +398,8 @@ public boolean useSpeedloader(Level level, Player player, ItemStack revolver, In
 
 	public void setBullets(ItemStack revolver, NonNullList<ItemStack> bullets, boolean ignoreExtendedMag)
 	{
-		IItemHandlerModifiable inv = (IItemHandlerModifiable)CapabilityUtils.getItemHandler(revolver);
+		// 26.1: the capability is exposed through an adapter that can't set slots directly
+		IItemHandlerModifiable inv = makeInternalItemHandler(revolver);
 		for(int i = 0; i < 18; i++)
 			inv.setStackInSlot(i, ItemStack.EMPTY);
 		if(ignoreExtendedMag&&getUpgrades(revolver).get(UpgradeEffect.BULLETS) > 0)

@@ -49,6 +49,7 @@ public class DevAutoTest
 	private static List<BlockPos> hammerBox = null;
 	private static BlockHitResult lastHammer = null;
 	// boxes that receive energy every tick (on all sides of all blocks)
+	private static Object[] MINING = null;
 	private static final List<BlockPos[]> POWER_BOXES = new java.util.concurrent.CopyOnWriteArrayList<>();
 
 	public static void init()
@@ -95,6 +96,23 @@ public class DevAutoTest
 								}
 						}
 			});
+		}
+		if(MINING!=null)
+		{
+			BlockPos pos = (BlockPos)MINING[0];
+			int left = (Integer)MINING[1];
+			if(left <= 0||mc.level.getBlockState(pos).isAir())
+			{
+				log("mine "+pos.toShortString()+": "+(mc.level.getBlockState(pos).isAir()?"broken with "+left+" ticks left": "NOT broken")+", tool "+mc.player.getMainHandItem());
+				mc.gameMode.stopDestroyBlock();
+				MINING = null;
+			}
+			else
+			{
+				mc.gameMode.continueDestroyBlock(pos, (Direction)MINING[2]);
+				MINING[1] = left-1;
+			}
+			return;
 		}
 		if(hammerQueue!=null)
 		{
@@ -203,7 +221,7 @@ public class DevAutoTest
 					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
 					server.execute(() -> log("entities: "+server.overworld().getEntities(
 							(net.minecraft.world.entity.Entity)null, new net.minecraft.world.phys.AABB(Vec3.atLowerCornerOf(a), Vec3.atLowerCornerOf(b)), e -> true
-					)));
+					).stream().map(e -> e instanceof net.minecraft.world.entity.LivingEntity l?e+" hp="+l.getHealth(): e.toString()).toList()));
 				}
 				case "mbcheck" ->
 				{
@@ -303,13 +321,86 @@ public class DevAutoTest
 						}
 					});
 				}
+				case "prep" ->
+				{
+					// prepare a ready-to-use tool in the main hand
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					UUID id = mc.player.getUUID();
+					server.execute(() -> {
+						ServerPlayer player = server.getPlayerList().getPlayer(id);
+						net.minecraft.world.item.ItemStack stack;
+						switch(parts[1])
+						{
+							case "revolver" ->
+							{
+								stack = new net.minecraft.world.item.ItemStack(blusunrize.immersiveengineering.common.register.IEItems.Weapons.REVOLVER);
+								var bullets = net.minecraft.core.NonNullList.withSize(8, net.minecraft.world.item.ItemStack.EMPTY);
+								for(int i = 0; i < 8; i++)
+									bullets.set(i, blusunrize.immersiveengineering.api.tool.BulletHandler.getBulletStack(blusunrize.immersiveengineering.api.IEApi.ieLoc("casull")));
+								blusunrize.immersiveengineering.common.register.IEItems.Weapons.REVOLVER.get().setBullets(stack, bullets, true);
+							}
+							case "drill" ->
+							{
+								stack = new net.minecraft.world.item.ItemStack(blusunrize.immersiveengineering.common.register.IEItems.Tools.DRILL);
+								blusunrize.immersiveengineering.common.items.DrillItem.setHeadStatic(stack, new net.minecraft.world.item.ItemStack(blusunrize.immersiveengineering.common.register.IEItems.Tools.DRILLHEAD_IRON));
+								stack.set(blusunrize.immersiveengineering.common.register.IEDataComponents.GENERIC_FLUID, net.neoforged.neoforge.fluids.SimpleFluidContent.copyOf(
+										new net.neoforged.neoforge.fluids.FluidStack(blusunrize.immersiveengineering.common.register.IEFluids.BIODIESEL.getStill(), 2000)
+								));
+							}
+							case "railgun" ->
+							{
+								stack = new net.minecraft.world.item.ItemStack(blusunrize.immersiveengineering.common.register.IEItems.Weapons.RAILGUN);
+								stack.set(blusunrize.immersiveengineering.common.register.IEDataComponents.GENERIC_ENERGY, 1000000);
+							}
+							default ->
+							{
+								log("prep: unknown "+parts[1]);
+								return;
+							}
+						}
+						player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+						log("prep "+parts[1]+": "+stack);
+					});
+				}
+				case "release" ->
+				{
+					log("release: using="+mc.player.isUsingItem()+" ticks="+mc.player.getTicksUsingItem());
+					// releasing the key makes the client release the item on the next tick
+					mc.options.keyUse.setDown(false);
+				}
+				case "holduse" ->
+				{
+					// press and hold the use key, so that charged items keep being used
+					mc.options.keyUse.setDown(true);
+					log("holduse: "+mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND));
+				}
+				case "held" -> log("held: "+mc.player.getMainHandItem()+" "+mc.player.getMainHandItem().getComponentsPatch()
+						+" inventory rods="+mc.player.getInventory().countItem(blusunrize.immersiveengineering.common.register.IEItems.Ingredients.STICK_IRON.asItem()));
+				case "attack" ->
+				{
+					// attack the closest living entity in front of the player
+					var target = mc.level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, mc.player.getBoundingBox().inflate(4), e -> e!=mc.player)
+							.stream().findFirst();
+					target.ifPresent(e -> mc.gameMode.attack(mc.player, e));
+					log("attack "+target);
+				}
+				case "mine" ->
+				{
+					// mine X Y Z TICKS: hold left click on a block
+					BlockPos pos = pos(parts, 1);
+					int ticks = Integer.parseInt(parts[4]);
+					Direction face = parts.length > 5?Direction.byName(parts[5]): Direction.UP;
+					mc.gameMode.startDestroyBlock(pos, face);
+					MINING = new Object[]{pos, ticks, face};
+				}
 				case "state" ->
 				{
 					BlockPos pos = pos(parts, 1);
 					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
 					server.execute(() -> log("state "+pos.toShortString()+": "+server.overworld().getBlockState(pos)));
 				}
-				case "useitem" -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+				case "useitem" -> log("useitem: "+mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND)
+						+" attackScale="+mc.player.getAttackStrengthScale(1)+" rot="+mc.player.getYRot()+"/"+mc.player.getXRot()+" item="+mc.player.getMainHandItem().getComponentsPatch());
 				case "slot" -> mc.player.getInventory().setSelectedSlot(Integer.parseInt(parts[1]));
 				case "shot" -> Screenshot.grab(
 						mc.gameDirectory, parts[1]+".png", mc.getMainRenderTarget(), 1, c -> {}

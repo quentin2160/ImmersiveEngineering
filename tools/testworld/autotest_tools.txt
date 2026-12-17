@@ -1,0 +1,58 @@
+cmd tp @s 170 201 115 facing 170 201 120
+wait 60
+cmd fill 160 199 110 180 199 135 minecraft:smooth_stone
+cmd fill 160 200 110 180 210 135 minecraft:air
+cmd fill 169 200 118 171 202 118 minecraft:stone
+cmd gamemode survival @s
+cmd tp @s 170 200 116 facing 170 201 118
+wait 20
+prep drill
+wait 10
+mine 170 201 118 200 north
+wait 20
+state 169 200 118
+state 170 200 118
+state 171 200 118
+state 169 201 118
+state 170 201 118
+state 171 201 118
+state 169 202 118
+state 170 202 118
+state 171 202 118
+cmd fill 165 200 118 175 205 118 minecraft:air
+wait 10
+cmd kill @e[type=husk]
+cmd summon minecraft:husk 170 200 126 {NoAI:1b,PersistenceRequired:1b}
+cmd summon minecraft:husk 172 200 126 {NoAI:1b,PersistenceRequired:1b}
+cmd tp @s 170.5 200 116.5 0 0
+wait 20
+prep revolver
+wait 60
+useitem
+entities 160 195 110 180 210 135
+entities 160 195 110 180 210 135
+entities 160 195 110 180 210 135
+entities 160 195 110 180 210 135
+entities 160 195 110 180 210 135
+entities 160 195 110 180 210 135
+
+wait 30
+entities 165 199 122 176 205 130
+cmd give @s immersiveengineering:stick_iron 4
+cmd tp @s 172.5 200 116.5 0 0
+wait 10
+prep railgun
+wait 60
+holduse
+wait 60
+held
+release
+entities 160 195 110 180 210 135
+entities 160 195 110 180 210 135
+entities 160 195 110 180 210 135
+held
+wait 40
+entities 165 199 122 176 205 130
+shot tools
+cmd gamemode creative @s
+quit

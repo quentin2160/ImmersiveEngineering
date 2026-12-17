@@ -103,7 +103,7 @@ public abstract class IEProjectileEntity extends AbstractArrow//Yes I have to ex
 
 	public boolean isInGround()
 	{
-		return this.isInGround();
+		return super.isInGround();
 	}
 
 	@Override
