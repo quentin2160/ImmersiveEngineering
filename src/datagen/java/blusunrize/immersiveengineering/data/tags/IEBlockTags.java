@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.tags;
 
+import net.minecraft.data.tags.TagAppender;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.IETags.MetalTags;
@@ -37,12 +38,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -53,9 +53,9 @@ import java.util.stream.Stream;
 public class IEBlockTags extends BlockTagsProvider
 {
 
-	public IEBlockTags(PackOutput output, CompletableFuture<Provider> lookupProvider, ExistingFileHelper existing)
+	public IEBlockTags(PackOutput output, CompletableFuture<Provider> lookupProvider)
 	{
-		super(output, lookupProvider, Lib.MODID, existing);
+		super(output, lookupProvider, Lib.MODID);
 	}
 
 	@Override
@@ -178,11 +178,11 @@ public class IEBlockTags extends BlockTagsProvider
 				.add(StoneDecoration.CONCRETE_REINFORCED_TILE.get())
 				.add(IEBlocks.TO_SLAB.get(StoneDecoration.CONCRETE_REINFORCED_TILE.getId()).get())
 				.add(MetalDecoration.REINFORCED_WINDOW.get());
-		tag(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON)
+		tag(BlockTags.CANNOT_SUPPORT_SNOW_LAYER)
 				.add(WoodenDevices.WATERMILL.get())
 				.add(WoodenDevices.WINDMILL.get());
 		//Add parity tags to gravel & sand for IE similar blocks
-		tag(BlockTags.BAMBOO_PLANTABLE_ON)
+		tag(BlockTags.SUPPORTS_BAMBOO)
 				.add(StoneDecoration.SLAG_GRAVEL.get())
 				.add(StoneDecoration.GRIT_SAND.get());
 		tag(BlockTags.SCULK_REPLACEABLE)
@@ -191,7 +191,7 @@ public class IEBlockTags extends BlockTagsProvider
 		tag(BlockTags.AZALEA_ROOT_REPLACEABLE)
 				.add(StoneDecoration.SLAG_GRAVEL.get())
 				.add(StoneDecoration.GRIT_SAND.get());
-		tag(BlockTags.DEAD_BUSH_MAY_PLACE_ON)
+		tag(BlockTags.SUPPORTS_DRY_VEGETATION)
 				.add(StoneDecoration.GRIT_SAND.get());
 		BlockEntry<?>[] concreteBlocks = new BlockEntry<?>[]{
 				StoneDecoration.CONCRETE,
@@ -233,8 +233,8 @@ public class IEBlockTags extends BlockTagsProvider
 				.addTag(BlockTags.MINEABLE_WITH_SHOVEL)
 				.addTag(BlockTags.MINEABLE_WITH_PICKAXE);
 		tag(IETags.buzzsawTreeBlacklist)
-				.addOptionalTag(Identifier.fromNamespaceAndPath("dynamictrees", "branches"))
-				.addOptionalTag(Identifier.fromNamespaceAndPath("dynamictrees", "leaves"));
+				.addOptionalTag(BlockTags.create(Identifier.fromNamespaceAndPath("dynamictrees", "branches")))
+				.addOptionalTag(BlockTags.create(Identifier.fromNamespaceAndPath("dynamictrees", "leaves")));
 		tag(IETags.surveyToolTargets)
 				//Overworld stones
 				.addTag(Tags.Blocks.STONES)
@@ -309,7 +309,7 @@ public class IEBlockTags extends BlockTagsProvider
 
 	private void registerHammerMineable()
 	{
-		IntrinsicTagAppender<Block> tag = tag(IETags.hammerHarvestable);
+		TagAppender<Block, Block> tag = tag(IETags.hammerHarvestable);
 		MetalDecoration.METAL_LADDER.values().forEach(b -> tag.add(b.get()));
 		tag.addTag(IETags.scaffoldingSteel);
 		tag.addTag(IETags.scaffoldingAlu);
@@ -336,7 +336,7 @@ public class IEBlockTags extends BlockTagsProvider
 		 * Thus, no stairs or slabs or similar, and the exclusion of prismarine
 		 * Just the stone blocks common in every dimension along with ores and other similar blocks
 		 */
-		IntrinsicTagAppender<Block> tag = tag(IETags.rockcutterHarvestable);
+		TagAppender<Block, Block> tag = tag(IETags.rockcutterHarvestable);
 		// overworld stones & ores
 		tag.addTag(Tags.Blocks.COBBLESTONES);
 		tag.addTag(Tags.Blocks.STONES);
@@ -369,7 +369,7 @@ public class IEBlockTags extends BlockTagsProvider
 
 	private void registerGrindingDiskMineable()
 	{
-		IntrinsicTagAppender<Block> tag = tag(IETags.grindingDiskHarvestable);
+		TagAppender<Block, Block> tag = tag(IETags.grindingDiskHarvestable);
 		// storage and remove rocklike storage, sheetmetal
 		tag.addTag(Tags.Blocks.STORAGE_BLOCKS);
 		tag.addTag(IETags.sheetmetals);
@@ -390,7 +390,7 @@ public class IEBlockTags extends BlockTagsProvider
 		tag.addTag(IETags.cutCopperStairs);
 		// vanilla blocks
 		tag.add(Blocks.ANVIL, Blocks.CHIPPED_ANVIL, Blocks.DAMAGED_ANVIL);
-		tag.add(Blocks.CHAIN, Blocks.IRON_BARS, Blocks.IRON_DOOR, Blocks.IRON_TRAPDOOR, Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE, Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE,
+		tag.add(Blocks.IRON_CHAIN, Blocks.IRON_BARS, Blocks.IRON_DOOR, Blocks.IRON_TRAPDOOR, Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE, Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE,
 				Blocks.HOPPER, Blocks.CAULDRON, Blocks.LAVA_CAULDRON, Blocks.WATER_CAULDRON, Blocks.POWDER_SNOW_CAULDRON, Blocks.LIGHTNING_ROD);
 		// scaffolding
 		tag.addTag(IETags.scaffoldingSteel);
@@ -427,7 +427,7 @@ public class IEBlockTags extends BlockTagsProvider
 
 	private void registerAxeMineable()
 	{
-		IntrinsicTagAppender<Block> tag = tag(BlockTags.MINEABLE_WITH_AXE);
+		TagAppender<Block, Block> tag = tag(BlockTags.MINEABLE_WITH_AXE);
 		registerMineable(
 				tag,
 				WoodenDevices.CRAFTING_TABLE,
@@ -469,23 +469,23 @@ public class IEBlockTags extends BlockTagsProvider
 			registerMineable(tag, treatedWood);
 	}
 
-	private void registerMineable(IntrinsicTagAppender<Block> tag, MultiblockRegistration<?>... entries)
+	private void registerMineable(TagAppender<Block, Block> tag, MultiblockRegistration<?>... entries)
 	{
 		for(MultiblockRegistration<?> entry : entries)
 			tag.add(entry.block().get());
 	}
 
-	private <T extends Block> void registerMineable(IntrinsicTagAppender<Block> tag, Map<?, BlockEntry<T>> entries)
+	private <T extends Block> void registerMineable(TagAppender<Block, Block> tag, Map<?, BlockEntry<T>> entries)
 	{
 		registerMineable(tag, new ArrayList<>(entries.values()));
 	}
 
-	private void registerMineable(IntrinsicTagAppender<Block> tag, BlockEntry<?>... entries)
+	private void registerMineable(TagAppender<Block, Block> tag, BlockEntry<?>... entries)
 	{
 		registerMineable(tag, Arrays.asList(entries));
 	}
 
-	private void registerMineable(IntrinsicTagAppender<Block> tag, List<BlockEntry<?>> entries)
+	private void registerMineable(TagAppender<Block, Block> tag, List<BlockEntry<?>> entries)
 	{
 		entries.sort(Comparator.comparing(BlockEntry::getId));
 		for(BlockEntry<?> entry : entries)
@@ -505,7 +505,7 @@ public class IEBlockTags extends BlockTagsProvider
 
 	private void registerPickaxeMineable()
 	{
-		IntrinsicTagAppender<Block> tag = tag(BlockTags.MINEABLE_WITH_PICKAXE);
+		TagAppender<Block, Block> tag = tag(BlockTags.MINEABLE_WITH_PICKAXE);
 
 		registerMineable(
 				tag,
@@ -649,24 +649,24 @@ public class IEBlockTags extends BlockTagsProvider
 		registerMineable(tag, MetalDevices.DYED_CHUTES);
 		registerMineable(tag, Connectors.ENERGY_CONNECTORS);
 		registerMineable(tag, MetalDevices.CONVEYORS);
-		setOreMiningLevel(EnumMetals.COPPER, Tiers.STONE);
-		setOreMiningLevel(EnumMetals.ALUMINUM, Tiers.STONE);
-		setOreMiningLevel(EnumMetals.LEAD, Tiers.IRON);
-		setOreMiningLevel(EnumMetals.SILVER, Tiers.IRON);
-		setOreMiningLevel(EnumMetals.NICKEL, Tiers.IRON);
-		setOreMiningLevel(EnumMetals.URANIUM, Tiers.IRON);
-		setStorageMiningLevel(EnumMetals.COPPER, Tiers.STONE);
-		setStorageMiningLevel(EnumMetals.ALUMINUM, Tiers.STONE);
-		setStorageMiningLevel(EnumMetals.LEAD, Tiers.IRON);
-		setStorageMiningLevel(EnumMetals.SILVER, Tiers.IRON);
-		setStorageMiningLevel(EnumMetals.NICKEL, Tiers.IRON);
-		setStorageMiningLevel(EnumMetals.URANIUM, Tiers.IRON);
-		setStorageMiningLevel(EnumMetals.CONSTANTAN, Tiers.IRON);
-		setStorageMiningLevel(EnumMetals.ELECTRUM, Tiers.IRON);
-		setStorageMiningLevel(EnumMetals.STEEL, Tiers.IRON);
+		setOreMiningLevel(EnumMetals.COPPER, MiningLevel.STONE);
+		setOreMiningLevel(EnumMetals.ALUMINUM, MiningLevel.STONE);
+		setOreMiningLevel(EnumMetals.LEAD, MiningLevel.IRON);
+		setOreMiningLevel(EnumMetals.SILVER, MiningLevel.IRON);
+		setOreMiningLevel(EnumMetals.NICKEL, MiningLevel.IRON);
+		setOreMiningLevel(EnumMetals.URANIUM, MiningLevel.IRON);
+		setStorageMiningLevel(EnumMetals.COPPER, MiningLevel.STONE);
+		setStorageMiningLevel(EnumMetals.ALUMINUM, MiningLevel.STONE);
+		setStorageMiningLevel(EnumMetals.LEAD, MiningLevel.IRON);
+		setStorageMiningLevel(EnumMetals.SILVER, MiningLevel.IRON);
+		setStorageMiningLevel(EnumMetals.NICKEL, MiningLevel.IRON);
+		setStorageMiningLevel(EnumMetals.URANIUM, MiningLevel.IRON);
+		setStorageMiningLevel(EnumMetals.CONSTANTAN, MiningLevel.IRON);
+		setStorageMiningLevel(EnumMetals.ELECTRUM, MiningLevel.IRON);
+		setStorageMiningLevel(EnumMetals.STEEL, MiningLevel.IRON);
 	}
 
-	private void setOreMiningLevel(EnumMetals metal, Tiers level)
+	private void setOreMiningLevel(EnumMetals metal, MiningLevel level)
 	{
 		final BlockEntry<Block> ore = Metals.ORES.get(metal);
 		final BlockEntry<Block> deepslateOre = Metals.DEEPSLATE_ORES.get(metal);
@@ -677,14 +677,14 @@ public class IEBlockTags extends BlockTagsProvider
 		registerMineable(tag(BlockTags.MINEABLE_WITH_PICKAXE), ore, deepslateOre, rawOre);
 	}
 
-	private void setStorageMiningLevel(EnumMetals metal, Tiers level)
+	private void setStorageMiningLevel(EnumMetals metal, MiningLevel level)
 	{
 		final BlockEntry<Block> storage = Metals.STORAGE.get(metal);
 		setMiningLevel(storage, level);
 		registerMineable(tag(BlockTags.MINEABLE_WITH_PICKAXE), storage);
 	}
 
-	private void setMiningLevel(Supplier<Block> block, Tiers level)
+	private void setMiningLevel(Supplier<Block> block, MiningLevel level)
 	{
 		TagKey<Block> tag = switch(level)
 		{
@@ -717,8 +717,7 @@ public class IEBlockTags extends BlockTagsProvider
 				IETags.hammerHarvestable
 		);
 		Set<Identifier> harvestable = knownHarvestTags.stream()
-				.map(this::tag)
-				.map(TagAppender::getInternalBuilder)
+				.map(this::getOrCreateRawBuilder)
 				.flatMap(b -> b.build().stream())
 				.map(Object::toString)
 				.map(Identifier::tryParse)
@@ -741,5 +740,10 @@ public class IEBlockTags extends BlockTagsProvider
 			notHarvestable.forEach(rl -> IELogger.logger.error("Not harvestable: {}", rl));
 			throw new RuntimeException();
 		}
+	}
+
+	private enum MiningLevel
+	{
+		STONE, IRON, DIAMOND
 	}
 }

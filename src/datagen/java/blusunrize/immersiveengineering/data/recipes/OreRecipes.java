@@ -39,9 +39,9 @@ import static blusunrize.immersiveengineering.api.utils.TagUtils.createItemWrapp
 
 public class OreRecipes extends IERecipeProvider
 {
-	public OreRecipes(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public OreRecipes(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
 	@Override

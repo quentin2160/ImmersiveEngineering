@@ -17,15 +17,15 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
 import net.neoforged.neoforge.common.Tags.Fluids;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import java.util.concurrent.CompletableFuture;
 
 class FluidTags extends FluidTagsProvider
 {
-	public FluidTags(PackOutput output, CompletableFuture<Provider> lookupProvider, ExistingFileHelper existingFileHelper)
+	public FluidTags(PackOutput output, CompletableFuture<Provider> lookupProvider)
 	{
-		super(output, lookupProvider, Lib.MODID, existingFileHelper);
+		super(output, lookupProvider, Lib.MODID);
 	}
 
 	@Override

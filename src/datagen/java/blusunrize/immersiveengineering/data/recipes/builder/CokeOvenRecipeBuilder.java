@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceRecipe;
 import blusunrize.immersiveengineering.api.crafting.CokeOvenRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
@@ -61,7 +63,7 @@ public class CokeOvenRecipeBuilder extends IERecipeBuilder<CokeOvenRecipeBuilder
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		CokeOvenRecipe recipe = new CokeOvenRecipe(output, input, time, creosote);
 		out.accept(name, recipe, null, getConditions());

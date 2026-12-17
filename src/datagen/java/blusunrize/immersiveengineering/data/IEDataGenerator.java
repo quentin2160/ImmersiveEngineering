@@ -28,29 +28,29 @@ import net.minecraft.data.DataProvider;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 @EventBusSubscriber(modid = ImmersiveEngineering.MODID)
 public class IEDataGenerator
 {
 	@SubscribeEvent
-	public static void gatherData(GatherDataEvent event)
+	public static void gatherData(GatherDataEvent.Client event)
 	{
-		ExistingFileHelper exHelper = event.getExistingFileHelper();
+		ExistingFileHelper exHelper = new ExistingFileHelper(new java.util.ArrayList<>(event.getInputs()));
 		DataGenerator gen = event.getGenerator();
 		final var output = gen.getPackOutput();
 		final var lookup = event.getLookupProvider();
-		if(event.includeServer())
+		if(true)
 		{
-			BlockTagsProvider blockTags = new IEBlockTags(output, lookup, exHelper);
+			BlockTagsProvider blockTags = new IEBlockTags(output, lookup);
 			gen.addProvider(true, blockTags);
-			gen.addProvider(true, new IEItemTags(output, lookup, blockTags.contentsGetter(), exHelper));
-			gen.addProvider(true, new FluidTags(output, lookup, exHelper));
-			gen.addProvider(true, new MovableTags(output, lookup, exHelper));
-			gen.addProvider(true, new PoiTags(output, lookup, exHelper));
-			gen.addProvider(true, new EntityTypeTags(output, lookup, exHelper));
-			gen.addProvider(true, new BiomeTags(output, lookup, exHelper));
+			gen.addProvider(true, new IEItemTags(output, lookup, blockTags.contentsGetter()));
+			gen.addProvider(true, new FluidTags(output, lookup));
+			gen.addProvider(true, new MovableTags(output, lookup));
+			gen.addProvider(true, new PoiTags(output, lookup));
+			gen.addProvider(true, new EntityTypeTags(output, lookup));
+			gen.addProvider(true, new BiomeTags(output, lookup));
 			gen.addProvider(true, new RootRecipeProvider(output, lookup));
 			gen.addProvider(true, new AllLoot(output, lookup));
 			gen.addProvider(true, new BlockStates(output, exHelper));

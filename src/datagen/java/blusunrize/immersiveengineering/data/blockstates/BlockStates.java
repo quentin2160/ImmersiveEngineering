@@ -42,7 +42,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableList.Builder;
 import com.google.common.collect.ImmutableMap;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import blusunrize.immersiveengineering.data.models.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -55,10 +55,10 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.client.model.generators.*;
-import net.neoforged.neoforge.client.model.generators.ModelFile.ExistingModelFile;
-import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.*;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelFile.ExistingModelFile;
+import blusunrize.immersiveengineering.data.compat.neoforge.loaders.CompositeModelBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -70,7 +70,7 @@ import java.util.function.Supplier;
 
 import static blusunrize.immersiveengineering.ImmersiveEngineering.rl;
 import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
-import static net.minecraft.client.renderer.rendertype.RenderType.*;
+import static blusunrize.immersiveengineering.data.models.RenderType.*;
 
 public class BlockStates extends ExtendedBlockstateProvider
 {

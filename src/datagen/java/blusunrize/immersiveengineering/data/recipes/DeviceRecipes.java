@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.recipes;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.tool.conveyor.ConveyorHandler;
@@ -33,8 +34,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Ingredient.ItemValue;
-import net.minecraft.world.item.crafting.Ingredient.Value;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
@@ -51,9 +50,9 @@ import java.util.stream.Stream;
 
 public class DeviceRecipes extends IERecipeProvider
 {
-	public DeviceRecipes(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public DeviceRecipes(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
 	@Override
@@ -392,7 +391,7 @@ public class DeviceRecipes extends IERecipeProvider
 				.pattern("cic")
 				.pattern("cic")
 				.define('i', IETags.getTagsFor(EnumMetals.ALUMINUM).ingot)
-				.define('c', Ingredient.of(StoneDecoration.INSULATING_GLASS, StoneDecoration.SLAG_GLASS))
+				.define('c', DataGenUtils.ingredient(StoneDecoration.INSULATING_GLASS, StoneDecoration.SLAG_GLASS))
 				.unlockedBy("has_aluminum_ingot", has(IETags.getTagsFor(EnumMetals.IRON).ingot))
 				.save(out, toRL("connector_hv_relay"));
 	}
@@ -699,11 +698,11 @@ public class DeviceRecipes extends IERecipeProvider
 					.unlockedBy("has_plate", has(IETags.getTagsFor(chute.getKey()).plate))
 					.save(out, toRL(toPath(chute.getValue())));
 
-		Ingredient anyDyeableChute = Ingredient.fromValues(
+		Ingredient anyDyeableChute = DataGenUtils.ingredient(
 				Stream.concat(
 						MetalDevices.CHUTES.values().stream(),
 						MetalDevices.DYED_CHUTES.values().stream()
-				).map((Function<BlockEntry<ChuteBlock>, Value>)b -> new ItemValue(new ItemStack(b)))
+				)
 		);
 		for(Entry<DyeColor, BlockEntry<ChuteBlock>> chute : MetalDevices.DYED_CHUTES.entrySet())
 		{

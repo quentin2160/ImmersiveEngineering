@@ -37,9 +37,9 @@ import java.util.concurrent.CompletableFuture;
 
 public class IngredientRecipes extends IERecipeProvider
 {
-	public IngredientRecipes(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public IngredientRecipes(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
 	@Override

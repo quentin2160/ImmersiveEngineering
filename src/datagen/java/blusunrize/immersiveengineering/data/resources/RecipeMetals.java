@@ -9,6 +9,7 @@
 
 package blusunrize.immersiveengineering.data.resources;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
@@ -79,7 +80,7 @@ public enum RecipeMetals
 	),
 	MANYULLYN("manyullyn", false,
 			new AlloyProperties(4, new IngredientWithSize(createItemWrapper(IETags.getIngot("cobalt")), 3),
-					new IngredientWithSize(Ingredient.of(Items.NETHERITE_SCRAP)))
+					new IngredientWithSize(DataGenUtils.ingredient(Items.NETHERITE_SCRAP)))
 					.addConditions(getTagCondition(IETags.getIngot("cobalt")))
 	);
 

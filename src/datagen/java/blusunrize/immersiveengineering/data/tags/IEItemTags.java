@@ -24,29 +24,27 @@ import blusunrize.immersiveengineering.common.register.IEItems.*;
 import com.google.common.base.Preconditions;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ItemTagsProvider;
+import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorItem.Type;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import java.util.concurrent.CompletableFuture;
 
-public class IEItemTags extends ItemTagsProvider
+public class IEItemTags extends BlockTagCopyingItemTagProvider
 {
 
 	public IEItemTags(
 			PackOutput output,
 			CompletableFuture<Provider> lookupProvider,
-			CompletableFuture<TagLookup<Block>> blocks,
-			ExistingFileHelper existingFileHelper
+			CompletableFuture<TagLookup<Block>> blocks
 	)
 	{
-		super(output, lookupProvider, blocks, Lib.MODID, existingFileHelper);
+		super(output, lookupProvider, blocks, Lib.MODID);
 	}
 
 	@Override
@@ -147,8 +145,8 @@ public class IEItemTags extends ItemTagsProvider
 		tag(ItemTags.SWORDS).add(Tools.STEEL_SWORD.get());
 		tag(Tags.Items.TOOLS_SHIELD).add(Misc.SHIELD.get());
 
-		for(var slot : ArmorItem.Type.values())
-			if(slot!=Type.BODY)
+		for(var slot : ArmorType.values())
+			if(slot!=ArmorType.BODY)
 			{
 				tag(Tags.Items.ARMORS)
 						.add(Tools.STEEL_ARMOR.get(slot).asItem())
@@ -156,17 +154,17 @@ public class IEItemTags extends ItemTagsProvider
 				tag(ItemTags.TRIMMABLE_ARMOR).add(Tools.STEEL_ARMOR.get(slot).asItem());
 			}
 		tag(ItemTags.HEAD_ARMOR)
-				.add(Tools.STEEL_ARMOR.get(ArmorItem.Type.HELMET).asItem())
-				.add(Misc.FARADAY_SUIT.get(ArmorItem.Type.HELMET).asItem());
+				.add(Tools.STEEL_ARMOR.get(ArmorType.HELMET).asItem())
+				.add(Misc.FARADAY_SUIT.get(ArmorType.HELMET).asItem());
 		tag(ItemTags.CHEST_ARMOR)
-				.add(Tools.STEEL_ARMOR.get(ArmorItem.Type.CHESTPLATE).asItem())
-				.add(Misc.FARADAY_SUIT.get(ArmorItem.Type.CHESTPLATE).asItem());
+				.add(Tools.STEEL_ARMOR.get(ArmorType.CHESTPLATE).asItem())
+				.add(Misc.FARADAY_SUIT.get(ArmorType.CHESTPLATE).asItem());
 		tag(ItemTags.LEG_ARMOR)
-				.add(Tools.STEEL_ARMOR.get(ArmorItem.Type.LEGGINGS).asItem())
-				.add(Misc.FARADAY_SUIT.get(ArmorItem.Type.LEGGINGS).asItem());
+				.add(Tools.STEEL_ARMOR.get(ArmorType.LEGGINGS).asItem())
+				.add(Misc.FARADAY_SUIT.get(ArmorType.LEGGINGS).asItem());
 		tag(ItemTags.FOOT_ARMOR)
-				.add(Tools.STEEL_ARMOR.get(ArmorItem.Type.BOOTS).asItem())
-				.add(Misc.FARADAY_SUIT.get(ArmorItem.Type.BOOTS).asItem());
+				.add(Tools.STEEL_ARMOR.get(ArmorType.BOOTS).asItem())
+				.add(Misc.FARADAY_SUIT.get(ArmorType.BOOTS).asItem());
 
 		tag(IETags.recyclingIgnoredComponents)
 				// Ignore bricks for outputting

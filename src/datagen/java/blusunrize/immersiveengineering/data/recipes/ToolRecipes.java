@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.recipes;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
@@ -25,8 +26,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorItem.Type;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -43,9 +43,9 @@ import java.util.concurrent.CompletableFuture;
 
 public class ToolRecipes extends IERecipeProvider
 {
-	public ToolRecipes(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public ToolRecipes(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
 	@Override
@@ -56,8 +56,8 @@ public class ToolRecipes extends IERecipeProvider
 		addStandardSmeltingBlastingRecipe(Tools.STEEL_SHOVEL, Metals.NUGGETS.get(EnumMetals.STEEL), 0.1F, out, "_recycle_shovel");
 		addStandardSmeltingBlastingRecipe(Tools.STEEL_SWORD, Metals.NUGGETS.get(EnumMetals.STEEL), 0.1F, out, "_recycle_sword");
 
-		for(ArmorItem.Type slot : ArmorItem.Type.values())
-			if(slot!=Type.BODY)
+		for(ArmorType slot : ArmorType.values())
+			if(slot!=ArmorType.BODY)
 			{
 				addStandardSmeltingBlastingRecipe(Tools.STEEL_ARMOR.get(slot), Metals.NUGGETS.get(EnumMetals.STEEL), 0.1F, out, "_recycle_steel_"+slot.getName());
 				addStandardSmeltingBlastingRecipe(Misc.FARADAY_SUIT.get(slot), Metals.NUGGETS.get(EnumMetals.ALUMINUM), 0.1F, out, "_recycle_faraday_"+slot.getName());
@@ -69,11 +69,11 @@ public class ToolRecipes extends IERecipeProvider
 				.save(out, ImmersiveEngineering.MODID+":flare_bullet_color");
 		SpecialRecipeBuilder.special(PotionBulletFillRecipe::new)
 				.save(out, ImmersiveEngineering.MODID+":potion_bullet_fill");
-		SpecialRecipeBuilder.special($ -> new PowerpackRecipe())
+		SpecialRecipeBuilder.special(PowerpackRecipe::new)
 				.save(out, ImmersiveEngineering.MODID+":powerpack_attach");
-		SpecialRecipeBuilder.special($ -> new EarmuffsRecipe())
+		SpecialRecipeBuilder.special(EarmuffsRecipe::new)
 				.save(out, ImmersiveEngineering.MODID+":earmuffs_attach");
-		out.accept(toRL("earmuffs_colour"), new RGBColourationRecipe(Ingredient.of(Misc.EARMUFFS)), null);
+		out.accept(toRL("earmuffs_colour"), new RGBColourationRecipe(DataGenUtils.ingredient(Misc.EARMUFFS)), null);
 		SpecialRecipeBuilder.special(JerrycanRefillRecipe::new)
 				.save(out, ImmersiveEngineering.MODID+":jerrycan_refill");
 		SpecialRecipeBuilder.special(RevolverCycleRecipe::new)
@@ -255,12 +255,12 @@ public class ToolRecipes extends IERecipeProvider
 		weapons(out);
 	}
 
-	private void addArmor(TagKey<Item> input, Map<Type, ? extends ItemLike> items, String name, RecipeOutput out)
+	private void addArmor(TagKey<Item> input, Map<ArmorType, ? extends ItemLike> items, String name, RecipeOutput out)
 	{
-		ItemLike head = items.get(ArmorItem.Type.HELMET);
-		ItemLike chest = items.get(ArmorItem.Type.CHESTPLATE);
-		ItemLike legs = items.get(ArmorItem.Type.LEGGINGS);
-		ItemLike feet = items.get(ArmorItem.Type.BOOTS);
+		ItemLike head = items.get(ArmorType.HELMET);
+		ItemLike chest = items.get(ArmorType.CHESTPLATE);
+		ItemLike legs = items.get(ArmorType.LEGGINGS);
+		ItemLike feet = items.get(ArmorType.BOOTS);
 		shapedMisc(head)
 				.pattern("xxx")
 				.pattern("x x")
@@ -379,6 +379,6 @@ public class ToolRecipes extends IERecipeProvider
 	@Nonnull
 	private Ingredient makeIngredientFromBlock(TagKey<Block> in)
 	{
-		return Ingredient.of(IETags.getItemTag(in));
+		return DataGenUtils.ingredient(IETags.getItemTag(in));
 	}
 }

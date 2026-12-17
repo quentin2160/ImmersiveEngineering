@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemInput;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemOutput;
@@ -67,7 +69,7 @@ public class MetalPressRecipeBuilder extends IERecipeBuilder<MetalPressRecipeBui
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		MetalPressRecipe recipe = new MetalPressRecipe(output, input, mold.asItem(), energy);
 		out.accept(name, recipe, null, getConditions());

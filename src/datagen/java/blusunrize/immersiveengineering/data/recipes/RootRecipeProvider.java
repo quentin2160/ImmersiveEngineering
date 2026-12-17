@@ -17,28 +17,36 @@ import java.util.concurrent.CompletableFuture;
 
 // RecipeProvider overrides name to "Recipes" with a final override, so we cannot have more than two "top-level"
 // providers inheriting from it
-public class RootRecipeProvider extends RecipeProvider
+public class RootRecipeProvider extends RecipeProvider.Runner
 {
-	private final PackOutput packOutput;
-	private final CompletableFuture<Provider> providerFuture;
-
-	public RootRecipeProvider(PackOutput p_248933_, CompletableFuture<Provider> p_323846_)
+	public RootRecipeProvider(PackOutput packOutput, CompletableFuture<Provider> registries)
 	{
-		super(p_248933_, p_323846_);
-		this.packOutput = p_248933_;
-		this.providerFuture = p_323846_;
+		super(packOutput, registries);
 	}
 
 	@Override
-	protected void buildRecipes(RecipeOutput out)
+	protected RecipeProvider createRecipeProvider(Provider registries, RecipeOutput out)
 	{
-		new OreRecipes(this.packOutput, providerFuture).buildRecipes(out);
-		new ToolRecipes(this.packOutput, providerFuture).buildRecipes(out);
-		new DecorationRecipes(this.packOutput, providerFuture).buildRecipes(out);
-		new IngredientRecipes(this.packOutput, providerFuture).buildRecipes(out);
-		new DeviceRecipes(this.packOutput, providerFuture).buildRecipes(out);
-		new MultiblockRecipes(this.packOutput, providerFuture).buildRecipes(out);
-		new MiscRecipes(this.packOutput, providerFuture).buildRecipes(out);
-		new ClocheRecipes(this.packOutput, providerFuture).buildRecipes(out);
+		return new RecipeProvider(registries, out)
+		{
+			@Override
+			protected void buildRecipes()
+			{
+				new OreRecipes(registries, out).buildRecipes(out);
+				new ToolRecipes(registries, out).buildRecipes(out);
+				new DecorationRecipes(registries, out).buildRecipes(out);
+				new IngredientRecipes(registries, out).buildRecipes(out);
+				new DeviceRecipes(registries, out).buildRecipes(out);
+				new MultiblockRecipes(registries, out).buildRecipes(out);
+				new MiscRecipes(registries, out).buildRecipes(out);
+				new ClocheRecipes(registries, out).buildRecipes(out);
+			}
+		};
+	}
+
+	@Override
+	public String getName()
+	{
+		return "Immersive Engineering recipes";
 	}
 }

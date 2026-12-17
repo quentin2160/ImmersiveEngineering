@@ -24,7 +24,7 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nonnull;
 import java.io.ByteArrayOutputStream;
@@ -100,7 +100,7 @@ public class StructureUpdater implements DataProvider
 				DataFixers.getDataFixer(), nbt, nbt.getIntOr("DataVersion", 0)
 		);
 		StructureTemplate template = new StructureTemplate();
-		template.load(BuiltInRegistries.BLOCK.asLookup(), updatedNBT);
+		template.load(BuiltInRegistries.BLOCK, updatedNBT);
 		return template.save(new CompoundTag());
 	}
 

@@ -12,9 +12,9 @@ import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.data.models.NongeneratedModels.NongeneratedModel;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.model.generators.ModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ModelProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelProvider;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 /**
  * When wrapping models for splitting/mirroring/etc, we include the "inner" model JSON into the "outer" one. So there is

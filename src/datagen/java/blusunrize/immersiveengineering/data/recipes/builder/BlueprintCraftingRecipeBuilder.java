@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
@@ -55,7 +57,7 @@ public class BlueprintCraftingRecipeBuilder extends IERecipeBuilder<BlueprintCra
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		BlueprintCraftingRecipe recipe = new BlueprintCraftingRecipe(blueprintCategory, output, inputs);
 		out.accept(name, recipe, null, getConditions());

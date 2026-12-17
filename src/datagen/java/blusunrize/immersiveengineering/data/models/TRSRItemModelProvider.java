@@ -10,8 +10,8 @@ package blusunrize.immersiveengineering.data.models;
 
 import blusunrize.immersiveengineering.api.Lib;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.client.model.generators.ModelProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelProvider;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 public abstract class TRSRItemModelProvider extends ModelProvider<TRSRModelBuilder>
 {

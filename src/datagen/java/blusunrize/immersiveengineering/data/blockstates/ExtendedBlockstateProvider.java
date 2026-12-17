@@ -20,8 +20,7 @@ import blusunrize.immersiveengineering.data.models.NongeneratedModels.Nongenerat
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import blusunrize.immersiveengineering.data.models.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -32,12 +31,12 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.*;
-import net.neoforged.neoforge.client.model.generators.*;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel.Builder;
-import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder.PartBuilder;
-import net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.PartialBlockstate;
-import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.*;
+import blusunrize.immersiveengineering.data.compat.neoforge.ConfiguredModel.Builder;
+import blusunrize.immersiveengineering.data.compat.neoforge.MultiPartBlockStateBuilder.PartBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.VariantBlockStateBuilder.PartialBlockstate;
+import blusunrize.immersiveengineering.data.compat.neoforge.loaders.ObjModelBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nullable;
 import java.lang.reflect.Field;
@@ -63,7 +62,7 @@ public abstract class ExtendedBlockstateProvider extends BlockStateProvider
 	{
 		super(output, Lib.MODID, exFileHelper);
 		this.existingFileHelper = exFileHelper;
-		this.innerModels = new NongeneratedModels(output, existingFileHelper);
+		this.innerModels = new NongeneratedModels(output, exFileHelper);
 	}
 
 	protected String name(Supplier<? extends Block> b)
@@ -662,22 +661,6 @@ public abstract class ExtendedBlockstateProvider extends BlockStateProvider
 				itemModel(b, variant);
 			return new ConfiguredModel[]{new ConfiguredModel(variant)};
 		});
-	}
-
-	protected static String getName(RenderStateShard state)
-	{
-		//TODO clean up/speed up
-		try
-		{
-			// Datagen should only ever run in a deobf environment, so no need to use unreadable SRG names here
-			// This is a workaround for the fact that client-side Mixins are not applied in datagen
-			Field f = RenderStateShard.class.getDeclaredField("name");
-			f.setAccessible(true);
-			return (String)f.get(state);
-		} catch(Exception e)
-		{
-			throw new RuntimeException(e);
-		}
 	}
 
 	public static <T extends Comparable<T>> void forEach(PartialBlockstate base, Property<T> prop,

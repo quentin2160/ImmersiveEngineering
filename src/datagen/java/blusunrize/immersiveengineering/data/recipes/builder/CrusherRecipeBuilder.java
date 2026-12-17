@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.crafting.CrusherRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.StackWithChance;
@@ -73,7 +76,7 @@ public class CrusherRecipeBuilder extends IERecipeBuilder<CrusherRecipeBuilder>
 
 	public CrusherRecipeBuilder addSecondary(Item item, float chance, ICondition... conditions)
 	{
-		return addSecondary(new IngredientWithSize(Ingredient.of(item)), chance, conditions);
+		return addSecondary(new IngredientWithSize(DataGenUtils.ingredient(item)), chance, conditions);
 	}
 
 	public CrusherRecipeBuilder setEnergy(int energy)
@@ -82,7 +85,7 @@ public class CrusherRecipeBuilder extends IERecipeBuilder<CrusherRecipeBuilder>
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		CrusherRecipe recipe = new CrusherRecipe(output, input, energy, secondaries);
 		out.accept(name, recipe, null, getConditions());

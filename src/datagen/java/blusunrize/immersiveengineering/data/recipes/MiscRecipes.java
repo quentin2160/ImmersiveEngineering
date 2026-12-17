@@ -8,6 +8,12 @@
 
 package blusunrize.immersiveengineering.data.recipes;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.energy.GeneratorFuel;
@@ -61,9 +67,9 @@ import static net.minecraft.data.recipes.SimpleCookingRecipeBuilder.smelting;
 public class MiscRecipes extends IERecipeProvider
 {
 
-	public MiscRecipes(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public MiscRecipes(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
 	@Override
@@ -72,12 +78,12 @@ public class MiscRecipes extends IERecipeProvider
 		recipesVanilla(out);
 		recipesMisc(out);
 
-		buildGeneratedList(out, rl("arc_recycling_list"));
-		buildGeneratedList(out, rl("mixer_potion_list"));
-		buildGeneratedList(out, rl("potion_bottling_list"));
+		buildGeneratedList(out, ResourceKey.create(Registries.RECIPE, rl("arc_recycling_list")));
+		buildGeneratedList(out, ResourceKey.create(Registries.RECIPE, rl("mixer_potion_list")));
+		buildGeneratedList(out, ResourceKey.create(Registries.RECIPE, rl("potion_bottling_list")));
 		out.accept(
 				toRL("curtain_colour"),
-				new RGBColourationRecipe(Ingredient.of(Cloth.STRIP_CURTAIN)),
+				new RGBColourationRecipe(DataGenUtils.ingredient(Cloth.STRIP_CURTAIN)),
 				null
 		);
 
@@ -126,7 +132,7 @@ public class MiscRecipes extends IERecipeProvider
 				.category("components")
 				.output(new ItemStack(Ingredients.LIGHT_BULB, 3))
 				.input(Tags.Items.GLASS_BLOCKS)
-				.input(Ingredient.fromValues(Stream.of(new Ingredient.TagValue(IETags.paper), new Ingredient.ItemValue(Items.BAMBOO.getDefaultInstance()))), 3)
+				.input(CompoundIngredient.of(DataGenUtils.ingredient(IETags.paper), DataGenUtils.ingredient(Items.BAMBOO)), 3)
 				.input(IETags.getTagsFor(EnumMetals.COPPER).ingot)
 				.build(out, toRL("blueprint/light_bulb"));
 		BlueprintCraftingRecipeBuilder.builder()
@@ -305,7 +311,7 @@ public class MiscRecipes extends IERecipeProvider
 				.category("bannerpatterns")
 				.output(IEBannerPatterns.WARNING.item())
 				.input(IETags.paper)
-				.input(Ingredient.fromValues(MetalDecoration.WARNING_SIGNS.values().stream().map(b -> new Ingredient.ItemValue(new ItemStack(b)))))
+				.input(DataGenUtils.ingredient(MetalDecoration.WARNING_SIGNS.values().stream()))
 				.build(out, toRL("blueprint/banner_warning"));
 		BlueprintCraftingRecipeBuilder.builder()
 				.category("bannerpatterns")
@@ -623,17 +629,17 @@ public class MiscRecipes extends IERecipeProvider
 						toRL(toPath(Items.TORCH))
 				);
 		shapelessMisc(Items.STRING)
-				.requires(Ingredient.of(IETags.fiberHemp), 3)
+				.requires(DataGenUtils.ingredient(IETags.fiberHemp), 3)
 				.unlockedBy("has_hemp_fiber", has(Ingredients.HEMP_FIBER))
 				.save(out, toRL(toPath(Items.STRING)));
 		shapelessMisc(Items.GUNPOWDER, 6)
-				.requires(Ingredient.of(IETags.saltpeterDust), 4)
+				.requires(DataGenUtils.ingredient(IETags.saltpeterDust), 4)
 				.requires(IETags.sulfurDust)
 				.requires(Items.CHARCOAL)
 				.unlockedBy("has_sulfur", has(IETags.sulfurDust))
 				.save(out, toRL("gunpowder_from_dusts"));
 		shapelessMisc(Items.PAPER, 2)
-				.requires(Ingredient.of(IETags.sawdust), 4)
+				.requires(DataGenUtils.ingredient(IETags.sawdust), 4)
 				.requires(new Ingredient(new IngredientFluidStack(FluidTags.WATER, FluidType.BUCKET_VOLUME)))
 				.unlockedBy("has_sawdust", has(IETags.sawdust))
 				.save(
@@ -829,8 +835,8 @@ public class MiscRecipes extends IERecipeProvider
 				.unlockedBy("has_minecart", has(Items.MINECART))
 				.save(out, toRL(toPath(Minecarts.CART_METAL_BARREL)));
 		shapelessMisc(StoneDecoration.GRIT_SAND, 5)
-				.requires(Ingredient.of(Tags.Items.GRAVELS), 1)
-				.requires(Ingredient.of(Tags.Items.SANDS_COLORLESS), 4)
+				.requires(DataGenUtils.ingredient(Tags.Items.GRAVELS), 1)
+				.requires(DataGenUtils.ingredient(Tags.Items.SANDS_COLORLESS), 4)
 				.unlockedBy("has_sand", has(Tags.Items.GRAVELS))
 				.unlockedBy("has_gravel", has(Tags.Items.SANDS_COLORLESS))
 				.save(out, toRL("grit_sand"));
@@ -838,11 +844,11 @@ public class MiscRecipes extends IERecipeProvider
 		//Lead to dye recipes
 		shapelessMisc(Items.WHITE_DYE, 16)
 				.requires(new Ingredient(new IngredientFluidStack(IETags.fluidEthanol, FluidType.BUCKET_VOLUME)))
-				.requires(Ingredient.of(Items.ROTTEN_FLESH), 3)
+				.requires(DataGenUtils.ingredient(Items.ROTTEN_FLESH), 3)
 				.requires(IETags.getTagsFor(EnumMetals.LEAD).dust)
 				.unlockedBy("has_ethanol", has(IEFluids.ETHANOL.getBucket()))
 				.save(out, toRL("lead_white"));
-		smelting(Ingredient.of(IETags.getTagsFor(EnumMetals.LEAD).nugget), RecipeCategory.MISC, Items.RED_DYE, 0.1f, standardSmeltingTime)
+		smelting(DataGenUtils.ingredient(IETags.getTagsFor(EnumMetals.LEAD).nugget), RecipeCategory.MISC, CookingBookCategory.MISC, Items.RED_DYE, 0.1f, standardSmeltingTime)
 				.unlockedBy("has_lead", has(Metals.INGOTS.get(EnumMetals.LEAD)))
 				.save(out, toRL("smelting/lead_red"));
 
@@ -859,8 +865,8 @@ public class MiscRecipes extends IERecipeProvider
 				.save(out, toRL("tinted_glass_lead_wire"));
 	}
 
-	private void buildGeneratedList(RecipeOutput out, Identifier name)
+	private void buildGeneratedList(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
-		out.accept(name, GeneratedListRecipe.from(name), null);
+		out.accept(name, GeneratedListRecipe.from(name.identifier()), null);
 	}
 }

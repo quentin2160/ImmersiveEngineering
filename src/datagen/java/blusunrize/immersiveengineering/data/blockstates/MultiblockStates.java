@@ -37,11 +37,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder;
-import net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.PartialBlockstate;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ConfiguredModel;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelFile;
+import blusunrize.immersiveengineering.data.compat.neoforge.VariantBlockStateBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.VariantBlockStateBuilder.PartialBlockstate;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -56,7 +56,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static blusunrize.immersiveengineering.ImmersiveEngineering.rl;
-import static net.minecraft.client.renderer.rendertype.RenderType.*;
+import static blusunrize.immersiveengineering.data.models.RenderType.*;
 
 public class MultiblockStates extends ExtendedBlockstateProvider
 {
@@ -366,7 +366,7 @@ public class MultiblockStates extends ExtendedBlockstateProvider
 			{
 				final CompoundTag nbt = NbtIo.readCompressed(input, NbtAccounter.unlimitedHeap());
 				final StructureTemplate template = new StructureTemplate();
-				template.load(BuiltInRegistries.BLOCK.asLookup(), nbt);
+				template.load(BuiltInRegistries.BLOCK, nbt);
 				TemplateMultiblock.SYNCED_CLIENT_TEMPLATES.put(name, template);
 			}
 		} catch(IOException e)

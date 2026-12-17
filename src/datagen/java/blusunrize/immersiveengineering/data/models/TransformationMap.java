@@ -12,8 +12,8 @@ import blusunrize.immersiveengineering.client.utils.ModelUtils;
 import com.google.common.base.Preconditions;
 import com.google.gson.*;
 import com.mojang.math.Transformation;
-import net.minecraft.client.resources.model.cuboid.ItemTransform;
-import net.minecraft.client.resources.model.cuboid.ItemTransform.Deserializer;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelParts.ItemTransform;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelParts.ItemTransform.Deserializer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.common.util.TransformationHelper;
@@ -67,7 +67,7 @@ public class TransformationMap
 	{
 		Gson GSON = new GsonBuilder()
 				.registerTypeAdapter(Transformation.class, new TransformationHelper.Deserializer())
-				.registerTypeAdapter(ItemTransform.class, new ItemTransform.Deserializer())
+				.registerTypeAdapter(net.minecraft.client.resources.model.cuboid.ItemTransform.class, new net.minecraft.client.resources.model.cuboid.ItemTransform.Deserializer())
 				.create();
 		JsonObject obj = JsonParser.parseString(json).getAsJsonObject();
 		Optional<String> type = Optional.ofNullable(obj.remove("type")).map(JsonElement::getAsString);
@@ -89,7 +89,7 @@ public class TransformationMap
 			{
 				if(vanilla)
 				{
-					ItemTransform vanillaTransform = GSON.fromJson(forType, ItemTransform.class);
+					net.minecraft.client.resources.model.cuboid.ItemTransform vanillaTransform = GSON.fromJson(forType, net.minecraft.client.resources.model.cuboid.ItemTransform.class);
 					transform = ModelUtils.fromItemTransform(vanillaTransform, false);
 				}
 				else
@@ -113,13 +113,13 @@ public class TransformationMap
 			Transformation transform = composeForgeLike(e.getValue(), baseTransform);
 			if(!transform.isIdentity())
 			{
-				var translation = new Vector3f(transform.getTranslation());
+				var translation = new Vector3f(transform.translation());
 				translation.mul(16);
 				this.transforms.put(e.getKey(), new ItemTransform(
-						toXYZDegrees(transform.getLeftRotation()),
+						toXYZDegrees(new Quaternionf(transform.leftRotation())),
 						translation,
-						transform.getScale(),
-						toXYZDegrees(transform.getRightRotation())
+						new Vector3f(transform.scale()),
+						toXYZDegrees(new Quaternionf(transform.rightRotation()))
 				));
 			}
 		}
@@ -134,7 +134,7 @@ public class TransformationMap
 	{
 		if(a.isIdentity()) return b;
 		if(b.isIdentity()) return a;
-		Matrix4f m = a.getMatrix();
+		Matrix4f m = a.getMatrixCopy();
 		m.mul(b.getMatrix());
 		return new Transformation(m);
 	}
@@ -162,14 +162,14 @@ public class TransformationMap
 	private void add(JsonObject main, ItemDisplayContext type, ItemTransform trsr)
 	{
 		JsonObject result = new JsonObject();
-		if(!trsr.translation.equals(Deserializer.DEFAULT_TRANSLATION))
-			result.add("translation", toJson(trsr.translation));
-		if(!trsr.rotation.equals(Deserializer.DEFAULT_ROTATION))
-			result.add("rotation", toJson(trsr.rotation));
-		if(!trsr.scale.equals(Deserializer.DEFAULT_SCALE))
-			result.add("scale", toJson(trsr.scale));
-		if(!trsr.rightRotation.equals(Deserializer.DEFAULT_ROTATION))
-			result.add("right_rotation", toJson(trsr.rightRotation));
+		if(!trsr.translation().equals(Deserializer.DEFAULT_TRANSLATION))
+			result.add("translation", toJson(trsr.translation()));
+		if(!trsr.rotation().equals(Deserializer.DEFAULT_ROTATION))
+			result.add("rotation", toJson(trsr.rotation()));
+		if(!trsr.scale().equals(Deserializer.DEFAULT_SCALE))
+			result.add("scale", toJson(trsr.scale()));
+		if(!trsr.rightRotation().equals(Deserializer.DEFAULT_ROTATION))
+			result.add("right_rotation", toJson(trsr.rightRotation()));
 		main.add(type.getSerializedName(), result);
 	}
 

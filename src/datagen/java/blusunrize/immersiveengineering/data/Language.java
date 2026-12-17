@@ -37,7 +37,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.fml.util.ObfuscationReflectionHelper;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 
@@ -168,7 +168,7 @@ public class Language extends LanguageProvider
 		for(BannerEntry banner : IEBannerPatterns.ALL_BANNERS)
 			for(var pattern : banner.patterns())
 			{
-				final String key = pattern.location().getPath();
+				final String key = pattern.identifier().getPath();
 				final String[] keyParts = key.split("_");
 				String bannerName = Utils.toCamelCase(keyParts[0]);
 				if(keyParts.length > 1)
@@ -220,8 +220,8 @@ public class Language extends LanguageProvider
 		);
 		final var failed = new MutableBoolean();
 		for(var item : IEItems.REGISTER.getEntries())
-			if(!item.getKey().location().getPath().startsWith("fake_icon"))
-				assertMapped(mapData, failed, item.get().getDescriptionId(item.get().getDefaultInstance()));
+			if(!item.getKey().identifier().getPath().startsWith("fake_icon"))
+				assertMapped(mapData, failed, item.get().getDescriptionId());
 		for(var shader : ShaderRegistry.shaderRegistry.keySet())
 			assertMapped(mapData, failed, ShaderItem.getShaderNameKey(shader));
 		if(failed.booleanValue())

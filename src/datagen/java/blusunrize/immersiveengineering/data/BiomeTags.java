@@ -15,7 +15,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.world.level.biome.Biomes;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -24,9 +24,9 @@ import java.util.concurrent.CompletableFuture;
 public class BiomeTags extends BiomeTagsProvider
 {
 
-	public BiomeTags(PackOutput output, CompletableFuture<Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper)
+	public BiomeTags(PackOutput output, CompletableFuture<Provider> lookupProvider)
 	{
-		super(output, lookupProvider, Lib.MODID, existingFileHelper);
+		super(output, lookupProvider, Lib.MODID);
 	}
 
 	@Override

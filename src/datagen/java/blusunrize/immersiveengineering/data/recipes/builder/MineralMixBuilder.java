@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import blusunrize.immersiveengineering.api.excavator.MineralMix;
@@ -131,7 +133,7 @@ public class MineralMixBuilder extends IERecipeBuilder<MineralMixBuilder>
 				.spoil(Blocks.GRAVEL, 0.2f);
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		MineralMix recipe = new MineralMix(
 				outputs, spoils, weight, failChance, biomeTagPredicates, background

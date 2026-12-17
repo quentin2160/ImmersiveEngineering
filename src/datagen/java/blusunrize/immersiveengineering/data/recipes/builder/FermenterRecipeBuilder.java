@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import blusunrize.immersiveengineering.api.crafting.FluidOutput;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemInput;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemOutput;
@@ -64,9 +67,9 @@ public class FermenterRecipeBuilder extends IERecipeBuilder<FermenterRecipeBuild
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
-		FermenterRecipe recipe = new FermenterRecipe(fluidOutput, itemOutput, input, energy);
+		FermenterRecipe recipe = new FermenterRecipe(new FluidOutput(fluidOutput), itemOutput, input, energy);
 		out.accept(name, recipe, null, getConditions());
 	}
 }

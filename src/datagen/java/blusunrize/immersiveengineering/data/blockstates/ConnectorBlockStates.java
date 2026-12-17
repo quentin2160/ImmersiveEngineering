@@ -24,18 +24,18 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.BlockModelBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ConfiguredModel;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelFile;
+import blusunrize.immersiveengineering.data.compat.neoforge.VariantBlockStateBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nonnull;
 import java.util.List;
 import java.util.function.Supplier;
 
 import static blusunrize.immersiveengineering.ImmersiveEngineering.rl;
-import static net.minecraft.client.renderer.rendertype.RenderType.*;
+import static blusunrize.immersiveengineering.data.models.RenderType.*;
 
 public class ConnectorBlockStates extends ExtendedBlockstateProvider
 {

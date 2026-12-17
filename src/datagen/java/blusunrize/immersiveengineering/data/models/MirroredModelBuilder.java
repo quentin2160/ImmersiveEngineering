@@ -11,9 +11,9 @@ package blusunrize.immersiveengineering.data.models;
 import blusunrize.immersiveengineering.client.models.mirror.MirroredModelLoader;
 import blusunrize.immersiveengineering.data.models.NongeneratedModels.NongeneratedModel;
 import com.google.gson.JsonObject;
-import net.neoforged.neoforge.client.model.generators.template.CustomLoaderBuilder;
-import net.neoforged.neoforge.client.model.generators.ModelBuilder;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.CustomLoaderBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 public class MirroredModelBuilder<T extends ModelBuilder<T>> extends CustomLoaderBuilder<T>
 {

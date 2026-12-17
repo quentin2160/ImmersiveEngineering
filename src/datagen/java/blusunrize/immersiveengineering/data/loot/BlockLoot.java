@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.data.loot;
 
+import net.minecraft.advancements.criterion.DataComponentMatchers;
+import net.minecraft.core.component.predicates.EnchantmentsPredicate;
+import net.minecraft.core.component.predicates.DataComponentPredicates;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.MultiblockRegistration;
 import blusunrize.immersiveengineering.common.blocks.IEEntityBlock;
@@ -308,10 +311,12 @@ public class BlockLoot implements LootTableSubProvider
 				.setRolls(ConstantValue.exactly(1.0F))
 				.add(LootItem.lootTableItem(oreBlock)
 						// if silk touch
-						.when(MatchTool.toolMatches(ItemPredicate.Builder.item().withSubPredicate(
-								ItemSubPredicates.ENCHANTMENTS,
-								ItemEnchantmentsPredicate.enchantments(
-										List.of(new EnchantmentPredicate(enchantments.getOrThrow(Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1))))
+						.when(MatchTool.toolMatches(ItemPredicate.Builder.item().withComponents(
+								DataComponentMatchers.Builder.components().partial(
+										DataComponentPredicates.ENCHANTMENTS,
+										EnchantmentsPredicate.enchantments(
+												List.of(new EnchantmentPredicate(enchantments.getOrThrow(Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1))))
+								).build()
 						)))
 						// else
 						.otherwise(LootItem.lootTableItem(rawOre)

@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.BottlingMachineRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
@@ -48,7 +51,7 @@ public class BottlingMachineRecipeBuilder extends IERecipeBuilder<BottlingMachin
 
 	public BottlingMachineRecipeBuilder fluidInput(TagKey<Fluid> input, int amount)
 	{
-		this.fluidInput = SizedFluidIngredient.of(input, amount);
+		this.fluidInput = DataGenUtils.sizedFluidTag(input, amount);
 		return this;
 	}
 
@@ -59,7 +62,7 @@ public class BottlingMachineRecipeBuilder extends IERecipeBuilder<BottlingMachin
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		BottlingMachineRecipe recipe = new BottlingMachineRecipe(new TagOutputList(output), inputs, fluidInput);
 		out.accept(name, recipe, null, getConditions());

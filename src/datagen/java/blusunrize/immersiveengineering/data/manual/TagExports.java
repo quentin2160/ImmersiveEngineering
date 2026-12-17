@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.manual;
 
+import java.util.List;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,7 +21,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.tags.TagLoader;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nonnull;
 import java.io.BufferedWriter;
@@ -52,14 +53,14 @@ public record TagExports(PackOutput output, ExistingFileHelper helper, Path outP
 	private void actuallyRun() throws IOException
 	{
 		TagLoader<Item> loader = new TagLoader<>(
-				BuiltInRegistries.ITEM::getOptional, Registries.tagsDirPath(Registries.ITEM)
+				(id, required) -> BuiltInRegistries.ITEM.getOptional(id), Registries.tagsDirPath(Registries.ITEM)
 		);
 		try(ReloadableResourceManager resourceManager = ManualDataGenerator.makeFullResourceManager(
 				PackType.SERVER_DATA, output, helper
 		))
 		{
-			Map<Identifier, Collection<Item>> tags = loader.loadAndBuild(resourceManager);
-			for(Entry<Identifier, Collection<Item>> entry : tags.entrySet())
+			Map<Identifier, List<Item>> tags = loader.build(loader.load(resourceManager));
+			for(Entry<Identifier, List<Item>> entry : tags.entrySet())
 			{
 				JsonArray elements = new JsonArray();
 				entry.getValue().stream()

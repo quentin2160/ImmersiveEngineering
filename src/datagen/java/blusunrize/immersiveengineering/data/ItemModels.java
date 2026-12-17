@@ -13,7 +13,6 @@ import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.tool.BulletHandler.IBullet;
 import blusunrize.immersiveengineering.api.wires.WireType;
 import blusunrize.immersiveengineering.client.models.ModelCoresample.CoresampleLoader;
-import blusunrize.immersiveengineering.client.models.PotionBucketModel.Loader;
 import blusunrize.immersiveengineering.client.models.connection.FeedthroughLoader;
 import blusunrize.immersiveengineering.client.models.obj.callback.item.*;
 import blusunrize.immersiveengineering.common.blocks.IEBaseBlock;
@@ -36,20 +35,19 @@ import blusunrize.immersiveengineering.data.models.*;
 import blusunrize.immersiveengineering.mixin.accessors.ItemModelGeneratorsAccess;
 import blusunrize.immersiveengineering.mixin.accessors.TrimModelDataAccess;
 import com.google.common.base.Preconditions;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import blusunrize.immersiveengineering.data.models.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorItem.Type;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.client.model.generators.ModelProvider;
-import net.neoforged.neoforge.client.model.generators.loaders.DynamicFluidContainerModelBuilder;
-import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelProvider;
+import blusunrize.immersiveengineering.data.compat.neoforge.loaders.DynamicFluidContainerModelBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.loaders.ObjModelBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nonnull;
 import java.util.Arrays;
@@ -58,7 +56,7 @@ import java.util.Map.Entry;
 
 import static blusunrize.immersiveengineering.ImmersiveEngineering.rl;
 import static blusunrize.immersiveengineering.api.IEApi.ieLoc;
-import static net.minecraft.client.renderer.rendertype.RenderType.translucent;
+import static blusunrize.immersiveengineering.data.models.RenderType.translucent;
 
 public class ItemModels extends TRSRItemModelProvider
 {
@@ -293,9 +291,8 @@ public class ItemModels extends TRSRItemModelProvider
 		for(Entry<IBullet<?>, ItemRegObject<BulletItem<?>>> bullet : Weapons.BULLETS.entrySet())
 			addLayeredItemModel(bullet.getValue().asItem(), bullet.getKey().getTextures());
 		addItemModels("", IEItems.Misc.FARADAY_SUIT.values());
-//		addItemModels("", IEItems.Tools.STEEL_ARMOR.values());
-		for(Entry<Type, ItemRegObject<ArmorItem>> armorPiece : IEItems.Tools.STEEL_ARMOR.entrySet())
-			addTrimmedArmorModel(armorPiece.getValue().get());
+		// 26.1 TODO: armor trims are item model definitions now, plain models for the time being
+		addItemModels("", IEItems.Tools.STEEL_ARMOR.values());
 
 		addItemModel("blueprint", IEItems.Misc.BLUEPRINT);
 		addItemModel("seed_hemp", IEItems.Misc.HEMP_SEEDS);
@@ -362,10 +359,7 @@ public class ItemModels extends TRSRItemModelProvider
 				.end()
 				.transforms(rl("item/powerpack"));
 
-		IEFluids.ALL_ENTRIES.forEach(this::createBucket);
-		withExistingParent(name(Misc.POTION_BUCKET), forgeLoc("item/bucket"))
-				.customLoader(SpecialModelBuilder.forLoader(Loader.LOADER_NAME))
-				.end();
+		// 26.1: bucket models are item model definitions (neoforge:fluid_container), see items/*.json
 
 		ieObjBuilder(IEItems.Misc.FLUORESCENT_TUBE, rl("item/fluorescent_tube.obj.ie"))
 				.callback(FluorescentTubeCallbacks.INSTANCE)
@@ -374,13 +368,6 @@ public class ItemModels extends TRSRItemModelProvider
 				.transforms(modLoc("item/fluorescent_tube"));
 		getBuilder(IEItems.Misc.CORESAMPLE)
 				.customLoader(SpecialModelBuilder.forLoader(CoresampleLoader.LOCATION));
-	}
-
-	private void createBucket(IEFluids.FluidEntry entry)
-	{
-		withExistingParent(name(entry.getBucket()), forgeLoc("item/bucket"))
-				.customLoader(DynamicFluidContainerModelBuilder::begin)
-				.fluid(entry.getStill());
 	}
 
 	private void createStoneModels()
@@ -566,23 +553,4 @@ public class ItemModels extends TRSRItemModelProvider
 			modelBuilder.texture("layer"+(layerIdx++), layer);
 	}
 
-	private void addTrimmedArmorModel(ArmorItem item)
-	{
-		String path = name(item);
-		Identifier baseTexture = modLoc("item/"+path);
-		TRSRModelBuilder modelBuilder = withExistingParent(path, mcLoc("item/generated"))
-				.texture("layer0", baseTexture);
-		for(TrimModelDataAccess trim : ItemModelGeneratorsAccess.getGeneratedTrimModels())
-		{
-			String material = trim.getName();
-			String name = path+"_"+material+"_trim";
-			Identifier trimTexture = mcLoc("trims/items/"+item.getType().getName()+"_trim_"+material);
-			// hacky workaround to avoid complaints about missing textures
-			existingFileHelper.trackGenerated(trimTexture, ModelProvider.TEXTURE);
-			TRSRModelBuilder trimModel = this.withExistingParent(name, mcLoc("item/generated"))
-					.texture("layer0", baseTexture)
-					.texture("layer1", trimTexture);
-			modelBuilder.override(trimModel, Identifier.withDefaultNamespace("trim_type"), trim.getItemModelIndex());
-		}
-	}
 }

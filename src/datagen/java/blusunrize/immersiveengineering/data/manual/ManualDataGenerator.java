@@ -9,7 +9,6 @@
 package blusunrize.immersiveengineering.data.manual;
 
 import blusunrize.immersiveengineering.common.util.IELogger;
-import blusunrize.immersiveengineering.data.manual.icon.RenderedItemModelDataProvider;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.data.DataGenerator;
@@ -24,7 +23,7 @@ import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.util.Unit;
 import net.neoforged.fml.util.ObfuscationReflectionHelper;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -60,8 +59,7 @@ public class ManualDataGenerator
 				readmeWriter.write(README_CONTENTS, 0, README_CONTENTS.length());
 			}
 			final PackOutput output = gen.getPackOutput();
-			gen.addProvider(true, new RenderedItemModelDataProvider(output, exHelper, mainOutput.resolve("icons")));
-			gen.addProvider(true, new TagExports(output, exHelper, mainOutput.resolve("tags")));
+				gen.addProvider(true, new TagExports(output, exHelper, mainOutput.resolve("tags")));
 		} catch(IOException xcp)
 		{
 			throw new RuntimeException(xcp);

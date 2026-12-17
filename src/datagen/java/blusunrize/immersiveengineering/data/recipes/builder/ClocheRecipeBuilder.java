@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.common.crafting.serializers.ClocheRecipeSerializer;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemOutput;
@@ -74,7 +77,7 @@ public class ClocheRecipeBuilder extends IERecipeBuilder<ClocheRecipeBuilder>
 
 	public ClocheRecipeBuilder seed(ItemLike seed)
 	{
-		this.seed = Ingredient.of(seed);
+		this.seed = DataGenUtils.ingredient(seed);
 		return this;
 	}
 
@@ -86,12 +89,12 @@ public class ClocheRecipeBuilder extends IERecipeBuilder<ClocheRecipeBuilder>
 
 	public ClocheRecipeBuilder soil(ItemLike soil)
 	{
-		return soil(Ingredient.of(soil));
+		return soil(DataGenUtils.ingredient(soil));
 	}
 
 	public ClocheRecipeBuilder soil(TagKey<Item> soil)
 	{
-		return soil(Ingredient.of(soil));
+		return soil(DataGenUtils.ingredient(soil));
 	}
 
 	public ClocheRecipeBuilder setTime(int time)
@@ -102,7 +105,7 @@ public class ClocheRecipeBuilder extends IERecipeBuilder<ClocheRecipeBuilder>
 
 	public ClocheRecipeBuilder setRequiredFluid(TagKey<Fluid> fluidTag)
 	{
-		this.requiredFluid = FluidIngredient.tag(fluidTag);
+		this.requiredFluid = DataGenUtils.fluidTag(fluidTag);
 		return this;
 	}
 
@@ -118,7 +121,7 @@ public class ClocheRecipeBuilder extends IERecipeBuilder<ClocheRecipeBuilder>
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		ClocheRecipe recipe = new ClocheRecipe(outputs, seed, soil, time, requiredFluid, renderReference);
 		out.accept(name, recipe, null, getConditions());

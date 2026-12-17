@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import blusunrize.immersiveengineering.api.crafting.FluidOutput;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemInput;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemOutput;
@@ -68,9 +71,9 @@ public class SqueezerRecipeBuilder extends IERecipeBuilder<SqueezerRecipeBuilder
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
-		SqueezerRecipe recipe = new SqueezerRecipe(fluidOutput, itemOutput, input, energy);
+		SqueezerRecipe recipe = new SqueezerRecipe(new FluidOutput(fluidOutput), itemOutput, input, energy);
 		out.accept(name, recipe, null, getConditions());
 	}
 }

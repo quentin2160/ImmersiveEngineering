@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import blusunrize.immersiveengineering.api.crafting.FluidOutput;
+import blusunrize.immersiveengineering.data.DataGenUtils;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.MixerRecipe;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemInput;
@@ -59,13 +63,13 @@ public class MixerRecipeBuilder extends IERecipeBuilder<MixerRecipeBuilder>
 
 	public MixerRecipeBuilder fluidInput(TagKey<Fluid> fluid, int amount)
 	{
-		this.fluidInput = SizedFluidIngredient.of(fluid, amount);
+		this.fluidInput = DataGenUtils.sizedFluidTag(fluid, amount);
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
-		MixerRecipe recipe = new MixerRecipe(fluidOutput, fluidInput, itemInputs, energy);
+		MixerRecipe recipe = new MixerRecipe(new FluidOutput(fluidOutput), fluidInput, itemInputs, energy);
 		out.accept(name, recipe, null, getConditions());
 	}
 }

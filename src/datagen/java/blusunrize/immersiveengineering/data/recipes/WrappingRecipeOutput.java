@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.recipes;
 
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.mixin.accessors.ShapedRecipeAccess;
 import net.minecraft.advancements.Advancement.Builder;
 import net.minecraft.advancements.AdvancementHolder;
@@ -26,9 +27,14 @@ public record WrappingRecipeOutput<R extends Recipe<?>>(RecipeOutput wrapped,
 {
 	public static WrappingRecipeOutput<ShapedRecipe> replaceShapedOutput(RecipeOutput out, ItemStack newResult)
 	{
-		return new WrappingRecipeOutput<>(out, recipe -> new ShapedRecipe(
-				recipe.getGroup(), recipe.category(), ((ShapedRecipeAccess)recipe).getPattern(), newResult.copy(), false
-		));
+		// 26.1: recipes can't be rebuilt from their getters anymore, so swap the result in the serialized form
+		return new WrappingRecipeOutput<>(out, recipe -> {
+			var json = Recipe.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, recipe).getOrThrow().getAsJsonObject();
+			json.add("result", net.minecraft.world.item.ItemStackTemplate.CODEC.encodeStart(
+					com.mojang.serialization.JsonOps.INSTANCE, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(newResult)
+			).getOrThrow());
+			return Recipe.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).getOrThrow();
+		});
 	}
 
 	@Override
@@ -38,7 +44,13 @@ public record WrappingRecipeOutput<R extends Recipe<?>>(RecipeOutput wrapped,
 	}
 
 	@Override
-	public void accept(Identifier id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions)
+	public void includeRootAdvancement()
+	{
+		wrapped.includeRootAdvancement();
+	}
+
+	@Override
+	public void accept(ResourceKey<Recipe<?>> id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions)
 	{
 		wrapped.accept(id, transform.apply((R)recipe), advancement, conditions);
 	}

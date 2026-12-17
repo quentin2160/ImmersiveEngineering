@@ -14,17 +14,17 @@ import blusunrize.immersiveengineering.api.Lib.TurretDamageType;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.data.tags.KeyTagProvider;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageType;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-public class DamageTypeTagProvider extends TagsProvider<DamageType>
+public class DamageTypeTagProvider extends KeyTagProvider<DamageType>
 {
 	public DamageTypeTagProvider(
 			PackOutput output,
@@ -32,7 +32,7 @@ public class DamageTypeTagProvider extends TagsProvider<DamageType>
 			@Nullable ExistingFileHelper existingFileHelper
 	)
 	{
-		super(output, Registries.DAMAGE_TYPE, provider, Lib.MODID, existingFileHelper);
+		super(output, Registries.DAMAGE_TYPE, provider, Lib.MODID);
 	}
 
 	@Override

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.ClocheFertilizer;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.UnsizedItemInput;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -37,7 +39,7 @@ public class ClocheFertilizerBuilder extends IERecipeBuilder<ClocheFertilizerBui
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		out.accept(name, new ClocheFertilizer(input, modifier), null, getConditions());
 	}

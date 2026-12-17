@@ -13,7 +13,7 @@ import com.google.common.base.Preconditions;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.Resource;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 import org.apache.commons.io.IOUtils;
 
 import java.io.IOException;
@@ -83,5 +83,41 @@ public class DataGenUtils
 		String basePath = base.getPath();
 		String lastDir = basePath.substring(0, basePath.lastIndexOf('/')+1);
 		return base.withPath(lastDir+relativePath);
+	}
+
+	// 26.1: DataGenUtils.ingredient(TagKey) is gone; tags are referenced through (unbound) named holder sets in datagen
+	public static net.minecraft.world.item.crafting.Ingredient ingredient(net.minecraft.tags.TagKey<net.minecraft.world.item.Item> tag)
+	{
+		return net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.core.HolderSet.emptyNamed(net.minecraft.core.registries.BuiltInRegistries.ITEM, tag));
+	}
+
+	public static net.minecraft.world.item.crafting.Ingredient ingredient(net.minecraft.world.level.ItemLike item)
+	{
+		return net.minecraft.world.item.crafting.Ingredient.of(item);
+	}
+
+	public static net.minecraft.world.item.crafting.Ingredient ingredient(net.minecraft.world.level.ItemLike... items)
+	{
+		return net.minecraft.world.item.crafting.Ingredient.of(items);
+	}
+
+	public static net.minecraft.world.item.crafting.Ingredient ingredient(java.util.stream.Stream<? extends net.minecraft.world.level.ItemLike> items)
+	{
+		return net.minecraft.world.item.crafting.Ingredient.of(items);
+	}
+
+	public static net.minecraft.world.item.crafting.Ingredient ingredient(net.minecraft.core.HolderSet<net.minecraft.world.item.Item> items)
+	{
+		return net.minecraft.world.item.crafting.Ingredient.of(items);
+	}
+
+	public static net.neoforged.neoforge.fluids.crafting.FluidIngredient fluidTag(net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> tag)
+	{
+		return net.neoforged.neoforge.fluids.crafting.FluidIngredient.of(net.minecraft.core.HolderSet.emptyNamed(net.minecraft.core.registries.BuiltInRegistries.FLUID, tag));
+	}
+
+	public static net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient sizedFluidTag(net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> tag, int amount)
+	{
+		return new net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient(fluidTag(tag), amount);
 	}
 }

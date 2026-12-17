@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.data;
 
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.advancements.criterion.DataComponentMatchers;
+import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.registries.BuiltInRegistries;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.api.multiblocks.MultiblockAdvancementTrigger;
@@ -65,7 +69,7 @@ public class AdvancementBuilder
 
 	public static AdvancementBuilder root(String bg)
 	{
-		return new AdvancementBuilder(page+"_root").background(IEApi.ieLoc("textures/"+bg+".png"));
+		return new AdvancementBuilder(page+"_root").background(IEApi.ieLoc(bg));
 	}
 
 	public static AdvancementBuilder child(String name, AdvancementHolder parent)
@@ -90,7 +94,7 @@ public class AdvancementBuilder
 						"form_multiblock",
 						MultiblockAdvancementTrigger.create(
 								multiblock.getUniqueName(),
-								ItemPredicate.Builder.item().of(Tools.HAMMER).build()
+								ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Tools.HAMMER).build()
 						)
 				);
 	}
@@ -169,15 +173,15 @@ public class AdvancementBuilder
 	public AdvancementBuilder hasItems(ItemLike... items)
 	{
 		return this.addCriterion("has_item", InventoryChangeTrigger.TriggerInstance.hasItems(
-				ItemPredicate.Builder.item().of(items).build()
+				ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, items).build()
 		));
 	}
 
-	public <T extends ItemSubPredicate> AdvancementBuilder hasItemWithPredicate(ItemLike item, ItemSubPredicate.Type<T> type, T subPredicate)
+	public <T extends DataComponentPredicate> AdvancementBuilder hasItemWithPredicate(ItemLike item, DataComponentPredicate.Type<T> type, T subPredicate)
 	{
 		return this.addCriterion("has_item", InventoryChangeTrigger.TriggerInstance.hasItems(
-				ItemPredicate.Builder.item().of(item)
-						.withSubPredicate(type, subPredicate)
+				ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, item)
+						.withComponents(DataComponentMatchers.Builder.components().partial(type, subPredicate).build())
 						.build()
 		));
 	}
@@ -199,7 +203,7 @@ public class AdvancementBuilder
 					CompoundTag entityNBT = new CompoundTag();
 					entityNBT.put("VillagerData", villagerData);
 					ContextAwarePredicate isRightVillager = EntityPredicate.wrap(
-							EntityPredicate.Builder.entity().of(EntityType.VILLAGER).nbt(new NbtPredicate(entityNBT)).build()
+							EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityType.VILLAGER).nbt(new NbtPredicate(entityNBT)).build()
 					);
 					addCriterion("meet_"+prof.getPath(), PlayerInteractTrigger.TriggerInstance.itemUsedOnEntity(
 							Optional.empty(),
@@ -222,10 +226,10 @@ public class AdvancementBuilder
 		if(this.icon==null)
 			return this.builder;
 		return this.builder.display(new DisplayInfo(
-				this.icon,
+				ItemStackTemplate.fromNonEmptyStack(this.icon),
 				Component.translatable("advancement.immersiveengineering."+this.name),
 				Component.translatable("advancement.immersiveengineering."+this.name+".desc"),
-				Optional.ofNullable(this.background),
+				Optional.ofNullable(this.background).map(net.minecraft.core.ClientAsset.ResourceTexture::new),
 				this.frame,
 				!this.quiet,
 				!this.quiet,
@@ -236,7 +240,7 @@ public class AdvancementBuilder
 	public void saveForManual(Consumer<AdvancementHolder> consumer)
 	{
 		this.builder.display(new DisplayInfo(
-				new ItemStack(Tools.MANUAL),
+				new ItemStackTemplate(Tools.MANUAL.asItem()),
 				CommonComponents.EMPTY,
 				CommonComponents.EMPTY,
 				Optional.empty(),

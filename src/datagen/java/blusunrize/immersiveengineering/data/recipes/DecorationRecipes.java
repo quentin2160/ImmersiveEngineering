@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data.recipes;
 
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.wires.WireType;
@@ -57,9 +59,9 @@ import java.util.concurrent.CompletableFuture;
 
 public class DecorationRecipes extends IERecipeProvider
 {
-	public DecorationRecipes(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public DecorationRecipes(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
 	@Override
@@ -67,7 +69,7 @@ public class DecorationRecipes extends IERecipeProvider
 	{
 		for(Entry<Identifier, BlockEntry<SlabBlock>> blockSlab : IEBlocks.TO_SLAB.entrySet())
 		{
-			Block block = BuiltInRegistries.BLOCK.get(blockSlab.getKey());
+			Block block = BuiltInRegistries.BLOCK.getValue(blockSlab.getKey());
 			BlockEntry<SlabBlock> slab = blockSlab.getValue();
 			shapedMisc(slab, 6)
 					.define('s', block)
@@ -137,7 +139,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_"+toPath(WoodenDecoration.TREATED_FENCE), has(WoodenDecoration.TREATED_FENCE))
 				.save(out, toRL(toPath(WoodenDecoration.TREATED_POST)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, WoodenDecoration.TREATED_WOOD.get(TreatedWoodStyles.HORIZONTAL), 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, WoodenDecoration.TREATED_WOOD.get(TreatedWoodStyles.HORIZONTAL), 8)
 				.pattern("www")
 				.pattern("wbw")
 				.pattern("www")
@@ -157,7 +159,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_sawdust", has(IETags.sawdust))
 				.save(out, toRL(toPath(WoodenDecoration.SAWDUST)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, WoodenDecoration.FIBERBOARD, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, WoodenDecoration.FIBERBOARD, 8)
 				.pattern("www")
 				.pattern("wbw")
 				.pattern("www")
@@ -166,7 +168,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_resin", has(IEFluids.PHENOLIC_RESIN.getBucket()))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(WoodenDecoration.FIBERBOARD)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, WoodenDecoration.WINDOW, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, WoodenDecoration.WINDOW, 8)
 				.pattern("wgw")
 				.pattern("ggg")
 				.pattern("wgw")
@@ -175,7 +177,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_treated_planks", has(IETags.getItemTag(IETags.treatedWood)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(WoodenDecoration.WINDOW)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, WoodenDecoration.CATWALK, 6)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, WoodenDecoration.CATWALK, 6)
 				.pattern("rrr")
 				.pattern("r r")
 				.pattern("sss")
@@ -183,7 +185,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.define('s', IETags.getItemTag(IETags.treatedWoodSlab))
 				.unlockedBy("has_treated_planks", has(IETags.getItemTag(IETags.treatedWood)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(WoodenDecoration.CATWALK)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, WoodenDecoration.CATWALK_STAIRS, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, WoodenDecoration.CATWALK_STAIRS, 4)
 				.pattern("s  ")
 				.pattern("rs ")
 				.pattern(" rs")
@@ -192,7 +194,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_treated_planks", has(IETags.getItemTag(IETags.treatedWood)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(WoodenDecoration.CATWALK_STAIRS)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, WoodenDecoration.DOOR, 3)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, WoodenDecoration.DOOR, 3)
 				.pattern("ww")
 				.pattern("ww")
 				.pattern("ww")
@@ -200,7 +202,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_treated_planks", has(IETags.getItemTag(IETags.treatedWood)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(WoodenDecoration.DOOR)));
 		addVariationChain(out, WoodenDecoration.DOOR, WoodenDecoration.DOOR_FRAMED);
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, WoodenDecoration.TRAPDOOR, 3)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, WoodenDecoration.TRAPDOOR, 3)
 				.pattern("www")
 				.pattern("www")
 				.define('w', IETags.getItemTag(IETags.treatedWood))
@@ -231,30 +233,30 @@ public class DecorationRecipes extends IERecipeProvider
 				makeIngredient(Tags.Items.BRICKS),
 				makeIngredient(Blocks.MAGMA_BLOCK),
 				has(Tags.Items.BRICKS), out);
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, StoneDecoration.SLAG_BRICK, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, StoneDecoration.SLAG_BRICK, 4)
 				.pattern("ss")
 				.pattern("ss")
 				.define('s', IETags.slag)
 				.unlockedBy("has_slag", has(IETags.slag))
 				.save(out, toRL(toPath(StoneDecoration.SLAG_BRICK)));
-		SimpleCookingRecipeBuilder.smoking(Ingredient.of(Blocks.BRICKS), RecipeCategory.MISC, StoneDecoration.CLINKER_BRICK, 0.1f, standardSmeltingTime)
+		SimpleCookingRecipeBuilder.smoking(DataGenUtils.ingredient(Blocks.BRICKS), RecipeCategory.MISC, StoneDecoration.CLINKER_BRICK, 0.1f, standardSmeltingTime)
 				.unlockedBy("has_bricks", has(Blocks.BRICKS))
 				.save(out, toRL("smoking/"+toPath(StoneDecoration.CLINKER_BRICK)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, StoneDecoration.CLINKER_BRICK_QUOIN, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, StoneDecoration.CLINKER_BRICK_QUOIN, 4)
 				.pattern("tb")
 				.pattern("bb")
 				.define('t', Blocks.WHITE_TERRACOTTA)
 				.define('b', StoneDecoration.CLINKER_BRICK)
 				.unlockedBy("has_bricks", has(Blocks.BRICKS))
 				.save(out, toRL(toPath(StoneDecoration.CLINKER_BRICK_QUOIN)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, StoneDecoration.CLINKER_BRICK_SILL, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, StoneDecoration.CLINKER_BRICK_SILL, 4)
 				.pattern("tt")
 				.pattern("bb")
 				.define('t', Blocks.WHITE_TERRACOTTA)
 				.define('b', StoneDecoration.CLINKER_BRICK)
 				.unlockedBy("has_bricks", has(Blocks.BRICKS))
 				.save(out, toRL(toPath(StoneDecoration.CLINKER_BRICK_SILL)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, StoneDecoration.HEMPCRETE, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, StoneDecoration.HEMPCRETE, 8)
 				.pattern("scs")
 				.pattern("tbt")
 				.pattern("scs")
@@ -266,13 +268,13 @@ public class DecorationRecipes extends IERecipeProvider
 				.save(new WrappingRecipeOutput<ShapedRecipe>(
 						out, r -> new TurnAndCopyRecipe(r, List.of()).allowQuarterTurn()
 				), toRL("hempcrete"));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, StoneDecoration.HEMPCRETE_BRICK, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, StoneDecoration.HEMPCRETE_BRICK, 4)
 				.pattern("hh")
 				.pattern("hh")
 				.define('h', StoneDecoration.HEMPCRETE)
 				.unlockedBy("has_hempcrete", has(StoneDecoration.HEMPCRETE))
 				.save(out, toRL(toPath(StoneDecoration.HEMPCRETE_BRICK)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, StoneDecoration.HEMPCRETE_PILLAR, 2)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, StoneDecoration.HEMPCRETE_PILLAR, 2)
 				.pattern("h")
 				.pattern("h")
 				.define('h', StoneDecoration.HEMPCRETE)
@@ -345,14 +347,14 @@ public class DecorationRecipes extends IERecipeProvider
 		addStonecuttingRecipe(StoneDecoration.CONCRETE_PILLAR, StoneDecoration.CONCRETE_TILE, out);
 		addStonecuttingRecipe(StoneDecoration.CONCRETE, StoneDecoration.CONCRETE_TILE, out);
 
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(StoneDecoration.CONCRETE_BRICK), RecipeCategory.MISC, StoneDecoration.CONCRETE_BRICK_CRACKED, 0.1f, standardSmeltingTime)
+		SimpleCookingRecipeBuilder.smelting(DataGenUtils.ingredient(StoneDecoration.CONCRETE_BRICK), RecipeCategory.MISC, CookingBookCategory.BLOCKS, StoneDecoration.CONCRETE_BRICK_CRACKED, 0.1f, standardSmeltingTime)
 				.unlockedBy("has_concrete", has(StoneDecoration.CONCRETE))
 				.save(out, toRL("smelting/"+toPath(StoneDecoration.CONCRETE_BRICK_CRACKED)));
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(StoneDecoration.HEMPCRETE_BRICK), RecipeCategory.MISC, StoneDecoration.HEMPCRETE_BRICK_CRACKED, 0.1f, standardSmeltingTime)
+		SimpleCookingRecipeBuilder.smelting(DataGenUtils.ingredient(StoneDecoration.HEMPCRETE_BRICK), RecipeCategory.MISC, CookingBookCategory.BLOCKS, StoneDecoration.HEMPCRETE_BRICK_CRACKED, 0.1f, standardSmeltingTime)
 				.unlockedBy("has_hempcrete", has(StoneDecoration.HEMPCRETE))
 				.save(out, toRL("smelting/"+toPath(StoneDecoration.HEMPCRETE_BRICK_CRACKED)));
 
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(IETags.slag), RecipeCategory.MISC, StoneDecoration.SLAG_GLASS, 0.1f, standardSmeltingTime)
+		SimpleCookingRecipeBuilder.smelting(DataGenUtils.ingredient(IETags.slag), RecipeCategory.MISC, CookingBookCategory.BLOCKS, StoneDecoration.SLAG_GLASS, 0.1f, standardSmeltingTime)
 				.unlockedBy("has_slag", has(IETags.slag))
 				.save(out, toRL("smelting/"+toPath(StoneDecoration.SLAG_GLASS)));
 
@@ -369,7 +371,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_blastbrick", has(StoneDecoration.BLASTBRICK))
 				.save(out, toRL(toPath(StoneDecoration.BLASTBRICK_REINFORCED)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, StoneDecoration.CONCRETE, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, StoneDecoration.CONCRETE, 8)
 				.group("ie_concrete")
 				.pattern("scs")
 				.pattern("gbg")
@@ -542,8 +544,8 @@ public class DecorationRecipes extends IERecipeProvider
 				.pattern("igi")
 				.define('c', IETags.copperWire)
 				.define('r', new Ingredient(new IntersectionIngredient(List.of(
-						Ingredient.of(Tags.Items.GLASS_BLOCKS),
-						Ingredient.of(Tags.Items.DYED_RED)
+						DataGenUtils.ingredient(Tags.Items.GLASS_BLOCKS),
+						DataGenUtils.ingredient(Tags.Items.DYED_RED)
 				))))
 				.define('i', IETags.getTagsFor(EnumMetals.IRON).nugget)
 				.define('g', Tags.Items.DUSTS_GLOWSTONE)
@@ -578,7 +580,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_"+toPath(Misc.WIRE_COILS.get(WireType.STEEL)), has(Misc.WIRE_COILS.get(WireType.STEEL)))
 				.save(out, toRL(toPath(MetalDecoration.HV_COIL)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.ENGINEERING_RS, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.ENGINEERING_RS, 4)
 				.pattern("iri")
 				.pattern("rcr")
 				.pattern("iri")
@@ -703,7 +705,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_metal_ladder", has(MetalDecoration.METAL_LADDER.get(CoverType.NONE)))
 				.save(out, toRL(toPath(MetalDecoration.METAL_LADDER.get(CoverType.STEEL))));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.STEEL_WINDOW, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.STEEL_WINDOW, 8)
 				.pattern("rgr")
 				.pattern("ggg")
 				.pattern("rgr")
@@ -711,7 +713,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.define('g', Tags.Items.GLASS_PANES)
 				.unlockedBy("has_sheetmetal", has(IETags.getItemTag(IETags.getTagsFor(EnumMetals.STEEL).sheetmetal)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(MetalDecoration.STEEL_WINDOW)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.ALU_WINDOW, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.ALU_WINDOW, 8)
 				.pattern("rgr")
 				.pattern("ggg")
 				.pattern("rgr")
@@ -719,7 +721,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.define('g', Tags.Items.GLASS_PANES)
 				.unlockedBy("has_sheetmetal", has(IETags.getItemTag(IETags.getTagsFor(EnumMetals.ALUMINUM).sheetmetal)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(MetalDecoration.ALU_WINDOW)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.REINFORCED_WINDOW, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.REINFORCED_WINDOW, 4)
 				.pattern("rgr")
 				.pattern("ddd")
 				.pattern("rgr")
@@ -729,7 +731,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_duroplast", has(IETags.plasticPlate))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(MetalDecoration.REINFORCED_WINDOW)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.STEEL_CATWALK, 6)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.STEEL_CATWALK, 6)
 				.pattern("rrr")
 				.pattern("r r")
 				.pattern("sss")
@@ -737,7 +739,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.define('s', IETags.getItemTag(IETags.scaffoldingSteelSlab))
 				.unlockedBy("has_scaffolding", has(IETags.getItemTag(IETags.scaffoldingSteel)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(MetalDecoration.STEEL_CATWALK)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.STEEL_CATWALK_STAIRS, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.STEEL_CATWALK_STAIRS, 4)
 				.pattern("s  ")
 				.pattern("rs ")
 				.pattern(" rs")
@@ -745,7 +747,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.define('s', IETags.getItemTag(IETags.scaffoldingSteelSlab))
 				.unlockedBy("has_scaffolding", has(IETags.getItemTag(IETags.scaffoldingSteel)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(MetalDecoration.STEEL_CATWALK_STAIRS)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.ALU_CATWALK, 6)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.ALU_CATWALK, 6)
 				.pattern("rrr")
 				.pattern("r r")
 				.pattern("sss")
@@ -753,7 +755,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.define('s', IETags.getItemTag(IETags.scaffoldingAluSlab))
 				.unlockedBy("has_scaffolding", has(IETags.getItemTag(IETags.scaffoldingAlu)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(MetalDecoration.ALU_CATWALK)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.ALU_CATWALK_STAIRS, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.ALU_CATWALK_STAIRS, 4)
 				.pattern("s  ")
 				.pattern("rs ")
 				.pattern(" rs")
@@ -762,14 +764,14 @@ public class DecorationRecipes extends IERecipeProvider
 				.unlockedBy("has_scaffolding", has(IETags.getItemTag(IETags.scaffoldingAlu)))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(MetalDecoration.ALU_CATWALK_STAIRS)));
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.STEEL_DOOR, 3)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.STEEL_DOOR, 3)
 				.pattern("ii")
 				.pattern("ii")
 				.pattern("ii")
 				.define('i', IETags.getTagsFor(EnumMetals.STEEL).ingot)
 				.unlockedBy("has_steel_ingot", has(IETags.getTagsFor(EnumMetals.STEEL).ingot))
 				.save(new WrappingRecipeOutput<>(out, BasicShapedRecipe::new), toRL(toPath(MetalDecoration.STEEL_DOOR)));
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MetalDecoration.STEEL_TRAPDOOR, 3)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, MetalDecoration.STEEL_TRAPDOOR, 3)
 				.pattern("iii")
 				.pattern("iii")
 				.define('i', IETags.getTagsFor(EnumMetals.STEEL).ingot)
@@ -808,7 +810,7 @@ public class DecorationRecipes extends IERecipeProvider
 				.save(out, toRL(toPath(holder.sign())));
 		shapedMisc(holder.hanging(), 6)
 				.define('w', block)
-				.define('c', Blocks.CHAIN)
+				.define('c', Blocks.IRON_CHAIN)
 				.pattern("c c")
 				.pattern("www")
 				.pattern("www")

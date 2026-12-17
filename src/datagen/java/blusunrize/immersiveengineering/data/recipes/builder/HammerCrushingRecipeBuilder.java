@@ -8,6 +8,9 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import blusunrize.immersiveengineering.common.crafting.LazyShapelessRecipe;
 import blusunrize.immersiveengineering.common.util.RecipeSerializers;
@@ -38,12 +41,12 @@ public class HammerCrushingRecipeBuilder extends IERecipeBuilder<HammerCrushingR
 		return new HammerCrushingRecipeBuilder(input, output);
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		LazyShapelessRecipe recipe = new LazyShapelessRecipe(
 				"misc",
 				new TagOutput(output),
-				NonNullList.withSize(1, Ingredient.of(input)),
+				NonNullList.withSize(1, DataGenUtils.ingredient(input)),
 				RecipeSerializers.HAMMER_CRUSHING_SERIALIZER.get()
 		);
 		out.accept(name, recipe, null, getConditions());

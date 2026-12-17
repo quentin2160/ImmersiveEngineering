@@ -8,29 +8,31 @@
 
 package blusunrize.immersiveengineering.data.tags;
 
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.Lib;
 import blusunrize.immersiveengineering.common.world.Villages.Registers;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.PoiTypeTagsProvider;
+import net.minecraft.data.tags.TagAppender;
 import net.minecraft.tags.PoiTypeTags;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
 
 public class PoiTags extends PoiTypeTagsProvider
 {
-	public PoiTags(PackOutput output, CompletableFuture<Provider> provider, @Nullable ExistingFileHelper existingFileHelper)
+	public PoiTags(PackOutput output, CompletableFuture<Provider> provider)
 	{
-		super(output, provider, Lib.MODID, existingFileHelper);
+		super(output, provider, Lib.MODID);
 	}
 
 	@Override
 	protected void addTags(Provider p_256206_)
 	{
-		TagAppender<PoiType> builder = tag(PoiTypeTags.ACQUIRABLE_JOB_SITE);
+		TagAppender<ResourceKey<PoiType>, PoiType> builder = tag(PoiTypeTags.ACQUIRABLE_JOB_SITE);
 		for(var entry : Registers.POINTS_OF_INTEREST.getEntries())
 			builder.add(entry.getKey());
 	}

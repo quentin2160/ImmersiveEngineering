@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.recipes;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.client.utils.ClocheRenderFunctions.*;
 import blusunrize.immersiveengineering.common.register.IEBlocks;
@@ -31,9 +32,9 @@ import java.util.concurrent.CompletableFuture;
 
 public class ClocheRecipes extends IERecipeProvider
 {
-	public ClocheRecipes(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public ClocheRecipes(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
 	@Override
@@ -93,14 +94,14 @@ public class ClocheRecipes extends IERecipeProvider
 				.soil(Blocks.COARSE_DIRT)
 				.setTime(480)
 				.setRender(new RenderFunctionGeneric(Blocks.SHORT_GRASS))
-				.build(out, toRL("cloche/"+Blocks.SHORT_GRASS.builtInRegistryHolder().key().location().getPath()));
+				.build(out, toRL("cloche/"+Blocks.SHORT_GRASS.builtInRegistryHolder().key().identifier().getPath()));
 		ClocheRecipeBuilder.builder()
 				.output(Blocks.FERN)
 				.seed(Blocks.FERN)
 				.soil(Blocks.COARSE_DIRT)
 				.setTime(480)
 				.setRender(new RenderFunctionGeneric(Blocks.FERN))
-				.build(out, toRL("cloche/"+Blocks.FERN.builtInRegistryHolder().key().location().getPath()));
+				.build(out, toRL("cloche/"+Blocks.FERN.builtInRegistryHolder().key().identifier().getPath()));
 	}
 
 	private void flowers(RecipeOutput out)
@@ -132,7 +133,7 @@ public class ClocheRecipes extends IERecipeProvider
 				.soil(soil)
 				.setTime(480)
 				.setRender(new RenderFunctionGeneric(flowerBlock))
-				.build(out, toRL("cloche/"+flowerBlock.builtInRegistryHolder().key().location().getPath()));
+				.build(out, toRL("cloche/"+flowerBlock.builtInRegistryHolder().key().identifier().getPath()));
 	}
 
 	private void doubleFlower(RecipeOutput out, Block flowerBlock, ItemLike soil)
@@ -143,7 +144,7 @@ public class ClocheRecipes extends IERecipeProvider
 				.soil(soil)
 				.setTime(480)
 				.setRender(new RenderFunctionDoubleFlower(flowerBlock))
-				.build(out, toRL("cloche/"+flowerBlock.builtInRegistryHolder().key().location().getPath()));
+				.build(out, toRL("cloche/"+flowerBlock.builtInRegistryHolder().key().identifier().getPath()));
 	}
 
 	private void flower(RecipeOutput out, Block flowerBlock)
@@ -158,7 +159,7 @@ public class ClocheRecipes extends IERecipeProvider
 
 	private void mushrooms(RecipeOutput out)
 	{
-		Ingredient shroomSoil = Ingredient.of(Blocks.MYCELIUM, Blocks.PODZOL);
+		Ingredient shroomSoil = DataGenUtils.ingredient(Blocks.MYCELIUM, Blocks.PODZOL);
 		ClocheRecipeBuilder.builder()
 				.output(Items.RED_MUSHROOM)
 				.seed(Items.RED_MUSHROOM)

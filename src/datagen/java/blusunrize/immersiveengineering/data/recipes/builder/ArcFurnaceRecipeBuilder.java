@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
 import blusunrize.immersiveengineering.api.crafting.*;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemInput;
 import blusunrize.immersiveengineering.data.recipes.builder.BaseHelpers.ItemOutput;
@@ -90,7 +92,7 @@ public class ArcFurnaceRecipeBuilder extends IERecipeBuilder<ArcFurnaceRecipeBui
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
 		ArcFurnaceRecipe recipe = new ArcFurnaceRecipe(
 				new TagOutputList(output), slag, secondaries, time, energy, input, additives

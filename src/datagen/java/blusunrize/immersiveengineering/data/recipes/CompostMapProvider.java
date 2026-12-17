@@ -26,7 +26,7 @@ public class CompostMapProvider extends DataMapProvider
 	}
 
 	@Override
-	protected void gather()
+	protected void gather(Provider provider)
 	{
 		this.builder(NeoForgeDataMaps.COMPOSTABLES)
 				.add(Ingredients.HEMP_FIBER.regObject(), new Compostable(0.65f), false)

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import net.minecraft.tags.TagKey;
@@ -64,12 +65,12 @@ public class BaseHelpers
 
 		default T input(TagKey<Item> ore)
 		{
-			return input(Ingredient.of(ore));
+			return input(DataGenUtils.ingredient(ore));
 		}
 
 		default T input(ItemLike input)
 		{
-			return input(Ingredient.of(input));
+			return input(DataGenUtils.ingredient(input));
 		}
 
 	}
@@ -90,12 +91,12 @@ public class BaseHelpers
 
 		default T input(TagKey<Item> ore, int count)
 		{
-			return input(Ingredient.of(ore), count);
+			return input(DataGenUtils.ingredient(ore), count);
 		}
 
 		default T input(ItemLike input, int count)
 		{
-			return input(Ingredient.of(input), count);
+			return input(DataGenUtils.ingredient(input), count);
 		}
 	}
 }

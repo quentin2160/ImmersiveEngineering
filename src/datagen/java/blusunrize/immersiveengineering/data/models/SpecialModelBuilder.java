@@ -9,9 +9,9 @@
 package blusunrize.immersiveengineering.data.models;
 
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.model.generators.template.CustomLoaderBuilder;
-import net.neoforged.neoforge.client.model.generators.ModelBuilder;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.CustomLoaderBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ModelBuilder;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import java.util.function.BiFunction;
 

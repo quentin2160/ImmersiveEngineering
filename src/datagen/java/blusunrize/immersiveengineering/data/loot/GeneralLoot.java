@@ -25,7 +25,7 @@ import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.ArmorItem.Type;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
@@ -112,10 +112,10 @@ public class GeneralLoot implements LootTableSubProvider
 
 		builder = LootTable.lootTable();
 		builder.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-				.add(createEntry(Misc.FARADAY_SUIT.get(Type.HELMET)))
-				.add(createEntry(Misc.FARADAY_SUIT.get(Type.CHESTPLATE)))
-				.add(createEntry(Misc.FARADAY_SUIT.get(Type.LEGGINGS)))
-				.add(createEntry(Misc.FARADAY_SUIT.get(Type.BOOTS))));
+				.add(createEntry(Misc.FARADAY_SUIT.get(ArmorType.HELMET)))
+				.add(createEntry(Misc.FARADAY_SUIT.get(ArmorType.CHESTPLATE)))
+				.add(createEntry(Misc.FARADAY_SUIT.get(ArmorType.LEGGINGS)))
+				.add(createEntry(Misc.FARADAY_SUIT.get(ArmorType.BOOTS))));
 		out.accept(key("gameplay/hero_of_the_village/"+Villages.ELECTRICIAN.getPath()), builder);
 
 		builder = LootTable.lootTable();

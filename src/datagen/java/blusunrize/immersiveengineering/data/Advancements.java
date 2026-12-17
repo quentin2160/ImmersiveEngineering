@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data;
 
+import net.minecraft.advancements.criterion.DataComponentMatchers;
+import net.minecraft.core.registries.BuiltInRegistries;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.tool.BulletHandler;
 import blusunrize.immersiveengineering.api.tool.upgrade.UpgradeData;
@@ -50,8 +52,8 @@ import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
-import net.neoforged.neoforge.common.data.AdvancementProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.AdvancementProvider;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -116,43 +118,43 @@ public class Advancements extends AdvancementProvider
 				.talkToVillagers(Villages.ENGINEER, Villages.MACHINIST, Villages.ELECTRICIAN, Villages.OUTFITTER, Villages.GUNSMITH)
 				.save(consumer);
 		AdvancementHolder shaderbag = AdvancementBuilder.child("buy_shaderbag", villagers).icon(Misc.SHADER_BAG.get(Rarity.COMMON))
-				.addCriterion("buy_shaderbag", tradedForItem(ItemPredicate.Builder.item().of(
+				.addCriterion("buy_shaderbag", tradedForItem(ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, 
 						Misc.SHADER_BAG.get(Rarity.COMMON),
 						Misc.SHADER_BAG.get(Rarity.UNCOMMON),
 						Misc.SHADER_BAG.get(Rarity.RARE)
 				))).save(consumer);
 
-		DataComponentPredicate oreMapPredicate = DataComponentExactPredicate.builder()
+		DataComponentExactPredicate oreMapPredicate = DataComponentExactPredicate.builder()
 				.expect(DataComponents.ITEM_NAME, Component.translatable("item.immersiveengineering.map_orevein"))
 				.build();
 		AdvancementHolder oremap = AdvancementBuilder.child("buy_oremap", villagers).icon(Items.FILLED_MAP)
 				.addCriterion("buy_oremap", tradedForItem(
-						ItemPredicate.Builder.item().of(Items.FILLED_MAP).hasComponents(oreMapPredicate)
+						ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Items.FILLED_MAP).withComponents(DataComponentMatchers.Builder.components().exact(oreMapPredicate).build())
 				)).save(consumer);
 
-		AdvancementHolder illager = AdvancementBuilder.child("kill_illager", villagers).goal().icon(Raid.getLeaderBannerInstance(
+		AdvancementHolder illager = AdvancementBuilder.child("kill_illager", villagers).goal().icon(Raid.getOminousBannerInstance(
 						lookup.lookupOrThrow(Registries.BANNER_PATTERN)
 				))
 				.orRequirements()
 				.addCriterion("revolver_kill", KilledTrigger.TriggerInstance.playerKilledEntity(
-						EntityPredicate.Builder.entity().of(EntityTypeTags.RAIDERS),
+						EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityTypeTags.RAIDERS),
 						DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE)).source(EntityPredicate.Builder.entity().equipment(
 								EntityEquipmentPredicate.Builder.equipment().mainhand(
-										ItemPredicate.Builder.item().of(Weapons.REVOLVER.asItem())
+										ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Weapons.REVOLVER.asItem())
 								).build()
 						))
 				)).addCriterion("railgun_kill", KilledTrigger.TriggerInstance.playerKilledEntity(
-						EntityPredicate.Builder.entity().of(EntityTypeTags.RAIDERS),
+						EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityTypeTags.RAIDERS),
 						DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE)).source(EntityPredicate.Builder.entity().equipment(
 								EntityEquipmentPredicate.Builder.equipment().mainhand(
-										ItemPredicate.Builder.item().of(Weapons.RAILGUN.asItem())
+										ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Weapons.RAILGUN.asItem())
 								).build()
 						))
 				)).addCriterion("chemthrower_kill", KilledTrigger.TriggerInstance.playerKilledEntity(
-						EntityPredicate.Builder.entity().of(EntityTypeTags.RAIDERS),
+						EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityTypeTags.RAIDERS),
 						DamageSourcePredicate.Builder.damageType().source(EntityPredicate.Builder.entity().equipment(
 								EntityEquipmentPredicate.Builder.equipment().mainhand(
-										ItemPredicate.Builder.item().of(Weapons.CHEMTHROWER.asItem())
+										ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Weapons.CHEMTHROWER.asItem())
 								).build()
 						))
 				))

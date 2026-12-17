@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.data.loot;
 
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.WritableRegistry;
@@ -40,8 +42,11 @@ public class AllLoot extends LootTableProvider
 	}
 
 	@Override
-	protected void validate(WritableRegistry<LootTable> registry, ValidationContext tracker, Collector collector)
+	protected void validate(WritableRegistry<LootTable> registry, ValidationContextSource tracker, Collector collector)
 	{
-		registry.forEach(table -> table.validate(tracker));
+		registry.listElements().forEach(table -> table.value().validate(
+				tracker.context(table.value().getParamSet())
+						.enterElement(new ProblemReporter.RootElementPathElement(table.key()), table.key())
+		));
 	}
 }

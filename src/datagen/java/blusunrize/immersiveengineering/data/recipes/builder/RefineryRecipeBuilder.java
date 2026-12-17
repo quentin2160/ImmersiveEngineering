@@ -8,6 +8,10 @@
 
 package blusunrize.immersiveengineering.data.recipes.builder;
 
+import blusunrize.immersiveengineering.api.crafting.FluidOutput;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.crafting.RefineryRecipe;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.Identifier;
@@ -23,7 +27,7 @@ public class RefineryRecipeBuilder extends IERecipeBuilder<RefineryRecipeBuilder
 	private FluidStack output;
 	private SizedFluidIngredient input0;
 	private SizedFluidIngredient input1;
-	private Ingredient catalyst = Ingredient.EMPTY;
+	private Ingredient catalyst = null;
 	private int energy;
 
 	private RefineryRecipeBuilder()
@@ -54,13 +58,13 @@ public class RefineryRecipeBuilder extends IERecipeBuilder<RefineryRecipeBuilder
 
 	public RefineryRecipeBuilder catalyst(TagKey<Item> catalyst)
 	{
-		this.catalyst = Ingredient.of(catalyst);
+		this.catalyst = DataGenUtils.ingredient(catalyst);
 		return this;
 	}
 
 	public RefineryRecipeBuilder input(TagKey<Fluid> fluid, int amount)
 	{
-		return this.input(SizedFluidIngredient.of(fluid, amount));
+		return this.input(DataGenUtils.sizedFluidTag(fluid, amount));
 	}
 
 	public RefineryRecipeBuilder input(SizedFluidIngredient input)
@@ -72,9 +76,9 @@ public class RefineryRecipeBuilder extends IERecipeBuilder<RefineryRecipeBuilder
 		return this;
 	}
 
-	public void build(RecipeOutput out, Identifier name)
+	public void build(RecipeOutput out, ResourceKey<Recipe<?>> name)
 	{
-		RefineryRecipe recipe = new RefineryRecipe(output, input0, input1, catalyst, energy);
+		RefineryRecipe recipe = new RefineryRecipe(new FluidOutput(output), input0, input1, catalyst, energy);
 		out.accept(name, recipe, null, getConditions());
 	}
 }

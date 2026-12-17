@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.fml.config.ConfigTracker;
 import net.neoforged.neoforge.common.Tags.Blocks;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -39,13 +39,12 @@ import java.util.concurrent.CompletableFuture;
 
 public class MovableTags extends IntrinsicHolderTagsProvider<Block>
 {
-	public MovableTags(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, @Nullable ExistingFileHelper existingFileHelper)
+	public MovableTags(PackOutput output, CompletableFuture<HolderLookup.Provider> provider)
 	{
 		super(
 				output, Registries.BLOCK, provider,
 				bet -> BuiltInRegistries.BLOCK.getResourceKey(bet).orElseThrow(),
-				Lib.MODID, existingFileHelper
-		);
+				Lib.MODID);
 	}
 
 	private static final List<TagKey<Block>> IMMOVABLE_TAGS = ImmutableList.of(Blocks.RELOCATION_NOT_SUPPORTED);

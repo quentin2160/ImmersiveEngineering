@@ -51,7 +51,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import blusunrize.immersiveengineering.data.compat.neoforge.ExistingFileHelper;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers.AddFeaturesBiomeModifier;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;
@@ -88,9 +88,14 @@ public class WorldGenerationProvider
 		registryBuilder.add(Registries.BANNER_PATTERN, BannerTags::bootstrap);
 		registryBuilder.add(Registries.WOLF_VARIANT, context -> {
 			Identifier base_texture = RobotWolfItem.REGISTRY_KEY.withPrefix("entity/wolf/");
+			WolfVariant.AssetInfo assets = new WolfVariant.AssetInfo(
+					new net.minecraft.core.ClientAsset.ResourceTexture(base_texture),
+					new net.minecraft.core.ClientAsset.ResourceTexture(base_texture.withSuffix("_tame")),
+					new net.minecraft.core.ClientAsset.ResourceTexture(base_texture.withSuffix("_angry"))
+			);
 			context.register(
 					ResourceKey.create(Registries.WOLF_VARIANT, RobotWolfItem.REGISTRY_KEY),
-					new WolfVariant(base_texture, base_texture.withSuffix("_tame"), base_texture.withSuffix("_angry"), HolderSet.empty())
+					new WolfVariant(assets, assets, net.minecraft.world.entity.variant.SpawnPrioritySelectors.EMPTY)
 			);
 		});
 

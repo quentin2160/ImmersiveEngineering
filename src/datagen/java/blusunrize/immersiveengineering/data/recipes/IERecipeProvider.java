@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.recipes;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.IEApi;
 import blusunrize.immersiveengineering.common.register.IEBlocks;
 import net.minecraft.advancements.Criterion;
@@ -19,7 +20,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Ingredient.TagValue;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
@@ -40,12 +45,25 @@ public abstract class IERecipeProvider extends RecipeProvider
 
 	private final HashMap<String, Integer> pathCount = new HashMap<>();
 
-	public IERecipeProvider(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public IERecipeProvider(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
-	protected Identifier toRL(String s)
+	@Override
+	protected final void buildRecipes()
+	{
+		buildRecipes(this.output);
+	}
+
+	protected abstract void buildRecipes(RecipeOutput out);
+
+	protected ResourceKey<Recipe<?>> toRL(String s)
+	{
+		return ResourceKey.create(Registries.RECIPE, toId(s));
+	}
+
+	protected Identifier toId(String s)
 	{
 		if(!s.contains("/"))
 			s = "crafting/"+s;
@@ -68,7 +86,7 @@ public abstract class IERecipeProvider extends RecipeProvider
 				.pattern("sis")
 				.pattern("sss")
 				.unlockedBy("has_"+toPath(smallItem), has(smallItem))
-				.save(out, toRL(toPath(smallItem)+"_to_")+toPath(bigItem));
+				.save(out, toRL(toPath(smallItem)+"_to_"+toPath(bigItem)));
 		shapelessMisc(smallItem, 9)
 				.requires(bigItem)
 				.unlockedBy("has_"+toPath(bigItem), has(smallItem))
@@ -77,22 +95,22 @@ public abstract class IERecipeProvider extends RecipeProvider
 
 	protected ShapedRecipeBuilder shapedMisc(ItemLike output)
 	{
-		return ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output);
+		return ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, output);
 	}
 
 	protected ShapedRecipeBuilder shapedMisc(ItemLike output, int count)
 	{
-		return ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, count);
+		return ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, output, count);
 	}
 
 	protected ShapelessRecipeBuilder shapelessMisc(ItemLike output)
 	{
-		return ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, output);
+		return ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, output);
 	}
 
 	protected ShapelessRecipeBuilder shapelessMisc(ItemLike output, int count)
 	{
-		return ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, output, count);
+		return ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, output, count);
 	}
 
 	protected String toPath(ItemLike src)
@@ -113,10 +131,10 @@ public abstract class IERecipeProvider extends RecipeProvider
 	 */
 	protected void addStandardSmeltingBlastingRecipe(ItemLike input, ItemLike output, float xp, int smeltingTime, RecipeOutput out, String extraPostfix)
 	{
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(input), RecipeCategory.MISC, output, xp, smeltingTime)
+		SimpleCookingRecipeBuilder.smelting(DataGenUtils.ingredient(input), RecipeCategory.MISC, CookingBookCategory.MISC, output, xp, smeltingTime)
 				.unlockedBy("has_"+toPath(input), has(input))
 				.save(out, toRL("smelting/"+toPath(output)+extraPostfix));
-		SimpleCookingRecipeBuilder.blasting(Ingredient.of(input), RecipeCategory.MISC, output, xp, smeltingTime/blastDivider)
+		SimpleCookingRecipeBuilder.blasting(DataGenUtils.ingredient(input), RecipeCategory.MISC, CookingBookCategory.MISC, output, xp, smeltingTime/blastDivider)
 				.unlockedBy("has_"+toPath(input), has(input))
 				.save(out, toRL("smelting/"+toPath(output)+extraPostfix+"_from_blasting"));
 	}
@@ -186,7 +204,7 @@ public abstract class IERecipeProvider extends RecipeProvider
 
 	protected void addStonecuttingRecipe(ItemLike input, ItemLike output, int amount, RecipeOutput out)
 	{
-		SingleItemRecipeBuilder.stonecutting(Ingredient.of(input), RecipeCategory.MISC, output, amount)
+		SingleItemRecipeBuilder.stonecutting(DataGenUtils.ingredient(input), RecipeCategory.MISC, output, amount)
 				.unlockedBy("has_"+toPath(input), has(input))
 				.save(out, toRL("stonecutting/"+toPath(output)));
 	}
@@ -203,7 +221,7 @@ public abstract class IERecipeProvider extends RecipeProvider
 
 	public static ICondition getTagCondition(TagKey<?> tag)
 	{
-		return new NotCondition(new TagEmptyCondition(tag.location()));
+		return new NotCondition(new TagEmptyCondition(tag));
 	}
 
 	public static ICondition getTagCondition(Identifier tag)
@@ -214,19 +232,19 @@ public abstract class IERecipeProvider extends RecipeProvider
 	@Nonnull
 	protected Ingredient makeIngredient(ItemLike in)
 	{
-		return Ingredient.of(in);
+		return DataGenUtils.ingredient(in);
 	}
 
 	@Nonnull
 	protected Ingredient makeIngredient(TagKey<Item> in)
 	{
-		return Ingredient.of(in);
+		return DataGenUtils.ingredient(in);
 	}
 
 	@SafeVarargs
 	@Nonnull
 	protected final Ingredient makeIngredient(TagKey<Item>... tags)
 	{
-		return Ingredient.fromValues(Arrays.stream(tags).map(TagValue::new));
+		return CompoundIngredient.of(Arrays.stream(tags).map(DataGenUtils::ingredient).toArray(Ingredient[]::new));
 	}
 }

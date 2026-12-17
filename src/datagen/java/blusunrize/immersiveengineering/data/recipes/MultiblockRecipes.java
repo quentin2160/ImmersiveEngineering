@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.data.recipes;
 
+import blusunrize.immersiveengineering.data.DataGenUtils;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.api.IETags;
 import blusunrize.immersiveengineering.api.crafting.BlastFurnaceFuel;
@@ -61,9 +62,9 @@ public class MultiblockRecipes extends IERecipeProvider
 	private static final int quarter_bucket = FluidType.BUCKET_VOLUME/4;
 	private static final int eighth_bucket = FluidType.BUCKET_VOLUME/8;
 
-	public MultiblockRecipes(PackOutput p_248933_, CompletableFuture<Provider> provider)
+	public MultiblockRecipes(Provider registries, RecipeOutput output)
 	{
-		super(p_248933_, provider);
+		super(registries, output);
 	}
 
 	@Override
@@ -476,7 +477,7 @@ public class MultiblockRecipes extends IERecipeProvider
 						.output(wood.getPlank(), wood.plankCount())
 						.setEnergy(800);
 				if(wood.getWood()!=null)
-					sawmillBuilder.input(Ingredient.of(wood.getStripped(), wood.getStrippedWood()));
+					sawmillBuilder.input(DataGenUtils.ingredient(wood.getStripped(), wood.getStrippedWood()));
 				else
 					sawmillBuilder.input(wood.getStripped());
 				if(wood.produceSawdust())
@@ -682,18 +683,18 @@ public class MultiblockRecipes extends IERecipeProvider
 	private void blastfurnace(RecipeOutput out)
 	{
 		out.accept(
-				toRL("blastfurnace/fuel_coke"), new BlastFurnaceFuel(Ingredient.of(IETags.coalCoke), 1200), null
+				toRL("blastfurnace/fuel_coke"), new BlastFurnaceFuel(DataGenUtils.ingredient(IETags.coalCoke), 1200), null
 		);
 		out.accept(
-				toRL("blastfurnace/fuel_coke_block"), new BlastFurnaceFuel(Ingredient.of(getItemTag(IETags.coalCokeBlock)), 10*1200), null
+				toRL("blastfurnace/fuel_coke_block"), new BlastFurnaceFuel(DataGenUtils.ingredient(getItemTag(IETags.coalCokeBlock)), 10*1200), null
 		);
 		out.accept(
-				toRL("blastfurnace/fuel_charcoal"), new BlastFurnaceFuel(Ingredient.of(IETags.charCoal), 300), null
+				toRL("blastfurnace/fuel_charcoal"), new BlastFurnaceFuel(DataGenUtils.ingredient(IETags.charCoal), 300), null
 		);
 		TagKey<Item> charCoalBlocks = createItemWrapper(getStorageBlock("charcoal"));
 		out.accept(
 				toRL("blastfurnace/fuel_charcoal_block"),
-				new BlastFurnaceFuel(Ingredient.of(charCoalBlocks), 10*300),
+				new BlastFurnaceFuel(DataGenUtils.ingredient(charCoalBlocks), 10*300),
 				null,
 				getTagCondition(charCoalBlocks.location())
 		);
