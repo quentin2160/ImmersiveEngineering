@@ -211,7 +211,7 @@ public class SiloLogic implements IMultiblockLogic<State>, IServerTickableCompon
 			{
 				state.storageAmount += accepted;
 				if(state.identStack.isEmpty())
-					state.identStack = stack.copy();
+					state.identStack = stack.copyWithCount(1);
 				onChange.run();
 			}
 			stack = stack.copy();

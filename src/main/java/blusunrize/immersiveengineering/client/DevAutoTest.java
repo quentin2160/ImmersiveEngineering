@@ -278,6 +278,92 @@ public class DevAutoTest
 						log("mbform "+parts[1]+": create="+mb.createStructure(level, trigger, face, null));
 					});
 				}
+				case "mbauto" ->
+				{
+					// mbauto NAME X Y Z: place the multiblock template at X Y Z, then form it at any valid trigger
+					BlockPos origin = pos(parts, 2);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						var level = server.overworld();
+						var id = blusunrize.immersiveengineering.api.IEApi.ieLoc("multiblocks/"+parts[1]);
+						// optional: other template name, and "noplace" to only form inside an already placed template
+						var templateId = parts.length > 5?blusunrize.immersiveengineering.api.IEApi.ieLoc("multiblocks/"+parts[5]): id;
+						var template = level.getStructureManager().get(templateId).orElseThrow();
+						if(!(parts.length > 6&&parts[6].equals("noplace")))
+							template.placeInWorld(
+								level, origin, origin,
+								new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(),
+								level.getRandom(), 2
+						);
+						var mb = blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.getByUniqueName(id);
+						var size = template.getSize();
+						for(BlockPos p : BlockPos.betweenClosed(origin, origin.offset(size.getX()-1, size.getY()-1, size.getZ()-1)))
+							for(Direction d : Direction.Plane.HORIZONTAL)
+								if(mb.isBlockTrigger(level.getBlockState(p), d, level)&&mb.createStructure(level, p.immutable(), d, null))
+								{
+									log("mbauto "+parts[1]+": formed at "+p.toShortString()+" "+d+", size "+size.toShortString());
+									return;
+								}
+						log("mbauto "+parts[1]+": FAILED");
+					});
+				}
+				case "fillbox" ->
+				{
+					// fillbox X1 Y1 Z1 X2 Y2 Z2 FLUID AMOUNT: insert into the first fluid handler in the box that accepts it
+					BlockPos a = pos(parts, 1), b = pos(parts, 4);
+					var fluid = BuiltInRegistries.FLUID.getValue(net.minecraft.resources.Identifier.parse(parts[7]));
+					int amount = Integer.parseInt(parts[8]);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						for(BlockPos p : BlockPos.betweenClosed(a, b))
+							for(Direction d : Direction.values())
+							{
+								var handler = server.overworld().getCapability(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, p, d);
+								if(handler==null)
+									continue;
+								try(var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot())
+								{
+									int inserted = handler.insert(net.neoforged.neoforge.transfer.fluid.FluidResource.of(fluid), amount, tx);
+									if(inserted > 0)
+									{
+										tx.commit();
+										log("fillbox: "+inserted+" "+parts[7]+" into "+p.toShortString()+" side "+d);
+										return;
+									}
+								}
+							}
+						log("fillbox: nothing accepted "+parts[7]);
+					});
+				}
+				case "menuset" ->
+				{
+					// menuset SLOT ITEM COUNT: put a stack into a slot of the open menu (server side)
+					int slot = Integer.parseInt(parts[1]);
+					var item = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(parts[2]));
+					int count = Integer.parseInt(parts[3]);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					UUID id = mc.player.getUUID();
+					server.execute(() -> {
+						ServerPlayer player = server.getPlayerList().getPlayer(id);
+						player.containerMenu.getSlot(slot).set(new net.minecraft.world.item.ItemStack(item, count));
+						player.containerMenu.broadcastChanges();
+						log("menuset "+slot+" in "+player.containerMenu.getClass().getSimpleName()+": "+player.containerMenu.getSlot(slot).getItem());
+					});
+				}
+				case "menudump" ->
+				{
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					UUID id = mc.player.getUUID();
+					server.execute(() -> {
+						ServerPlayer player = server.getPlayerList().getPlayer(id);
+						var menu = player.containerMenu;
+						StringBuilder out = new StringBuilder("menudump "+menu.getClass().getSimpleName()+": ");
+						for(int i = 0; i < menu.slots.size(); i++)
+							if(!(menu.getSlot(i).container instanceof net.minecraft.world.entity.player.Inventory)&&!menu.getSlot(i).getItem().isEmpty())
+								out.append(i).append("=").append(menu.getSlot(i).getItem()).append("; ");
+						log(out.toString());
+					});
+				}
 				case "powerbox" -> POWER_BOXES.add(new BlockPos[]{pos(parts, 1), pos(parts, 4)});
 				case "insertbox" ->
 				{
@@ -311,7 +397,7 @@ public class DevAutoTest
 				{
 					BlockPos a = pos(parts, 1), b = pos(parts, 4);
 					for(BlockPos p : BlockPos.betweenClosed(a, b))
-						SCRIPT.addFirst("dump "+p.getX()+" "+p.getY()+" "+p.getZ());
+						SCRIPT.addFirst("dump "+p.getX()+" "+p.getY()+" "+p.getZ()+(parts.length > 7?" "+parts[7]: ""));
 				}
 				case "insert" ->
 				{
