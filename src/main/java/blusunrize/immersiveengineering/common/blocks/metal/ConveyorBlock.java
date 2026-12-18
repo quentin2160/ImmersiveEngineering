@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.metal;
 
+import blusunrize.immersiveengineering.common.blocks.BlockItemIE;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -48,7 +49,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.function.Supplier;
 
-public class ConveyorBlock extends IEEntityBlock<ConveyorBeltBlockEntity<?>> implements ConveyorHandler.IConveyorBlock
+public class ConveyorBlock extends IEEntityBlock<ConveyorBeltBlockEntity<?>> implements ConveyorHandler.IConveyorBlock, BlockItemIE.IHoverTextBlock
 {
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
 			.mapColor(MapColor.METAL)
@@ -90,8 +91,7 @@ public class ConveyorBlock extends IEEntityBlock<ConveyorBeltBlockEntity<?>> imp
 		builder.add(FACING, BlockStateProperties.WATERLOGGED);
 	}
 
-	// TODO 26.1: Block#appendHoverText was removed, this needs to move to the block item
-
+	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced)
 	{
 		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);

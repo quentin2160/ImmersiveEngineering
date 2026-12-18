@@ -67,6 +67,8 @@ public class BlockItemIE extends BlockItem
 			tooltip.add(TextUtils.applyFormat(Component.translatable(flavourKey), ChatFormatting.GRAY));
 		}
 		super.appendHoverText(stack, ctx, tooltipDisplay, tooltipAdder, advanced);
+		if(getBlock() instanceof IHoverTextBlock hoverTextBlock)
+			hoverTextBlock.appendHoverText(stack, ctx, tooltipDisplay, tooltipAdder, advanced);
 		if(stack.has(IEDataComponents.GENERIC_ENERGY))
 			tooltip.add(TextUtils.applyFormat(
 					Component.translatable(Lib.DESC_INFO+"energyStored", stack.get(IEDataComponents.GENERIC_ENERGY)),
@@ -135,5 +137,13 @@ public class BlockItemIE extends BlockItem
 	public boolean canFitInsideContainerItems()
 	{
 		return !(getBlock() instanceof IEBaseBlock ieBlock)||ieBlock.fitsIntoContainer();
+	}
+
+	/**
+	 * 26.1: Block#appendHoverText was removed, blocks implementing this get it called from their item
+	 */
+	public interface IHoverTextBlock
+	{
+		void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced);
 	}
 }

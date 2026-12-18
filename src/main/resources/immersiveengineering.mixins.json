@@ -26,6 +26,7 @@
     "accessors.TemplatePoolAccess",
     "accessors.TNTEntityAccess",
     "coremods.AbstractBlockStateMixin",
+    "coremods.DetectorRailMixin",
     "coremods.BreezeDeflectionMixin",
     "coremods.ServerWorldMixin",
     "coremods.TemplateMixin",

@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.common.blocks.cloth;
 
+import blusunrize.immersiveengineering.common.blocks.BlockItemIE;
 import blusunrize.immersiveengineering.api.utils.TooltipCompat;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -34,7 +35,7 @@ import net.minecraft.world.level.material.MapColor;
 import java.util.List;
 import java.util.function.Supplier;
 
-public class StripCurtainBlock extends IEEntityBlock<StripCurtainBlockEntity>
+public class StripCurtainBlock extends IEEntityBlock<StripCurtainBlockEntity> implements BlockItemIE.IHoverTextBlock
 {
 	public static BooleanProperty CEILING_ATTACHED = BooleanProperty.create("ceiling_attached");
 	public static EnumProperty<Direction> FACING = IEProperties.FACING_HORIZONTAL;
@@ -59,8 +60,7 @@ public class StripCurtainBlock extends IEEntityBlock<StripCurtainBlockEntity>
 		builder.add(CEILING_ATTACHED, FACING);
 	}
 
-	// TODO 26.1: Block#appendHoverText was removed, this needs to move to the block item
-
+	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag advanced)
 	{
 		List<Component> tooltip = TooltipCompat.forward(tooltipAdder);

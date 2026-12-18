@@ -91,7 +91,7 @@ public abstract class IEMinecartEntity<T extends BlockEntity> extends AbstractMi
 		}
 	}
 
-	// TODO 26.1: AbstractMinecart#getComparatorLevel was removed, the comparator override of the contained BE is not used
+	// read by DetectorRailMixin (NeoForge dropped getComparatorLevel in 26.1)
 	public int getComparatorLevel()
 	{
 		if(this.containedBlockEntity instanceof IComparatorOverride)
