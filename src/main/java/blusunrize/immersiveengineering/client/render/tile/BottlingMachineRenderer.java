@@ -168,7 +168,7 @@ public class BottlingMachineRenderer extends IEMultiblockRenderer<State>
 			matrixStack.translate(item.translation.x(), item.translation.y(), item.translation.z());
 			matrixStack.scale(.4375f, .4375f, .4375f);
 
-			if(true) // 26.1: TODO stencil buffer support
+			if(true) // 26.1: no stencil buffer from render types, use the non-stencil path (as with stencilBufferEnabled=false)
 			{
 				for(ItemStack displayS : display)
 					RenderUtils.renderItem(

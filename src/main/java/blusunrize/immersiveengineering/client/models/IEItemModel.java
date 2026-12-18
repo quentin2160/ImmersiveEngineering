@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import blusunrize.immersiveengineering.client.models.obj.GeneralIEOBJModel;
 import blusunrize.immersiveengineering.client.models.obj.SpecificIEOBJModel;
 import blusunrize.immersiveengineering.client.render.IEOBJItemRenderer;
@@ -48,6 +49,21 @@ public class IEItemModel implements ItemModel
 		this.model = model;
 		this.properties = properties;
 		this.transformation = transformation;
+	}
+
+	public BakedIEModel getModel()
+	{
+		return model;
+	}
+
+	/**
+	 * Applies the same transformations an item layer of this model gets when rendered
+	 */
+	public void applyTransform(PoseStack.Pose pose, ItemDisplayContext context)
+	{
+		ItemTransforms customTransforms = model.getTransforms();
+		(customTransforms!=null?customTransforms: properties.transforms()).getTransform(context).apply(context.leftHand(), pose);
+		pose.mulPose(transformation);
 	}
 
 	@Override

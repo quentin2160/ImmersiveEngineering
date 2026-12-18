@@ -374,7 +374,7 @@ public final class IEItems
 				DeferredHolder<EntityType<?>, ? extends EntityType<? extends Mob>> type, int col1, int col2
 		)
 		{
-			// 26.1: spawn eggs are no longer tinted, colors are part of the item model now (TODO models)
+			// 26.1: spawn eggs are no longer tinted, each egg has its own texture
 			Identifier id = type.unwrapKey().get().identifier();
 			return register(id.getPath()+"_spawn_egg", () -> new SpawnEggItem(RegistryIds.itemProperties().spawnEgg(type.value())));
 		}

@@ -135,3 +135,23 @@ Scripts used for the mechanical passes are not part of the repo; every mechanica
   cas, d'où `failOnNoDiscoveredTests = false`. Lancés à la main, 18/19 passent ; `CatenaryTracerTest` échoue déjà en
   amont (connexion entre deux points du même bloc).
 
+## Session 6 : fonctionnalités restantes
+
+- Échanges des villageois IE : data-driven (`VillagerTradeProvider` en datagen → `villager_trade/` + `trade_set/`),
+  nouvelles fonctions de loot `random_item` (teintures) et `orevein_map` (carte de filon, abandonnée s'il n'y en a pas).
+  Différences : le prix des pièces de revolver est aléatoire (5-19) au lieu de dépendre du tier, et les offres
+  « rerollées » après achat (pièces de revolver, cartes) se renouvellent au réapprovisionnement.
+- Enchantement/réparation via composants (`enchantable`, `repairable`) et hooks NeoForge `supportsEnchantment` /
+  `isPrimaryItemFor` (marteau, pince, bouclier, combinaison Faraday, objets IE de base).
+- `inventoryTick` n'a plus d'index de slot : sac à dos et caisse portée testés via `EquipmentSlot.CHEST`
+  (avant, le sac à dos fonctionnait aussi depuis l'inventaire).
+- Infobulles des convoyeurs et rideaux via `BlockItemIE.IHoverTextBlock`.
+- Rail détecteur : niveau de comparateur des wagonnets IE via `DetectorRailMixin`.
+- Bannière (et bannière de shader) sur le sac à dos, rendue à partir des quads du modèle d'item.
+- Pipeline de ressources : `runData -PwithDatagen` puis `tools/convert_assets.py`, `tools/gen_item_models.py`,
+  `tools/fix_particles.py`.
+
+Restes purement visuels (pas d'équivalent simple en 26.1) : découpe au stencil du remplissage de l'embouteilleuse
+(chemin sans stencil utilisé, comme `stencilBufferEnabled=false`), couleur de fond IE des infobulles d'overlay,
+tête cachée des entités tuées d'un headshot.
+

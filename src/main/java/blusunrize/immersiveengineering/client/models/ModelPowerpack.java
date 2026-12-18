@@ -8,6 +8,13 @@
 
 package blusunrize.immersiveengineering.client.models;
 
+import java.util.List;
+import net.minecraft.util.ARGB;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
+import net.minecraft.world.item.BannerItem;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
+import blusunrize.immersiveengineering.client.models.obj.GeneralIEOBJModel;
 import java.util.NoSuchElementException;
 import blusunrize.immersiveengineering.client.utils.RenderUtils;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -126,11 +133,17 @@ public class ModelPowerpack
 			matrixStackIn.mulPose(new Quaternionf().rotateXYZ(0.5f, 0, 0));
 		}
 		matrixStackIn.translate(0, -.37, -.187);
-		// TODO 26.1: banners on the powerpack (needs a special item model renderer)
+		ItemStack banner = PowerpackItem.getBannerStatic(powerpack);
+		if(!banner.isEmpty())
+		{
+			renderBanner(powerpack, banner, toRender, matrixStackIn, buffers, packedLightIn);
+			PowerpackCallbacks.THIRD_PERSON_PASS = 1;
+		}
 		RenderUtils.renderItem(
 				powerpack, ItemDisplayContext.FIXED, packedLightIn, OverlayTexture.NO_OVERLAY, matrixStackIn, buffers,
 				toRender.level(), 0
 		);
+		PowerpackCallbacks.THIRD_PERSON_PASS = 0;
 		matrixStackIn.popPose();
 
 		for(InteractionHand hand : InteractionHand.values())
@@ -233,5 +246,53 @@ public class ModelPowerpack
 			super(part, RenderTypes::entityTranslucent);
 			//this.meterNeedle = part.getChild("body").getChild("meterNeedle");
 		}
+	}
+
+	/**
+	 * 26.1: items can't be rendered with swapped textures anymore, so the banner quads are taken from the powerpack's
+	 * item model and drawn with the banner/shader textures
+	 */
+	private static void renderBanner(
+			ItemStack powerpack, ItemStack banner, LivingEntity holder, PoseStack matrixStack, MultiBufferSource buffers, int light
+	)
+	{
+		var itemModel = Minecraft.getInstance().getModelManager().getItemModel(ieLoc("powerpack"));
+		if(!(itemModel instanceof IEItemModel ieModel)||!(ieModel.getModel() instanceof GeneralIEOBJModel<?> model))
+			return;
+		Identifier shaderTexture = banner.getItem() instanceof IShaderItem shaderItem?
+				ShaderBannerRenderer.getShaderResourceLocation(shaderItem.getShaderName(), ieLoc("banner")):
+				null;
+		PowerpackCallbacks.THIRD_PERSON_PASS = shaderTexture!=null?3: 2;
+		List<BakedQuad> quads = model.getItemQuads(powerpack, null, holder);
+		PowerpackCallbacks.THIRD_PERSON_PASS = 1;
+
+		matrixStack.pushPose();
+		ieModel.applyTransform(matrixStack.last(), ItemDisplayContext.FIXED);
+		if(shaderTexture!=null)
+			putQuads(buffers.getBuffer(RenderTypes.entitySolid(shaderTexture)), matrixStack, quads, -1, light);
+		else
+		{
+			SpriteGetter sprites = Minecraft.getInstance().getAtlasManager();
+			DyeColor base = banner.getItem() instanceof BannerItem bannerItem?bannerItem.getColor(): DyeColor.WHITE;
+			putQuads(
+					Sheets.SHIELD_PATTERN_BASE.buffer(sprites, buffers, t -> RenderTypes.entityCutoutZOffset(t)),
+					matrixStack, quads, base.getTextureDiffuseColor(), light
+			);
+			BannerPatternLayers patterns = banner.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY);
+			for(int i = 0; i < 16&&i < patterns.layers().size(); ++i)
+			{
+				BannerPatternLayers.Layer layer = patterns.layers().get(i);
+				putQuads(
+						Sheets.getShieldSprite(layer.pattern()).buffer(sprites, buffers, t -> RenderTypes.entityCutoutZOffset(t)),
+						matrixStack, quads, layer.color().getTextureDiffuseColor(), light
+				);
+			}
+		}
+		matrixStack.popPose();
+	}
+
+	private static void putQuads(VertexConsumer consumer, PoseStack matrixStack, List<BakedQuad> quads, int colour, int light)
+	{
+		RenderUtils.renderModelTESRFast(quads, consumer, matrixStack, colour&0xffffff, light, OverlayTexture.NO_OVERLAY);
 	}
 }

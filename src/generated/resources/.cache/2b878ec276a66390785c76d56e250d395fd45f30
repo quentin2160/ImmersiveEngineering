@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-17T21:53:52.424700427	Dynamic models
+// 26.1.2	2026-12-18T08:20:08.620748017	Dynamic models
 795d331732ebfdd8d4570da015590f8ef990c951 assets/immersiveengineering/models/dynamic/advanced_blast_furnace.json
 86e862861b2deb9b5e69bc5aef963b07debfbece assets/immersiveengineering/models/dynamic/alloy_smelter.json
 5c8e897ab8dd0a9e6824b4cc18a2a9078d610c47 assets/immersiveengineering/models/dynamic/arc_furnace.json
@@ -29,6 +29,7 @@ ca3c9840064a913ff68d7fa53910e1891ec35d5a assets/immersiveengineering/models/dyna
 d8ad697fcdd1bf9b56ee3f6bda1deddc2a1d84a5 assets/immersiveengineering/models/dynamic/metal_press_piston.json
 a1a40ae573b83d755ba14cfdab71b6341c490557 assets/immersiveengineering/models/dynamic/mixer.json
 18af5993ed07ec45de878a37ba7cf901e3af7b07 assets/immersiveengineering/models/dynamic/mixer_agitator.json
+6dd49110a148a4745381be5434a611174dd91f54 assets/immersiveengineering/models/dynamic/powerpack.json
 a7682161fe4214ef530c8e487690a131f5646721 assets/immersiveengineering/models/dynamic/radio_tower.json
 1be02ca416a52c3513dc3e536ef55fbfad2b3c8f assets/immersiveengineering/models/dynamic/refinery.json
 5e63edbcac6a0dabc90b5fdb6a5443a47ae18127 assets/immersiveengineering/models/dynamic/sample_drill.json

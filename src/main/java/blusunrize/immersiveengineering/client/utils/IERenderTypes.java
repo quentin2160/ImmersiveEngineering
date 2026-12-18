@@ -65,7 +65,7 @@ public class IERenderTypes
 	public static final RenderType SOLID_FULLBRIGHT = RenderTypes.solidMovingBlock();
 	public static final RenderType LINES = RenderTypes.linesTranslucent();
 	public static final RenderType LINES_NONTRANSLUCENT = RenderTypes.lines();
-	// TODO 26.1: port the rendertype_point shader to a pipeline
+	// 26.1: the rendertype_point shader is gone, nothing in IE draws with this anymore
 	public static final RenderType POINTS = RenderTypes.debugQuads();
 	public static final RenderType TRANSLUCENT_TRIANGLES = RenderType.create(
 			ImmersiveEngineering.MODID+":translucent_triangles", RenderSetup.builder(TRANSLUCENT_TRIANGLES_PIPELINE).createRenderSetup()

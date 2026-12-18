@@ -230,8 +230,7 @@ public class IEShaders
 		@Override
 		public RenderType getRenderType(RenderType base)
 		{
-			// TODO 26.1: render types can no longer run arbitrary setup/clear callbacks, func_modifyRender needs
-			//  to be expressed as a RenderSetup/pipeline instead
+			// 26.1: render types can no longer run setup/clear callbacks; all IE dynamic layers use empty ones
 			return base;
 		}
 

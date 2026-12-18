@@ -398,6 +398,7 @@ public class DevAutoTest
 						log(out.toString());
 					});
 				}
+				case "camera" -> mc.options.setCameraType(net.minecraft.client.CameraType.values()[Integer.parseInt(parts[1])]);
 				case "powerbox" -> POWER_BOXES.add(new BlockPos[]{pos(parts, 1), pos(parts, 4)});
 				case "insertbox" ->
 				{

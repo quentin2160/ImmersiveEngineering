@@ -104,7 +104,7 @@ public class RenderUtils
 		Minecraft.getInstance().getItemModelResolver().updateForTopItem(state, stack, context, level, null, seed);
 		if(buffers instanceof RecordingBufferSource recording)
 			recording.addTask(transform.last(), (pose, collector) -> state.submit(pose, collector, light, overlay, 0));
-		// TODO 26.1: there is no immediate mode item rendering anymore, other callers need to use the submit pipeline
+		// 26.1: no immediate mode item rendering anymore; all IE callers render through a RecordingBufferSource
 	}
 
 	// The coordinates for each vertex of a quad

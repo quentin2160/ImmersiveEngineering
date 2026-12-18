@@ -178,7 +178,7 @@ public class ModelUtils
 	@Nullable
 	public static Identifier getSideTexture(@Nonnull ItemStack stack, Direction side)
 	{
-		// 26.1: TODO non-block items (item models are no longer simple quad lists)
+		// 26.1: only block items, item models are no longer simple quad lists (cloche soils are blocks)
 		if(stack.getItem() instanceof BlockItem blockItem)
 			return getSideTexture(blockItem.getBlock().defaultBlockState(), side);
 		return null;
