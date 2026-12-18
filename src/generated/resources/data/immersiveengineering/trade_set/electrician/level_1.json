@@ -1,0 +1,9 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/electrician/level_1",
+  "trades": [
+    "immersiveengineering:electrician/1/emerald_wire_copper",
+    "immersiveengineering:electrician/1/wirecoil_copper_emerald",
+    "immersiveengineering:electrician/1/emeralds_wirecutter"
+  ]
+}

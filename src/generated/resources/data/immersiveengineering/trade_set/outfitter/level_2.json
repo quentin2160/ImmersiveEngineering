@@ -1,0 +1,10 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/outfitter/level_2",
+  "trades": [
+    "immersiveengineering:outfitter/2/banner_bevels",
+    "immersiveengineering:outfitter/2/banner_treated_wood",
+    "immersiveengineering:outfitter/2/banner_ornate",
+    "immersiveengineering:outfitter/2/emeralds_shader_bag_common"
+  ]
+}

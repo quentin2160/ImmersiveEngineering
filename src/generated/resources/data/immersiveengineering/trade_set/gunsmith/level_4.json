@@ -1,0 +1,11 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/gunsmith/level_4",
+  "trades": [
+    "immersiveengineering:gunsmith/4/bullet_he",
+    "immersiveengineering:gunsmith/4/bullet_flare",
+    "immersiveengineering:gunsmith/4/emeralds_gunpart_barrel",
+    "immersiveengineering:gunsmith/4/emeralds_gunpart_drum",
+    "immersiveengineering:gunsmith/4/emeralds_gunpart_hammer"
+  ]
+}

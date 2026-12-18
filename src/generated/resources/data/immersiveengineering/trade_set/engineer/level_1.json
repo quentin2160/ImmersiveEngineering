@@ -1,0 +1,9 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/engineer/level_1",
+  "trades": [
+    "immersiveengineering:engineer/1/treated_wood_horizontal_emerald",
+    "immersiveengineering:engineer/1/emerald_treated_scaffold",
+    "immersiveengineering:engineer/1/balloon_emerald"
+  ]
+}

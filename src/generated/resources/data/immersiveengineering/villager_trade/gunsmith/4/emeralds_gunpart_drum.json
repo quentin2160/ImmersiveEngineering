@@ -1,0 +1,21 @@
+{
+  "given_item_modifiers": [
+    {
+      "function": "immersiveengineering:revolverperk"
+    }
+  ],
+  "gives": {
+    "id": "immersiveengineering:gunpart_drum"
+  },
+  "max_uses": 1.0,
+  "reputation_discount": 0.25,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 19.0,
+      "min": 5.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 45.0
+}

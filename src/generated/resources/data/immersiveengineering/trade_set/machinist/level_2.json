@@ -1,0 +1,9 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/machinist/level_2",
+  "trades": [
+    "immersiveengineering:machinist/2/copper_ingot_emerald",
+    "immersiveengineering:machinist/2/emeralds_component_iron",
+    "immersiveengineering:machinist/2/emeralds_basic_engineering"
+  ]
+}

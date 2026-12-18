@@ -1,0 +1,8 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/machinist/level_5",
+  "trades": [
+    "immersiveengineering:machinist/5/emeralds_drillhead_steel",
+    "immersiveengineering:machinist/5/emeralds_grindingdisk"
+  ]
+}

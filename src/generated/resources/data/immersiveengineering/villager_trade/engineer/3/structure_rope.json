@@ -1,0 +1,14 @@
+{
+  "additional_wants": {
+    "id": "immersiveengineering:wirecoil_structure_rope"
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 16.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "immersiveengineering:connector_structural"
+  },
+  "xp": 20.0
+}

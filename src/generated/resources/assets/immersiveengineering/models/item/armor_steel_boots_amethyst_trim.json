@@ -2,6 +2,7 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "immersiveengineering:item/armor_steel_boots",
-    "layer1": "minecraft:trims/items/boots_trim_amethyst"
+    "layer1": "minecraft:trims/items/boots_trim_amethyst",
+    "particle": "#layer0"
   }
 }

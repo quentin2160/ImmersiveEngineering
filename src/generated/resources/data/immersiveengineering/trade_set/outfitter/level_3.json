@@ -1,0 +1,8 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/outfitter/level_3",
+  "trades": [
+    "immersiveengineering:outfitter/3/dust_silver_emerald",
+    "immersiveengineering:outfitter/3/emeralds_shader_bag_uncommon"
+  ]
+}

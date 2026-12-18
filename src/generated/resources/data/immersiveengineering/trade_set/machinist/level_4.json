@@ -1,0 +1,10 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/machinist/level_4",
+  "trades": [
+    "immersiveengineering:machinist/4/emeralds_heavy_engineering",
+    "immersiveengineering:machinist/4/emeralds_conveyor_basic",
+    "immersiveengineering:machinist/4/generator_emeralds",
+    "immersiveengineering:machinist/4/radiator_emeralds"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/engineer/level_5",
+  "trades": [
+    "immersiveengineering:engineer/5/duroplast_emerald",
+    "immersiveengineering:engineer/5/orevein_map"
+  ]
+}

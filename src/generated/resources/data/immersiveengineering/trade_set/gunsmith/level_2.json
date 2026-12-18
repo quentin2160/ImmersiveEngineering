@@ -1,0 +1,10 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/gunsmith/level_2",
+  "trades": [
+    "immersiveengineering:gunsmith/2/target_emeralds",
+    "immersiveengineering:gunsmith/2/bullet_casull",
+    "immersiveengineering:gunsmith/2/bullet_silver",
+    "immersiveengineering:gunsmith/2/bullet_buckshot"
+  ]
+}

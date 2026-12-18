@@ -1,0 +1,8 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/outfitter/level_5",
+  "trades": [
+    "immersiveengineering:outfitter/5/lapis_lazuli_emerald",
+    "immersiveengineering:outfitter/5/emeralds_shader_bag_epic"
+  ]
+}

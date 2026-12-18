@@ -86,6 +86,8 @@ public class WorldGenerationProvider
 		registryBuilder.add(Keys.BIOME_MODIFIERS, ctx -> bootstrapBiomeModifiers(ctx, registrations));
 		registryBuilder.add(Registries.DAMAGE_TYPE, DamageTypeProvider::bootstrap);
 		registryBuilder.add(Registries.BANNER_PATTERN, BannerTags::bootstrap);
+		registryBuilder.add(Registries.VILLAGER_TRADE, VillagerTradeProvider::bootstrapTrades);
+		registryBuilder.add(Registries.TRADE_SET, VillagerTradeProvider::bootstrapTradeSets);
 		registryBuilder.add(Registries.WOLF_VARIANT, context -> {
 			Identifier base_texture = RobotWolfItem.REGISTRY_KEY.withPrefix("entity/wolf/");
 			WolfVariant.AssetInfo assets = new WolfVariant.AssetInfo(

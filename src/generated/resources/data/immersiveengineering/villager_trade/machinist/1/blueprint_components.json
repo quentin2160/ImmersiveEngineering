@@ -1,0 +1,15 @@
+{
+  "gives": {
+    "components": {
+      "immersiveengineering:blueprint": "components"
+    },
+    "id": "immersiveengineering:blueprint"
+  },
+  "max_uses": 3.0,
+  "reputation_discount": 0.2,
+  "wants": {
+    "count": 4.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 5.0
+}

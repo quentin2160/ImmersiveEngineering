@@ -1,0 +1,10 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/machinist/level_3",
+  "trades": [
+    "immersiveengineering:machinist/3/ingot_steel_emerald",
+    "immersiveengineering:machinist/3/emeralds_component_steel",
+    "immersiveengineering:machinist/3/emeralds_light_engineering",
+    "immersiveengineering:machinist/3/emeralds_fluid_pipe"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/engineer/level_3",
+  "trades": [
+    "immersiveengineering:engineer/3/structure_rope",
+    "immersiveengineering:engineer/3/concrete_emerald",
+    "immersiveengineering:engineer/3/emerald_concrete_leaded"
+  ]
+}

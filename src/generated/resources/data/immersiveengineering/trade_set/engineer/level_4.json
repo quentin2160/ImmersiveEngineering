@@ -1,0 +1,9 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/engineer/level_4",
+  "trades": [
+    "immersiveengineering:engineer/4/insulating_glass_emerald",
+    "immersiveengineering:engineer/4/clinker_brick_emerald",
+    "immersiveengineering:engineer/4/orevein_map"
+  ]
+}

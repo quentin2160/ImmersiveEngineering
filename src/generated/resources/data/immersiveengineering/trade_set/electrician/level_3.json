@@ -1,0 +1,10 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/electrician/level_3",
+  "trades": [
+    "immersiveengineering:electrician/3/emeralds_armor_faraday_boots",
+    "immersiveengineering:electrician/3/emeralds_armor_faraday_helmet",
+    "immersiveengineering:electrician/3/emeralds_armor_faraday_chestplate",
+    "immersiveengineering:electrician/3/emeralds_armor_faraday_leggings"
+  ]
+}

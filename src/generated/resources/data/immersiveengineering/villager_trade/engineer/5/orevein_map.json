@@ -1,0 +1,24 @@
+{
+  "additional_wants": {
+    "id": "minecraft:compass"
+  },
+  "given_item_modifiers": [
+    {
+      "function": "immersiveengineering:orevein_map"
+    }
+  ],
+  "gives": {
+    "id": "minecraft:map"
+  },
+  "max_uses": 1.0,
+  "reputation_discount": 0.5,
+  "wants": {
+    "count": {
+      "type": "minecraft:uniform",
+      "max": 15.0,
+      "min": 8.0
+    },
+    "id": "minecraft:emerald"
+  },
+  "xp": 30.0
+}

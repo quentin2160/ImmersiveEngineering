@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "immersiveengineering:item/commando_spawn_egg"
+    "layer0": "immersiveengineering:item/commando_spawn_egg",
+    "particle": "#layer0"
   }
 }

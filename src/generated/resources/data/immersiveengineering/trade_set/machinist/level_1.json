@@ -1,0 +1,9 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/machinist/level_1",
+  "trades": [
+    "immersiveengineering:machinist/1/coal_coke_emerald",
+    "immersiveengineering:machinist/1/emeralds_hammer",
+    "immersiveengineering:machinist/1/blueprint_components"
+  ]
+}

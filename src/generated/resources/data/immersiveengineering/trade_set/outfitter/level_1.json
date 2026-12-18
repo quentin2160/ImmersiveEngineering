@@ -1,0 +1,8 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/outfitter/level_1",
+  "trades": [
+    "immersiveengineering:outfitter/1/hemp_fabric_emerald",
+    "immersiveengineering:outfitter/1/dyes"
+  ]
+}

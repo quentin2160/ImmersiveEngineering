@@ -1,0 +1,8 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/electrician/level_5",
+  "trades": [
+    "immersiveengineering:electrician/5/emeralds_electron_tube",
+    "immersiveengineering:electrician/5/emeralds_tesla_coil"
+  ]
+}

@@ -364,6 +364,23 @@ public class DevAutoTest
 						log(out.toString());
 					});
 				}
+				case "offers" ->
+				{
+					// offers X1 Y1 Z1 X2 Y2 Z2: print the trades of all villagers in the box
+					BlockPos a = pos(parts, 1), b = pos(parts, 4);
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						var box = new net.minecraft.world.phys.AABB(Vec3.atLowerCornerOf(a), Vec3.atLowerCornerOf(b).add(1, 1, 1));
+						for(var villager : server.overworld().getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class, box))
+						{
+							StringBuilder out = new StringBuilder("offers "+villager.getVillagerData().profession().getRegisteredName()+" L"+villager.getVillagerData().level()+": ");
+							for(var offer : villager.getOffers())
+								out.append(offer.getBaseCostA()).append(offer.getCostB().isEmpty()?"": " + "+offer.getCostB())
+										.append(" -> ").append(offer.getResult()).append(offer.getResult().getComponentsPatch().isEmpty()?"": " "+offer.getResult().getComponentsPatch()).append("; ");
+							log(out.toString());
+						}
+					});
+				}
 				case "powerbox" -> POWER_BOXES.add(new BlockPos[]{pos(parts, 1), pos(parts, 4)});
 				case "insertbox" ->
 				{

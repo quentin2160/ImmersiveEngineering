@@ -31,6 +31,8 @@ public class IELootFunctions
 	public static final Holder<MapCodec<? extends LootItemFunction>> REVOLVERPERK = registerFunction("revolverperk", RevolverperkLootFunction.CODEC);
 	public static final Holder<MapCodec<? extends LootItemFunction>> WINDMILL = registerFunction("windmill", WindmillLootFunction.CODEC);
 	public static final Holder<MapCodec<? extends LootItemFunction>> CONVEYOR_COVER = registerFunction("conveyor_cover", ConveyorCoverLootFunction.CODEC);
+	public static final Holder<MapCodec<? extends LootItemFunction>> RANDOM_ITEM = registerFunction("random_item", RandomItemLootFunction.CODEC);
+	public static final Holder<MapCodec<? extends LootItemFunction>> OREVEIN_MAP = registerFunction("orevein_map", OreveinMapLootFunction.CODEC);
 	public static final Holder<MapCodec<? extends LootItemFunction>> PROPERTY_COUNT = registerFunction("property_count", PropertyCountLootFunction.CODEC);
 
 	private static final DeferredRegister<MapCodec<? extends LootPoolEntryContainer>> ENTRY_REGISTER = DeferredRegister.create(

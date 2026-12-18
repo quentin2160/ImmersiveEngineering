@@ -1,0 +1,10 @@
+{
+  "gives": {
+    "id": "immersiveengineering:hammer"
+  },
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 5.0
+}

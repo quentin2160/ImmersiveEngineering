@@ -1,0 +1,10 @@
+{
+  "amount": 2.0,
+  "random_sequence": "immersiveengineering:trade_set/engineer/level_2",
+  "trades": [
+    "immersiveengineering:engineer/2/emerald_steel_scaffolding_standard",
+    "immersiveengineering:engineer/2/emerald_steel_catwalk",
+    "immersiveengineering:engineer/2/emerald_alu_scaffolding_standard",
+    "immersiveengineering:engineer/2/emerald_alu_catwalk"
+  ]
+}
