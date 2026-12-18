@@ -8,6 +8,7 @@
 
 package blusunrize.immersiveengineering.client;
 
+import blusunrize.immersiveengineering.api.IEApi;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.client.renderer.ShapeRenderer;
@@ -173,8 +174,8 @@ public class BlockOverlayUtils
 		int xPos = scaledWidth/2-(maxWidth/2);
 		int yPos = scaledHeight/2+16;
 		int tooltipHeight = (text.size()==1?-2: 0)+text.size()*10;
-		// TODO 26.1: IE colored tooltip background (now a sprite style)
-		TooltipRenderUtil.extractTooltipBackground(graphics, xPos, yPos, maxWidth, tooltipHeight, null);
+		// 26.1: tooltip colours are sprite styles now, see textures/gui/sprites/tooltip/block_overlay_*
+		TooltipRenderUtil.extractTooltipBackground(graphics, xPos, yPos, maxWidth, tooltipHeight, IEApi.ieLoc("block_overlay"));
 
 		// track lines
 		int i = 0;
