@@ -74,7 +74,6 @@ public class DrillheadItem extends IEBaseItem implements IDrillHead
 		);
 	}
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
 	public boolean isValidRepairItem(ItemStack stack, ItemStack material)
 	{
 		return material.is(perms.repairMaterial);

@@ -67,7 +67,7 @@ public class IEShieldItem extends UpgradeableToolItem
 
 	public IEShieldItem()
 	{
-		super(RegistryIds.itemProperties().durability(1024), TYPE, 2);
+		super(RegistryIds.itemProperties().durability(1024).repairable(IETags.getTagsFor(EnumMetals.STEEL).ingot), TYPE, 2);
 	}
 
 	public static void registerCapabilities(ItemCapabilityRegistration.ItemCapabilityRegistrar registrar)
@@ -177,12 +177,6 @@ public class IEShieldItem extends UpgradeableToolItem
 			}
 		}
 		stack.set(IEDataComponents.UPGRADE_DATA, upgrades);
-	}
-
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isValidRepairItem(ItemStack stack, ItemStack material)
-	{
-		return material.is(IETags.getTagsFor(EnumMetals.STEEL).ingot);
 	}
 
 	public static int getMaxEnergyStored(ItemStack container)

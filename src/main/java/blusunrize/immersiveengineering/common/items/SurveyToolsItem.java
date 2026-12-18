@@ -200,12 +200,6 @@ public class SurveyToolsItem extends IEBaseItem
 		return true;
 	}
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isEnchantable(@Nonnull ItemStack stack)
-	{
-		return false;
-	}
-
 	private record HintedPosition(int x, int z, Component hintText)
 	{
 		public static final DualCodec<RegistryFriendlyByteBuf, HintedPosition> CODECS = DualCompositeCodecs.composite(

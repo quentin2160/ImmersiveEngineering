@@ -62,12 +62,6 @@ public abstract class DieselToolItem extends UpgradeableToolItem implements IAdv
 		super(props, upgradeType, slotCount);
 	}
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public int getEnchantmentValue()
-	{
-		return 0;
-	}
-
 	public static void registerCapabilities(ItemCapabilityRegistration.ItemCapabilityRegistrar registrar)
 	{
 		registerCapabilitiesISI(registrar);

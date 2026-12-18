@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import blusunrize.immersiveengineering.api.utils.ItemInstanceCompat;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.ItemInstance;
@@ -47,7 +49,7 @@ public class WirecutterItem extends IEBaseItem
 {
 	public WirecutterItem()
 	{
-		super(RegistryIds.itemProperties().durability(100));
+		super(RegistryIds.itemProperties().durability(100).enchantable(14).repairable(Tags.Items.INGOTS_IRON));
 	}
 
 	@Override
@@ -64,29 +66,16 @@ public class WirecutterItem extends IEBaseItem
 	}
 
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isEnchantable(@Nonnull ItemStack stack)
+	@Override
+	public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment)
 	{
-		return true;
+		return HammerItem.canApplyAtEnchantingTable(enchantment);
 	}
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public int getEnchantmentValue()
+	@Override
+	public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment)
 	{
-		return 14;
-	}
-
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isBookEnchantable(ItemStack stack, ItemStack book)
-	{
-		var enchantments = book.get(DataComponents.ENCHANTMENTS);
-		return enchantments.keySet().stream().allMatch(HammerItem::canApplyAtEnchantingTable);
-	}
-
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate)
-	{
-		return repairCandidate.is(Tags.Items.INGOTS_IRON);
+		return HammerItem.canApplyAtEnchantingTable(enchantment);
 	}
 
 	// Block breaking

@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import blusunrize.immersiveengineering.api.utils.RegistryIds;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes;
 import blusunrize.immersiveengineering.common.register.IEMenuTypes.ItemContainerType;
@@ -90,8 +92,9 @@ public class IEBaseItem extends Item
 		}
 	}
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isRepairable(@Nonnull ItemStack stack)
+	// IE items are repaired through IERepairItemRecipe instead
+	@Override
+	public boolean isCombineRepairable(@Nonnull ItemStack stack)
 	{
 		return false;
 	}
@@ -101,8 +104,8 @@ public class IEBaseItem extends Item
 		return stack.isDamageableItem();
 	}
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isBookEnchantable(ItemStack stack, ItemStack book)
+	@Override
+	public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment)
 	{
 		return false;
 	}

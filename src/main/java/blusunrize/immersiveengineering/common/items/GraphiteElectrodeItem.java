@@ -39,12 +39,6 @@ public class GraphiteElectrodeItem extends IEBaseItem
 		list.add(Component.translatable(Lib.DESC_INFO+"electrodeIntegrity", String.format("%.2f", 100*integrity)).withStyle(ChatFormatting.GRAY));
 	}
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isEnchantable(ItemStack stack)
-	{
-		return false;
-	}
-
 	@Override
 	public boolean isDamageable(ItemStack stack)
 	{

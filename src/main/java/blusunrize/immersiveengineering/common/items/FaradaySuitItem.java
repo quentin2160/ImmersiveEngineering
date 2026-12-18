@@ -8,6 +8,8 @@
 
 package blusunrize.immersiveengineering.common.items;
 
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import blusunrize.immersiveengineering.api.tool.IElectricEquipment;
 import blusunrize.immersiveengineering.common.register.IEArmorMaterials;
 import blusunrize.immersiveengineering.common.util.IEDamageSources.ElectricDamageSource;
@@ -59,8 +61,8 @@ public class FaradaySuitItem extends Item implements IElectricEquipment
 		}
 	}
 
-	// TODO 26.1: now an item component (Enchantable/Repairable), this is no longer called
-	public boolean isBookEnchantable(ItemStack stack, ItemStack book)
+	@Override
+	public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment)
 	{
 		return false;
 	}

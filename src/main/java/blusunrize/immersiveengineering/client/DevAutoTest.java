@@ -381,6 +381,23 @@ public class DevAutoTest
 						}
 					});
 				}
+				case "itemcheck" ->
+				{
+					// itemcheck ITEM REPAIR_ITEM: enchanting/repair properties of an item
+					MinecraftServer server = Objects.requireNonNull(mc.getSingleplayerServer());
+					server.execute(() -> {
+						var stack = new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(parts[1])));
+						var repair = new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(parts[2])));
+						var enchantments = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+						StringBuilder out = new StringBuilder("itemcheck "+parts[1]+": enchantable="+stack.get(net.minecraft.core.component.DataComponents.ENCHANTABLE)
+								+" repairWith "+parts[2]+"="+stack.isValidRepairItem(repair)+" supports:");
+						enchantments.listElements().forEach(e -> {
+							if(stack.supportsEnchantment(e))
+								out.append(" ").append(e.key().identifier().getPath()).append(stack.isPrimaryItemFor(e)?"*": "");
+						});
+						log(out.toString());
+					});
+				}
 				case "powerbox" -> POWER_BOXES.add(new BlockPos[]{pos(parts, 1), pos(parts, 4)});
 				case "insertbox" ->
 				{
