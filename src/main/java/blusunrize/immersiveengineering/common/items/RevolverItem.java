@@ -217,9 +217,6 @@ public class RevolverItem extends UpgradeableToolItem implements IBulletContaine
 	@Override
 	public void inventoryTick(ItemStack stack, ServerLevel world, Entity ent, @Nullable EquipmentSlot equipmentSlot)
 	{
-		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
-		int slot = -1;
-		boolean inHand = equipmentSlot==EquipmentSlot.MAINHAND;
 		super.inventoryTick(stack, world, ent, equipmentSlot);
 		final var cooldowns = getCooldowns(stack);
 		if(cooldowns.reloadTimer > 0||cooldowns.fireCooldown > 0)

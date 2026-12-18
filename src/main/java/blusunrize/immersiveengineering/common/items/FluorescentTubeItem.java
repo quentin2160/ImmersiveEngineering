@@ -194,9 +194,6 @@ public class FluorescentTubeItem extends IEBaseItem implements IConfigurableTool
 	@Override
 	public void inventoryTick(ItemStack stack, ServerLevel worldIn, Entity entityIn, @Nullable EquipmentSlot equipmentSlot)
 	{
-		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
-		int itemSlot = -1;
-		boolean isSelected = equipmentSlot==EquipmentSlot.MAINHAND;
 		super.inventoryTick(stack, worldIn, entityIn, equipmentSlot);
 		var state = stack.get(IEDataComponents.FLUORESCENT_TUBE_LIT);
 		if(!worldIn.isClientSide()&&state!=null)

@@ -153,11 +153,9 @@ public class PowerpackItem extends UpgradeableToolItem
 	@Override
 	public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, @Nullable EquipmentSlot equipmentSlot)
 	{
-		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
-		int itemSlot = -1;
-		boolean isSelected = equipmentSlot==EquipmentSlot.MAINHAND;
 		// We'll just have to assume that's Curios which sets the slot of -1
-		if(entity instanceof Player player&&(itemSlot==CHEST_SLOT||itemSlot==-1))
+		// 26.1: the slot index is gone, equipmentSlot is set for worn items
+		if(entity instanceof Player player&&equipmentSlot==EquipmentSlot.CHEST)
 			tickWornPack(stack, world, player);
 	}
 

@@ -59,10 +59,7 @@ public class CrateItem extends BlockItemIE
 	@Override
 	public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, @Nullable EquipmentSlot equipmentSlot)
 	{
-		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
-		int itemSlot = -1;
-		boolean isSelected = equipmentSlot==EquipmentSlot.MAINHAND;
-		if(!world.isClientSide()&&entity instanceof Player player&&player.isCrouching()&&itemSlot==PowerpackItem.CHEST_SLOT)
+		if(!world.isClientSide()&&entity instanceof Player player&&player.isCrouching()&&equipmentSlot==EquipmentSlot.CHEST)
 		{
 			MobEffectInstance effect = player.getEffect(IEPotions.INCOGNITO);
 			if(effect!=null&&effect.getAmplifier() < 1&&effect.getDuration() < 20)

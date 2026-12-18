@@ -107,8 +107,6 @@ public class IEShieldItem extends UpgradeableToolItem
 	@Override
 	public void inventoryTick(ItemStack stack, ServerLevel world, Entity ent, @Nullable EquipmentSlot equipmentSlot)
 	{
-		// TODO 26.1: inventoryTick is server-only and no longer provides the slot index
-		int slot = -1;
 		boolean inHand = equipmentSlot==EquipmentSlot.MAINHAND;
 		super.inventoryTick(stack, world, ent, equipmentSlot);
 		if(world.isClientSide())
