@@ -641,8 +641,8 @@ public class ClientEventHandler implements ResourceManagerReloadListener
 	@SubscribeEvent()
 	public void onRenderLivingPre(RenderLivingEvent.Pre<LivingEntity, ?, ?> event)
 	{
-		// TODO 26.1: hiding the head of headshot entities and the upper body of crouching players with crates (model
-		//  part visibility is reset by the render state based animation)
+		// 26.1: hiding the head of headshot entities and the upper body of crouching players with crates happens in
+		//  ModelFeatureRendererMixin, as part visibility is set right before drawing
 		LivingEntity entity = event.getRenderState().getRenderData(IEBipedLayerRenderer.ENTITY);
 		if(entity instanceof Player player&&player.isCrouching()&&player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof CrateItem crateItem)
 			if(CrateItem.incognitoPlayers.contains(player.getId()))

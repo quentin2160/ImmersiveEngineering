@@ -34,6 +34,7 @@
     "coremods.WaterwheelBoundsMixin"
   ],
   "client": [
+    "coremods.client.ModelFeatureRendererMixin",
     "accessors.client.FontAccess",
     "accessors.client.AdvancementToastAccess",
     "accessors.client.ChatComponentAccess",

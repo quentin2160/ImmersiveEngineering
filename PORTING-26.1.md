@@ -151,7 +151,10 @@ Scripts used for the mechanical passes are not part of the repo; every mechanica
 - Pipeline de ressources : `runData -PwithDatagen` puis `tools/convert_assets.py`, `tools/gen_item_models.py`,
   `tools/fix_particles.py`.
 
-Restes purement visuels (pas d'équivalent simple en 26.1) : découpe au stencil du remplissage de l'embouteilleuse
-(chemin sans stencil utilisé, comme `stencilBufferEnabled=false`), couleur de fond IE des infobulles d'overlay,
-tête cachée des entités tuées d'un headshot.
+- Infobulle d'overlay IE : style de sprite `block_overlay` (cadre orange).
+- Tête cachée (easter egg « headshot ») et haut du corps caché en caisse : `ModelFeatureRendererMixin`, car la
+  visibilité des parties de modèle est fixée juste avant le dessin en 26.1.
+
+Seul reste visuel : la découpe au stencil du remplissage de l'embouteilleuse (les render types ne peuvent plus activer
+le stencil) ; le chemin sans stencil est utilisé, comme avec `stencilBufferEnabled=false`.
 

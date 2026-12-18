@@ -398,6 +398,13 @@ public class DevAutoTest
 						log(out.toString());
 					});
 				}
+				case "headshot" ->
+				{
+					// headshot: mark all client-side living entities near the player like MessageBirthdayParty does
+					for(var e : mc.level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, mc.player.getBoundingBox().inflate(16)))
+						e.getPersistentData().putBoolean("headshot", true);
+				}
+				case "holdsneak" -> mc.options.keyShift.setDown(true);
 				case "camera" -> mc.options.setCameraType(net.minecraft.client.CameraType.values()[Integer.parseInt(parts[1])]);
 				case "powerbox" -> POWER_BOXES.add(new BlockPos[]{pos(parts, 1), pos(parts, 4)});
 				case "insertbox" ->
