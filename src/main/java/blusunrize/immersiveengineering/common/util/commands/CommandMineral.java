@@ -141,11 +141,11 @@ public class CommandMineral
 			ExcavatorHandler.addVein(sender.getLevel().dimension(), vein);
 			IESaveData.markInstanceDirty();
 			sender.sendSuccess(() -> Component.translatable(Lib.CHAT_COMMAND+
-					"mineral.put.success", mineral.id().toString(), radius, pos.x(), pos.z()), true);
+					"mineral.put.success", mineral.id().identifier().toString(), radius, pos.x(), pos.z()), true);
 		}
 		else
 			sender.sendSuccess(() -> Component.translatable(Lib.CHAT_COMMAND+
-					"mineral.put.invalid_mineral", mineral.id().toString()), true);
+					"mineral.put.invalid_mineral", mineral.id().identifier().toString()), true);
 	}
 
 	private static LiteralArgumentBuilder<CommandSourceStack> setMineralDepletion()

@@ -236,7 +236,7 @@ public class IEManual
 				sortedOres.add(sorted.stack().get());
 			}
 
-			specials.add(new SpecialElementData(holder.id().toString(), 0, new ManualElementItem(ManualHelper.getManual(), sortedOres)));
+			specials.add(new SpecialElementData(holder.id().identifier().toString(), 0, new ManualElementItem(ManualHelper.getManual(), sortedOres)));
 			String desc = I18n.get(
 					"ie.manual.entry.minerals_desc",
 					openingString,
@@ -247,7 +247,7 @@ public class IEManual
 			if(!text.isEmpty())
 				text.append("<np>");
 			text.append("<&")
-					.append(holder.id())
+					.append(holder.id().identifier())
 					.append(">")
 					.append(desc);
 		}

@@ -598,6 +598,7 @@ public class DevAutoTest
 					mc.setScreen(null);
 				}
 				case "quit" -> mc.stop();
+				case "serversave" -> mc.getSingleplayerServer().execute(() -> log("save: "+mc.getSingleplayerServer().saveEverything(false, true, true)));
 				default -> log("unknown command "+parts[0]);
 			}
 		} catch(Exception e)

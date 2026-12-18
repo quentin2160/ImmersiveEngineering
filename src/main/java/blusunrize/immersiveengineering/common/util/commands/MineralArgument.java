@@ -41,7 +41,7 @@ public class MineralArgument implements ArgumentType<RecipeHolder<MineralMix>>
 	{
 		String name = reader.readQuotedString();//TODO does this work properly?
 		for(RecipeHolder<MineralMix> mm : getStaticMinerals())
-			if(mm.id().toString().equalsIgnoreCase(name))
+			if(mm.id().identifier().toString().equalsIgnoreCase(name))
 				return mm;
 		throw invalidVein.create(name);
 	}
@@ -49,7 +49,7 @@ public class MineralArgument implements ArgumentType<RecipeHolder<MineralMix>>
 	@Override
 	public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder)
 	{
-		return SharedSuggestionProvider.suggest(getStaticMinerals().stream().map(mix -> "\""+mix.id()+"\""), builder);
+		return SharedSuggestionProvider.suggest(getStaticMinerals().stream().map(mix -> "\""+mix.id().identifier()+"\""), builder);
 	}
 
 	@Override
@@ -58,7 +58,7 @@ public class MineralArgument implements ArgumentType<RecipeHolder<MineralMix>>
 		List<String> ret = new ArrayList<>();
 		for(RecipeHolder<MineralMix> mix : getStaticMinerals())
 		{
-			ret.add("\""+mix.id()+"\"");
+			ret.add("\""+mix.id().identifier()+"\"");
 			if(ret.size() > 5)
 				break;
 		}
